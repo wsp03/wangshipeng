@@ -21,6 +21,10 @@ bin/windows/pagefind.exe
 # 保留已编译的构建工具（提交到仓库）
 # bin/windows/*.exe 中的其他文件会被保留
 
+# Linux 构建工具二进制文件（不提交，CI/CD 环境中自动提供）
+bin/linux/*
+!bin/linux/README.md
+
 # 截图和临时图片
 *.jpg
 *.png

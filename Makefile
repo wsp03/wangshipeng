@@ -1,69 +1,87 @@
-.PHONY: help dev build clean install-deps fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-doc-analysis gen-vp-convert start-config build-windows remove-coverimg lighthouse
+.PHONY: help dev build clean check-bins fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-doc-analysis gen-vp-convert start-config remove-coverimg rebuild-data stop-content-watcher cleanup-dev quick build-docker
 
 # 默认目标
 help:
 	@echo "Hugo Teek 文档库构建工具"
 	@echo ""
-	@echo "可用命令:"
-	@echo "  make dev            - 启动开发服务器（含搜索功能）"
-	@echo "  make quick          - 快速启动（跳过搜索索引生成）"
-	@echo "  make build          - 构建生产版本"
+	@echo "主要命令:"
+	@echo "  make dev            - 启动开发服务器（含搜索功能、配置中心、内容监听）"
+	@echo "  make quick          - 快速启动（跳过预生成和搜索索引）"
+	@echo "  make build          - 构建生产版本（本地环境）"
+	@echo "  make build-docker   - 构建生产版本（Docker 容器环境）"
 	@echo "  make clean          - 清理构建文件"
-	@echo "  make install-deps   - 安装 Go 依赖"
-	@echo "  make fix-frontmatter - 修复缺失的 Front Matter"
-	@echo "  make gen-permalink  - 生成 permalink"
-	@echo "  make gen-sidebar-order - 生成侧边栏排序数据（从文件名序号）"
-	@echo "  make gen-index      - 生成索引页"
-	@echo "  make gen-doc-analysis - 生成文档分析数据"
-	@echo "  make gen-vp-convert - 转换 VitePress 语法为 Hugo 语法"
-	@echo "  make remove-coverimg - 删除所有 MD 文件的 coverImg 字段"
-	@echo "  make build-windows  - 编译 Windows 二进制工具包"
-	@echo "  make lighthouse     - 运行 Lighthouse 性能测评"
+	@echo ""
+	@echo "数据生成命令:"
+	@echo "  make fix-frontmatter    - 修复缺失的 Front Matter"
+	@echo "  make gen-permalink      - 生成 SEO 友好的 permalink"
+	@echo "  make gen-sidebar-order  - 生成侧边栏排序数据"
+	@echo "  make gen-index          - 生成索引页"
+	@echo "  make gen-doc-analysis   - 生成文档分析数据（字数、阅读时间）"
+	@echo "  make gen-vp-convert     - 转换 VitePress 语法为 Hugo 语法"
+	@echo "  make rebuild-data       - 重新生成所有数据（开发时使用）"
+	@echo ""
+	@echo "工具命令:"
+	@echo "  make check-bins          - 检查构建工具是否就绪"
+	@echo "  make remove-coverimg     - 删除所有 MD 文件的 coverImg 字段"
+	@echo "  make stop-content-watcher - 停止内容监听器"
+	@echo ""
+	@echo "📦 注意: 所有构建工具位于 bin/linux/ 目录"
+	@echo "   工具列表: frontmatter-fixer, permalink-gen, sidebar-order,"
+	@echo "            index-generator, doc-analysis, vp-syntax-converter,"
+	@echo "            config-server, content-watcher, remove-coverimg"
 	@echo ""
 
-# 安装 Go 工具依赖
-install-deps:
-	@echo "📦 安装 Go 依赖..."
-	@cd tools/frontmatter-fixer && go mod tidy && go mod download
-	@cd tools/permalink-gen && go mod tidy && go mod download
-	@cd tools/sidebar-order && go mod tidy && go mod download
-	@cd tools/index-generator && go mod tidy && go mod download
-	@cd tools/doc-analysis && go mod tidy && go mod download
-	@cd tools/vp-syntax-converter && go mod tidy && go mod download
-	@echo "✅ 依赖安装完成"
+# 工具二进制目录
+BIN_DIR = bin/linux
+
+# 检查工具二进制是否存在
+check-bins:
+	@if [ ! -d "$(BIN_DIR)" ]; then \
+		echo "❌ 错误: $(BIN_DIR) 目录不存在"; \
+		echo "   请先下载或放置构建工具到 $(BIN_DIR)/ 目录"; \
+		exit 1; \
+	fi
+	@if [ ! -f "$(BIN_DIR)/frontmatter-fixer" ]; then \
+		echo "❌ 错误: 构建工具未找到"; \
+		echo "   请确保以下工具位于 $(BIN_DIR)/ 目录:"; \
+		echo "   - frontmatter-fixer, permalink-gen, sidebar-order"; \
+		echo "   - index-generator, doc-analysis, vp-syntax-converter"; \
+		echo "   - config-server, content-watcher, remove-coverimg"; \
+		exit 1; \
+	fi
+	@echo "✅ 构建工具检查通过"
 
 # 修复缺失的 Front Matter
 fix-frontmatter:
 	@echo "🔧 检查和修复 Front Matter..."
-	@cd tools/frontmatter-fixer && GOCACHE=$(CURDIR)/.gocache go run main.go
+	@$(BIN_DIR)/frontmatter-fixer
 
 # 生成 permalink
 gen-permalink:
 	@echo "🔗 生成 permalink..."
-	@cd tools/permalink-gen && GOCACHE=$(CURDIR)/.gocache go run main.go
+	@$(BIN_DIR)/permalink-gen
 
 # 生成侧边栏排序数据
 gen-sidebar-order:
 	@echo "📊 生成侧边栏排序数据..."
-	@cd tools/sidebar-order && GOCACHE=$(CURDIR)/.gocache go run main.go
+	@$(BIN_DIR)/sidebar-order
 
 # 生成索引页
 gen-index:
 	@echo "📄 生成索引页..."
-	@cd tools/index-generator && go run main.go
+	@$(BIN_DIR)/index-generator
 
 # 生成文档分析数据
 gen-doc-analysis:
 	@echo "📊 生成文档分析数据..."
 	@BUILD_TIME="$$(date -Iseconds)" && \
-	cd tools/doc-analysis && \
-	GOCACHE=$(CURDIR)/.gocache BUILD_TIME="$$BUILD_TIME" go run main.go
+	BUILD_TIME="$$BUILD_TIME" $(BIN_DIR)/doc-analysis
 
 # 转换 VitePress 语法为 HTML（使用临时目录，智能符号链接）
 gen-vp-convert:
 	@echo "🔄 准备VitePress容器语法转换环境..."
 	@rm -rf hugo-teek-site/.content-vp-converted
-	@cd tools/vp-syntax-converter && GOCACHE=$(CURDIR)/.gocache go run main.go \
+	@$(BIN_DIR)/vp-syntax-converter \
 		-output $(CURDIR)/hugo-teek-site/.content-vp-converted \
 		-content $(CURDIR)/hugo-teek-site/content
 
@@ -82,7 +100,7 @@ dev: clean fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-conv
 # 启动配置中心服务
 start-config:
 	@echo "🚀 启动配置中心服务（端口 3001）..."
-	@cd tools/config-server && go run main.go > /dev/null 2>&1 & 
+	@$(BIN_DIR)/config-server > /dev/null 2>&1 &
 	@sleep 1
 	@echo "✅ 配置中心服务已启动: http://localhost:3001"
 	@echo "🔧 配置管理页面: http://localhost:8080/settings/"
@@ -95,8 +113,7 @@ start-content-watcher:
 	@if [ -f .content-watcher.pid ]; then \
 		echo "⚠️  监听器已在运行（PID: $$(cat .content-watcher.pid)）"; \
 	else \
-		cd tools/content-watcher && go build -o content-watcher main.go && \
-		nohup ./content-watcher $(REPO_ROOT) > ../../.content-watcher.log 2>&1 & echo $$! > ../../.content-watcher.pid && \
+		nohup $(BIN_DIR)/content-watcher $(REPO_ROOT) > .content-watcher.log 2>&1 & echo $$! > .content-watcher.pid && \
 		sleep 1 && \
 		echo "✅ 内容监听器已启动（监听配置见 hugo.toml 的 params.development.watchDir）" && \
 		echo "📋 日志文件: .content-watcher.log"; \
@@ -166,13 +183,4 @@ rebuild-data:
 # 删除所有 MD 文件的 coverImg 字段
 remove-coverimg:
 	@echo "🗑️  删除所有 MD 文件的 coverImg 字段..."
-	@cd tools/remove-coverimg && GOCACHE=$(CURDIR)/.gocache go run main.go
-
-# 编译 Windows 二进制工具包
-build-windows:
-	@echo "🪟 编译 Windows 64位二进制工具包..."
-	@bash build-windows.sh
-
-# 运行 Lighthouse 性能测评
-lighthouse:
-	@bash run-lighthouse.sh $(URL) $(STRATEGY)
+	@$(BIN_DIR)/remove-coverimg
