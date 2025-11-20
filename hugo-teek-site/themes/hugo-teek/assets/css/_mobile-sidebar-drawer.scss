@@ -1,0 +1,166 @@
+// ========================================
+// Mobile Sidebar Drawer
+// 移动端文档导航抽屉
+// ========================================
+
+.mobile-sidebar-drawer {
+  // 仅在移动端显示
+  display: none;
+
+  @media (max-width: 960px) {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 951;
+    pointer-events: none;
+  }
+}
+
+.mobile-sidebar-drawer__container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70vh;  // 固定高度，确保 flex 子元素能正确计算滚动
+  max-height: 70vh;  // 保留 max-height 作为后备
+  background: var(--vp-c-bg, var(--card-bg, #fff));
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: all;
+  display: flex;
+  flex-direction: column;
+
+  .mobile-sidebar-drawer.open & {
+    transform: translateY(0);
+  }
+}
+
+// 拖拽指示器
+.mobile-sidebar-drawer__handle {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0 8px;
+  cursor: grab;
+
+  .handle-bar {
+    width: 36px;
+    height: 4px;
+    background: var(--vp-c-divider, rgba(60, 60, 67, 0.29));
+    border-radius: 2px;
+  }
+}
+
+// 标题栏
+.mobile-sidebar-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--vp-c-divider, rgba(60, 60, 67, 0.18));
+
+  .drawer-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--vp-c-text-1, var(--text-color));
+    margin: 0;
+  }
+
+  .drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--vp-c-text-2, var(--text-secondary));
+    transition: all 0.2s ease;
+
+    &:hover,
+    &:active {
+      background: var(--vp-c-bg-soft, rgba(0, 0, 0, 0.05));
+      color: var(--vp-c-text-1, var(--text-color));
+    }
+
+    svg {
+      pointer-events: none;
+    }
+  }
+}
+
+// 内容区
+.mobile-sidebar-drawer__content {
+  flex: 1;
+  min-height: 0;  // 关键：允许 flex 项目收缩，触发滚动
+  overflow-y: auto;  // 垂直滚动
+  overflow-x: hidden;  // 禁用水平滚动
+  padding: 16px 20px 24px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;  // 防止滚动穿透，替代 JS 方案（性能优化）
+  touch-action: pan-y;  // 只允许垂直滚动，提升性能
+
+  // 自定义滚动条
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--vp-c-divider, rgba(60, 60, 67, 0.29));
+    border-radius: 2px;
+  }
+
+  // 内部的侧边栏内容需要去掉原有的样式
+  .nav {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .sidebar-header {
+    display: none !important;  // 隐藏折叠按钮
+  }
+}
+
+// 暗色模式
+.dark-mode {
+  .mobile-sidebar-drawer__container {
+    background: var(--vp-c-bg, #1b1b1f);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .mobile-sidebar-drawer__handle .handle-bar {
+    background: var(--vp-c-divider, rgba(84, 84, 88, 0.65));
+  }
+}
+
+// 超小屏优化
+@media (max-width: 640px) {
+  .mobile-sidebar-drawer__container {
+    height: 75vh;
+    max-height: 75vh;
+  }
+
+  .mobile-sidebar-drawer__header {
+    padding: 10px 16px;
+
+    .drawer-title {
+      font-size: 15px;
+    }
+  }
+
+  .mobile-sidebar-drawer__content {
+    padding: 12px 16px 20px;
+  }
+}

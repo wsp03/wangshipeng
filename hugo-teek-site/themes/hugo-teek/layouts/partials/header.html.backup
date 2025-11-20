@@ -1,0 +1,193 @@
+<header class="site-header">
+  <div class="container">
+    <div class="header-wrapper">
+      <!-- Left: Avatar + Blog Name -->
+      <div class="header-left">
+        <a href="/" class="header-brand">
+          <div class="brand-avatar">
+            <img src="{{ .Site.Params.blogger.avatar }}" alt="{{ .Site.Params.blogger.name }}">
+          </div>
+          <span class="brand-name">{{ .Site.Params.blogger.name }}</span>
+        </a>
+      </div>
+
+      <!-- Content: Search Box + Navigation + Actions (简化结构，去掉header-center) -->
+      <div class="header-content">
+        <!-- Search Box -->
+        {{ if .Site.Params.algolia.enabled }}
+        <div class="header-search">
+          <input type="text"
+                 id="header-search-input"
+                 class="search-input"
+                 placeholder="搜索文章... ⌘K"
+                 autocomplete="off">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        {{ end }}
+
+        <!-- Navigation Menu (支持 VitePress 风格的灵活配置) -->
+        <nav class="main-nav">
+          <ul class="nav-menu">
+            {{ range .Site.Menus.main }}
+              {{ if not .Parent }}
+                {{ if .HasChildren }}
+                  {{/* 有子菜单的导航项 */}}
+                  <li class="nav-item has-dropdown">
+                    {{/* 检查是否为 # 链接 (仅作为下拉菜单触发器) */}}
+                    {{ if eq .URL "#" }}
+                      <span class="nav-link{{ if $.IsMenuCurrent "main" . }} active{{ end }}">
+                        {{ .Name }}
+                        <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 24 24" fill="none">
+                          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                    {{ else }}
+                      <a href="{{ .URL }}" class="nav-link{{ if $.IsMenuCurrent "main" . }} active{{ end }}">
+                        {{ .Name }}
+                        <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 24 24" fill="none">
+                          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </a>
+                    {{ end }}
+
+                    <ul class="dropdown-menu">
+                      {{ range .Children }}
+                        <li class="dropdown-item">
+                          {{/* 支持外部链接 */}}
+                          {{ $target := .Params.target | default "_self" }}
+                          {{ $rel := "" }}
+                          {{ if .Params.external }}
+                            {{ $target = "_blank" }}
+                            {{ $rel = "noopener noreferrer" }}
+                          {{ end }}
+
+                          <a href="{{ .URL }}"
+                             class="dropdown-link"
+                             {{ if ne $target "_self" }}target="{{ $target }}"{{ end }}
+                             {{ if $rel }}rel="{{ $rel }}"{{ end }}>
+                            {{/* 图标 */}}
+                            {{ if .Params.icon }}
+                              <span class="dropdown-icon-wrapper">
+                                {{ partial "icons.html" (dict "icon" .Params.icon "size" 16) }}
+                              </span>
+                            {{ end }}
+
+                            {{/* 名称和描述 */}}
+                            <span class="dropdown-link-content">
+                              <span class="dropdown-link-name">{{ .Name }}</span>
+                              {{ with .Params.description }}
+                                <span class="dropdown-link-desc">{{ . }}</span>
+                              {{ end }}
+                            </span>
+
+                            {{/* 外部链接图标 */}}
+                            {{ if .Params.external }}
+                              <svg class="external-link-icon" width="12" height="12" viewBox="0 0 24 24" fill="none">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <polyline points="15 3 21 3 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <line x1="10" y1="14" x2="21" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              </svg>
+                            {{ end }}
+                          </a>
+                        </li>
+                      {{ end }}
+                    </ul>
+                  </li>
+                {{ else }}
+                  {{/* 普通导航项 (无子菜单) */}}
+                  <li class="nav-item">
+                    {{ $target := .Params.target | default "_self" }}
+                    {{ $rel := "" }}
+                    {{ if .Params.external }}
+                      {{ $target = "_blank" }}
+                      {{ $rel = "noopener noreferrer" }}
+                    {{ end }}
+
+                    <a href="{{ .URL }}"
+                       class="nav-link{{ if $.IsMenuCurrent "main" . }} active{{ end }}"
+                       {{ if ne $target "_self" }}target="{{ $target }}"{{ end }}
+                       {{ if $rel }}rel="{{ $rel }}"{{ end }}>
+                      {{ .Name }}
+                      {{ if .Params.external }}
+                        <svg class="external-link-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" style="margin-left: 4px;">
+                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <polyline points="15 3 21 3 21 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <line x1="10" y1="14" x2="21" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      {{ end }}
+                    </a>
+                  </li>
+                {{ end }}
+              {{ end }}
+            {{ end }}
+          </ul>
+        </nav>
+
+        <!-- Right: Appearance + Social + Clock + Mobile Menu (VitePress风格顺序) -->
+        <div class="header-right">
+        <!-- Theme Toggle (Appearance) -->
+        <button class="header-icon-btn theme-toggle appearance" id="theme-toggle" title="切换深色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <!-- Social Links (VitePress风格) -->
+        <div class="header-social-links social-links">
+          {{ with .Site.Params.socialLinks }}
+            {{ range . }}
+              <a href="{{ .link }}"
+                 class="social-link"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 title="{{ .title | default .link }}">
+                {{ if .icon }}
+                  {{ if eq .icon "github" }}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                    </svg>
+                  {{ else if eq .icon "gitee" }}
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M11.984 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.016 0zm6.09 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.982 0 1.778-.796 1.778-1.778v-.296a.593.593 0 0 0-.592-.593h-4.037a.594.594 0 0 1-.592-.593v-1.482a.593.593 0 0 1 .593-.592h6.815c.327 0 .593.265.593.592v3.408a4 4 0 0 1-4 4H5.926a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.445-4.444h8.296Z"/>
+                    </svg>
+                  {{ end }}
+                {{ end }}
+              </a>
+            {{ end }}
+          {{ end }}
+        </div>
+
+        <!-- Clock Component -->
+        <div class="header-clock" id="header-clock">
+          <svg class="clock-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="clock-time"></span>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="header-icon-btn mobile-menu-toggle" id="mobile-menu-toggle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Results Dropdown -->
+  {{ if .Site.Params.algolia.enabled }}
+  <div class="search-results" id="search-results" style="display: none;">
+    <div class="container">
+      <div class="search-results-content">
+        <div class="search-results-list"></div>
+      </div>
+    </div>
+  </div>
+  {{ end }}
+</header>

@@ -1,0 +1,411 @@
+/* ========================================
+ * 统一响应式文章卡片布局系统
+ * Unified Responsive Article Card Layout System
+ * ======================================== */
+
+// ========================================
+// 1. CSS 变量定义 - 全局配置
+// ========================================
+:root {
+  // === 响应式间距系统 ===
+  // 卡片间距 (gap)
+  --card-gap-mobile: 1rem;           // 16px - 手机端
+  --card-gap-tablet-sm: 1rem;        // 16px - 小平板
+  --card-gap-tablet: 1.25rem;        // 20px - 平板
+  --card-gap-laptop: 1.25rem;        // 20px - 笔记本
+  --card-gap-desktop: 1.5rem;        // 24px - 大屏幕
+  --card-gap-wide: 1.75rem;          // 28px - 超大屏
+  --card-gap-4k: 2rem;               // 32px - 4K+
+
+  // 容器左右边距
+  --container-margin-mobile: 1rem;    // 16px
+  --container-margin-tablet-sm: 1.5rem; // 24px
+  --container-margin-tablet: 2rem;    // 32px
+  --container-margin-laptop: 2rem;    // 32px
+  --container-margin-desktop: 2.5rem; // 40px
+  --container-margin-wide: 3rem;      // 48px
+  --container-margin-4k: 4rem;        // 64px
+
+  // 容器最大宽度
+  --container-max-width: 1600px;
+
+  // === 卡片内部间距 ===
+  --card-padding-sm: 0.875rem;       // 14px - 移动端
+  --card-padding-md: 1rem;           // 16px - 平板
+  --card-padding-lg: 1.125rem;       // 18px - 笔记本+
+}
+
+// ========================================
+// 2. 移动端布局 (≤640px) - 单列
+// ========================================
+@media (max-width: 640px) {
+  .home-content-section {
+    padding-left: var(--container-margin-mobile);
+    padding-right: var(--container-margin-mobile);
+
+    .post-grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: var(--card-gap-mobile) !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+  }
+
+  .article-card-compact {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+
+    .card-content-compact {
+      padding: var(--card-padding-sm) !important;
+    }
+  }
+}
+
+// ========================================
+// 3. 小平板布局 (640-768px) - 2列
+// ========================================
+@media (min-width: 640px) and (max-width: 768px) {
+  .home-content-section {
+    padding-left: var(--container-margin-tablet-sm);
+    padding-right: var(--container-margin-tablet-sm);
+
+    .post-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: var(--card-gap-tablet-sm) !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+
+  .article-card-compact {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    .card-content-compact {
+      padding: var(--card-padding-sm) !important;
+    }
+  }
+}
+
+// ========================================
+// 4. 平板布局 (768-1024px) - 2列
+// ========================================
+@media (min-width: 768px) and (max-width: 1024px) {
+  .home-content-section {
+    padding-left: var(--container-margin-tablet);
+    padding-right: var(--container-margin-tablet);
+
+    .post-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: var(--card-gap-tablet) !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+
+  .article-card-compact {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    .card-content-compact {
+      padding: var(--card-padding-md) !important;
+    }
+  }
+}
+
+// ========================================
+// 5. 笔记本布局 (1024-1440px) - 3列
+// ========================================
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .home-content-section {
+    padding-left: var(--container-margin-laptop);
+    padding-right: var(--container-margin-laptop);
+
+    .post-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: var(--card-gap-laptop) !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+    }
+  }
+
+  .article-card-compact {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    .card-content-compact {
+      padding: var(--card-padding-lg) !important;
+    }
+  }
+}
+
+// ========================================
+// 6. 大屏幕布局 (1440-1920px) - 3列
+// ========================================
+@media (min-width: 1440px) and (max-width: 1920px) {
+  .home-content-section {
+    padding-left: var(--container-margin-desktop);
+    padding-right: var(--container-margin-desktop);
+
+    .post-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: var(--card-gap-desktop) !important;
+      width: 100% !important;
+      max-width: var(--container-max-width) !important;
+      margin: 0 auto !important;
+    }
+  }
+
+  .article-card-compact {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    .card-content-compact {
+      padding: var(--card-padding-lg) !important;
+    }
+  }
+}
+
+// ========================================
+// 7. 超大屏布局 (1920-2560px) - 3列
+// ========================================
+@media (min-width: 1920px) and (max-width: 2560px) {
+  .home-content-section {
+    padding-left: var(--container-margin-wide);
+    padding-right: var(--container-margin-wide);
+
+    .post-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: var(--card-gap-wide) !important;
+      width: 100% !important;
+      max-width: 1800px !important;
+      margin: 0 auto !important;
+    }
+  }
+
+  .article-card-compact {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    .card-content-compact {
+      padding: var(--card-padding-lg) !important;
+    }
+  }
+}
+
+// ========================================
+// 8. 4K+超宽屏布局 (≥2560px) - 4列
+// ========================================
+@media (min-width: 2560px) {
+  .home-content-section {
+    padding-left: var(--container-margin-4k);
+    padding-right: var(--container-margin-4k);
+
+    .post-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: var(--card-gap-4k) !important;
+      width: 100% !important;
+      max-width: 2200px !important;
+      margin: 0 auto !important;
+    }
+  }
+
+  .article-card-compact {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    .card-content-compact {
+      padding: var(--card-padding-lg) !important;
+    }
+  }
+}
+
+// ========================================
+// 9. 卡片通用样式优化
+// ========================================
+
+// 确保卡片自适应网格
+.article-card-compact {
+  // 移除固定宽度限制，让卡片自适应网格列宽
+  width: 100%;
+  max-width: none; // 覆盖 _components.scss 中的固定宽度
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+
+  // 确保卡片内容不溢出
+  .card-link {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .card-cover-compact {
+    width: 100%;
+    aspect-ratio: 16/9; // 保持封面图比例一致
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .card-content-compact {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    // 标题样式
+    .card-title-compact {
+      width: 100%;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    // 摘要样式
+    .card-excerpt-compact {
+      width: 100%;
+      min-height: 1.5em !important;
+      display: -webkit-box !important;
+      -webkit-line-clamp: 1 !important;
+      line-clamp: 1 !important;
+      -webkit-box-orient: vertical !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    // 底部信息区域
+    .card-footer-compact {
+      width: 100%;
+      box-sizing: border-box;
+    }
+  }
+}
+
+// ========================================
+// 10. 网格容器通用设置
+// ========================================
+.home-content-section {
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+  overflow: visible; // 允许阴影效果显示
+  -webkit-overflow-scrolling: touch; // iOS 平滑滚动
+  touch-action: pan-y; // 允许纵向滑动
+
+  > .container {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .post-grid {
+    // 网格基础设置
+    display: grid;
+    width: 100%;
+    box-sizing: border-box;
+    align-items: stretch; // 拉伸卡片高度一致
+    justify-content: center;
+
+    // 确保网格子项正确显示
+    > * {
+      width: 100%;
+      min-width: 0; // 防止内容溢出
+    }
+  }
+}
+
+// ========================================
+// 11. 悬停效果优化 - 平滑弹性动画
+// ========================================
+@media (min-width: 768px) {
+  .article-card-compact {
+    transition:
+      transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),  // 弹性缓动（ease-out-back）
+      box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);     // Material Design 标准缓动
+
+    &:hover {
+      transform: translateY(-4px);
+      // 蓝色光晕效果 - 亮色模式（更深更强）
+      box-shadow:
+        0 12px 36px rgba(59, 130, 246, 0.45),   // 蓝色外发光 - 更强
+        0 6px 18px rgba(59, 130, 246, 0.35),    // 蓝色中层 - 更深
+        0 0 0 2px rgba(59, 130, 246, 0.25);     // 蓝色边框光 - 更明显
+
+      .card-cover-compact img {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  // 封面图片过渡效果
+  .article-card-compact .card-cover-compact img {
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+// ========================================
+// 12. 性能优化
+// ========================================
+.article-card-compact {
+  // GPU 加速
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+
+  .card-cover-compact img {
+    will-change: transform;
+    transition: transform 0.3s ease;
+  }
+}
+
+// ========================================
+// 13. 暗色模式适配
+// ========================================
+.dark-mode {
+  .article-card-compact {
+    background: var(--vp-c-bg-soft);
+    border-color: var(--vp-c-divider);
+
+    @media (min-width: 768px) {
+      &:hover {
+        // 暗色模式下更强的蓝色光晕（增强版）
+        box-shadow:
+          0 16px 48px rgba(59, 130, 246, 0.6),    // 超强蓝色外发光
+          0 8px 24px rgba(59, 130, 246, 0.5),     // 强蓝色中层
+          0 0 0 2px rgba(59, 130, 246, 0.5),      // 明显蓝色边框光
+          0 12px 40px rgba(0, 0, 0, 0.6);         // 黑色深度阴影
+      }
+    }
+  }
+}
+
+// ========================================
+// 14. 打印样式优化
+// ========================================
+@media print {
+  .home-content-section .post-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem !important;
+  }
+
+  .article-card-compact {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}

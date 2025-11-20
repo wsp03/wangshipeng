@@ -1,0 +1,389 @@
+<!-- Lazy Loading (load early, before other scripts) -->
+{{ $lazyLoadJs := resources.Get "js/lazy-load.js" }}
+{{ if $lazyLoadJs }}
+  {{ $lazyLoadJs = $lazyLoadJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $lazyLoadJs.RelPermalink }}"></script>
+{{ end }}
+
+<!-- Core JavaScript Modules -->
+{{ $js := resources.Get "js/main.js" }}
+{{ if $js }}
+  {{ $js = $js | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}"></script>
+{{ end }}
+
+{{ $scrollConfig := .Site.Params.scrollProgress | default dict }}
+{{ if ne (default true $scrollConfig.enabled) false }}
+  {{ $scrollProgressJs := resources.Get "js/scroll-progress.js" }}
+  {{ if $scrollProgressJs }}
+    {{ $scrollProgressJs = $scrollProgressJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $scrollProgressJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Theme Toggle -->
+{{ $themeJs := resources.Get "js/theme-toggle.js" }}
+{{ if $themeJs }}
+  {{ $themeJs = $themeJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $themeJs.RelPermalink }}"></script>
+{{ end }}
+
+<!-- Mobile Navigation -->
+{{ $mobileNavJs := resources.Get "js/mobile-nav.js" }}
+{{ if $mobileNavJs }}
+  {{ $mobileNavJs = $mobileNavJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $mobileNavJs.RelPermalink }}"></script>
+{{ end }}
+
+<!-- Mobile Enhancements -->
+{{ $mobileEnhancementsJs := resources.Get "js/mobile-enhancements.js" }}
+{{ if $mobileEnhancementsJs }}
+  {{ $mobileEnhancementsJs = $mobileEnhancementsJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $mobileEnhancementsJs.RelPermalink }}"></script>
+{{ end }}
+
+<!-- Custom Block Details (for ::: details syntax) -->
+{{ $customBlockDetailsJs := resources.Get "js/custom-block-details.js" }}
+{{ if $customBlockDetailsJs }}
+  {{ $customBlockDetailsJs = $customBlockDetailsJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $customBlockDetailsJs.RelPermalink }}"></script>
+{{ end }}
+
+{{ $titleConfig := .Site.Params.titleChange | default dict }}
+{{ if ne (default true $titleConfig.enabled) false }}
+  {{ $titleChangeJs := resources.Get "js/title-change.js" }}
+  {{ if $titleChangeJs }}
+    {{ $titleChangeJs = $titleChangeJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $titleChangeJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Header Scroll Effect (homepage only) -->
+{{ if .IsHome }}
+  {{ $headerScrollJs := resources.Get "js/header-scroll.js" }}
+  {{ if $headerScrollJs }}
+    {{ $headerScrollJs = $headerScrollJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $headerScrollJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Clock Component -->
+{{ $clockJs := resources.Get "js/clock.js" }}
+{{ if $clockJs }}
+  {{ $clockJs = $clockJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $clockJs.RelPermalink }}"></script>
+{{ end }}
+
+<!-- Calendar Component (homepage only) -->
+{{ if .IsHome }}
+  {{ $calendarJs := resources.Get "js/calendar.js" }}
+  {{ if $calendarJs }}
+    {{ $calendarJs = $calendarJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $calendarJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Twikoo Comment System -->
+{{ if .Site.Params.comment.enabled }}
+  {{ $twikoo := resources.Get "js/twikoo.all.min.js" }}
+  {{ if $twikoo }}
+    {{ if or .IsPage (eq .Type "docs") }}
+      <!-- Article/Docs page: Load Twikoo immediately (comments are core feature) -->
+      <script src="{{ $twikoo.RelPermalink }}" defer></script>
+    {{ else if .IsHome }}
+      <!-- Home page: Lazy load when recent comments card is visible -->
+      <script id="twikoo-script" data-src="{{ $twikoo.RelPermalink }}" type="text/plain"></script>
+      <script>
+        (function() {
+          function setupLazyLoad() {
+            const recentCommentsCard = document.querySelector('.recent-comments-card');
+            if (!recentCommentsCard) {
+              setTimeout(setupLazyLoad, 100);
+              return;
+            }
+
+            const observer = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  const script = document.createElement('script');
+                  script.src = document.getElementById('twikoo-script').dataset.src;
+                  script.defer = true;
+                  script.onload = function() {
+                    window.dispatchEvent(new CustomEvent('twikoo-loaded'));
+                  };
+                  document.body.appendChild(script);
+                  observer.disconnect();
+                }
+              });
+            }, { rootMargin: '200px' });
+
+            observer.observe(recentCommentsCard);
+          }
+
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupLazyLoad);
+          } else {
+            setupLazyLoad();
+          }
+        })();
+      </script>
+
+      <!-- Load recent comments script -->
+      {{ $recentCommentsJs := resources.Get "js/recent-comments.js" }}
+      {{ if $recentCommentsJs }}
+        {{ $recentCommentsJs = $recentCommentsJs | resources.Minify | resources.Fingerprint }}
+        <script src="{{ $recentCommentsJs.RelPermalink }}" defer></script>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+<!-- Share Button -->
+{{ $shareCardJs := resources.Get "js/share-card.js" }}
+{{ if $shareCardJs }}
+  {{ $shareCardJs = $shareCardJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $shareCardJs.RelPermalink }}"></script>
+{{ end }}
+
+<!-- Widget Carousel (homepage only - for friend links/sponsors cards) -->
+{{ if .IsHome }}
+  {{ $widgetCarouselJs := resources.Get "js/widget-carousel.js" }}
+  {{ if $widgetCarouselJs }}
+    {{ $widgetCarouselJs = $widgetCarouselJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $widgetCarouselJs.RelPermalink }}"></script>
+  {{ end }}
+
+  <!-- Sidebar Lazy Load (homepage performance optimization) -->
+  {{ $sidebarLazyLoadJs := resources.Get "js/sidebar-lazy-load.js" }}
+  {{ if $sidebarLazyLoadJs }}
+    {{ $sidebarLazyLoadJs = $sidebarLazyLoadJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $sidebarLazyLoadJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Hero Background Slider (homepage only, when enabled) -->
+{{ if and .IsHome .Site.Params.heroBg.enabled }}
+  {{ $heroBgJs := resources.Get "js/hero-bg.js" }}
+  {{ if $heroBgJs }}
+    {{ $heroBgJs = $heroBgJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $heroBgJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Hero Subtitle Typewriter (homepage only) -->
+{{ if .IsHome }}
+  {{ $heroSubtitleJs := resources.Get "js/hero-subtitle.js" }}
+  {{ if $heroSubtitleJs }}
+    {{ $heroSubtitleJs = $heroSubtitleJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $heroSubtitleJs.RelPermalink }}"></script>
+  {{ end }}
+  {{ $articleFilterJs := resources.Get "js/article-filter.js" }}
+  {{ if $articleFilterJs }}
+    {{ $articleFilterJs = $articleFilterJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $articleFilterJs.RelPermalink }}"></script>
+  {{ end }}
+  {{ $cardExpandJs := resources.Get "js/card-expand.js" }}
+  {{ if $cardExpandJs }}
+    {{ $cardExpandJs = $cardExpandJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $cardExpandJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Back to Top Button -->
+{{ $backToTopJs := resources.Get "js/back-to-top.js" }}
+{{ if $backToTopJs }}
+  {{ $backToTopJs = $backToTopJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $backToTopJs.RelPermalink }}"></script>
+{{ end }}
+
+<!-- WeChat QR Code Modal (Must load BEFORE Image Viewer to prevent conflicts) -->
+{{ $wechatQrcodeModalJs := resources.Get "js/wechat-qrcode-modal.js" }}
+{{ if $wechatQrcodeModalJs }}
+  {{ $wechatQrcodeModalJs = $wechatQrcodeModalJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $wechatQrcodeModalJs.RelPermalink }}"></script>
+{{ end }}
+
+<!-- Image Viewer (Global - works on all pages) -->
+{{ $imageViewerJs := resources.Get "js/image-viewer.js" }}
+{{ if $imageViewerJs }}
+  {{ $imageViewerJs = $imageViewerJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $imageViewerJs.RelPermalink }}"></script>
+{{ end }}
+
+<!-- Code Block Features (post pages only) -->
+{{ if .IsPage }}
+  <!-- VitePress Style Code Blocks (复刻 vitepress-theme-teek 效果) -->
+  {{ $codeBlockVPJs := resources.Get "js/code-block-vitepress.js" }}
+  {{ if $codeBlockVPJs }}
+    {{ $codeBlockVPJs = $codeBlockVPJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $codeBlockVPJs.RelPermalink }}"></script>
+  {{ end }}
+
+  <!-- Appreciation Component -->
+  {{ if .Site.Params.appreciation.enabled }}
+    {{ $appreciationJs := resources.Get "js/appreciation.js" }}
+    {{ if $appreciationJs }}
+      {{ $appreciationJs = $appreciationJs | resources.Minify | resources.Fingerprint }}
+      <script defer src="{{ $appreciationJs.RelPermalink }}"></script>
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+<!-- Docs Features (docs pages only) -->
+{{ if eq .Type "docs" }}
+  {{ $docsJs := resources.Get "js/docs.js" }}
+  {{ if $docsJs }}
+    {{ $docsJs = $docsJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $docsJs.RelPermalink }}"></script>
+  {{ end }}
+
+  <!-- Article Meta Dropdown (分类/标签展开) -->
+  {{ $articleMetaDropdownJs := resources.Get "js/article-meta-dropdown.js" }}
+  {{ if $articleMetaDropdownJs }}
+    {{ $articleMetaDropdownJs = $articleMetaDropdownJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $articleMetaDropdownJs.RelPermalink }}"></script>
+  {{ end }}
+
+  <!-- TOC Resize (目录宽度拖拽调整) -->
+  {{ $tocResizeJs := resources.Get "js/toc-resize.js" }}
+  {{ if $tocResizeJs }}
+    {{ $tocResizeJs = $tocResizeJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $tocResizeJs.RelPermalink }}"></script>
+  {{ end }}
+
+  <!-- Sidebar Resize (侧边栏宽度拖拽调整) -->
+  {{ $sidebarResizeJs := resources.Get "js/sidebar-resize.js" }}
+  {{ if $sidebarResizeJs }}
+    {{ $sidebarResizeJs = $sidebarResizeJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $sidebarResizeJs.RelPermalink }}"></script>
+  {{ end }}
+
+  <!-- Appreciation Component (docs pages) -->
+  {{ if .Site.Params.appreciation.enabled }}
+    {{ $appreciationJs := resources.Get "js/appreciation.js" }}
+    {{ if $appreciationJs }}
+      {{ $appreciationJs = $appreciationJs | resources.Minify | resources.Fingerprint }}
+      <script defer src="{{ $appreciationJs.RelPermalink }}"></script>
+    {{ end }}
+  {{ end }}
+  {{ $inlineTocJs := resources.Get "js/inline-toc.js" }}
+  {{ if $inlineTocJs }}
+    {{ $inlineTocJs = $inlineTocJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $inlineTocJs.RelPermalink }}"></script>
+  {{ end }}
+  {{ $demoJs := resources.Get "js/demo-runner.js" }}
+  {{ if $demoJs }}
+    {{ $demoJs = $demoJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $demoJs.RelPermalink }}"></script>
+  {{ end }}
+  {{ $headingJs := resources.Get "js/article-heading-highlight.js" }}
+  {{ if $headingJs }}
+    {{ $headingJs = $headingJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $headingJs.RelPermalink }}"></script>
+  {{ end }}
+  {{ $styleJs := resources.Get "js/article-page-style.js" }}
+  {{ if $styleJs }}
+    {{ $styleJs = $styleJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $styleJs.RelPermalink }}"></script>
+  {{ end }}
+  {{/* share-card.js已移至全局加载 */}}
+  {{/* 移动端FAB按钮交互 */}}
+  {{ $mobileFabJs := resources.Get "js/mobile-fab.js" }}
+  {{ if $mobileFabJs }}
+    {{ $mobileFabJs = $mobileFabJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $mobileFabJs.RelPermalink }}"></script>
+  {{ end }}
+  {{/* 文章内容丝滑淡入 */}}
+  {{ $contentFadeInJs := resources.Get "js/content-fade-in.js" }}
+  {{ if $contentFadeInJs }}
+    {{ $contentFadeInJs = $contentFadeInJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $contentFadeInJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+{{ if or (.HasShortcode "confetti") (.Params.confetti) }}
+  {{ $confettiJs := resources.Get "js/confetti.js" }}
+  {{ if $confettiJs }}
+    {{ $confettiJs = $confettiJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $confettiJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Sponsor Modal (thanks page) -->
+{{ if or (.HasShortcode "sponsor-list") (eq .RelPermalink "/about/thanks/") }}
+  {{ $sponsorModalJs := resources.Get "js/sponsor-modal.js" }}
+  {{ if $sponsorModalJs }}
+    {{ $sponsorModalJs = $sponsorModalJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $sponsorModalJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Search (if enabled) -->
+{{ if .Site.Params.search.enabled }}
+  {{ $searchJs := resources.Get "js/search.js" }}
+  {{ if $searchJs }}
+    {{ $searchJs = $searchJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $searchJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Busuanzi Analytics - 延迟加载避免阻塞关键路径 -->
+{{ if .Site.Params.analytics.busuanzi.enabled }}
+{{ $busuanziUrl := .Site.Params.analytics.busuanzi.url }}
+{{ $busuanziApi := .Site.Params.analytics.busuanzi.api | default "https://busuanzi.xxdevops.cn/api" }}
+{{ $busuanziPrefix := .Site.Params.analytics.busuanzi.prefix | default "busuanzi" }}
+{{ $busuanziStyle := .Site.Params.analytics.busuanzi.style | default "default" }}
+{{ $busuanziPjax := .Site.Params.analytics.busuanzi.pjax }}
+<script>
+(function() {
+  // 在页面加载完成后才加载不蒜子统计，避免阻塞首屏渲染
+  // 使用 requestIdleCallback 在浏览器空闲时加载，如果不支持则使用 setTimeout
+  function loadBusuanzi() {
+    var script = document.createElement('script');
+    script.src = '{{ $busuanziUrl }}';
+    script.setAttribute('data-api', '{{ $busuanziApi }}');
+    script.setAttribute('data-prefix', '{{ $busuanziPrefix }}');
+    script.setAttribute('data-style', '{{ $busuanziStyle }}');
+    {{ if $busuanziPjax }}script.setAttribute('pjax', '');{{ end }}
+    script.async = true;
+    document.body.appendChild(script);
+  }
+
+  if (document.readyState === 'complete') {
+    // 页面已经加载完成
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(loadBusuanzi);
+    } else {
+      setTimeout(loadBusuanzi, 300);
+    }
+  } else {
+    // 等待页面加载完成
+    window.addEventListener('load', function() {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadBusuanzi);
+      } else {
+        setTimeout(loadBusuanzi, 300);
+      }
+    });
+  }
+})();
+</script>
+{{ end }}
+
+<!-- Friend Links Page (friends page only) -->
+{{ if eq .Type "friends" }}
+  {{ $friendLinksPageJs := resources.Get "js/friend-links-page.js" }}
+  {{ if $friendLinksPageJs }}
+    {{ $friendLinksPageJs = $friendLinksPageJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $friendLinksPageJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
+<!-- Archives Page (archives page only) -->
+{{ if eq .Layout "archives" }}
+  {{ $archivesJs := resources.Get "js/archives-lazy-load.js" }}
+  {{ if $archivesJs }}
+    {{ $archivesJs = $archivesJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $archivesJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}

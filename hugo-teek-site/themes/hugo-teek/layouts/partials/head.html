@@ -1,0 +1,240 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light dark">
+
+<script>
+  // 主题初始化：在页面渲染前设置，避免闪烁
+  (function() {
+    try {
+      var storedTheme = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = storedTheme === 'dark' || (!storedTheme && prefersDark);
+
+      if (isDark) {
+        document.documentElement.classList.add('dark-mode');
+        // 将暗色模式状态保存到全局变量，供 body 标签使用
+        window.__INITIAL_THEME__ = 'dark';
+      } else {
+        window.__INITIAL_THEME__ = 'light';
+      }
+    } catch (err) {
+      // Ignore access issues (e.g. Safari private mode)
+      window.__INITIAL_THEME__ = 'light';
+    }
+  })();
+</script>
+
+<title>{{ if .IsHome }}{{ .Site.Title }} | {{ .Site.Params.blogger.slogan }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+
+<meta name="description" content="{{ if and .Description (ne .Description "") }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+{{ $keywords := (.Keywords | default (.Site.Params.keywords | default (slice))) }}
+{{ if gt (len $keywords) 0 }}
+<meta name="keywords" content="{{ delimit $keywords ", " }}">
+{{ end }}
+<meta name="author" content="{{ .Site.Params.author.name }}">
+
+<!-- Open Graph -->
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }} | {{ .Site.Params.blogger.slogan }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ if and .Description (ne .Description "") }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ if .Params.coverImg }}
+<meta property="og:image" content="{{ .Params.coverImg | absURL }}">
+{{ end }}
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }} | {{ .Site.Params.blogger.slogan }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:description" content="{{ if and .Description (ne .Description "") }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+
+<!-- Favicon - 使用用户头像 -->
+{{ if .Site.Params.blogger.avatar }}
+<link rel="icon" type="image/webp" href="{{ .Site.Params.blogger.avatar }}">
+<link rel="apple-touch-icon" href="{{ .Site.Params.blogger.avatar }}">
+{{ else }}
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+{{ end }}
+
+<!-- Performance: 预加载关键字体 (Inter 拉丁字符) -->
+<!-- 已禁用：字体文件不存在，style.css 会自动加载，降级到系统字体 -->
+<!-- <link rel="preload" as="font" type="font/woff2" href="/assets/inter-roman-latin.Di8DUHzh.woff2" crossorigin> -->
+
+<!-- Performance: 预连接第三方域名 -->
+{{ if .Site.Params.analytics.busuanzi.enabled }}
+<link rel="preconnect" href="https://busuanzi.xxdevops.cn" crossorigin>
+{{ end }}
+{{ if .Site.Params.analytics.umami.enabled }}
+<link rel="preconnect" href="{{ .Site.Params.analytics.umami.url }}" crossorigin>
+{{ end }}
+{{ if .Site.Params.comment.twikoo.enabled }}
+<link rel="preconnect" href="{{ .Site.Params.comment.twikoo.envId }}" crossorigin>
+{{ end }}
+
+<!-- Styles - 异步加载避免阻塞渲染 -->
+{{ $style := resources.Get "css/main.scss" }}
+{{ if $style }}
+  {{ $style = $style | css.Sass | resources.Minify | resources.Fingerprint }}
+  <link rel="preload" href="{{ $style.RelPermalink }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{{ $style.RelPermalink }}"></noscript>
+{{ end }}
+
+<!-- 文档库专用样式 - VitePress Teek Theme（异步加载）-->
+{{ $isDocs := .Scratch.Get "isDocs" | default false }}
+{{ if $isDocs }}
+  {{ $base := resources.Get "css/teek/style.css" }}
+  {{ $custom := resources.Get "css/vitepress-teek-docs.scss" | css.Sass | resources.Minify }}
+  {{ $docsStyle := slice $base $custom | resources.Concat "css/vitepress-teek-docs.css" | resources.Minify | resources.Fingerprint }}
+  <link rel="preload" href="{{ $docsStyle.RelPermalink }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{{ $docsStyle.RelPermalink }}"></noscript>
+{{ end }}
+
+<!-- RSS -->
+{{ with .OutputFormats.Get "RSS" }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+{{ end }}
+
+<!-- Lunar Calendar Library (for calendar widget) -->
+<!-- 性能优化：改为按需加载（在 sidebar-lazy-load.js 或 calendar.js 中动态加载） -->
+<!-- {{ if .IsHome }}
+<script src="/libs/lunar.min.js" defer></script>
+{{ end }} -->
+
+<!-- Friend Links Page Icon Font -->
+{{ if eq .Type "friends" }}
+<link rel="stylesheet" href="https://cdn.ksah.cn/fonts/icomoon/font.css">
+{{ end }}
+
+<!-- Analytics -->
+{{ if .Site.Params.analytics.umami.enabled }}
+<script async defer
+  data-website-id="{{ .Site.Params.analytics.umami.websiteId }}"
+  src="{{ .Site.Params.analytics.umami.url }}/script.js">
+</script>
+{{ end }}
+
+<!-- 移动端卡片宽度强制修复 - 内联样式最高优先级 -->
+<style>
+@media screen and (max-width: 768px) {
+  .article-card-compact {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .post-grid {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 0.75rem !important;
+  }
+
+  .home-content-section .container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  .home-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .main-column {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 防止任何元素超出屏幕 */
+  html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  .home-page {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* ========================================
+   文档页面布局强制修复 - 覆盖 style.css 中的问题样式
+   ======================================== */
+
+/* 移除父容器的 padding-left，让容器贴近浏览器左侧边框 */
+.VPContent.has-sidebar {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 移除文档容器的最大宽度限制、居中对齐和左右边距 */
+.VPDoc.has-sidebar .container {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 确保所有屏幕尺寸都应用 */
+@media (min-width: 960px) {
+  .VPContent.has-sidebar {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .VPContent.has-sidebar {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .VPDoc.has-sidebar .container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPContent.has-sidebar {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .VPDoc.has-sidebar .container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+@media (min-width: 1920px) {
+  .VPContent.has-sidebar {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .VPDoc.has-sidebar .container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+</style>
+

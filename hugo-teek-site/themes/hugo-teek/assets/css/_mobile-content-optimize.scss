@@ -1,0 +1,726 @@
+// ========================================
+// Mobile Content Optimization
+// 移动端正文内容优化
+// ========================================
+
+// 全局移动端防溢出
+@media (max-width: 960px) {
+  // 防止任何元素超出屏幕宽度
+  html,
+  body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  // 确保主容器不超出屏幕
+  .VPDoc,
+  .VPContent,
+  .container,
+  .content,
+  .content-container {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  // 所有直接子元素都不超出父容器
+  .vp-doc > *,
+  .tk-doc-content > *,
+  .post-grid > * {
+    max-width: 100% !important;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+
+    // 特殊情况：代码块和表格允许横向滚动
+    &.highlight,
+    &[class*="language-"],
+    &.vp-code-block,
+    &.article-card-compact {
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100vw !important;
+    }
+  }
+
+  // 通用选择器 - 所有元素都不超出视口（最后一道防线）
+  * {
+    max-width: 100vw;
+  }
+
+  // 但内容区的元素限制在父容器内
+  .vp-doc *,
+  .tk-doc-content *,
+  .content-container *,
+  .post-grid * {
+    max-width: 100%;
+  }
+}
+
+// 中等屏幕 (平板/手机横屏)
+@media (max-width: 960px) {
+  .vp-doc,
+  .tk-doc-content {
+    // 整体间距调整 - 减小左右边距
+    padding: 0 12px;
+    max-width: 100%;
+    overflow-x: hidden;
+    
+    // 确保网格容器不超出屏幕
+    .post-grid {
+      max-width: 100vw !important;
+      overflow-x: hidden !important;
+      width: 100% !important;
+      box-sizing: border-box;
+    }
+
+    // 标题优化
+    h1 {
+      font-size: 26px !important;
+      line-height: 1.3;
+      margin: 24px 0 16px;
+    }
+
+    h2 {
+      font-size: 22px !important;
+      line-height: 1.4;
+      margin: 32px 0 12px;
+      padding-top: 16px;
+    }
+
+    h3 {
+      font-size: 19px !important;
+      line-height: 1.4;
+      margin: 24px 0 10px;
+    }
+
+    h4 {
+      font-size: 17px !important;
+      line-height: 1.5;
+      margin: 20px 0 8px;
+    }
+
+    h5, h6 {
+      font-size: 15px !important;
+      margin: 16px 0 8px;
+    }
+
+    // 段落优化
+    p {
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 12px 0;
+    }
+
+    // 列表优化
+    ul, ol {
+      padding-left: 24px;
+      margin: 12px 0;
+
+      li {
+        margin: 8px 0;
+        line-height: 1.7;
+        font-size: 15px;
+      }
+    }
+
+    // 引用优化
+    blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-left-width: 3px;
+      font-size: 14px;
+
+      p {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+    }
+
+    // 代码块优化 - 强制适配移动端
+    div[class*="language-"],
+    .highlight,
+    .vp-code-block {
+      margin: 16px 0 !important;
+      border-radius: 8px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box !important;
+
+      // 自定义滚动条样式
+      &::-webkit-scrollbar {
+        height: 6px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 0;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 3px;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.3);
+        }
+      }
+
+      // 代码内容区域（非table布局）
+      > pre {
+        margin: 0 !important;
+        padding: var(--tk-code-block-fold-height, 40px) 12px 12px !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow-x: visible !important;
+        white-space: pre !important;
+        box-sizing: border-box !important;
+
+        code {
+          font-size: 13px !important;
+          line-height: 1.6 !important;
+          padding: 0 !important;
+          display: block !important;
+          width: auto !important;
+          max-width: 100% !important;
+          min-width: 0 !important;
+          word-wrap: normal !important;
+          white-space: pre !important;
+        }
+      }
+
+      // 高亮行 - 非table布局
+      > pre .hl,
+      > pre .line.highlighted {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+
+      // 行号容器（table布局）
+      .lntable {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        display: table !important;
+        table-layout: fixed !important;
+        margin-top: var(--tk-code-block-fold-height, 40px);
+        box-sizing: border-box !important;
+
+        .lntd {
+          padding: 0;
+          vertical-align: top;
+          box-sizing: border-box;
+
+          // 行号列
+          &:first-child {
+            width: 50px !important;
+
+            pre {
+              padding: 0 8px 12px 12px !important;
+              text-align: center;
+              overflow-x: visible !important;
+              box-sizing: border-box;
+            }
+          }
+
+          // 代码列
+          &:last-child {
+            width: calc(100% - 50px) !important;
+
+            pre {
+              padding: 0 12px 12px 8px !important;
+              overflow-x: visible !important;
+              box-sizing: border-box;
+            }
+
+            // table布局中的高亮行
+            .hl,
+            .line.highlighted {
+              display: block;
+              margin: 0;
+              padding: 0;
+            }
+          }
+
+          pre {
+            margin: 0;
+            background: transparent;
+            overflow-x: visible;
+            max-width: 100%;
+
+            code {
+              font-size: 13px !important;
+              line-height: 1.6 !important;
+              display: inline !important;
+              width: auto !important;
+            }
+          }
+        }
+      }
+    }
+
+    // 行内代码
+    code {
+      font-size: 0.9em;
+      padding: 2px 6px;
+    }
+
+    // 图片优化 - 严格限制宽度
+    img {
+      max-width: 100% !important;
+      width: auto !important;
+      height: auto !important;
+      border-radius: 8px;
+      margin: 16px auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    // 视频/iframe优化
+    iframe,
+    video,
+    embed,
+    object {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+
+    // 表格优化 - 添加横向滚动容器
+    table {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0;
+      font-size: 14px;
+
+      th, td {
+        padding: 10px 12px;
+        min-width: 80px;
+        white-space: nowrap;
+      }
+    }
+
+    // 长文本强制换行
+    p, li, span, div {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    // 长链接强制换行
+    a {
+      word-break: break-all;
+    }
+
+    // 预格式化文本（非代码块）
+    pre:not([class*="language-"]) {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      overflow-x: auto;
+    }
+
+    // 水平线
+    hr {
+      margin: 24px 0;
+    }
+  }
+
+  // 文档头部优化
+  .tk-doc-header {
+    padding: 0 12px;
+
+    &__top {
+      margin-bottom: 12px;
+    }
+
+    &__meta {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  }
+
+  // VPDoc容器移动端优化
+  .VPDoc.has-sidebar .container > .content {
+    padding: 0 12px 128px;
+  }
+
+  .VPDoc.has-sidebar .container > .content .content-container {
+    padding: 24px 12px;
+  }
+
+  // 面包屑简化
+  .tk-article-breadcrumb {
+    font-size: 13px;
+
+    .breadcrumb-item {
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  // 修复行号分割线位置 - 避免双重偏移
+  // 移动端已经用 .lntable margin-top 为工具栏留空间，所以分割线从td顶部开始即可
+  .highlight .lntd:first-child::before {
+    top: 0 !important;
+  }
+}
+
+// 小屏幕 (手机竖屏)
+@media (max-width: 640px) {
+  .vp-doc,
+  .tk-doc-content {
+    padding: 0 8px;
+    max-width: 100%;
+    overflow-x: hidden;
+
+    // 更小的标题
+    h1 {
+      font-size: 24px !important;
+      margin: 20px 0 12px;
+    }
+
+    h2 {
+      font-size: 20px !important;
+      margin: 28px 0 10px;
+      padding-top: 12px;
+    }
+
+    h3 {
+      font-size: 18px !important;
+      margin: 20px 0 8px;
+    }
+
+    h4 {
+      font-size: 16px !important;
+      margin: 16px 0 8px;
+    }
+
+    h5, h6 {
+      font-size: 14px !important;
+    }
+
+    // 段落
+    p {
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    // 列表
+    ul, ol {
+      padding-left: 20px;
+
+      li {
+        font-size: 14px;
+        line-height: 1.75;
+      }
+    }
+
+    // 引用
+    blockquote {
+      padding: 10px 12px;
+      font-size: 13px;
+
+      p {
+        font-size: 13px;
+      }
+    }
+
+    // 代码块优化 - 小屏幕
+    div[class*="language-"],
+    .highlight,
+    .vp-code-block {
+      margin: 16px 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      font-size: 12px !important;
+      box-sizing: border-box !important;
+
+      > pre {
+        padding: var(--tk-code-block-fold-height, 40px) 8px 10px !important;
+        font-size: 12px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: visible !important;
+        box-sizing: border-box !important;
+
+        code {
+          font-size: 12px !important;
+          line-height: 1.5 !important;
+          display: block !important;
+          width: auto !important;
+          max-width: 100% !important;
+          min-width: 0 !important;
+          word-wrap: normal !important;
+          white-space: pre !important;
+        }
+      }
+
+      .lntable {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed !important;
+        box-sizing: border-box !important;
+
+        .lntd {
+          box-sizing: border-box;
+
+          // 行号列
+          &:first-child {
+            width: 45px !important;
+
+            pre {
+              padding: 0 6px 10px 8px !important;
+              overflow-x: visible !important;
+              box-sizing: border-box;
+            }
+          }
+
+          // 代码列
+          &:last-child {
+            width: calc(100% - 45px) !important;
+
+            pre {
+              padding: 0 8px 10px 6px !important;
+              overflow-x: visible !important;
+              box-sizing: border-box;
+            }
+
+            // table布局中的高亮行（小屏幕）
+            .hl,
+            .line.highlighted {
+              display: block;
+              margin: 0;
+              padding: 0;
+            }
+          }
+
+          pre {
+            max-width: 100%;
+            overflow-x: visible;
+
+            code {
+              font-size: 12px !important;
+              display: inline !important;
+              width: auto !important;
+            }
+          }
+        }
+      }
+
+      // 高亮行 - 非table布局（小屏幕）
+      > pre .hl,
+      > pre .line.highlighted {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    // 表格
+    table {
+      font-size: 13px;
+
+      th, td {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+    }
+
+    // 图片间距
+    img {
+      margin: 12px auto;
+    }
+  }
+
+  // 文档头部
+  .tk-doc-header {
+    padding: 0 8px;
+  }
+
+  // VPDoc容器移动端优化
+  .VPDoc.has-sidebar .container > .content {
+    padding: 0 8px 128px;
+  }
+
+  .VPDoc.has-sidebar .container > .content .content-container {
+    padding: 20px 8px;
+  }
+
+  // 面包屑更简化
+  .tk-article-breadcrumb {
+    font-size: 12px;
+
+    .breadcrumb-item {
+      max-width: 100px;
+    }
+  }
+
+  // 文章元信息
+  .tk-article-info {
+    font-size: 12px;
+    flex-wrap: wrap;
+
+    &__item {
+      font-size: 12px;
+    }
+  }
+
+  // 修复行号分割线位置 - 避免双重偏移（小屏幕）
+  .highlight .lntd:first-child::before {
+    top: 0 !important;
+  }
+}
+
+// 超小屏 (iPhone SE等)
+@media (max-width: 375px) {
+  .vp-doc,
+  .tk-doc-content {
+    max-width: 100%;
+    overflow-x: hidden;
+
+    h1 {
+      font-size: 22px !important;
+    }
+
+    h2 {
+      font-size: 19px !important;
+    }
+
+    h3 {
+      font-size: 17px !important;
+    }
+
+    p, li {
+      font-size: 14px;
+    }
+
+    pre code {
+      font-size: 11px !important;
+    }
+  }
+
+  // 修复行号分割线位置 - 避免双重偏移（超小屏）
+  .highlight .lntd:first-child::before {
+    top: 0 !important;
+  }
+}
+
+// 通用移动端防溢出规则（所有尺寸）
+@media (max-width: 960px) {
+  // Hugo自定义容器
+  .custom-block,
+  .vp-custom-block,
+  .tk-custom-block {
+    max-width: 100% !important;
+    overflow-x: auto;
+  }
+
+  // 图片容器
+  figure,
+  .figure,
+  .image-container {
+    max-width: 100% !important;
+    margin-left: auto;
+    margin-right: auto;
+
+    img {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+  }
+
+  // SVG图形
+  svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  // 引用块
+  blockquote {
+    max-width: 100%;
+    overflow-x: auto;
+
+    * {
+      max-width: 100%;
+    }
+  }
+
+  // 有序/无序列表
+  ul, ol {
+    max-width: 100%;
+    padding-left: 20px;
+
+    li {
+      max-width: 100%;
+    }
+  }
+
+  // 水平滚动容器标记
+  .scrollable-x,
+  .overflow-x-auto {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+}
+
+// 代码块复制按钮移动端优化
+@media (max-width: 640px) {
+  .vp-doc pre .copy-button,
+  .tk-doc-content pre .copy-button {
+    width: 36px;
+    height: 36px;
+    top: 8px;
+    right: 8px;
+    opacity: 1; // 移动端始终显示
+  }
+}
+
+// VitePress 自定义容器移动端优化
+@media (max-width: 640px) {
+  .vp-doc .custom-block,
+  .tk-doc-content .custom-block {
+    margin: 12px -12px;
+    padding: 12px;
+    border-left-width: 3px;
+    border-radius: 0;
+  }
+}
+
+// 内联TOC移动端优化
+@media (max-width: 960px) {
+  .inline-toc {
+    padding: 12px;
+    margin: 16px -12px;
+    border-width: 1px;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .inline-toc {
+    padding: 10px;
+    margin: 16px -8px;
+    border-width: 1px;
+    border-radius: 0;
+
+    .inline-toc-title {
+      font-size: 15px;
+    }
+
+    .inline-toc-link {
+      font-size: 13px;
+      padding: 4px 0;
+    }
+  }
+}

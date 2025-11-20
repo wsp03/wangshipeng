@@ -1,0 +1,106 @@
+// ========================================
+// 移动端 Back-to-Top 按钮位置修复
+// Mobile Back-to-Top Button Position Fix
+// ========================================
+
+// 修复移动端 back-to-top 按钮与 FAB 按钮的位置冲突
+@media (max-width: 960px) {
+  .back-to-top {
+    // 调整位置避免与右下角FAB按钮冲突
+    bottom: 5.5rem !important;
+    right: 1rem !important; // 稍微向左移动
+    z-index: 1000 !important; // 确保在FAB按钮之上
+    
+    // 优化移动端尺寸
+    width: 48px !important;
+    height: 48px !important;
+    
+    // 优化SVG进度环的尺寸
+    .progress-ring {
+      width: 48px !important;
+      height: 48px !important;
+      
+      .progress-ring-bg,
+      .progress-ring-progress {
+        cx: 24 !important;
+        cy: 24 !important;
+        r: 20 !important;
+        stroke-width: 2.5 !important;
+      }
+    }
+    
+    // 优化箭头图标尺寸
+    .arrow-icon {
+      width: 20px !important;
+      height: 20px !important;
+    }
+    
+    // 增强移动端触摸反馈
+    &:active {
+      transform: translateY(-2px) scale(0.95) !important;
+      transition: transform 0.1s ease !important;
+    }
+  }
+  
+  .scroll-to-comment {
+    // 调整评论按钮位置
+    bottom: 1.5rem !important;
+    right: 1rem !important; // 与back-to-top保持一致
+    z-index: 1000 !important;
+    
+    // 优化移动端尺寸
+    width: 48px !important;
+    height: 48px !important;
+    
+    .comment-icon {
+      width: 22px !important;
+      height: 22px !important;
+    }
+    
+    // 增强移动端触摸反馈
+    &:active {
+      transform: translateY(-2px) scale(0.95) !important;
+      transition: transform 0.1s ease !important;
+    }
+  }
+}
+
+// 超小屏幕优化（小于480px）
+@media (max-width: 480px) {
+  .back-to-top {
+    bottom: 4.5rem !important;
+    right: 0.75rem !important;
+    width: 44px !important;
+    height: 44px !important;
+    
+    .progress-ring {
+      width: 44px !important;
+      height: 44px !important;
+      
+      .progress-ring-bg,
+      .progress-ring-progress {
+        cx: 22 !important;
+        cy: 22 !important;
+        r: 18 !important;
+        stroke-width: 2 !important;
+      }
+    }
+    
+    .arrow-icon {
+      width: 18px !important;
+      height: 18px !important;
+    }
+  }
+  
+  .scroll-to-comment {
+    bottom: 1rem !important;
+    right: 0.75rem !important;
+    width: 44px !important;
+    height: 44px !important;
+    
+    .comment-icon {
+      width: 20px !important;
+      height: 20px !important;
+    }
+  }
+}

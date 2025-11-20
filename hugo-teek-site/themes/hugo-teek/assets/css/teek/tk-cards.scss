@@ -1,0 +1,67 @@
+.tk-share-card-container {
+  margin: 16px 0;
+}
+
+.tk-share-card-grid {
+  display: grid;
+  grid-auto-flow: row dense;
+  grid-template-columns: repeat(auto-fill, minmax(var(--column-min-width, 220px), 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 100%;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+}
+
+.tk-share-card-grid__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--item-bg-color);
+  color: var(--item-text-color);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--vp-shadow-2);
+  }
+}
+
+.dark-mode .tk-share-card-grid__item {
+  box-shadow: 0 12px 24px rgba(8, 18, 38, 0.45);
+}
+
+.tk-share-card-grid__avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.tk-share-card-grid__content {
+  flex: 1;
+
+  .name {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .desc {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+}

@@ -1,0 +1,620 @@
+// ========================================
+// Home Page Styles
+// ========================================
+// Home page
+.home-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden; // 中文注释：防止整个页面横向溢出（保持不变，只防止页面级别的溢出）
+  box-sizing: border-box;
+  position: relative; // 中文注释：建立定位上下文
+
+  // Full Screen Hero Section
+  .hero-section-fullscreen {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    // 完全撑满视口,从屏幕顶部开始(Header是fixed覆盖在上面)
+    margin: 0;
+    padding: 0;
+    padding-top: calc(var(--vp-nav-height, 64px) + 32px); // 确保内容不被导航遮挡
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+
+    // 双层背景实现交叉淡入淡出
+    // 背景层1 - 清晰背景 + 呼吸动画
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: var(--hero-bg-image-1, url('https://img.xxdevops.cn/blog/article_cover/photo-1618005198919-d3d4b5a92ead.webp'));
+      background-size: cover;
+      background-position: center;
+      opacity: var(--hero-bg-opacity-1, 1);
+      z-index: 0;
+      transition: opacity 2s ease-in-out;
+
+      // 性能优化
+      will-change: opacity, transform;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+
+      // ✨ 呼吸动画（轻微缩放效果）
+      animation: hero-breathing 8s ease-in-out infinite;
+    }
+
+    // 背景层2 - 清晰背景 + 呼吸动画
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: var(--hero-bg-image-2, none);
+      background-size: cover;
+      background-position: center;
+      opacity: var(--hero-bg-opacity-2, 0);
+      z-index: 0;
+      transition: opacity 2s ease-in-out;
+
+      // 性能优化
+      will-change: opacity, transform;
+      backface-visibility: hidden;
+      transform: translateZ(0);
+
+      // ✨ 呼吸动画（轻微缩放效果）
+      animation: hero-breathing 8s ease-in-out infinite;
+    }
+
+    // ❌ 已移除 .hero-overlay（通过增强文字阴影确保可读性）
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      padding: 2rem;
+      animation: fadeInUp 1s ease-out;
+
+      .hero-title {
+        font-size: clamp(3rem, 8vw, 5.5rem);
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        letter-spacing: 1px;
+        line-height: 1.2;
+        // 纯白色标题,更清晰
+        color: #ffffff;
+        text-shadow:
+          0 0 30px rgba(147, 51, 234, 0.6),
+          0 0 60px rgba(6, 182, 212, 0.4),
+          0 4px 20px rgba(0, 0, 0, 0.5);
+        filter: brightness(1.1);
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1.1rem, 3vw, 1.6rem);
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 3rem;
+        text-shadow: 0 2px 15px rgba(0, 0, 0, 0.6);
+        font-weight: 400;
+        letter-spacing: 1.5px;
+
+        &.hero-subtitle--typed {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.45rem;
+          padding: 0.4rem 0.9rem;
+          border-radius: 999px;
+          min-height: 2.2em;
+          min-width: 320px; // CLS 优化：固定最小宽度防止布局偏移
+          letter-spacing: 1.1px;
+          background: linear-gradient(120deg, rgba(3, 4, 94, 0.55), rgba(0, 212, 255, 0.35));
+          box-shadow:
+            0 12px 30px rgba(6, 182, 212, 0.25),
+            0 0 30px rgba(59, 130, 246, 0.25),
+            inset 0 0 18px rgba(59, 130, 246, 0.35);
+          border: 1px solid rgba(144, 205, 244, 0.35);
+          overflow: hidden;
+
+          @media (max-width: 768px) {
+            min-width: 280px; // 移动端调整最小宽度
+          }
+
+          @media (max-width: 480px) {
+            min-width: 240px; // 小屏幕进一步缩小
+          }
+
+          // 性能优化：移除扫光效果动画，减少 GPU 占用
+          // &::after {
+          //   content: "";
+          //   position: absolute;
+          //   inset: -30%;
+          //   background: linear-gradient(120deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 80%);
+          //   transform: translateX(-120%) skewX(-15deg);
+          //   animation: heroSubtitleSweep 6.2s ease-in-out infinite;
+          //   mix-blend-mode: screen;
+          // }
+        }
+
+        [data-hero-subtitle] {
+          display: inline-block;
+          min-width: 15ch; // CLS 优化：增加最小宽度，减少文本变化时的抖动
+          white-space: nowrap;
+          font-weight: 500;
+          text-align: center;
+          background: linear-gradient(90deg, #60a5fa, #22d3ee, #f472b6);
+          background-size: 180% 180%;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          animation: heroGradientFlow 6s ease infinite;
+        }
+
+        .hero-subtitle__caret {
+          display: none;
+          font-weight: 600;
+          color: rgba(255, 255, 255, 0.85);
+          animation: heroCaretBlink 1.1s steps(2, start) infinite;
+        }
+      }
+
+      .hero-scroll-indicator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        opacity: 0.8;
+        animation: bounce 2s infinite;
+        cursor: pointer;
+        transition: opacity 0.3s;
+
+        &:hover {
+          opacity: 1;
+        }
+
+        span {
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+
+        svg {
+          opacity: 0.7;
+        }
+      }
+    }
+  }
+
+  // 静态模式（禁用动态壁纸时）
+  .hero-section-fullscreen.hero-static {
+    // 禁用双层背景的动画和切换效果
+    &::before,
+    &::after {
+      animation: none !important;  // 禁用呼吸动画
+      transition: none !important;  // 禁用切换动画
+    }
+
+    // 固定使用第一层背景
+    &::before {
+      opacity: 1 !important;
+    }
+
+    // 隐藏第二层背景
+    &::after {
+      opacity: 0 !important;
+      display: none;
+    }
+  }
+
+  // Content Section
+  .home-content-section {
+    position: relative;
+    background: var(--bg-color);
+    padding: 4rem 1rem;  // 增加左右内边距
+    z-index: 1;  // Ensure content is above hero section
+    width: 100%;
+    max-width: 100%;
+    overflow: visible; // 中文注释：允许卡片光晕显示
+    box-sizing: border-box;
+
+    // 中文注释：为所有子容器添加防溢出
+    > * {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    // 大屏幕增加更多留白
+    @media (min-width: 1440px) {
+      padding: 4rem 2rem;
+    }
+
+    @media (min-width: 1920px) {
+      padding: 4rem 3rem;
+    }
+
+    // 移动端确保不溢出 - 移除左右padding，让container来控制
+    @media (max-width: 768px) {
+      padding: 2rem 0;
+      overflow: visible; // 中文注释：允许卡片光晕显示
+    }
+
+    // 移动端的container
+    @media (max-width: 768px) {
+      > .container {
+        padding: 0 1rem;
+      }
+    }
+  }
+
+  .home-content {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    position: relative; // 中文注释：建立定位上下文
+    overflow: visible; // 中文注释：允许 box-shadow 光晕显示
+
+    .home-sidebar {
+      order: 1;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: visible; // 中文注释：允许侧边栏卡片光晕显示
+    }
+
+    .main-column {
+      order: 2;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: visible; // 中文注释：允许文章卡片光晕显示
+    }
+
+    // 大屏幕优化 - 增加侧边栏宽度
+    @media (min-width: 1440px) {
+      grid-template-columns: 340px 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 1920px) {
+      grid-template-columns: 360px 1fr;
+      gap: 3rem;
+    }
+
+    // 中等屏幕
+    @media (max-width: 1024px) {
+      grid-template-columns: 280px 1fr;
+      gap: 1.5rem;
+    }
+
+    // 小屏幕 - 单列布局
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 0;
+      overflow: visible !important; // 中文注释：允许光晕显示
+
+      .home-sidebar {
+        order: 2;
+        width: 100% !important;  // 修改：调整为 97%，右侧留白 3%
+        max-width: 100% !important;
+        overflow: visible !important; // 中文注释：允许侧边栏卡片光晕显示
+        box-sizing: border-box !important;
+        position: relative; // 中文注释：建立定位上下文
+      }
+
+      .main-column {
+        order: 1;
+        width: 100% !important;  // 调整为 97%，右侧留白 3%
+        max-width: 100% !important;
+        overflow: visible !important; // 中文注释：允许文章卡片光晕显示
+        box-sizing: border-box !important;
+        position: relative; // 中文注释：建立定位上下文
+      }
+    }
+  }
+
+  // ========================================
+  // .post-grid 网格定义已移至 _article-cards-unified.scss
+  // 避免重复定义导致的样式冲突
+  // ========================================
+
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .title-icon {
+      font-size: 1.5rem;
+    }
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 0.75rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+
+    &:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+    }
+  }
+
+  .view-more {
+    text-align: center;
+    margin-top: 2rem;
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes heroCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes heroGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes heroSubtitleSweep {
+  0%, 10% {
+    transform: translateX(-120%) skewX(-15deg);
+    opacity: 0;
+  }
+  25%, 35% {
+    transform: translateX(15%) skewX(-15deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(120%) skewX(-15deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(120%) skewX(-15deg);
+    opacity: 0;
+  }
+}
+
+// Hero 背景呼吸动画 - 清晰背景 + 轻微缩放
+@keyframes hero-breathing {
+  0%, 100% {
+    transform: scale(1) translateZ(0);
+  }
+  50% {
+    transform: scale(1.05) translateZ(0);  // 5% 缩放（桌面端）
+  }
+}
+
+// 移动端优化：减少呼吸动画幅度（性能优化）
+@media (max-width: 768px) {
+  @keyframes hero-breathing {
+    0%, 100% {
+      transform: scale(1) translateZ(0);
+    }
+    50% {
+      transform: scale(1.02) translateZ(0);  // 2% 缩放（移动端减半）
+    }
+  }
+}
+
+// 无障碍支持：用户设置"减少动画"时自动禁用
+@media (prefers-reduced-motion: reduce) {
+  .hero-section-fullscreen {
+    &::before,
+    &::after {
+      animation: none !important;
+    }
+  }
+}
+
+// 波浪过渡效果 CSS 变量
+:root {
+  --wave-fill-color-1: hsla(0, 0%, 99%, 0.7);
+  --wave-fill-color-2: hsla(0, 0%, 99%, 0.5);
+  --wave-fill-color-3: hsla(0, 0%, 99%, 0.3);
+  --wave-fill-color-4: var(--bg-color);
+}
+
+.dark-mode {
+  --wave-fill-color-1: rgba(15, 23, 42, 0.85);
+  --wave-fill-color-2: rgba(15, 23, 42, 0.65);
+  --wave-fill-color-3: rgba(15, 23, 42, 0.45);
+  --wave-fill-color-4: var(--bg-color);
+}
+
+// 波浪SVG容器
+.hero-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 12vh;
+  max-height: 150px;
+  min-height: 50px;
+  margin-bottom: -1px;  // 消除底部可能的间隙
+  z-index: 3;  // 在内容和遮罩之上
+  pointer-events: none;  // 不阻挡鼠标事件
+
+  // 波浪层动画 - 性能优化：减少到2层
+  .parallax {
+    .wave-layer {
+      animation: wave-move 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+    }
+
+    .wave-layer:nth-child(1) {
+      animation-delay: -2s;
+      animation-duration: 7s;
+      fill: var(--wave-fill-color-1);
+    }
+
+    .wave-layer:nth-child(2) {
+      animation-delay: -3s;
+      animation-duration: 10s;
+      fill: var(--wave-fill-color-4);  // 使用最终背景色
+    }
+
+    // 性能优化：禁用第3、4层波浪，减少重绘次数
+    .wave-layer:nth-child(3),
+    .wave-layer:nth-child(4) {
+      display: none;
+    }
+  }
+}
+
+// 波浪移动动画
+@keyframes wave-move {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+// ========================================
+// 响应式虚拟分页样式
+// ========================================
+
+// 被分页隐藏的文章
+.article-card-compact.hidden-by-pagination {
+  display: none !important;
+}
+
+// 淡入动画
+.article-card-compact.fade-in-article {
+  animation: fadeInArticle 0.3s ease-out forwards;
+}
+
+@keyframes fadeInArticle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// "加载更多"按钮容器
+.load-more-wrapper {
+  display: none; // 默认隐藏，由JS控制
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+
+  .load-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3);
+
+    &:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(8, 145, 178, 0.4);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    .load-more-text {
+      font-weight: 600;
+    }
+
+    .load-more-count {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+  }
+
+  .load-more-tip {
+    display: none;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    padding: 0.75rem;
+  }
+}
+
+// 移动端样式优化
+@media (max-width: 768px) {
+  .load-more-wrapper {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+
+    .load-more-btn {
+      padding: 0.75rem 1.75rem;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 10px rgba(8, 145, 178, 0.25);
+    }
+  }
+}

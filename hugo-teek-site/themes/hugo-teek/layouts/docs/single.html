@@ -1,0 +1,67 @@
+{{ define "main" }}
+<!-- 加载遮罩层 -->
+<div class="page-loading-overlay" id="pageLoadingOverlay">
+  <div class="loading-content">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">{{ .Site.Params.pageLoading.text | default "hugo-teek is loading..." }}</div>
+  </div>
+</div>
+
+<div class="VPDoc has-sidebar tk-card">
+  <div class="container">
+    <aside class="VPSidebar" aria-label="文档导航">
+      <!-- <div class="curtain"></div> -->
+      {{ partial "docs-sidebar.html" . }}
+    </aside>
+
+    <div class="content">
+      <div class="content-container">
+        <!-- {{ partial "docs/article-style-toggle.html" . }} -->
+        <header class="tk-doc-header">
+          <div class="tk-doc-header__info" aria-label="文章信息">
+            {{ partial "docs-breadcrumbs.html" . }}
+            {{ partial "docs-meta.html" . }}
+          </div>
+          <h1 class="tk-doc-header__title">{{ .Title }}</h1>
+          {{ partial "article-last-updated.html" . }}
+        </header>
+
+        <div class="tk-vp-container">
+          <div class="vp-doc tk-doc-content">
+            {{ .Content }}
+          </div>
+        </div>
+
+        {{ partial "doc-copyright.html" . }}
+        {{ partial "appreciation.html" . }}
+        {{ partial "docs-prev-next.html" . }}
+        {{ partial "docs-update.html" . }}
+
+        {{/* 评论区 */}}
+        {{ if .Site.Params.comment.enabled }}
+        <div class="tk-doc-comment">
+          {{ partial "comment.html" . }}
+        </div>
+        {{ end }}
+      </div>
+    </div>
+
+    <aside class="aside" aria-label="页面目录">
+      <div class="aside-container">
+        <div class="aside-curtain"></div>
+        <div class="aside-content">
+          <div class="content tk-toc-wrapper">
+            {{ partial "docs-share-card.html" . }}
+            {{ partial "docs-toc.html" (dict "page" . "variant" "docs") }}
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  {{/* 移动端组件 */}}
+  {{ partial "mobile-fab-buttons.html" . }}
+  {{ partial "mobile-sidebar-drawer.html" . }}
+  {{ partial "mobile-toc-drawer.html" . }}
+</div>
+{{ end }}

@@ -1,0 +1,250 @@
+// ========================================
+// 移动端全局防溢出修复
+// Mobile Global Overflow Fix
+// ========================================
+
+// 全局友链头像修复 - 确保在所有尺寸下正确显示
+// 友链头像容器
+.tk-friend-avatar,
+.friend-avatar {
+  display: block !important;
+  width: 50px !important;
+  height: 50px !important;
+  min-width: 50px !important;
+  min-height: 50px !important;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  flex-shrink: 0 !important;
+}
+
+// 友链头像图片
+.tk-friend-avatar img,
+.tk-friend-avatar .avatar,
+.friend-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  max-width: 100% !important;
+  min-width: 50px !important;
+  min-height: 50px !important;
+}
+
+// 全局防溢出保护 - 最高优先级
+@media (max-width: 768px) {
+  // 根元素防溢出
+  html, body {
+    max-width: 100vw !important;
+    width: 100vw !important; // 中文注释：强制宽度为视口宽度
+    overflow-x: hidden !important;
+    overflow-y: auto !important; // 明确允许垂直滚动
+    box-sizing: border-box !important;
+    -webkit-overflow-scrolling: touch !important; // iOS 平滑滚动
+    touch-action: pan-y pinch-zoom !important; // 允许纵向滑动和缩放
+    position: relative !important; // 中文注释：确保定位上下文
+  }
+
+  // 中文注释：所有绝对定位元素强制约束宽度
+  [class*="animating"] {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  // 中文注释：所有轮播卡片强制约束宽度
+  .tk-sponsors-card,
+  .tk-widget-card {
+    max-width: 95% !important;
+    overflow: hidden !important;
+  }
+
+  // 中文注释：首页所有布局容器防溢出
+  .home-page,
+  .home-content-section,
+  .home-content,
+  .home-sidebar,
+  .main-column,
+  .post-grid {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  // 主要容器防溢出
+  .VPContent,
+  .VPDoc,
+  .container,
+  .home-content-section,
+  .home-content,
+  .main-column,
+  .post-grid {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  // 文章卡片防溢出
+  .article-card-compact,
+  .tk-widget-card,
+  .tk-nav-card,
+  .tk-img-card,
+  .tk-share-card {
+    max-width: 95% !important;
+    width: 95% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  // 内容区域防溢出
+  .card-content-compact,
+  .card-title-compact,
+  .card-excerpt-compact,
+  .card-meta-compact,
+  .card-footer-compact {
+    max-width: 100% !important;
+    overflow-x: visible !important; // 改为 visible 以允许展开面板显示
+    box-sizing: border-box !important;
+  }
+
+  // 面包屑导航防溢出
+  .tk-breadcrumb,
+  .meta-breadcrumb,
+  .breadcrumb-item {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  // 标签防溢出
+  .card-tags-compact,
+  .tag-compact {
+    max-width: 100% !important;
+    flex-shrink: 1 !important;
+  }
+
+  // 图片防溢出（友链头像除外，已在全局规则中处理）
+  img:not(.tk-friend-avatar img):not(.friend-avatar img):not(.avatar) {
+    max-width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  // 表格防溢出
+  table {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    display: block !important;
+    white-space: nowrap !important;
+  }
+
+  // 代码块防溢出
+  pre, code {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  // 任何可能溢出的元素（排除打赏组件）
+  *:not(.appreciation-section):not(.appreciation-toggle):not(.appreciation-content):not(.appreciation-qrcodes):not(.qrcode-item) {
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  // 打赏组件不受宽度限制
+  .appreciation-section,
+  .appreciation-toggle,
+  .appreciation-content,
+  .appreciation-qrcodes,
+  .qrcode-item {
+    max-width: none !important;
+    overflow: visible !important;
+  }
+
+  // 打赏内容展开时允许溢出
+  .appreciation-content.show {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+}
+
+// 超小屏幕额外保护 (≤480px)
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.25rem !important;
+  }
+
+  .home-content-section > .container {
+    padding: 0 0.25rem !important;
+  }
+
+  .post-grid {
+    gap: 0.25rem !important;
+  }
+
+  .article-card-compact {
+    .card-content-compact {
+      padding: 0.5rem !important;
+    }
+  }
+}
+// ========================================
+// Twikoo 评论组件移动端修复
+// ========================================
+@media (max-width: 768px) {
+  // Twikoo 评论容器及其所有子元素不受通配符限制
+  #tcomment,
+  #tcomment *,
+  .tk-comments,
+  .tk-comments *,
+  .tk-comment,
+  .tk-submit,
+  .tk-input,
+  .tk-textarea,
+  .tk-avatar,
+  .tk-meta,
+  .tk-content,
+  .tk-meta-input,
+  .el-input,
+  .el-input *,
+  .el-textarea,
+  .el-textarea * {
+    max-width: none !important;
+  }
+
+  // 确保输入框正常工作
+  #tcomment textarea,
+  #tcomment input,
+  #tcomment input[type="text"],
+  #tcomment input[type="email"],
+  #tcomment input[type="url"],
+  .tk-textarea,
+  .tk-input,
+  .el-input__inner,
+  .el-textarea__inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    touch-action: manipulation !important;
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    pointer-events: auto !important;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1) !important;
+  }
+
+  // 确保编辑器容器正常显示
+  #tcomment .el-textarea,
+  #tcomment .el-input,
+  .tk-editor,
+  .tk-preview,
+  .tk-meta-input {
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  // 确保 Element UI 的 input 组件不受影响
+  #tcomment .el-input__wrapper,
+  #tcomment .el-input-group,
+  #tcomment .el-input-group__prepend,
+  #tcomment .el-input-group__append {
+    max-width: none !important;
+  }
+}

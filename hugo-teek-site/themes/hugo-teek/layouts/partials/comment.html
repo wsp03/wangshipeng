@@ -1,0 +1,37 @@
+{{ if .Site.Params.comment.enabled }}
+<div id="tcomment"></div>
+{{/* Twikoo library loaded directly in scripts.html for article pages */}}
+<script>
+  (function() {
+    function initTwikoo() {
+      if (typeof twikoo !== 'undefined') {
+        twikoo.init({
+          envId: '{{ .Site.Params.comment.envId }}',
+          el: '#tcomment',
+          lang: 'zh-CN',
+          path: window.location.pathname,
+        });
+      } else {
+        // Twikoo not ready yet, wait and retry
+        setTimeout(initTwikoo, 100);
+      }
+    }
+
+    // Start initialization when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initTwikoo);
+    } else {
+      initTwikoo();
+    }
+  })();
+</script>
+
+{{ if .Site.Params.comment.hideAdmin }}
+<style>
+  /* 隐藏 Twikoo 管理设置按钮（齿轮图标） */
+  .tk-admin {
+    display: none !important;
+  }
+</style>
+{{ end }}
+{{ end }}

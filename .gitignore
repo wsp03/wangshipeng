@@ -1,0 +1,40 @@
+hugo-teek-site/public/
+hugo-teek-site/resources/
+/*.md
+!/README.md
+.gocache/
+vitepress-theme-teek-1.5.1/
+hugo-teek-site/data/sidebarOrder.json
+.content-vp-converted
+hugo-teek-site/.content-vp-converted/
+# 自动生成的索引文件（由 make gen-index 生成）
+hugo-teek-site/content/docs/**/_index.md
+
+# 二进制文件
+hugo
+pagefind
+
+# Windows 自动下载的二进制文件（不提交）
+bin/windows/hugo.exe
+bin/windows/pagefind.exe
+*.exe
+# 保留已编译的构建工具（提交到仓库）
+# bin/windows/*.exe 中的其他文件会被保留
+
+# 截图和临时图片
+*.jpg
+*.png
+*.gif
+PixPin_*
+
+*RULES
+*.pid
+# Windows binary build output
+../hugo-teek-binary/
+coverImageIndex.json
+docAnalysis.json
+.content-watcher.log
+content-watcher
+.content-watcher.log
+lighthouse-reports/
+tools/

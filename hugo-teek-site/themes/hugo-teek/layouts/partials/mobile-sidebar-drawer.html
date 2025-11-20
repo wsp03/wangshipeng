@@ -1,0 +1,25 @@
+{{/* Mobile Sidebar Drawer - 移动端文档导航抽屉 */}}
+<div class="mobile-sidebar-drawer" id="mobile-sidebar-drawer">
+  <div class="mobile-sidebar-drawer__container">
+    {{/* 拖拽指示器 */}}
+    <div class="mobile-sidebar-drawer__handle" aria-hidden="true">
+      <div class="handle-bar"></div>
+    </div>
+
+    {{/* 标题 */}}
+    <div class="mobile-sidebar-drawer__header">
+      <h2 class="drawer-title">文档导航</h2>
+      <button class="drawer-close" id="mobile-sidebar-close" aria-label="关闭导航">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    {{/* 侧边栏内容 */}}
+    <div class="mobile-sidebar-drawer__content">
+      {{ partial "docs-sidebar.html" . }}
+    </div>
+  </div>
+</div>

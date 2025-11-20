@@ -1,0 +1,60 @@
+{{/* 上一篇/下一篇导航 - 按侧边栏顺序 */}}
+{{- $current := . -}}
+{{- $root := site.GetPage "/docs" -}}
+
+{{/* 找到当前页面所属的顶级 section */}}
+{{- $topSection := $current -}}
+{{- if $current.IsDescendant $root -}}
+  {{- $temp := $current -}}
+  {{- range seq 10 -}}
+    {{- if $temp.Parent -}}
+      {{- if eq $temp.Parent.RelPermalink "/docs/" -}}
+        {{- $topSection = $temp -}}
+        {{- break -}}
+      {{- end -}}
+      {{- $temp = $temp.Parent -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{/* 读取 sidebarOrder.json 权重配置 */}}
+{{- $sidebarOrder := site.Data.sidebarOrder -}}
+{{- $weights := dict -}}
+{{- if $sidebarOrder -}}
+  {{- $weights = $sidebarOrder.weights -}}
+{{- end -}}
+
+{{/* 构建按侧边栏顺序排列的扁平页面列表 */}}
+{{- $flatPages := slice -}}
+{{- if ne $topSection.RelPermalink "/docs/" -}}
+  {{- $flatPages = partial "docs-prev-next-flatten" (dict "section" $topSection "weights" $weights "pages" $flatPages) -}}
+{{- end -}}
+
+{{/* 找到当前页面在列表中的索引 */}}
+{{- $currentIndex := -1 -}}
+{{- range $index, $page := $flatPages -}}
+  {{- if eq $page.RelPermalink $current.RelPermalink -}}
+    {{- $currentIndex = $index -}}
+  {{- end -}}
+{{- end -}}
+
+{{/* 获取上一篇和下一篇 */}}
+{{- $prev := cond (gt $currentIndex 0) (index $flatPages (sub $currentIndex 1)) false -}}
+{{- $next := cond (lt $currentIndex (sub (len $flatPages) 1)) (index $flatPages (add $currentIndex 1)) false -}}
+
+{{ if or $prev $next }}
+  <div class="tk-doc-pagination">
+    {{ with $prev }}
+      <a href="{{ .RelPermalink }}" class="tk-doc-pagination__item prev">
+        <span class="tk-doc-pagination__label">上一篇</span>
+        <span class="tk-doc-pagination__title">{{ .Title }}</span>
+      </a>
+    {{ end }}
+    {{ with $next }}
+      <a href="{{ .RelPermalink }}" class="tk-doc-pagination__item next">
+        <span class="tk-doc-pagination__label">下一篇</span>
+        <span class="tk-doc-pagination__title">{{ .Title }}</span>
+      </a>
+    {{ end }}
+  </div>
+{{ end }}

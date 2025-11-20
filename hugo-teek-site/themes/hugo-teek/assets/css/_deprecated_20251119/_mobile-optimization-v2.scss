@@ -1,0 +1,310 @@
+// ========================================
+// 移动端优化 V2 - 精细化改进
+// Mobile Optimization V2 - Fine-tuned Improvements
+// ========================================
+
+// 移动端全局优化
+@media (max-width: 768px) {
+  
+  // ========================================
+  // 1. 导航栏精细优化
+  // ========================================
+  .VPNavBar {
+    .mobile-nav-bar {
+      gap: 4px !important; // 稍微增加间距，提升视觉效果
+      padding: 0 2px; // 增加左右内边距
+      
+      .mobile-blog-name {
+        span {
+          max-width: clamp(70px, 20vw, 100px) !important; // 更智能的宽度控制
+          font-size: clamp(12px, 3.5vw, 14px) !important; // 响应式字体
+        }
+      }
+      
+      .mobile-search-btn,
+      .mobile-menu-btn {
+        width: clamp(30px, 8vw, 34px) !important;
+        height: clamp(30px, 8vw, 34px) !important;
+        border-radius: clamp(6px, 2vw, 8px) !important;
+        
+        // 增强触摸反馈
+        &:active {
+          transform: scale(0.95);
+          transition: transform 0.1s ease;
+        }
+        
+        .search-icon,
+        .icon-menu,
+        .icon-close {
+          width: clamp(16px, 4vw, 18px) !important;
+          height: clamp(16px, 4vw, 18px) !important;
+        }
+      }
+      
+      .mobile-clock {
+        font-size: clamp(11px, 3vw, 13px) !important;
+        
+        .clock-time {
+          gap: 1px !important;
+          font-weight: 500; // 增强可读性
+        }
+      }
+    }
+  }
+  
+  // ========================================
+  // 2. 卡片布局优化
+  // ========================================
+  .post-grid {
+    gap: clamp(8px, 2.5vw, 12px) !important;
+    padding: 0 clamp(8px, 3vw, 16px) !important;
+    
+    .article-card-compact {
+      border-radius: clamp(8px, 2vw, 12px) !important;
+      overflow: hidden;
+      
+      .card-content-compact {
+        padding: clamp(12px, 4vw, 16px) !important;
+        
+        .card-title-compact {
+          font-size: clamp(14px, 4vw, 16px) !important;
+          line-height: 1.35 !important;
+          margin-bottom: clamp(6px, 2vw, 8px) !important;
+          font-weight: 600; // 增强标题权重
+        }
+        
+        .card-excerpt-compact {
+          font-size: clamp(12px, 3.5vw, 14px) !important;
+          line-height: 1.45 !important;
+          color: var(--vp-c-text-2); // 使用更柔和的颜色
+        }
+        
+        .card-meta-compact {
+          font-size: clamp(10px, 3vw, 12px) !important;
+          gap: clamp(4px, 1.5vw, 6px) !important;
+          
+          .meta-item {
+            padding: clamp(2px, 1vw, 4px) clamp(4px, 2vw, 6px) !important;
+            border-radius: clamp(3px, 1vw, 4px) !important;
+            font-weight: 500;
+          }
+        }
+      }
+      
+      .card-cover-compact {
+        height: clamp(185px, 25vw, 160px) !important;
+        
+        img {
+          transition: transform 0.3s ease; // 添加悬停效果
+        }
+      }
+      
+      // 增强卡片交互效果
+      &:active {
+        transform: scale(0.98);
+        transition: transform 0.15s ease;
+      }
+    }
+  }
+  
+  // ========================================
+  // 3. 侧边栏信息优化
+  // ========================================
+  .home-sidebar {
+    padding: clamp(12px, 4vw, 20px) !important;
+    gap: clamp(16px, 5vw, 24px) !important;
+    
+    .blogger-card,
+    .stats-card,
+    .links-card {
+      padding: clamp(16px, 4vw, 20px) !important;
+      border-radius: clamp(10px, 2.5vw, 14px) !important;
+      
+      .card-title {
+        font-size: clamp(16px, 4.5vw, 18px) !important;
+        margin-bottom: clamp(12px, 3vw, 16px) !important;
+        font-weight: 600;
+      }
+    }
+    
+    // 博主卡片特殊优化
+    .blogger-card {
+      .avatar-wrapper {
+        width: clamp(80px, 20vw, 100px) !important;
+        height: clamp(80px, 20vw, 100px) !important;
+      }
+      
+      .blogger-name {
+        font-size: clamp(18px, 5vw, 20px) !important;
+        font-weight: 700;
+      }
+      
+      .blogger-bio {
+        font-size: clamp(13px, 3.5vw, 15px) !important;
+        line-height: 1.4 !important;
+      }
+    }
+    
+    // 统计卡片优化
+    .stats-grid {
+      gap: clamp(8px, 2vw, 12px) !important;
+      
+      .stat-item {
+        padding: clamp(8px, 2.5vw, 12px) !important;
+        border-radius: clamp(6px, 1.5vw, 8px) !important;
+        
+        .stat-number {
+          font-size: clamp(16px, 4.5vw, 20px) !important;
+          font-weight: 700;
+        }
+        
+        .stat-label {
+          font-size: clamp(11px, 3vw, 13px) !important;
+          margin-top: clamp(2px, 1vw, 4px) !important;
+        }
+      }
+    }
+  }
+  
+  // ========================================
+  
+  // ========================================
+  // 5. 站点信息优化
+  // ========================================
+  .site-info-section {
+    .info-grid {
+      gap: clamp(8px, 2.5vw, 12px) !important;
+      
+      .info-item {
+        padding: clamp(10px, 3vw, 14px) !important;
+        border-radius: clamp(6px, 1.5vw, 8px) !important;
+        
+        .info-label {
+          font-size: clamp(11px, 3vw, 13px) !important;
+          margin-bottom: clamp(4px, 1vw, 6px) !important;
+        }
+        
+        .info-value {
+          font-size: clamp(14px, 4vw, 16px) !important;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+// ========================================
+// 超小屏幕特殊优化 (≤ 360px)
+// ========================================
+@media (max-width: 360px) {
+  .VPNavBar .mobile-nav-bar {
+    gap: 2px !important;
+    
+    .mobile-blog-name span {
+      max-width: 60px !important;
+      font-size: 11px !important;
+    }
+    
+    .mobile-search-btn,
+    .mobile-menu-btn {
+      width: 28px !important;
+      height: 28px !important;
+      
+      .search-icon,
+      .icon-menu,
+      .icon-close {
+        width: 14px !important;
+        height: 14px !important;
+      }
+    }
+    
+    .mobile-clock {
+      font-size: 10px !important;
+    }
+  }
+  
+  .post-grid {
+    gap: 6px !important;
+    padding: 0 6px !important;
+    
+    .article-card-compact {
+      .card-content-compact {
+        padding: 10px !important;
+        
+        .card-title-compact {
+          font-size: 13px !important;
+        }
+        
+        .card-excerpt-compact {
+          font-size: 11px !important;
+        }
+      }
+    }
+  }
+}
+
+// ========================================
+// 横屏模式优化
+// ========================================
+@media (max-width: 768px) and (orientation: landscape) {
+  .VPNavBar .mobile-nav-bar {
+    .mobile-blog-name span {
+      max-width: 120px !important; // 横屏时允许更宽的博客名
+    }
+  }
+  
+  .post-grid {
+    .article-card-compact {
+      .card-cover-compact {
+        height: 140px !important; // 横屏时减少卡片高度
+      }
+    }
+  }
+  
+  .home-sidebar {
+    .blogger-card .avatar-wrapper {
+      width: 90px !important;
+      height: 90px !important;
+    }
+  }
+}
+
+// ========================================
+// 触摸设备优化
+// ========================================
+@media (pointer: coarse) {
+  .mobile-search-btn,
+  .mobile-menu-btn,
+  .article-card-compact,
+  .friend-link {
+    // 增大触摸目标
+    min-height: 44px;
+    
+    // 增强触摸反馈
+    &:hover {
+      transform: none; // 触摸设备禁用悬停效果
+    }
+    
+    &:active {
+      opacity: 0.7;
+    }
+  }
+}
+
+// ========================================
+// 高分辨率屏幕优化
+// ========================================
+@media (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+  .VPNavBar .mobile-nav-bar {
+    .search-icon,
+    .icon-menu,
+    .icon-close {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+  }
+  
+  .article-card-compact .card-cover-compact img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}

@@ -1,0 +1,544 @@
+// Hero Background Image Slider - 高性能混合模式
+class HeroBgSlider {
+  constructor(images, options = {}) {
+    this.images = images || [];
+    this.staticImages = [];  // 静态图片列表（优先级最高）
+    this.currentIndex = 0;
+    this.interval = options.interval || 8000;
+    this.autoPlay = options.autoPlay !== false;
+
+    // 配置项
+    this.config = {
+      mode: options.mode || 'hybrid',  // hybrid | static | api
+      useStaticFirst: options.useStaticFirst !== false,
+      apiUrl: options.apiUrl || null,
+      apiEnabled: options.apiEnabled !== false,
+      apiCacheDuration: options.apiCacheDuration || 3600,
+
+      // 性能优化配置
+      performance: {
+        preloadCount: options.preloadCount || 3,
+        lazyLoadDelay: options.lazyLoadDelay || 500,
+        predictivePreload: options.predictivePreload !== false,
+        pauseOnHidden: options.pauseOnHidden !== false
+      },
+
+      // 响应式图片配置
+      responsive: {
+        mobile: {
+          width: 1080,
+          height: 720,
+          quality: 75,
+          breakpoint: 768
+        },
+        desktop: {
+          width: 1920,
+          height: 1080,
+          quality: 85
+        }
+      }
+    };
+
+    this.heroSection = document.querySelector('.hero-section-fullscreen');
+    this.navBar = document.querySelector('.VPNavBar');
+    this.boundUpdateNavAppearance = null;
+
+    // VP风格的切换状态管理
+    this.isTransitioning = false;  // 是否正在切换中
+    this.pendingSwitchQueue = [];  // 待处理的切换队列
+    this.nextPreloadTimer = null;  // 预测性预加载定时器
+
+    if (!this.heroSection) {
+      return;
+    }
+
+    this.init();
+  }
+
+  async init() {
+    console.log('🎨 Hero 背景系统初始化中...', `模式: ${this.config.mode}`);
+
+    // 混合模式加载逻辑
+    await this.loadImagesByMode();
+
+    // 如果没有图片,使用 fallback
+    if (!this.images || this.images.length === 0) {
+      this.images = this.getFallbackImages();
+      console.log('⚠️ 使用 Fallback 图片');
+    }
+
+    // 首张图片已通过 index.html 内联样式设置，这里只更新索引
+    this.currentIndex = 0;
+    console.log('✅ 首张背景已就绪');
+
+    // 延迟预加载（避免阻塞 LCP）
+    setTimeout(() => {
+      const preloadCount = this.config.performance.preloadCount;
+      this.preloadImages(preloadCount);
+      console.log(`📥 预加载前 ${preloadCount} 张图片`);
+    }, this.config.performance.lazyLoadDelay);
+
+    // 启动自动轮播（确保首张图完整显示 interval 时长）
+    if (this.autoPlay) {
+      this.startAutoPlay();
+    }
+
+    // 页面可见性优化
+    if (this.config.performance.pauseOnHidden) {
+      this.setupVisibilityOptimization();
+    }
+  }
+
+  /**
+   * 根据模式加载图片
+   */
+  async loadImagesByMode() {
+    const { mode, useStaticFirst, apiEnabled, apiUrl } = this.config;
+
+    // 优先加载静态图片（无网络延迟，性能最佳）
+    if (mode === 'static' || mode === 'hybrid') {
+      const staticImages = this.getStaticImages();
+      if (staticImages.length > 0) {
+        this.staticImages = staticImages;
+        this.images = staticImages;
+        console.log(`✅ 静态图片加载完成 (${staticImages.length} 张)`);
+      }
+    }
+
+    // 后台异步加载 API 图片（不阻塞初始化）
+    if ((mode === 'api' || mode === 'hybrid') && apiEnabled && apiUrl) {
+      this.loadImagesFromApi().then(apiImages => {
+        if (apiImages && apiImages.length > 0) {
+          if (mode === 'hybrid' && useStaticFirst) {
+            // 混合模式：合并静态 + API
+            this.images = [...this.staticImages, ...apiImages];
+            console.log(`✅ 混合模式：静态 ${this.staticImages.length} 张 + API ${apiImages.length} 张`);
+          } else {
+            // API 模式：仅使用 API 图片
+            this.images = apiImages;
+            console.log(`✅ API 图片加载完成 (${apiImages.length} 张)`);
+          }
+
+          // API 加载完成后，预加载更多图片
+          setTimeout(() => {
+            this.preloadImages(5);
+          }, 1000);
+        }
+      });
+    }
+  }
+
+  /**
+   * 获取静态图片列表（从 data/hero-backgrounds.yaml）
+   */
+  getStaticImages() {
+    try {
+      // 尝试从全局变量获取（由 Hugo 渲染到 HTML）
+      if (window.heroBgStaticImages && Array.isArray(window.heroBgStaticImages)) {
+        return window.heroBgStaticImages.map(img =>
+          this.applyResponsiveParams(img)
+        );
+      }
+      return [];
+    } catch (error) {
+      console.warn('获取静态图片失败:', error);
+      return [];
+    }
+  }
+
+  /**
+   * 应用响应式图片参数 - LCP 优化核心
+   */
+  applyResponsiveParams(imageUrl) {
+    try {
+      // 检测设备类型
+      const isMobile = window.innerWidth < this.config.responsive.mobile.breakpoint;
+      const deviceConfig = isMobile ? this.config.responsive.mobile : this.config.responsive.desktop;
+
+      // 如果URL不支持参数化（非img.xxdevops.cn），直接返回
+      if (!imageUrl.includes('img.xxdevops.cn')) {
+        return imageUrl;
+      }
+
+      // 构建CDN参数（适配 img.xxdevops.cn）
+      const params = new URLSearchParams({
+        w: deviceConfig.width,
+        h: deviceConfig.height,
+        q: deviceConfig.quality,
+        fm: 'webp',
+        fit: 'cover'
+      });
+
+      // 拼接参数
+      const separator = imageUrl.includes('?') ? '&' : '?';
+      return `${imageUrl}${separator}${params.toString()}`;
+    } catch (error) {
+      console.warn('应用响应式参数失败:', error);
+      return imageUrl;
+    }
+  }
+
+  // 页面可见性优化 - 隐藏时暂停动画和轮播
+  setupVisibilityOptimization() {
+    const heroSection = this.heroSection;
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        // 页面隐藏时暂停动画
+        heroSection.classList.add('paused');
+        this.stopAutoPlay();  // 暂停轮播
+        console.log('📴 壁纸系统已暂停 (页面隐藏)');
+      } else {
+        // 页面可见时恢复
+        heroSection.classList.remove('paused');
+        if (this.autoPlay) {
+          this.startAutoPlay();  // 恢复轮播
+        }
+        console.log('▶️ 壁纸系统已恢复 (页面可见)');
+      }
+    });
+  }
+
+  // VP风格的图片预加载验证 (3秒超时)
+  preloadImage(src) {
+    return new Promise((resolve) => {
+      const img = new Image();
+
+      // 设置3秒超时
+      const timeout = setTimeout(() => {
+        img.onload = null;
+        img.onerror = null;
+        resolve(false);
+      }, 3000);
+
+      img.onload = () => {
+        clearTimeout(timeout);
+        resolve(true);  // 加载成功
+      };
+      img.onerror = () => {
+        clearTimeout(timeout);
+        resolve(false);  // 加载失败
+      };
+      img.src = src;
+    });
+  }
+
+  // 处理待处理的切换队列
+  processQueue() {
+    if (this.isTransitioning || this.pendingSwitchQueue.length === 0) {
+      return;
+    }
+
+    // 获取最早的待处理项目
+    const nextIndex = this.pendingSwitchQueue.shift();
+    console.log('📋 处理待切换队列, 索引:', nextIndex);
+    this.setBackground(nextIndex);
+  }
+
+  preloadImages(count) {
+    const loadCount = Math.min(count, this.images.length);
+    let loaded = 0;
+    const maxConcurrent = 2; // Limit concurrent loads to prevent lag
+
+    const loadNextBatch = () => {
+      const batch = [];
+      for (let i = 0; i < maxConcurrent && loaded < loadCount; i++, loaded++) {
+        const img = new Image();
+        img.src = this.images[loaded];
+
+        img.onload = img.onerror = () => {
+          const index = batch.indexOf(img);
+          if (index > -1) {
+            batch.splice(index, 1);
+          }
+          if (batch.length === 0 && loaded < loadCount) {
+            // Wait a bit before loading next batch to avoid blocking
+            setTimeout(loadNextBatch, 100);
+          }
+        };
+
+        batch.push(img);
+      }
+    };
+
+    loadNextBatch();
+  }
+
+  async loadImagesFromApi() {
+    try {
+      // 检查缓存
+      const cacheKey = 'hero-bg-images';
+      const cacheTimeKey = 'hero-bg-images-time';
+      const cacheExpiry = 3600000; // 1小时
+
+      const cachedImages = localStorage.getItem(cacheKey);
+      const cachedTime = localStorage.getItem(cacheTimeKey);
+
+      if (cachedImages && cachedTime) {
+        const age = Date.now() - parseInt(cachedTime);
+        if (age < cacheExpiry) {
+          console.log('Using cached images');
+          this.images = JSON.parse(cachedImages);
+          return;
+        }
+      }
+
+      console.log('Fetching images from API:', this.config.apiUrl);
+
+      // 设置超时
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000); // 5秒超时
+
+      const response = await fetch(this.config.apiUrl, { signal: controller.signal });
+      clearTimeout(timeout);
+
+      if (!response.ok) {
+        throw new Error(`API request failed: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      // 处理API返回的数据
+      let imageList = [];
+      if (Array.isArray(data)) {
+        imageList = data;
+      } else if (data.images && Array.isArray(data.images)) {
+        imageList = data.images;
+      } else if (data.data && Array.isArray(data.data)) {
+        imageList = data.data;
+      } else {
+        console.warn('Unexpected API response format:', data);
+        imageList = [];
+      }
+
+      // 将相对路径转换为完整URL
+      const apiUrlObj = new URL(this.config.apiUrl);
+      const baseUrl = `${apiUrlObj.protocol}//${apiUrlObj.host}`;
+
+      this.images = imageList.map(img => {
+        // 如果已经是完整URL,直接返回
+        if (img.startsWith('http://') || img.startsWith('https://')) {
+          return img;
+        }
+        // 否则,拼接baseUrl
+        return baseUrl + (img.startsWith('/') ? img : '/' + img);
+      });
+
+      // 保存到缓存
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify(this.images));
+        localStorage.setItem(cacheTimeKey, Date.now().toString());
+      } catch (e) {
+        console.warn('Failed to cache images:', e);
+      }
+
+      console.log(`Loaded ${this.images.length} images from API`);
+      if (this.images.length > 0) {
+        console.log('Sample image:', this.images[0]);
+      }
+    } catch (error) {
+      console.error('Failed to load images from API:', error);
+      // 使用fallback图片
+      if (!this.images || this.images.length === 0) {
+        this.images = this.getFallbackImages();
+      }
+    }
+  }
+
+  getFallbackImages() {
+    return [
+      'https://img.xxdevops.cn/blog/article_cover/photo-1618005182384-a83a8bd57fbe.webp',
+      'https://img.xxdevops.cn/blog/article_cover/photo-1614850523459-c2f4c699c52e.webp',
+      'https://img.xxdevops.cn/blog/article_cover/photo-1550745165-9bc0b252726f.webp'
+    ];
+  }
+
+  async setBackground(index) {
+    if (index < 0 || index >= this.images.length) return;
+
+    // 如果正在切换中,将请求加入队列
+    if (this.isTransitioning) {
+      console.log('⏭️ 正在切换中,将索引加入队列:', index);
+      this.pendingSwitchQueue.push(index);
+      return;
+    }
+
+    this.isTransitioning = true;
+    const imageUrl = this.images[index];
+
+    // VP风格: 预加载图片确保切换时不会有闪烁
+    const preloadSuccess = await this.preloadImage(imageUrl);
+
+    if (!preloadSuccess) {
+      console.warn('❌ 图片预加载失败, 跳过切换:', imageUrl);
+      this.isTransitioning = false;
+      // 尝试处理队列中的下一个
+      setTimeout(() => this.processQueue(), 100);
+      return;
+    }
+
+    this.currentIndex = index;
+
+    // 交叉淡入淡出切换
+    // 检查当前显示的是哪一层
+    const opacity1 = parseFloat(getComputedStyle(this.heroSection).getPropertyValue('--hero-bg-opacity-1') || '1');
+
+    if (opacity1 > 0.5) {
+      // 当前显示layer1, 切换到layer2
+      this.heroSection.style.setProperty('--hero-bg-image-2', `url('${imageUrl}')`);
+      this.heroSection.style.setProperty('--hero-bg-opacity-2', '1');
+      this.heroSection.style.setProperty('--hero-bg-opacity-1', '0');
+    } else {
+      // 当前显示layer2, 切换到layer1
+      this.heroSection.style.setProperty('--hero-bg-image-1', `url('${imageUrl}')`);
+      this.heroSection.style.setProperty('--hero-bg-opacity-1', '1');
+      this.heroSection.style.setProperty('--hero-bg-opacity-2', '0');
+    }
+
+    // 切换完成后重置状态并处理队列
+    setTimeout(() => {
+      this.isTransitioning = false;
+      this.processQueue();  // 处理队列中可能的待处理请求
+
+      // 预测性预加载下一张图片
+      if (this.config.performance.predictivePreload) {
+        this.startPredictivePreload();
+      }
+    }, 2100);  // 等待过渡动画完全结束 (2s过渡 + 100ms缓冲)
+
+    // 禁用导航栏动态更新
+    // if (typeof this.boundUpdateNavAppearance === 'function') {
+    //   requestAnimationFrame(this.boundUpdateNavAppearance);
+    // }
+  }
+
+  /**
+   * 预测性预加载 - 在切换前500ms预加载下一张图片
+   */
+  startPredictivePreload() {
+    // 清除之前的定时器
+    if (this.nextPreloadTimer) {
+      clearTimeout(this.nextPreloadTimer);
+    }
+
+    // 计算预加载时机（切换前500ms）
+    const preloadDelay = this.interval - 500;
+
+    this.nextPreloadTimer = setTimeout(() => {
+      const nextIndex = (this.currentIndex + 1) % this.images.length;
+      const nextImageUrl = this.images[nextIndex];
+
+      if (nextImageUrl) {
+        console.log(`📥 预测性预加载下一张: ${nextIndex}`);
+        this.preloadImage(nextImageUrl);
+      }
+    }, preloadDelay);
+  }
+
+  // 已废弃：setupNavAppearance 方法
+  // 由于首页和文章页导航栏已统一为玻璃拟态样式，不再需要动态切换 full-img-nav-bar 类
+  // setupNavAppearance() {
+  //   if (!this.navBar) return;
+  //
+  //   const getThreshold = () => {
+  //     const navHeight = this.navBar.offsetHeight || 64;
+  //     const heroHeight = this.heroSection?.offsetHeight || window.innerHeight;
+  //     return Math.max(0, heroHeight - navHeight * 1.2);
+  //   };
+  //
+  //   this.boundUpdateNavAppearance = () => {
+  //     const threshold = getThreshold();
+  //     if (window.scrollY <= threshold) {
+  //       this.navBar.classList.add('full-img-nav-bar');
+  //     } else {
+  //       this.navBar.classList.remove('full-img-nav-bar');
+  //     }
+  //   };
+  //
+  //   this.boundUpdateNavAppearance();
+  //   window.addEventListener('scroll', this.boundUpdateNavAppearance, { passive: true });
+  //   window.addEventListener('resize', this.boundUpdateNavAppearance);
+  // }
+
+  next() {
+    const nextIndex = (this.currentIndex + 1) % this.images.length;
+    this.setBackground(nextIndex);
+  }
+
+  previous() {
+    const prevIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
+    this.setBackground(prevIndex);
+  }
+
+  startAutoPlay() {
+    this.stopAutoPlay();
+    this.timer = setInterval(() => {
+      this.next();
+    }, this.interval);
+  }
+
+  stopAutoPlay() {
+    if (this.timer) {
+      clearInterval(this.timer);
+      this.timer = null;
+    }
+    // 清除预测性预加载定时器
+    if (this.nextPreloadTimer) {
+      clearTimeout(this.nextPreloadTimer);
+      this.nextPreloadTimer = null;
+    }
+  }
+}
+
+// Initialize on DOM ready
+document.addEventListener('DOMContentLoaded', function() {
+  // Get background images from data attribute or default list
+  const heroSection = document.querySelector('.hero-section-fullscreen');
+
+  if (!heroSection) {
+    return;
+  }
+
+  // ⚠️ 性能优化：检查是否启用动态壁纸
+  // 如果禁用，完全跳过初始化，避免无效的 API 请求和图片预加载
+  const autoPlayAttr = heroSection.dataset.autoplay;
+  const isEnabled = autoPlayAttr !== 'false';
+
+  if (!isEnabled) {
+    console.log('📴 Hero background disabled (heroBg.enabled = false), skipping initialization');
+    return;  // 完全跳过初始化
+  }
+
+  console.log('✅ Hero background enabled, initializing slider...');
+
+  const bgDataElement = document.getElementById('hero-bg-data');
+  const apiUrlElement = document.getElementById('hero-bg-api-url');
+  let images = [];
+  let apiUrl = null;
+
+  // 优先使用API URL
+  if (apiUrlElement) {
+    try {
+      apiUrl = apiUrlElement.textContent.trim();
+      console.log('Hero background API URL:', apiUrl);
+    } catch (e) {
+      console.error('Failed to parse API URL:', e);
+    }
+  }
+
+  // 如果没有API,尝试从静态配置读取
+  if (!apiUrl && bgDataElement) {
+    try {
+      images = JSON.parse(bgDataElement.textContent);
+    } catch (e) {
+      console.error('Failed to parse hero background data:', e);
+    }
+  }
+
+  // Initialize slider
+  new HeroBgSlider(images, {
+    interval: parseInt(heroSection.dataset.interval) || 5000,
+    autoPlay: true,  // 走到这里说明已经启用
+    apiUrl: apiUrl
+  });
+});

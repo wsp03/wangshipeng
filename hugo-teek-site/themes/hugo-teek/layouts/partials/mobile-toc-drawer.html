@@ -1,0 +1,35 @@
+{{/* Mobile TOC Drawer - 移动端本页大纲抽屉 */}}
+{{- with .TableOfContents }}
+  {{- if in . "<li" }}
+  <div class="mobile-toc-drawer" id="mobile-toc-drawer">
+    <div class="mobile-toc-drawer__container">
+      {{/* 拖拽指示器 */}}
+      <div class="mobile-toc-drawer__handle" aria-hidden="true">
+        <div class="handle-bar"></div>
+      </div>
+
+      {{/* 标题 */}}
+      <div class="mobile-toc-drawer__header">
+        <h2 class="drawer-title">本页导航</h2>
+        <button class="drawer-close" id="mobile-toc-close" aria-label="关闭大纲">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      {{/* TOC 内容 */}}
+      <div class="mobile-toc-drawer__content">
+        {{- $toc := . -}}
+        {{- $toc = replace $toc "<nav id=\"TableOfContents\">" "" -}}
+        {{- $toc = replace $toc "</nav>" "" -}}
+        {{- $toc = replace $toc "<ul>" "<ul class=\"mobile-toc-list\">" -}}
+        {{- $toc = replace $toc "<li>" "<li class=\"mobile-toc-item\">" -}}
+        {{- $toc = replace $toc "<a href" "<a class=\"mobile-toc-link\" href" -}}
+        {{- $toc | safeHTML }}
+      </div>
+    </div>
+  </div>
+  {{- end }}
+{{- end }}

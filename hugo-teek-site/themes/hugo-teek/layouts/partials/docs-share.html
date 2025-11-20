@@ -1,0 +1,9 @@
+{{- $share := .Site.Params.docShare | default dict -}}
+{{- if ne (default true $share.enabled) false }}
+<div class="tk-share-wrapper">
+  <button class="tk-share-button" id="share-button" aria-label="复制分享链接" data-url="{{ .Permalink | replaceRE `/$` `` }}">
+    <span class="share-icon">📤</span>
+    <span class="share-text">分享此页面</span>
+  </button>
+</div>
+{{- end }}

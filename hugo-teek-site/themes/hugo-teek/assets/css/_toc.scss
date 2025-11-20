@@ -1,0 +1,361 @@
+.tk-aside-outline,
+.VPDocAsideOutline {
+  position: relative;
+  display: none;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-2, var(--text-secondary));
+  /* 隔离 TOC，防止受内容区域影响 */
+  contain: layout style;
+}
+
+.tk-aside-outline.has-outline,
+.VPDocAsideOutline.has-outline {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.tk-aside-outline .outline-content,
+.VPDocAsideOutline .outline-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 12px 12px 12px 16px;
+  border-left: 1px dashed var(--vp-c-divider, #e2e8f0);
+  max-height: inherit;
+  overflow: visible;
+  background: transparent;
+}
+
+// ========================================
+// TOC Resize Handle (拖拽手柄)
+// ========================================
+.toc-resize-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.2s ease;
+  z-index: 10;
+
+  &:hover,
+  &.dragging {
+    background: var(--vp-c-brand-1, var(--primary-color));
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+  }
+}
+
+.tk-aside-outline .outline-marker,
+.VPDocAsideOutline .outline-marker {
+  position: absolute;
+  top: 32px;
+  left: -1px;
+  z-index: 0;
+  width: 2px;
+  height: 18px;
+  border-radius: 2px;
+  background-color: var(--vp-c-brand-1, var(--primary-color));
+  opacity: 0;
+  transition:
+    top 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.5s ease,
+    opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: top, opacity;
+  pointer-events: none;
+}
+
+.tk-aside-outline .outline-marker.visible,
+.VPDocAsideOutline .outline-marker.visible {
+  opacity: 1;
+}
+
+.tk-aside-outline .outline-title,
+.VPDocAsideOutline .outline-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1, var(--text-color));
+  margin-bottom: 4px;
+}
+
+.tk-aside-outline .vp-outline-list,
+.VPDocAsideOutline .vp-outline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tk-aside-outline .vp-outline-item,
+.VPDocAsideOutline .vp-outline-item {
+  position: relative;
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: tocItemFadeIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* 层叠延迟动画 - 瀑布流效果 */
+.tk-aside-outline .vp-outline-item:nth-child(1),
+.VPDocAsideOutline .vp-outline-item:nth-child(1) { animation-delay: 0ms; }
+.tk-aside-outline .vp-outline-item:nth-child(2),
+.VPDocAsideOutline .vp-outline-item:nth-child(2) { animation-delay: 60ms; }
+.tk-aside-outline .vp-outline-item:nth-child(3),
+.VPDocAsideOutline .vp-outline-item:nth-child(3) { animation-delay: 120ms; }
+.tk-aside-outline .vp-outline-item:nth-child(4),
+.VPDocAsideOutline .vp-outline-item:nth-child(4) { animation-delay: 180ms; }
+.tk-aside-outline .vp-outline-item:nth-child(5),
+.VPDocAsideOutline .vp-outline-item:nth-child(5) { animation-delay: 240ms; }
+.tk-aside-outline .vp-outline-item:nth-child(n+6),
+.VPDocAsideOutline .vp-outline-item:nth-child(n+6) { animation-delay: 300ms; }
+
+@keyframes tocItemFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-10px) translateY(-5px);
+  }
+  60% {
+    transform: translateX(2px) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+.tk-aside-outline .outline-link,
+.VPDocAsideOutline .outline-link {
+  display: block;
+  padding-right: 8px;
+  color: var(--vp-c-text-2, var(--text-secondary));
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 32px;
+  font-size: 14px;
+  font-weight: 400;
+  transition:
+    color 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    font-weight 0.2s ease;
+  will-change: transform, color;
+}
+
+.tk-aside-outline .outline-link:hover,
+.VPDocAsideOutline .outline-link:hover {
+  color: var(--vp-c-text-1, var(--text-color));
+  font-weight: 700;
+  transform: translateX(6px) scale(1.02);
+}
+
+.tk-aside-outline .outline-link.active,
+.VPDocAsideOutline .outline-link.active {
+  color: var(--vp-c-brand-1, var(--primary-color));
+  font-weight: 600;
+  transform: translateX(2px);
+  transition:
+    color 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    font-weight 0.2s ease;
+}
+
+.tk-aside-outline .vp-outline-list .vp-outline-list,
+.VPDocAsideOutline .vp-outline-list .vp-outline-list {
+  margin-top: 0;
+  margin-left: 0;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.tk-aside-outline .vp-outline-list .vp-outline-list .outline-link,
+.VPDocAsideOutline .vp-outline-list .vp-outline-list .outline-link {
+  font-size: 14px;
+  line-height: 32px;
+  font-weight: 400;
+}
+
+.tk-aside-outline .vp-outline-list .vp-outline-list .vp-outline-list,
+.VPDocAsideOutline .vp-outline-list .vp-outline-list .vp-outline-list {
+  margin-left: 0;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.tk-aside-outline .vp-outline-list .vp-outline-list .vp-outline-list .outline-link,
+.VPDocAsideOutline .vp-outline-list .vp-outline-list .vp-outline-list .outline-link {
+  font-size: 14px;
+  line-height: 32px;
+  font-weight: 400;
+}
+
+// ========================================
+// 滚动条样式已移除，统一使用 .aside-container 的隐藏滚动条设置
+// 避免与父容器样式冲突导致滚动条闪烁
+// ========================================
+
+.tk-aside-outline--docs .outline-content,
+.VPDocAsideOutline.tk-aside-outline--docs .outline-content {
+  padding: 0;
+  padding-left: 16px;
+  overflow-y: visible;
+  flex: 1;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.tk-aside-outline--docs .outline-title,
+.VPDocAsideOutline.tk-aside-outline--docs .outline-title {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 32px;
+}
+
+.tk-aside-outline--docs .outline-link,
+.VPDocAsideOutline.tk-aside-outline--docs .outline-link {
+  line-height: 32px;
+}
+
+.tk-aside-outline--post .outline-content,
+.VPDocAsideOutline.tk-aside-outline--post .outline-content {
+  border-left-style: dashed;
+  padding: 16px 12px 16px 20px;
+}
+
+.tk-aside-outline--post .outline-title,
+.VPDocAsideOutline.tk-aside-outline--post .outline-title {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.tk-aside-outline--post .outline-link,
+.VPDocAsideOutline.tk-aside-outline--post .outline-link {
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+.tk-aside-outline--post .vp-outline-list .vp-outline-list,
+.VPDocAsideOutline.tk-aside-outline--post .vp-outline-list .vp-outline-list {
+  border-left-style: solid;
+  border-left-width: 1px;
+  border-left-color: rgba(8, 145, 178, 0.2);
+}
+
+.dark .tk-aside-outline--post .vp-outline-list .vp-outline-list,
+.dark .VPDocAsideOutline.tk-aside-outline--post .vp-outline-list .vp-outline-list {
+  border-left-color: rgba(34, 211, 238, 0.3);
+}
+
+// ========================================
+// Inline TOC (内嵌目录) - 简洁样式
+// ========================================
+.inline-toc {
+  margin: 2rem 0;
+  padding: 1.2rem 1.5rem;
+  background: transparent;
+  border: 2px solid var(--vp-c-brand-1, var(--primary-color));
+  border-radius: 4px;
+
+  .inline-toc-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #e91e63; // 粉色标题
+    margin-bottom: 0.8rem;
+  }
+
+  .inline-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .inline-toc-item {
+    margin: 0;
+    padding: 0;
+    line-height: 1.8;
+  }
+
+  .inline-toc-link {
+    display: block;
+    color: var(--vp-c-brand-1, var(--primary-color));
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 2px 0;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.7;
+      text-decoration: underline;
+    }
+
+    &:before {
+      content: '• ';
+      margin-right: 6px;
+    }
+  }
+
+  // 不同层级的缩进
+  .inline-toc-level-2 .inline-toc-link {
+    padding-left: 0;
+  }
+
+  .inline-toc-level-3 .inline-toc-link {
+    padding-left: 1em;
+    font-size: 0.9rem;
+  }
+
+  .inline-toc-level-4 .inline-toc-link {
+    padding-left: 2em;
+    font-size: 0.85rem;
+  }
+}
+
+// 暗色模式
+.dark-mode .inline-toc {
+  border-color: var(--vp-c-brand-1, var(--primary-color));
+}
+
+// 响应式
+@media (max-width: 768px) {
+  .inline-toc {
+    padding: 1rem;
+    margin: 1.5rem 0;
+
+    .inline-toc-title {
+      font-size: 1rem;
+    }
+
+    .inline-toc-link {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+// ========================================
+// 修复 TOC 滚动问题
+// ========================================
+.VPDoc .VPDocAsideOutline,
+.VPSidebar .group {
+  overflow-y: auto;
+  scrollbar-width: none;  /* Firefox - 隐藏滚动条 */
+}
+
+.VPDoc .VPDocAsideOutline::-webkit-scrollbar,
+.VPSidebar .group::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari, Edge - 隐藏滚动条 */
+}
