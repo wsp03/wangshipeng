@@ -160,11 +160,33 @@ build: fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert 
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
 # docker镜像生产构建(容器内置 hugo 和 pagefind)
-build-docker: fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
-	@echo "🏗️  构建生产版本..."
-	@hugo --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+build-docker:
+	@echo "🏗️  Docker 容器内构建..."
+	@echo ""
+	@echo "🔧 [1/7] 修复 Front Matter..."
+	@/usr/bin/hugo-teek-tools frontmatter
+	@echo ""
+	@echo "🔗 [2/7] 生成 Permalink..."
+	@/usr/bin/hugo-teek-tools permalink
+	@echo ""
+	@echo "📊 [3/7] 生成侧边栏排序..."
+	@/usr/bin/hugo-teek-tools sidebar
+	@echo ""
+	@echo "📄 [4/7] 生成索引页..."
+	@/usr/bin/hugo-teek-tools index
+	@echo ""
+	@echo "🔄 [5/7] VitePress 语法转换..."
+	@/usr/bin/hugo-teek-tools convert
+	@echo ""
+	@echo "📊 [6/7] 文档分析..."
+	@/usr/bin/hugo-teek-tools analysis
+	@echo ""
+	@echo "🏗️  [7/7] 构建站点..."
+	@/usr/local/bin/hugo --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+	@echo ""
 	@echo "🔍 生成 Pagefind 搜索索引..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
+	@/usr/local/bin/pagefind --site hugo-teek-site/public --output-subdir _pagefind
+	@echo ""
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
 # 清理构建文件
