@@ -41,10 +41,9 @@ master:
             fi
         - name: 构建
           script: |
-            make build
+            make build-docker
             git fetch origin ${DIST_BRANCH}:${DIST_BRANCH}
             rm -rf .deploy-tmp
-            #pnpm run docs:build
             git worktree add .deploy-tmp ${DIST_BRANCH}
             find .deploy-tmp -mindepth 1 \
               -not -name ".git" \
