@@ -1,4 +1,4 @@
-.PHONY: help dev build clean check-bins fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-doc-analysis gen-vp-convert start-config remove-coverimg rebuild-data stop-content-watcher cleanup-dev quick build-docker
+.PHONY: help dev build clean check-bins install-tools download-tools fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-doc-analysis gen-vp-convert start-config remove-coverimg rebuild-data stop-content-watcher cleanup-dev quick build-docker docker-build docker-build-ci docker-run docker-push
 
 # 默认目标
 help:
@@ -21,69 +21,84 @@ help:
 	@echo "  make rebuild-data       - 重新生成所有数据（开发时使用）"
 	@echo ""
 	@echo "工具命令:"
+	@echo "  make install-tools       - 编译安装构建工具"
 	@echo "  make check-bins          - 检查构建工具是否就绪"
 	@echo "  make remove-coverimg     - 删除所有 MD 文件的 coverImg 字段"
 	@echo "  make stop-content-watcher - 停止内容监听器"
 	@echo ""
-	@echo "📦 注意: 所有构建工具位于 bin/linux/ 目录"
-	@echo "   工具列表: frontmatter-fixer, permalink-gen, sidebar-order,"
-	@echo "            index-generator, doc-analysis, vp-syntax-converter,"
-	@echo "            config-server, content-watcher, remove-coverimg"
+	@echo "Docker 命令:"
+	@echo "  make download-tools      - 下载 Hugo 和 Pagefind"
+	@echo "  make docker-build        - 构建 Docker 镜像（使用本地二进制）"
+	@echo "  make docker-build-ci     - 构建 Docker 镜像（CI 专用，完全自包含）✨"
+	@echo "  make docker-run          - 运行 Docker 容器测试构建"
+	@echo "  make docker-push         - 推送 Docker 镜像"
+	@echo "  make docker-release      - 构建并推送（CI/CD 常用）"
+	@echo ""
+	@echo "🆕 现已使用统一工具: hugo-teek-tools"
+	@echo "   Linux:   bin/linux/hugo-teek-tools"
+	@echo "   Windows: bin\\windows\\hugo-teek-tools.exe"
+	@echo ""
+	@echo "📚 文档:"
+	@echo "   工具文档:    tools/README.md"
+	@echo "   Docker:      docker/README.md"
+	@echo "   CI/CD:       CI_CD_GUIDE.md"
+	@echo "   Windows:     WINDOWS_GUIDE.md | bin/windows/README.md"
 	@echo ""
 
 # 工具二进制目录
 BIN_DIR = bin/linux
+TOOLS_BIN = $(BIN_DIR)/hugo-teek-tools
+
+# 安装构建工具
+install-tools:
+	@echo "🔨 编译安装 Hugo Teek Tools..."
+	@cd tools && $(MAKE) install
+	@echo "✅ 工具安装完成: $(TOOLS_BIN)"
 
 # 检查工具二进制是否存在
 check-bins:
 	@if [ ! -d "$(BIN_DIR)" ]; then \
 		echo "❌ 错误: $(BIN_DIR) 目录不存在"; \
-		echo "   请先下载或放置构建工具到 $(BIN_DIR)/ 目录"; \
+		echo "   运行 'make install-tools' 安装构建工具"; \
 		exit 1; \
 	fi
-	@if [ ! -f "$(BIN_DIR)/frontmatter-fixer" ]; then \
-		echo "❌ 错误: 构建工具未找到"; \
-		echo "   请确保以下工具位于 $(BIN_DIR)/ 目录:"; \
-		echo "   - frontmatter-fixer, permalink-gen, sidebar-order"; \
-		echo "   - index-generator, doc-analysis, vp-syntax-converter"; \
-		echo "   - config-server, content-watcher, remove-coverimg"; \
+	@if [ ! -f "$(TOOLS_BIN)" ]; then \
+		echo "❌ 错误: 统一构建工具未找到"; \
+		echo "   运行 'make install-tools' 安装 hugo-teek-tools"; \
 		exit 1; \
 	fi
-	@echo "✅ 构建工具检查通过"
+	@echo "✅ 构建工具检查通过 (hugo-teek-tools)"
 
 # 修复缺失的 Front Matter
-fix-frontmatter:
+fix-frontmatter: check-bins
 	@echo "🔧 检查和修复 Front Matter..."
-	@$(BIN_DIR)/frontmatter-fixer
+	@$(TOOLS_BIN) frontmatter
 
 # 生成 permalink
-gen-permalink:
+gen-permalink: check-bins
 	@echo "🔗 生成 permalink..."
-	@$(BIN_DIR)/permalink-gen
+	@$(TOOLS_BIN) permalink
 
 # 生成侧边栏排序数据
-gen-sidebar-order:
+gen-sidebar-order: check-bins
 	@echo "📊 生成侧边栏排序数据..."
-	@$(BIN_DIR)/sidebar-order
+	@$(TOOLS_BIN) sidebar
 
 # 生成索引页
-gen-index:
+gen-index: check-bins
 	@echo "📄 生成索引页..."
-	@$(BIN_DIR)/index-generator
+	@$(TOOLS_BIN) index
 
 # 生成文档分析数据
-gen-doc-analysis:
+gen-doc-analysis: check-bins
 	@echo "📊 生成文档分析数据..."
-	@BUILD_TIME="$$(date -Iseconds)" && \
-	BUILD_TIME="$$BUILD_TIME" $(BIN_DIR)/doc-analysis
+	@$(TOOLS_BIN) analysis
 
 # 转换 VitePress 语法为 HTML（使用临时目录，智能符号链接）
-gen-vp-convert:
+gen-vp-convert: check-bins
 	@echo "🔄 准备VitePress容器语法转换环境..."
 	@rm -rf hugo-teek-site/.content-vp-converted
-	@$(BIN_DIR)/vp-syntax-converter \
-		-output $(CURDIR)/hugo-teek-site/.content-vp-converted \
-		-content $(CURDIR)/hugo-teek-site/content
+	@$(TOOLS_BIN) convert
 
 # 开发模式（含搜索功能 + 配置中心服务）
 dev: clean fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
@@ -97,23 +112,27 @@ dev: clean fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-conv
 	@hugo server --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8080 --buildDrafts || $(MAKE) cleanup-dev
 	@$(MAKE) cleanup-dev
 
-# 启动配置中心服务
+# 启动配置中心服务（旧工具，待迁移）
 start-config:
 	@echo "🚀 启动配置中心服务（端口 3001）..."
-	@$(BIN_DIR)/config-server > /dev/null 2>&1 &
-	@sleep 1
-	@echo "✅ 配置中心服务已启动: http://localhost:3001"
-	@echo "🔧 配置管理页面: http://localhost:8080/settings/"
+	@if [ -f "$(BIN_DIR)/config-server" ]; then \
+		$(BIN_DIR)/config-server > /dev/null 2>&1 & \
+		sleep 1; \
+		echo "✅ 配置中心服务已启动: http://localhost:3001"; \
+		echo "🔧 配置管理页面: http://localhost:8080/settings/"; \
+	else \
+		echo "⚠️  config-server 未找到，跳过启动"; \
+	fi
 
-
-
-# 启动内容监听器（自动转换 VitePress 语法）
+# 启动内容监听器（自动转换 VitePress 语法）（旧工具，待迁移）
 start-content-watcher:
 	@echo "👁️  启动内容监听器..."
-	@if [ -f .content-watcher.pid ]; then \
+	@if [ ! -f "$(BIN_DIR)/content-watcher" ]; then \
+		echo "⚠️  content-watcher 未找到，跳过启动"; \
+	elif [ -f .content-watcher.pid ]; then \
 		echo "⚠️  监听器已在运行（PID: $$(cat .content-watcher.pid)）"; \
 	else \
-		nohup $(BIN_DIR)/content-watcher $(REPO_ROOT) > .content-watcher.log 2>&1 & echo $$! > .content-watcher.pid && \
+		nohup $(BIN_DIR)/content-watcher $(CURDIR) > .content-watcher.log 2>&1 & echo $$! > .content-watcher.pid && \
 		sleep 1 && \
 		echo "✅ 内容监听器已启动（监听配置见 hugo.toml 的 params.development.watchDir）" && \
 		echo "📋 日志文件: .content-watcher.log"; \
@@ -140,7 +159,6 @@ build: fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert 
 	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
-
 # docker镜像生产构建(容器内置 hugo 和 pagefind)
 build-docker: fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
 	@echo "🏗️  构建生产版本..."
@@ -149,13 +167,16 @@ build-docker: fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-c
 	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
-
 # 清理构建文件
 clean:
 	@echo "🧹 清理构建文件..."
-	@rm -rf hugo-teek-site/public
-	@rm -rf hugo-teek-site/resources
-	@rm -rf hugo-teek-site/.content-vp-converted
+	@if [ -f "$(TOOLS_BIN)" ]; then \
+		$(TOOLS_BIN) clean; \
+	else \
+		rm -rf hugo-teek-site/public; \
+		rm -rf hugo-teek-site/resources; \
+		rm -rf hugo-teek-site/.content-vp-converted; \
+	fi
 	@echo "✅ 清理完成"
 
 # 快速预览（跳过数据生成和搜索索引）
@@ -180,7 +201,74 @@ rebuild-data:
 	@$(MAKE) gen-doc-analysis
 	@echo "✅ 数据重新生成完成！Hugo 将自动检测变化并重新加载"
 
-# 删除所有 MD 文件的 coverImg 字段
+# 删除所有 MD 文件的 coverImg 字段（旧工具，待迁移）
 remove-coverimg:
 	@echo "🗑️  删除所有 MD 文件的 coverImg 字段..."
-	@$(BIN_DIR)/remove-coverimg
+	@if [ -f "$(BIN_DIR)/remove-coverimg" ]; then \
+		$(BIN_DIR)/remove-coverimg; \
+	else \
+		echo "⚠️  remove-coverimg 未找到"; \
+	fi
+
+# 使用新工具执行完整构建流程
+build-new: check-bins
+	@echo "🚀 使用 hugo-teek-tools 执行完整构建..."
+	@$(TOOLS_BIN) build
+	@echo "🏗️  构建站点..."
+	@hugo --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+	@echo "🔍 生成 Pagefind 搜索索引..."
+	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
+	@echo "✅ 构建完成！"
+
+# ============================================
+# Docker 相关命令
+# ============================================
+
+# Docker 镜像名称
+DOCKER_IMAGE = yuwen-gueen/hugo-teek-site
+DOCKER_TAG = latest
+
+# 下载 Hugo 和 Pagefind
+download-tools:
+	@echo "📥 检查 Hugo 和 Pagefind..."
+	@./scripts/download-tools.sh
+
+# 使用本地二进制构建 Docker 镜像（需要预先编译好二进制）
+docker-build: install-tools download-tools
+	@echo "🐳 构建 Docker 镜像（使用本地二进制）..."
+	@docker build -f docker/Dockerfile -t $(DOCKER_IMAGE):$(DOCKER_TAG) .
+	@echo "✅ Docker 镜像构建完成: $(DOCKER_IMAGE):$(DOCKER_TAG)"
+
+# 使用多阶段构建（自动编译 hugo-teek-tools）
+docker-build-multistage:
+	@echo "🐳 构建 Docker 镜像（多阶段构建）..."
+	@docker build -f docker/Dockerfile.multistage -t $(DOCKER_IMAGE):$(DOCKER_TAG) .
+	@echo "✅ Docker 镜像构建完成: $(DOCKER_IMAGE):$(DOCKER_TAG)"
+
+# 使用 CI 专用 Dockerfile（完全自包含）
+docker-build-ci:
+	@echo "🐳 构建 Docker 镜像（CI 完全自包含）..."
+	@docker build -f docker/Dockerfile.ci \
+		--build-arg HUGO_VERSION=0.151.0 \
+		--build-arg PAGEFIND_VERSION=1.0.4 \
+		-t $(DOCKER_IMAGE):$(DOCKER_TAG) \
+		.
+	@echo "✅ Docker 镜像构建完成: $(DOCKER_IMAGE):$(DOCKER_TAG)"
+
+# 运行 Docker 容器测试构建
+docker-run:
+	@echo "🚀 运行 Docker 容器进行构建测试..."
+	@docker run --rm \
+		-v $(CURDIR):/workspace \
+		$(DOCKER_IMAGE):$(DOCKER_TAG)
+
+# 推送 Docker 镜像
+docker-push:
+	@echo "📤 推送 Docker 镜像到仓库..."
+	@docker push $(DOCKER_IMAGE):$(DOCKER_TAG)
+	@echo "✅ 镜像推送完成"
+
+# 构建并推送（CI/CD 常用）
+docker-release: docker-build-ci docker-push
+	@echo "✅ Docker 镜像发布完成"
+
