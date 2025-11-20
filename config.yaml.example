@@ -1,5 +1,17 @@
-# Hugo Teek Tools 统一配置文件
+# Hugo Teek Tools 统一配置文件（示例）
 # 版本: 1.0.0
+#
+# 使用说明:
+#   1. 复制此文件为 config.yaml: cp config.yaml.example config.yaml
+#   2. 根据项目需求修改配置
+#   3. 运行构建: bin/linux/hugo-teek-tools build
+#
+# 配置文件搜索顺序:
+#   1. --config 命令行参数指定的路径
+#   2. 当前工作目录的 config.yaml
+#   3. 向上搜索到项目根目录的 config.yaml
+#   4. 项目根目录的 config.yaml
+#   5. 向后兼容: tools/config.yaml
 
 version: "1.0"
 
@@ -97,7 +109,7 @@ sidebar:
 convert:
   enabled: true
   outputDir: "hugo-teek-site/.content-vp-converted"
-  smartMode: true  # 只转换包含VP语法的文件，其他文件直接复制
+  smartMode: true  # 只转换包含VP语法的文件,其他文件直接复制
   # VP容器类型映射
   containerMapping:
     info: "INFO"
