@@ -88,8 +88,20 @@
   {{ $twikoo := resources.Get "js/twikoo.all.min.js" }}
   {{ if $twikoo }}
     {{ if or .IsPage (eq .Type "docs") }}
-      <!-- Article/Docs page: Load Twikoo immediately (comments are core feature) -->
-      <script src="{{ $twikoo.RelPermalink }}" defer></script>
+      <!-- Article/Docs page: 延迟 500ms 加载（评论区在页面下方，非首屏） -->
+      <script>
+      (function() {
+        // 页面加载完成后延迟 500ms 加载 Twikoo（评论区在下方，用户需要滚动）
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            var script = document.createElement('script');
+            script.src = '{{ $twikoo.RelPermalink }}';
+            script.defer = true;
+            document.body.appendChild(script);
+          }, 500);
+        });
+      })();
+      </script>
     {{ else if .IsHome }}
       <!-- Home page: Lazy load when recent comments card is visible -->
       <script id="twikoo-script" data-src="{{ $twikoo.RelPermalink }}" type="text/plain"></script>
@@ -189,11 +201,34 @@
   {{ end }}
 {{ end }}
 
-<!-- Back to Top Button -->
+<!-- Back to Top Button - 懒加载：滚动后再加载 -->
 {{ $backToTopJs := resources.Get "js/back-to-top.js" }}
 {{ if $backToTopJs }}
   {{ $backToTopJs = $backToTopJs | resources.Minify | resources.Fingerprint }}
-  <script defer src="{{ $backToTopJs.RelPermalink }}"></script>
+  <script>
+  // 滚动超过 300px 后再加载回到顶部按钮（非首屏功能）
+  (function() {
+    var loaded = false;
+    function loadBackToTop() {
+      if (loaded) return;
+      loaded = true;
+      var script = document.createElement('script');
+      script.src = '{{ $backToTopJs.RelPermalink }}';
+      script.defer = true;
+      document.body.appendChild(script);
+    }
+
+    // 滚动触发或 3 秒后自动加载（保底）
+    window.addEventListener('scroll', function checkScroll() {
+      if (window.pageYOffset > 300) {
+        loadBackToTop();
+        window.removeEventListener('scroll', checkScroll);
+      }
+    }, { passive: true });
+
+    setTimeout(loadBackToTop, 3000);
+  })();
+  </script>
 {{ end }}
 
 <!-- WeChat QR Code Modal (Must load BEFORE Image Viewer to prevent conflicts) -->

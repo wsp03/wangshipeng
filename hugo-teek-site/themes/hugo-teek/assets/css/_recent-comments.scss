@@ -83,6 +83,7 @@
     .comment-avatar {
       width: 44px;
       height: 44px;
+      aspect-ratio: 1 / 1;  // CLS 优化：保持头像宽高比
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
