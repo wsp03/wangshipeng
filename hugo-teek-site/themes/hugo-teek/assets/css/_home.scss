@@ -635,57 +635,6 @@
 // F11 全屏屏保模式样式
 // ========================================
 
-// 全屏按钮
-.hero-fullscreen-btn {
-  position: absolute;
-  bottom: 2rem;
-  right: 2rem;
-  z-index: 10;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 12px;
-  color: white;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-
-  &:hover {
-    background: rgba(0, 0, 0, 0.4);
-    border-color: rgba(255, 255, 255, 0.3);
-    transform: scale(1.05);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-  }
-
-  svg {
-    width: 24px;
-    height: 24px;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    fill: none;
-  }
-
-  @media (max-width: 768px) {
-    bottom: 1.5rem;
-    right: 1.5rem;
-    width: 44px;
-    height: 44px;
-
-    svg {
-      width: 22px;
-      height: 22px;
-    }
-  }
-}
-
 // 退出提示
 .hero-exit-hint {
   display: none;
@@ -720,7 +669,6 @@
 
 // 全屏模式状态
 body.hero-fullscreen-mode {
-  overflow: hidden;
   cursor: none !important;  // 隐藏光标
 
   // 所有元素都隐藏光标
@@ -735,11 +683,6 @@ body.hero-fullscreen-mode {
 
   // 隐藏滚动指示器
   .hero-scroll-indicator {
-    display: none !important;
-  }
-
-  // 隐藏全屏按钮
-  .hero-fullscreen-btn {
     display: none !important;
   }
 
@@ -773,8 +716,8 @@ body.hero-fullscreen-mode {
     }
   }
 
-  // 隐藏所有页面内容（除了Hero）
+  // 正文区域正常显示（保持滚动能力）
   .home-content-section {
-    display: none !important;
+    margin-top: 100vh;  // 保持在Hero之下
   }
 }

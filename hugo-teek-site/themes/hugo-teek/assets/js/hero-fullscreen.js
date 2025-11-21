@@ -12,11 +12,15 @@ class HeroFullscreen {
   }
 
   init() {
-    // 监听F11键
+    // 监听F11键 - 仅在Hero区域可见时触发
     document.addEventListener('keydown', (e) => {
       if (e.key === 'F11') {
-        e.preventDefault();
-        this.toggleFullscreen();
+        // 检查是否在Hero区域
+        if (this.isHeroVisible()) {
+          e.preventDefault();
+          this.toggleFullscreen();
+        }
+        // 如果已滚动到下方，不拦截F11，使用浏览器默认行为
       }
     });
 
@@ -34,14 +38,15 @@ class HeroFullscreen {
         document.body.classList.remove('hero-fullscreen-mode');
       }
     });
+  }
 
-    // 监听全屏按钮点击
-    const fullscreenBtn = document.querySelector('.hero-fullscreen-btn');
-    if (fullscreenBtn) {
-      fullscreenBtn.addEventListener('click', () => {
-        this.toggleFullscreen();
-      });
-    }
+  // 检测Hero区域是否在视口中可见
+  isHeroVisible() {
+    const heroHeight = this.heroSection.offsetHeight || window.innerHeight;
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    // 如果滚动距离小于Hero高度的50%，认为仍在Hero区域
+    return scrollY < heroHeight * 0.5;
   }
 
   async toggleFullscreen() {
