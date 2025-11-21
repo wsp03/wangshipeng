@@ -208,6 +208,11 @@
     {{ $cardExpandJs = $cardExpandJs | resources.Minify | resources.Fingerprint }}
     <script defer src="{{ $cardExpandJs.RelPermalink }}"></script>
   {{ end }}
+  {{ $excerptTooltipJs := resources.Get "js/excerpt-tooltip.js" }}
+  {{ if $excerptTooltipJs }}
+    {{ $excerptTooltipJs = $excerptTooltipJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $excerptTooltipJs.RelPermalink }}"></script>
+  {{ end }}
 {{ end }}
 
 <!-- Back to Top Button - 懒加载：滚动后再加载 -->

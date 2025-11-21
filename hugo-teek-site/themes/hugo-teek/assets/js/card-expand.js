@@ -207,28 +207,47 @@
       }
     });
 
-    // 处理 mouseout 事件（PC端自动隐藏）
+    // PC端：鼠标离开触发器或面板时关闭
     document.addEventListener('mouseout', function(e) {
-      // 移动端不处理 mouseout
       if (isMobile()) return;
-
       if (!currentPanel || !currentTrigger) return;
 
       const target = e.target;
       const relatedTarget = e.relatedTarget;
 
-      // 检查是否离开了触发器和面板区域
-      const leftTrigger = target === currentTrigger && !currentTrigger.contains(relatedTarget);
-      const leftPanel = (target === currentPanel || currentPanel.contains(target)) &&
-                        (!relatedTarget || (!currentPanel.contains(relatedTarget) && relatedTarget !== currentTrigger));
+      // 检查是否从触发器离开
+      if (target === currentTrigger || target.closest('.category-more, .tag-more') === currentTrigger) {
+        // 如果移动到面板上，不关闭
+        if (relatedTarget && (relatedTarget === currentPanel || currentPanel.contains(relatedTarget))) {
+          return;
+        }
+      }
 
-      if (leftTrigger || leftPanel) {
-        // 延迟隐藏，给用户移动鼠标的时间
-        if (hideTimeout) clearTimeout(hideTimeout);
-        hideTimeout = setTimeout(() => {
-          console.log('[card-expand] Auto-hiding panel (desktop)');
-          hideCurrentPanel();
-        }, 300);
+      // 检查是否从面板离开
+      if (target === currentPanel || currentPanel.contains(target)) {
+        // 如果移动到触发器上，不关闭
+        if (relatedTarget === currentTrigger) {
+          return;
+        }
+        // 如果移动到面板内其他元素，不关闭
+        if (relatedTarget && currentPanel.contains(relatedTarget)) {
+          return;
+        }
+        // 离开面板，关闭
+        console.log('[card-expand] Left panel, hiding');
+        hideCurrentPanel();
+        return;
+      }
+
+      // 检查是否离开了当前卡片
+      const currentCard = currentTrigger?.closest('.article-card-compact');
+      if (currentCard && target === currentCard) {
+        // 如果移动到面板上，不关闭
+        if (relatedTarget && (relatedTarget === currentPanel || currentPanel.contains(relatedTarget))) {
+          return;
+        }
+        console.log('[card-expand] Left card, hiding');
+        hideCurrentPanel();
       }
     });
 

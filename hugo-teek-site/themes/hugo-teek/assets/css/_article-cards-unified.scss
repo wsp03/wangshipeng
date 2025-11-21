@@ -48,13 +48,20 @@
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--card-border-radius);
-  overflow: hidden;
+  overflow: visible; // 允许 tooltip 溢出
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
 
   /* 性能优化 */
   will-change: transform;
   backface-visibility: hidden;
   transform: translateZ(0);
+
+  /* 鼠标悬浮时提升 z-index，确保 tooltip 不被遮挡 */
+  &:hover {
+    z-index: 10;
+  }
 
   /* 卡片链接 */
   .card-link {
@@ -72,13 +79,14 @@
     min-width: 100% !important;  /* 强制最小宽度 */
     height: var(--card-cover-height);
     flex-shrink: 0;
-    overflow: hidden;
+    overflow: hidden;            /* 封面图保持裁剪 */
     position: relative;
     background: var(--vp-c-bg-alt);
     display: flex;              /* 使用 flex 布局 */
     align-items: center;        /* 垂直居中 */
     justify-content: center;    /* 水平居中 */
     box-sizing: border-box;     /* 确保正确计算宽度 */
+    border-radius: var(--card-border-radius) var(--card-border-radius) 0 0;
 
     img {
       width: 100% !important;
@@ -130,6 +138,8 @@
     flex-direction: column;
     padding: var(--card-padding);
     overflow: visible;
+    position: relative;
+    z-index: 1;
 
     /* 标题 */
     .card-title-compact {
@@ -147,12 +157,18 @@
       text-overflow: ellipsis;
     }
 
+    /* 摘要容器 */
+    .card-excerpt-wrapper {
+      position: relative;
+      margin: 0 0 1rem 0;
+    }
+
     /* 摘要 */
     .card-excerpt-compact {
       font-size: var(--card-excerpt-size);
       line-height: 1.5;
       color: var(--vp-c-text-2);
-      margin: 0 0 1rem 0;
+      margin: 0;
 
       /* 限制一行，超出显示省略号 */
       display: -webkit-box;
@@ -160,6 +176,70 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* Tooltip 样式 */
+    .excerpt-tooltip {
+      position: fixed;  /* 使用 fixed 定位，通过 JS 设置具体位置 */
+      transform: translateX(-50%);  /* 只做水平居中 */
+      background: var(--vp-c-bg-elv, #ffffff);
+      border: 1px solid var(--vp-c-divider);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--vp-c-text-1);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.12),
+        0 4px 12px rgba(0, 0, 0, 0.08);
+      max-width: 400px;
+      min-width: 200px;
+      width: max-content;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+      word-wrap: break-word;
+      white-space: normal;
+      backdrop-filter: blur(8px);
+
+      /* 移动端适配 */
+      @media (max-width: 768px) {
+        max-width: 90vw;
+        min-width: 180px;
+      }
+
+      /* Tooltip 箭头 */
+      &::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 6px solid transparent;
+        border-top-color: var(--vp-c-bg-elv, #ffffff);
+        filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+      }
+
+      /* 显示状态 */
+      &.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      /* 如果空间不够，显示在下方 */
+      &.position-below {
+        &::after {
+          top: auto;
+          bottom: 100%;
+          border-top-color: transparent;
+          border-bottom-color: var(--vp-c-bg-elv, #ffffff);
+        }
+      }
     }
 
     /* 底部元信息 */
@@ -632,6 +712,23 @@
             background: rgba(56, 189, 248, 0.15);
           }
         }
+      }
+    }
+
+    /* 描述 tooltip 暗色模式 */
+    .excerpt-tooltip {
+      background: var(--vp-c-bg-elv, #1e293b);
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.6),
+        0 4px 10px rgba(0, 0, 0, 0.4);
+
+      &::after {
+        border-top-color: var(--vp-c-bg-elv, #1e293b);
+      }
+
+      &.position-below::after {
+        border-bottom-color: var(--vp-c-bg-elv, #1e293b);
       }
     }
   }

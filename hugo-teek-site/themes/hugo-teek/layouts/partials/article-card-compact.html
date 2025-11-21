@@ -64,11 +64,16 @@
 
       <!-- 文章推荐词/描述（有描述时显示，无描述时置空，限制60字符） -->
       {{- $desc := trim .Description " \t\n\r" -}}
-      <p class="card-excerpt-compact">
-        {{- if and $desc (ne $desc "") -}}
+      {{- if and $desc (ne $desc "") -}}
+      <div class="card-excerpt-wrapper">
+        <p class="card-excerpt-compact" data-full-desc="{{ $desc }}">
           {{ $desc | truncate 60 }}
-        {{- end -}}
-      </p>
+        </p>
+        <div class="excerpt-tooltip"></div>
+      </div>
+      {{- else -}}
+      <p class="card-excerpt-compact"></p>
+      {{- end -}}
 
       <!-- 底部元信息：单行横向布局 -->
       <div class="card-footer-compact">
