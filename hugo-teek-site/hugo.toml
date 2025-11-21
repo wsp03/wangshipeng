@@ -694,11 +694,6 @@ ignoreFiles = [
     hidden = "w(ﾟДﾟ)w 不要走！再看看嘛！"
     resetDelay = 2000.0
     return = "♪(^∇^*)欢迎回来！"
-  [params.wallpaper]
-    autoPlay = true
-    enabled = true
-    hideBanner = true
-    interval = 5000.0
   [params.pageLoading]
     enabled = true
     text = "hugo-teek is loading..."
