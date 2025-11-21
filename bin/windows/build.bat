@@ -1,93 +1,110 @@
 @echo off
-chcp 65001 >nul 2>&1
 REM ====================================================
-REM Hugo Teek 文档库 - 生产构建
+REM Hugo Teek - Production Build
 REM ====================================================
 
 setlocal
 
-REM 定位到项目根目录
+REM Navigate to project root
 set SCRIPT_DIR=%~dp0
 cd /d "%SCRIPT_DIR%..\..\"
 set ROOT_DIR=%CD%
 
 echo ====================================================
-echo Hugo Teek 文档库 - 生产构建
+echo Hugo Teek - Production Build
 echo ====================================================
 echo.
 
-REM 检查并自动安装工具
+REM Check and install tools
 call "%SCRIPT_DIR%check-and-install.bat"
 if errorlevel 1 (
     echo.
-    echo [错误] 工具检查失败，无法继续
+    echo [ERROR] Tool check failed
     pause
     exit /b 1
 )
 
-REM 检查并初始化配置文件
-if not exist "tools\config.yaml" (
-    echo.
-    echo ====================================================
-    echo 初始化配置文件
-    echo ====================================================
-    echo.
-    echo 配置文件不存在，正在创建默认配置...
-    bin\windows\hugo-teek-tools.exe init
-    if errorlevel 1 (
-        echo [错误] 配置文件初始化失败
-        pause
-        exit /b 1
+REM Check and initialize config file (same logic as start.bat)
+if not exist "config.yaml" (
+    if not exist "tools\config.yaml" (
+        echo.
+        echo ====================================================
+        echo Initialize Config File
+        echo ====================================================
+        echo.
+        if exist "config.yaml.example" (
+            echo Copying from config.yaml.example...
+            copy config.yaml.example config.yaml >nul
+        ) else (
+            echo Running hugo-teek-tools init...
+            bin\windows\hugo-teek-tools.exe init
+        )
+        if not exist "config.yaml" if not exist "tools\config.yaml" (
+            echo [ERROR] Config file creation failed
+            pause
+            exit /b 1
+        )
+        echo.
     )
-    echo 配置文件已创建: tools\config.yaml
-    echo.
+)
+
+REM Ensure tools\config.yaml exists
+if exist "config.yaml" (
+    if not exist "tools\config.yaml" (
+        if not exist "tools" mkdir "tools"
+        copy config.yaml tools\config.yaml >nul 2>nul
+    )
+) else if not exist "tools\config.yaml" (
+    echo [ERROR] No config file found
+    pause
+    exit /b 1
 )
 
 echo ====================================================
-echo 执行构建流程
+echo Execute Build Process
 echo ====================================================
 echo.
 
-REM 执行完整构建流程
+REM Execute full build process
 bin\windows\hugo-teek-tools.exe build
 if errorlevel 1 (
     echo.
-    echo [错误] 构建流程执行失败
+    echo [ERROR] Build process failed
     pause
     exit /b 1
 )
 
 echo.
 echo ====================================================
-echo 构建站点
+echo Build Site
 echo ====================================================
 echo.
 
 bin\windows\hugo.exe --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 if errorlevel 1 (
-    echo [错误] 站点构建失败
+    echo [ERROR] Site build failed
     pause
     exit /b 1
 )
 
 echo.
 echo ====================================================
-echo 生成搜索索引
+echo Generate Search Index
 echo ====================================================
 echo.
 
 bin\windows\pagefind.exe --site hugo-teek-site\public --output-subdir _pagefind
 if errorlevel 1 (
-    echo [错误] 搜索索引生成失败
+    echo [ERROR] Search index generation failed
     pause
     exit /b 1
 )
 
 echo.
 echo ====================================================
-echo 构建完成！
+echo Build Complete!
 echo ====================================================
 echo.
-echo 输出目录: hugo-teek-site\public
+echo Output directory: hugo-teek-site\public
 echo.
 pause
