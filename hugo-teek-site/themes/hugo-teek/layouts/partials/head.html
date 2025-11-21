@@ -71,12 +71,14 @@
 <link rel="preconnect" href="{{ .Site.Params.comment.twikoo.envId }}" crossorigin>
 {{ end }}
 
-<!-- Styles - 异步加载避免阻塞渲染 -->
+<!-- Critical CSS - 内联首屏关键样式，消除FOUC闪烁 -->
+{{ partial "critical.html" . }}
+
+<!-- Main Styles - 同步加载确保首次绘制正确 -->
 {{ $style := resources.Get "css/main.scss" }}
 {{ if $style }}
   {{ $style = $style | css.Sass | resources.Minify | resources.Fingerprint }}
-  <link rel="preload" href="{{ $style.RelPermalink }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="{{ $style.RelPermalink }}"></noscript>
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 {{ end }}
 
 <!-- 文档库专用样式 - VitePress Teek Theme（异步加载）-->
