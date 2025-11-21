@@ -23,8 +23,8 @@ echo ====================================================
 echo Project directory: %ROOT_DIR%
 echo.
 
-REM Check and install tools
-call "%SCRIPT_DIR%check-and-install.bat"
+REM Check and install tools (pass through any arguments like --force)
+call "%SCRIPT_DIR%check-and-install.bat" %*
 if errorlevel 1 (
     echo.
     echo [ERROR] Tool check failed

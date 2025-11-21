@@ -1,12 +1,17 @@
 @echo off
 REM ====================================================
-REM Hugo Teek Tools - Simple Auto Download
+REM Hugo Teek Tools - Auto Download with Version Check
 REM ====================================================
 
 setlocal enabledelayedexpansion
 
 set "BASE_URL=https://download.xxdevops.cn/dist/hugo-teek-tools/win"
+set "VERSION_URL=https://download.xxdevops.cn/dist/blog-map.json"
 set "BIN_DIR=bin\windows"
+set "FORCE_UPDATE="
+
+REM Check for --force flag
+if "%~1"=="--force" set "FORCE_UPDATE=1"
 
 REM Navigate to project root
 set SCRIPT_DIR=%~dp0
@@ -15,17 +20,105 @@ cd /d "%SCRIPT_DIR%..\..\"
 REM Create bin directory if not exists
 if not exist "%BIN_DIR%" mkdir "%BIN_DIR%"
 
-REM Check and download hugo-teek-tools.exe
-if not exist "%BIN_DIR%\hugo-teek-tools.exe" (
+echo ====================================================
+echo Hugo Teek Tools - Checking for Updates
+echo ====================================================
+echo.
+
+REM ====================================================
+REM Fetch remote version from blog-map.json
+REM ====================================================
+
+set "TEMP_JSON=%TEMP%\blog-map-%RANDOM%.json"
+set "REMOTE_VERSION="
+
+echo [*] Fetching version info from server...
+curl -sL -o "%TEMP_JSON%" "%VERSION_URL%" 2>nul
+if exist "%TEMP_JSON%" (
+    REM Extract version string from JSON
+    REM Format: "version": "hugo-teek-tools version 3.0 (commit: ...)"
+    for /f "tokens=*" %%a in ('findstr /C:"\"version\"" "%TEMP_JSON%"') do (
+        set "VERSION_LINE=%%a"
+    )
+
+    REM Remove everything before the colon
+    for /f "tokens=2 delims=:" %%a in ("!VERSION_LINE!") do (
+        set "VERSION_STRING=%%a"
+    )
+
+    REM Remove quotes and commas
+    set "VERSION_STRING=!VERSION_STRING:"=!"
+    set "VERSION_STRING=!VERSION_STRING:,=!"
+
+    REM Extract version number (3rd token: hugo-teek-tools version 3.0)
+    for /f "tokens=3" %%b in ("!VERSION_STRING!") do (
+        set "REMOTE_VERSION=%%b"
+    )
+
+    del "%TEMP_JSON%" 2>nul
+)
+
+if defined REMOTE_VERSION (
+    echo [OK] Remote version: %REMOTE_VERSION%
+) else (
+    echo [WARN] Could not fetch remote version, will check file existence only
+)
+
+echo.
+
+REM ====================================================
+REM Check and update hugo-teek-tools.exe
+REM ====================================================
+
+set "TOOL_PATH=%BIN_DIR%\hugo-teek-tools.exe"
+set "NEED_DOWNLOAD="
+
+if exist "%TOOL_PATH%" (
+    if defined FORCE_UPDATE (
+        echo [*] Force update enabled, will re-download hugo-teek-tools.exe
+        set "NEED_DOWNLOAD=1"
+        del "%TOOL_PATH%" 2>nul
+    ) else if defined REMOTE_VERSION (
+        REM Get local version
+        REM Format: hugo-teek-tools version 2.0 (commit: ...)
+        set "LOCAL_VERSION="
+        for /f "tokens=3" %%v in ('"%TOOL_PATH%" --version 2^>^&1') do (
+            if not defined LOCAL_VERSION set "LOCAL_VERSION=%%v"
+        )
+
+        if defined LOCAL_VERSION (
+            echo [*] Local version: !LOCAL_VERSION!
+            echo [*] Remote version: %REMOTE_VERSION%
+
+            REM Compare versions (simple string comparison)
+            if "!LOCAL_VERSION!" NEQ "%REMOTE_VERSION%" (
+                echo [*] Version mismatch, updating hugo-teek-tools.exe...
+                set "NEED_DOWNLOAD=1"
+                del "%TOOL_PATH%" 2>nul
+            ) else (
+                echo [OK] hugo-teek-tools.exe is up to date
+            )
+        ) else (
+            echo [WARN] Could not get local version, keeping existing file
+        )
+    ) else (
+        echo [OK] hugo-teek-tools.exe exists
+    )
+) else (
+    echo [*] hugo-teek-tools.exe not found
+    set "NEED_DOWNLOAD=1"
+)
+
+if defined NEED_DOWNLOAD (
     echo [*] Downloading hugo-teek-tools.exe...
-    curl -L -o "%BIN_DIR%\hugo-teek-tools.exe" "%BASE_URL%/hugo-teek-tools.exe" 2>nul
-    if exist "%BIN_DIR%\hugo-teek-tools.exe" (
-        for %%A in ("%BIN_DIR%\hugo-teek-tools.exe") do (
+    curl -L -o "%TOOL_PATH%" "%BASE_URL%/hugo-teek-tools.exe" 2>nul
+    if exist "%TOOL_PATH%" (
+        for %%A in ("%TOOL_PATH%") do (
             if %%~zA GTR 10240 (
-                echo [OK] hugo-teek-tools.exe downloaded
+                echo [OK] hugo-teek-tools.exe downloaded successfully
             ) else (
                 echo [ERROR] Download failed or file too small
-                del "%BIN_DIR%\hugo-teek-tools.exe" 2>nul
+                del "%TOOL_PATH%" 2>nul
                 exit /b 1
             )
         )
@@ -35,17 +128,24 @@ if not exist "%BIN_DIR%\hugo-teek-tools.exe" (
     )
 )
 
+echo.
+
+REM ====================================================
 REM Check and download hugo.exe
-if not exist "%BIN_DIR%\hugo.exe" (
+REM ====================================================
+
+set "HUGO_PATH=%BIN_DIR%\hugo.exe"
+
+if not exist "%HUGO_PATH%" (
     echo [*] Downloading hugo.exe...
-    curl -L -o "%BIN_DIR%\hugo.exe" "%BASE_URL%/hugo.exe" 2>nul
-    if exist "%BIN_DIR%\hugo.exe" (
-        for %%A in ("%BIN_DIR%\hugo.exe") do (
+    curl -L -o "%HUGO_PATH%" "%BASE_URL%/hugo.exe" 2>nul
+    if exist "%HUGO_PATH%" (
+        for %%A in ("%HUGO_PATH%") do (
             if %%~zA GTR 1048576 (
                 echo [OK] hugo.exe downloaded
             ) else (
                 echo [ERROR] Download failed or file too small
-                del "%BIN_DIR%\hugo.exe" 2>nul
+                del "%HUGO_PATH%" 2>nul
                 exit /b 1
             )
         )
@@ -53,19 +153,28 @@ if not exist "%BIN_DIR%\hugo.exe" (
         echo [ERROR] Download failed
         exit /b 1
     )
+) else (
+    echo [OK] hugo.exe exists
 )
 
+echo.
+
+REM ====================================================
 REM Check and download pagefind.exe
-if not exist "%BIN_DIR%\pagefind.exe" (
+REM ====================================================
+
+set "PAGEFIND_PATH=%BIN_DIR%\pagefind.exe"
+
+if not exist "%PAGEFIND_PATH%" (
     echo [*] Downloading pagefind.exe...
-    curl -L -o "%BIN_DIR%\pagefind.exe" "%BASE_URL%/pagefind.exe" 2>nul
-    if exist "%BIN_DIR%\pagefind.exe" (
-        for %%A in ("%BIN_DIR%\pagefind.exe") do (
+    curl -L -o "%PAGEFIND_PATH%" "%BASE_URL%/pagefind.exe" 2>nul
+    if exist "%PAGEFIND_PATH%" (
+        for %%A in ("%PAGEFIND_PATH%") do (
             if %%~zA GTR 102400 (
                 echo [OK] pagefind.exe downloaded
             ) else (
                 echo [ERROR] Download failed or file too small
-                del "%BIN_DIR%\pagefind.exe" 2>nul
+                del "%PAGEFIND_PATH%" 2>nul
                 exit /b 1
             )
         )
@@ -73,7 +182,20 @@ if not exist "%BIN_DIR%\pagefind.exe" (
         echo [ERROR] Download failed
         exit /b 1
     )
+) else (
+    echo [OK] pagefind.exe exists
 )
 
+echo.
+echo ====================================================
 echo [OK] All tools ready
+echo ====================================================
+
+REM Display final version
+if exist "%TOOL_PATH%" (
+    echo.
+    echo Installed version:
+    "%TOOL_PATH%" --version 2>nul
+)
+
 exit /b 0
