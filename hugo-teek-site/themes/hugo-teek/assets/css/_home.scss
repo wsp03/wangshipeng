@@ -686,6 +686,16 @@ body.hero-fullscreen-mode {
     display: none !important;
   }
 
+  // 隐藏博客名
+  .hero-title {
+    display: none !important;
+  }
+
+  // 隐藏打字机副标题
+  .hero-subtitle {
+    display: none !important;
+  }
+
   // 显示退出提示
   .hero-exit-hint {
     display: block !important;
