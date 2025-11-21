@@ -1,4 +1,4 @@
-# Hugo Teeker Theme
+# Hugo Teek Theme
 
 <div align="center">
 
@@ -19,13 +19,13 @@
 
 **中文**
 
-Hugo Teeker Theme 是将流行的 VitePress Teek 主题完整移植到 Hugo 平台的现代化静态网站主题。它保留了 VitePress Teek 的精美设计，同时利用 Hugo 的极速构建能力，为技术博客、文档库、知识管理系统提供完整的解决方案。
+Hugo Teek Theme 是将流行的 VitePress Teek 主题完整移植到 Hugo 平台的现代化静态网站主题。它保留了 VitePress Teek 的精美设计，同时利用 Hugo 的极速构建能力，为技术博客、文档库、知识管理系统提供完整的解决方案。
 
 主题内置本地搜索、评论系统、数据统计、VitePress 语法支持等功能，开箱即用，无需复杂配置。
 
 **English**
 
-Hugo Teeker Theme is a modern static site theme that fully ports the popular VitePress Teek theme to the Hugo platform. It preserves the elegant design of VitePress Teek while leveraging Hugo's blazing-fast build speed, providing a complete solution for technical blogs, documentation sites, and knowledge management systems.
+Hugo Teek Theme is a modern static site theme that fully ports the popular VitePress Teek theme to the Hugo platform. It preserves the elegant design of VitePress Teek while leveraging Hugo's blazing-fast build speed, providing a complete solution for technical blogs, documentation sites, and knowledge management systems.
 
 The theme includes built-in local search, comment system, analytics, VitePress syntax support, and more - ready to use out of the box with minimal configuration.
 

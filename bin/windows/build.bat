@@ -25,6 +25,24 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM 检查并初始化配置文件
+if not exist "tools\config.yaml" (
+    echo.
+    echo ====================================================
+    echo 初始化配置文件
+    echo ====================================================
+    echo.
+    echo 配置文件不存在，正在创建默认配置...
+    bin\windows\hugo-teek-tools.exe init
+    if errorlevel 1 (
+        echo [错误] 配置文件初始化失败
+        pause
+        exit /b 1
+    )
+    echo 配置文件已创建: tools\config.yaml
+    echo.
+)
+
 echo ====================================================
 echo 执行构建流程
 echo ====================================================

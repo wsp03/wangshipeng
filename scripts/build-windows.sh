@@ -213,7 +213,7 @@ cat >> "${OUTPUT_DIR}/README.md" << 'EOF'
 
 ```bash
 # 在项目根目录运行
-cd D:\your-path\hugo-teeker-theme
+cd D:\your-path\hugo-teek-theme
 .\frontmatter-fixer.exe
 .\permalink-gen.exe
 ```
@@ -288,7 +288,7 @@ pagefind --site hugo-teek-site/public --output-subdir _pagefind
 
 ## 更多信息
 
-访问项目主页：https://github.com/your-repo/hugo-teeker-theme
+访问项目主页：https://github.com/your-repo/hugo-teek-theme
 EOF
 
 # 统计信息

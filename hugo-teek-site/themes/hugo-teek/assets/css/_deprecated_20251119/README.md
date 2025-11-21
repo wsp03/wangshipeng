@@ -58,7 +58,7 @@ cp _deprecated_20251119/_mobile-card-fix.scss ./
 
 ## 📝 相关文档
 
-详细的性能分析报告: `/hugo-teeker-theme/首页性能问题分析报告.md`
+详细的性能分析报告: `/hugo-teek-theme/首页性能问题分析报告.md`
 
 ## 🔗 参考
 

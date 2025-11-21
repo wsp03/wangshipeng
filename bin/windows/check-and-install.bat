@@ -58,15 +58,19 @@ if exist "%TEMP_JSON%" del "%TEMP_JSON%" 2>nul
 exit /b 1
 
 REM ====================================================
-REM 函数: 从JSON提取值
+REM 函数: 从JSON提取值 (改进版)
 REM ====================================================
 :extract_json_value
 set "json_file=%~1"
-set "json_path=%~2"
+set "ps_expression=%~2"
 
-for /f "usebackq delims=" %%v in (`powershell -Command "$json = Get-Content '%json_file%' -Raw | ConvertFrom-Json; $json.%json_path%" 2^>nul`) do (
+REM 直接执行PowerShell表达式，避免引号转义问题
+for /f "usebackq delims=" %%v in (`powershell -Command "$json = Get-Content '%json_file%' -Raw | ConvertFrom-Json; %ps_expression%" 2^>nul`) do (
     set "EXTRACT_RESULT=%%v"
 )
+
+REM 检查是否成功提取
+if "!EXTRACT_RESULT!"=="" exit /b 1
 exit /b 0
 
 REM ====================================================
@@ -106,6 +110,16 @@ if "!LOCAL_VERSION_RESULT!"=="" exit /b 1
 exit /b 0
 
 REM ====================================================
+REM 函数: 验证PE文件
+REM ====================================================
+:verify_pe_file
+set "file_path=%~1"
+
+REM Windows PE文件必须以 "MZ" (0x4D5A) 开头
+powershell -Command "$bytes = Get-Content '%file_path%' -Encoding Byte -TotalCount 2; if ($bytes[0] -eq 0x4D -and $bytes[1] -eq 0x5A) { exit 0 } else { exit 1 }" 2>nul
+exit /b %errorlevel%
+
+REM ====================================================
 REM 函数: 下载文件
 REM ====================================================
 :download_file
@@ -113,6 +127,7 @@ set "url=%~1"
 set "output_file=%~2"
 
 echo 📥 下载中...
+echo    URL: %url%
 
 REM 尝试使用 curl
 where curl >nul 2>nul
@@ -148,6 +163,38 @@ set "temp_file=%TEMP%\%tool_name%.download.%RANDOM%.tmp"
 call :download_file "%download_url%" "%temp_file%"
 if errorlevel 1 (
     echo ❌ 下载失败
+    echo.
+    echo    可能原因:
+    echo    1. 网络连接问题
+    echo    2. URL无法访问
+    echo.
+    exit /b 1
+)
+
+REM 验证文件类型（Windows PE格式）
+call :verify_pe_file "%temp_file%"
+if errorlevel 1 (
+    echo ❌ 下载的文件不是有效的Windows可执行文件
+    echo.
+    echo    可能原因:
+    echo    1. 下载了错误平台的文件（Linux版本）
+    echo    2. 文件损坏
+    echo    3. JSON解析错误导致URL不正确
+    echo.
+    echo    实际下载的URL: %download_url%
+    echo.
+    del "%temp_file%" 2>nul
+    exit /b 1
+)
+
+REM 检查文件大小（合理性检查）
+for %%A in ("%temp_file%") do set "DL_FILE_SIZE=%%~zA"
+if !DL_FILE_SIZE! LSS 102400 (
+    echo ❌ 下载的文件太小 (!DL_FILE_SIZE! bytes)
+    echo.
+    echo    文件可能下载不完整或损坏
+    echo.
+    del "%temp_file%" 2>nul
     exit /b 1
 )
 
@@ -157,7 +204,7 @@ if not exist "%BIN_DIR%" mkdir "%BIN_DIR%"
 REM 移动文件
 move /Y "%temp_file%" "%tool_path%" >nul 2>nul
 if errorlevel 1 (
-    echo ❌ 安装失败
+    echo ❌ 安装失败（无法移动文件）
     if exist "%temp_file%" del "%temp_file%" 2>nul
     exit /b 1
 )
@@ -171,23 +218,30 @@ REM ====================================================
 :process_tool
 set "tool_name=%~1"
 set "tool_path=%~2"
-set "json_path=%~3"
+set "ps_expr_url=%~3"
 set "version_cmd=%~4"
 
 REM 获取本地版本
 call :get_local_version "%tool_path%" "%version_cmd%"
 set "LOCAL_VER=!LOCAL_VERSION_RESULT!"
 
-REM 获取远程版本和下载URL
-call :extract_json_value "%TEMP_JSON%" "'hugo-teek-tools'.version"
+REM 获取远程版本
+call :extract_json_value "%TEMP_JSON%" "$json.'hugo-teek-tools'.version"
 set "REMOTE_VER=!EXTRACT_RESULT!"
 
-call :extract_json_value "%TEMP_JSON%" "%json_path%"
+REM 获取下载URL
+call :extract_json_value "%TEMP_JSON%" "%ps_expr_url%"
 set "DOWNLOAD_URL=!EXTRACT_RESULT!"
 
 REM 检查是否成功获取远程信息
-if "!REMOTE_VER!"=="" exit /b 1
-if "!DOWNLOAD_URL!"=="" exit /b 1
+if "!REMOTE_VER!"=="" (
+    echo ⚠️  无法获取 %tool_name% 的版本信息
+    exit /b 1
+)
+if "!DOWNLOAD_URL!"=="" (
+    echo ⚠️  无法获取 %tool_name% 的下载URL
+    exit /b 1
+)
 
 REM 如果本地不存在，自动安装
 if "!LOCAL_VER!"=="" (
@@ -201,6 +255,9 @@ if "!LOCAL_VER!"=="" (
 
     call :install_tool "%tool_name%" "%tool_path%" "!DOWNLOAD_URL!"
     if errorlevel 1 (
+        echo.
+        echo ❌ %tool_name% 安装失败
+        echo.
         set /a FAILED_COUNT+=1
         exit /b 1
     )
@@ -210,7 +267,7 @@ if "!LOCAL_VER!"=="" (
     set "INSTALLED_VER=!LOCAL_VERSION_RESULT!"
 
     if "!INSTALLED_VER!"=="" (
-        echo ❌ %tool_name% 安装验证失败
+        echo ❌ %tool_name% 安装验证失败（无法运行）
         echo.
         set /a FAILED_COUNT+=1
         exit /b 1
@@ -314,10 +371,10 @@ if errorlevel 1 (
     goto :end
 )
 
-REM 处理每个工具
-call :process_tool "hugo-teek-tools" "%BIN_DIR%\hugo-teek-tools.exe" "'hugo-teek-tools'.win.'hugo-teek-tools.exe'" "--version"
-call :process_tool "hugo" "%BIN_DIR%\hugo.exe" "'hugo-teek-tools'.win.'hugo.exe'" "version"
-call :process_tool "pagefind" "%BIN_DIR%\pagefind.exe" "'hugo-teek-tools'.win.'pagefind.exe'" "--version"
+REM 处理每个工具（使用新的PowerShell表达式格式）
+call :process_tool "hugo-teek-tools" "%BIN_DIR%\hugo-teek-tools.exe" "$json.'hugo-teek-tools'.win.'hugo-teek-tools.exe'" "--version"
+call :process_tool "hugo" "%BIN_DIR%\hugo.exe" "$json.'hugo-teek-tools'.win.'hugo.exe'" "version"
+call :process_tool "pagefind" "%BIN_DIR%\pagefind.exe" "$json.'hugo-teek-tools'.win.'pagefind.exe'" "--version"
 
 REM 清理临时文件
 if exist "%TEMP_JSON%" del "%TEMP_JSON%" 2>nul
