@@ -62,11 +62,11 @@
       <!-- 文章标题 -->
       <h2 class="card-title-compact">{{ .Title }}</h2>
 
-      <!-- 文章推荐词/描述（有描述时显示，无描述时置空） -->
+      <!-- 文章推荐词/描述（有描述时显示，无描述时置空，限制60字符） -->
       {{- $desc := trim .Description " \t\n\r" -}}
       <p class="card-excerpt-compact">
         {{- if and $desc (ne $desc "") -}}
-          {{ $desc }}
+          {{ $desc | truncate 60 }}
         {{- end -}}
       </p>
 

@@ -154,9 +154,9 @@
       color: var(--vp-c-text-2);
       margin: 0 0 1rem 0;
 
-      /* 限制三行 */
+      /* 限制一行，超出显示省略号 */
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -413,7 +413,7 @@
   .article-card-compact {
     .card-content-compact {
       .card-excerpt-compact {
-        -webkit-line-clamp: 2;  // PC端限制两行摘要
+        -webkit-line-clamp: 1;  // PC端限制两行摘要
       }
     }
   }
