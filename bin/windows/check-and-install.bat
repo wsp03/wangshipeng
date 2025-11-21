@@ -23,6 +23,9 @@ set /a INSTALLED_COUNT=0
 set /a UPDATED_COUNT=0
 set /a FAILED_COUNT=0
 
+REM 跳转到主流程
+goto :main
+
 REM ====================================================
 REM 函数: 获取远程数据
 REM ====================================================
@@ -60,9 +63,10 @@ REM ====================================================
 :extract_json_value
 set "json_file=%~1"
 set "json_path=%~2"
-set "output_var=%~3"
 
-for /f "usebackq delims=" %%v in (`powershell -Command "$json = Get-Content '%json_file%' -Raw | ConvertFrom-Json; $json.%json_path%" 2^>nul`) do set "%output_var%=%%v"
+for /f "usebackq delims=" %%v in (`powershell -Command "$json = Get-Content '%json_file%' -Raw | ConvertFrom-Json; $json.%json_path%" 2^>nul`) do (
+    set "EXTRACT_RESULT=%%v"
+)
 exit /b 0
 
 REM ====================================================
@@ -71,35 +75,34 @@ REM ====================================================
 :get_local_version
 set "tool_path=%~1"
 set "version_cmd=%~2"
-set "output_var=%~3"
+set "LOCAL_VERSION_RESULT="
 
 if not exist "%tool_path%" (
-    set "%output_var%="
     exit /b 1
 )
 
 for /f "tokens=*" %%v in ('"%tool_path%" %version_cmd% 2^>nul') do set "VERSION_OUTPUT=%%v"
 
 if "!VERSION_OUTPUT!"=="" (
-    set "%output_var%="
     exit /b 1
 )
 
 REM 提取版本号 (根据工具类型)
-if "%~2"=="--version" (
+if "%version_cmd%"=="--version" (
     REM hugo-teek-tools: "hugo-teek-tools version 1.0.0"
-    for /f "tokens=3" %%v in ("!VERSION_OUTPUT!") do set "%output_var%=%%v"
-) else if "%~2"=="version" (
+    for /f "tokens=3" %%v in ("!VERSION_OUTPUT!") do set "LOCAL_VERSION_RESULT=%%v"
+) else if "%version_cmd%"=="version" (
     REM hugo: "hugo v0.151.0..."
     for /f "tokens=1 delims=- " %%v in ("!VERSION_OUTPUT!") do (
         set "VER_STR=%%v"
-        set "%output_var%=!VER_STR:v=!"
+        set "LOCAL_VERSION_RESULT=!VER_STR:v=!"
     )
 ) else (
     REM pagefind: "pagefind 1.4.0"
-    for /f "tokens=2" %%v in ("!VERSION_OUTPUT!") do set "%output_var%=%%v"
+    for /f "tokens=2" %%v in ("!VERSION_OUTPUT!") do set "LOCAL_VERSION_RESULT=%%v"
 )
 
+if "!LOCAL_VERSION_RESULT!"=="" exit /b 1
 exit /b 0
 
 REM ====================================================
@@ -172,11 +175,15 @@ set "json_path=%~3"
 set "version_cmd=%~4"
 
 REM 获取本地版本
-call :get_local_version "%tool_path%" "%version_cmd%" LOCAL_VER
+call :get_local_version "%tool_path%" "%version_cmd%"
+set "LOCAL_VER=!LOCAL_VERSION_RESULT!"
 
 REM 获取远程版本和下载URL
-call :extract_json_value "%TEMP_JSON%" "'hugo-teek-tools'.version" REMOTE_VER
-call :extract_json_value "%TEMP_JSON%" "%json_path%" DOWNLOAD_URL
+call :extract_json_value "%TEMP_JSON%" "'hugo-teek-tools'.version"
+set "REMOTE_VER=!EXTRACT_RESULT!"
+
+call :extract_json_value "%TEMP_JSON%" "%json_path%"
+set "DOWNLOAD_URL=!EXTRACT_RESULT!"
 
 REM 检查是否成功获取远程信息
 if "!REMOTE_VER!"=="" exit /b 1
@@ -199,7 +206,9 @@ if "!LOCAL_VER!"=="" (
     )
 
     REM 验证安装
-    call :get_local_version "%tool_path%" "%version_cmd%" INSTALLED_VER
+    call :get_local_version "%tool_path%" "%version_cmd%"
+    set "INSTALLED_VER=!LOCAL_VERSION_RESULT!"
+
     if "!INSTALLED_VER!"=="" (
         echo ❌ %tool_name% 安装验证失败
         echo.
@@ -244,7 +253,9 @@ if "%tool_name%"=="hugo-teek-tools" (
             )
 
             REM 验证
-            call :get_local_version "%tool_path%" "%version_cmd%" NEW_VER
+            call :get_local_version "%tool_path%" "%version_cmd%"
+            set "NEW_VER=!LOCAL_VERSION_RESULT!"
+
             if not "!NEW_VER!"=="!REMOTE_VER!" (
                 echo ❌ %tool_name% 更新验证失败，恢复旧版本...
                 if exist "!backup_file!" move /Y "!backup_file!" "%tool_path%" >nul 2>nul
@@ -269,6 +280,7 @@ exit /b 0
 REM ====================================================
 REM 主流程
 REM ====================================================
+:main
 
 REM 获取远程数据
 call :get_remote_data
@@ -291,12 +303,15 @@ if errorlevel 1 (
     )
 
     if !ALL_INSTALLED!==0 (
-        echo    请检查网络连接或手动下载工具
+        echo.
+        echo 请检查网络连接或手动下载工具
+        echo 按任意键退出...
+        pause >nul
         exit /b 1
     )
 
     REM 所有工具都已安装，静默跳过
-    exit /b 0
+    goto :end
 )
 
 REM 处理每个工具
@@ -318,23 +333,27 @@ if !INSTALLED_COUNT! GTR 0 (
     echo.
 )
 if !UPDATED_COUNT! GTR 0 (
-    echo ════════════════════════════════════════
-    echo 工具检查完成
-    echo ════════════════════════════════════════
-    if !INSTALLED_COUNT! GTR 0 echo   ✅ 新安装: !INSTALLED_COUNT! 个工具
-    if !UPDATED_COUNT! GTR 0 echo   ✅ 已更新: !UPDATED_COUNT! 个工具
-    if !FAILED_COUNT! GTR 0 echo   ❌ 失败: !FAILED_COUNT! 个工具
-    echo.
+    if !INSTALLED_COUNT! EQU 0 (
+        echo ════════════════════════════════════════
+        echo 工具检查完成
+        echo ════════════════════════════════════════
+        if !UPDATED_COUNT! GTR 0 echo   ✅ 已更新: !UPDATED_COUNT! 个工具
+        if !FAILED_COUNT! GTR 0 echo   ❌ 失败: !FAILED_COUNT! 个工具
+        echo.
+    )
 )
 if !FAILED_COUNT! GTR 0 (
-    echo ════════════════════════════════════════
-    echo 工具检查完成
-    echo ════════════════════════════════════════
-    if !INSTALLED_COUNT! GTR 0 echo   ✅ 新安装: !INSTALLED_COUNT! 个工具
-    if !UPDATED_COUNT! GTR 0 echo   ✅ 已更新: !UPDATED_COUNT! 个工具
-    if !FAILED_COUNT! GTR 0 echo   ❌ 失败: !FAILED_COUNT! 个工具
-    echo.
+    if !INSTALLED_COUNT! EQU 0 (
+        if !UPDATED_COUNT! EQU 0 (
+            echo ════════════════════════════════════════
+            echo 工具检查完成
+            echo ════════════════════════════════════════
+            echo   ❌ 失败: !FAILED_COUNT! 个工具
+            echo.
+        )
+    )
 )
 
+:end
 endlocal
 exit /b 0
