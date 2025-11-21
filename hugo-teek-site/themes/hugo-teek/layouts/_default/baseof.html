@@ -96,7 +96,7 @@
       </main>
     {{ end }}
 
-    {{ if and (not $isDocs) (ne .Layout "thanks") (ne .Layout "archives") (ne .Layout "message-board") }}
+    {{ if .IsHome }}
     {{ partial "footer.html" . }}
     {{ end }}
   </div>

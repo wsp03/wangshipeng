@@ -46,32 +46,98 @@
       background: transparent;
     }
 
-    // 文字颜色改为白色,带阴影增强可读性
-    .brand-name,
-    .nav-link,
-    .header-icon-btn {
-      color: white;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    // 文字颜色改为白色,带四方向描边阴影增强可读性
+    .blogger-name,
+    .VPNavBarMenu .text,
+    .VPNavBarMenuGroup .text,
+    .VPNavBarTitle .title {
+      color: white !important;
+      text-shadow:
+        0 0 8px rgba(0, 0, 0, 0.9),           // 中心光晕
+        2px 2px 4px rgba(0, 0, 0, 0.8),       // 右下
+        -2px 2px 4px rgba(0, 0, 0, 0.8),      // 左下
+        2px -2px 4px rgba(0, 0, 0, 0.8),      // 右上
+        -2px -2px 4px rgba(0, 0, 0, 0.8);     // 左上
+      transition:
+        color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        text-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.2s ease;
+
+      // 悬停交互动画
+      &:hover {
+        color: rgba(100, 200, 255, 1) !important;  // 浅蓝色
+        text-shadow:
+          0 0 12px rgba(100, 200, 255, 0.8),       // 蓝色光晕
+          0 0 4px rgba(255, 255, 255, 1);          // 白色外光
+        transform: translateY(-1px);                // 轻微上浮
+      }
+
+      &:active {
+        transform: translateY(0);  // 点击时回弹
+      }
     }
 
-    .brand-avatar {
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    // 搜索按钮和主题切换按钮
+    .DocSearch-Button,
+    .theme-toggle-btn,
+    button[aria-label] {
+      filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8))
+              drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+
+      &:hover {
+        filter: drop-shadow(0 0 6px rgba(100, 200, 255, 0.8))
+                drop-shadow(0 0 12px rgba(100, 200, 255, 0.4));
+        background: rgba(100, 200, 255, 0.1) !important;
+      }
     }
 
-    .search-input {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.3);
-      color: white;
+    // 博客头像光晕
+    .blogger-avatar {
+      box-shadow:
+        0 0 12px rgba(100, 200, 255, 0.4),      // 蓝色光晕
+        0 4px 16px rgba(0, 0, 0, 0.5),          // 深色投影
+        0 0 0 3px rgba(255, 255, 255, 0.3);     // 白色描边
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
 
-      &::placeholder {
-        color: rgba(255, 255, 255, 0.7);
+      &:hover {
+        box-shadow:
+          0 0 20px rgba(100, 200, 255, 0.6),    // 增强蓝色光晕
+          0 6px 24px rgba(0, 0, 0, 0.6),        // 增强投影
+          0 0 0 4px rgba(255, 255, 255, 0.5);   // 增强描边
+        transform: scale(1.05) rotate(5deg);     // 轻微放大+旋转
+      }
+    }
+
+    // 搜索框增强
+    .DocSearch-Button {
+      background: rgba(0, 0, 0, 0.3) !important;  // 半透明黑色背景
+      backdrop-filter: blur(10px);     // 毛玻璃效果
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 8px;
+      color: white !important;
+      box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      .DocSearch-Button-Placeholder {
+        color: rgba(255, 255, 255, 0.7) !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.35) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
       }
 
       &:focus {
-        background: rgba(255, 255, 255, 0.2);
-        border-color: rgba(255, 255, 255, 0.5);
+        background: rgba(0, 0, 0, 0.4) !important;
+        border-color: rgba(100, 200, 255, 0.5) !important;
         outline: none;
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        box-shadow:
+          0 0 0 3px rgba(100, 200, 255, 0.2),
+          0 4px 12px rgba(0, 0, 0, 0.3);
       }
     }
 
@@ -85,16 +151,8 @@
 
     .search-icon {
       color: rgba(255, 255, 255, 0.8);
-    }
-
-    // hover效果
-    .nav-link:hover {
-      color: rgba(255, 255, 255, 1);
-    }
-
-    .header-icon-btn:hover {
-      background: rgba(255, 255, 255, 0.15);
-      color: white;
+      filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.8))
+              drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
     }
   }
 

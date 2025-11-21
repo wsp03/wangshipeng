@@ -182,6 +182,15 @@
   {{ end }}
 {{ end }}
 
+<!-- Hero Fullscreen (homepage only) -->
+{{ if .IsHome }}
+  {{ $heroFullscreenJs := resources.Get "js/hero-fullscreen.js" }}
+  {{ if $heroFullscreenJs }}
+    {{ $heroFullscreenJs = $heroFullscreenJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $heroFullscreenJs.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}
+
 <!-- Hero Subtitle Typewriter (homepage only) -->
 {{ if .IsHome }}
   {{ $heroSubtitleJs := resources.Get "js/hero-subtitle.js" }}
