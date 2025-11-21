@@ -161,6 +161,12 @@
     .card-excerpt-wrapper {
       position: relative;
       margin: 0 0 1rem 0;
+
+      /* 纯CSS悬浮显示tooltip */
+      &:hover .excerpt-tooltip {
+        opacity: 1;
+        visibility: visible;
+      }
     }
 
     /* 摘要 */
@@ -180,8 +186,10 @@
 
     /* Tooltip 样式 */
     .excerpt-tooltip {
-      position: fixed;  /* 使用 fixed 定位，通过 JS 设置具体位置 */
-      transform: translateX(-50%);  /* 只做水平居中 */
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
       background: var(--vp-c-bg-elv, #ffffff);
       border: 1px solid var(--vp-c-divider);
       border-radius: 8px;
@@ -200,16 +208,18 @@
       opacity: 0;
       visibility: hidden;
       transition:
-        opacity 0.25s ease,
-        visibility 0.25s ease;
+        opacity 0.2s ease,
+        visibility 0.2s ease;
       word-wrap: break-word;
       white-space: normal;
       backdrop-filter: blur(8px);
 
       /* 移动端适配 */
       @media (max-width: 768px) {
-        max-width: 90vw;
-        min-width: 180px;
+        max-width: 80vw;
+        min-width: 150px;
+        left: 0;
+        transform: none;
       }
 
       /* Tooltip 箭头 */
@@ -221,24 +231,11 @@
         transform: translateX(-50%);
         border: 6px solid transparent;
         border-top-color: var(--vp-c-bg-elv, #ffffff);
-        filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
       }
 
-      /* 显示状态 */
-      &.show {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-      }
-
-      /* 如果空间不够，显示在下方 */
-      &.position-below {
-        &::after {
-          top: auto;
-          bottom: 100%;
-          border-top-color: transparent;
-          border-bottom-color: var(--vp-c-bg-elv, #ffffff);
-        }
+      /* 空内容时隐藏 */
+      &:empty {
+        display: none;
       }
     }
 
