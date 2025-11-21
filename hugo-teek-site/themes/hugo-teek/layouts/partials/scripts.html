@@ -215,6 +215,13 @@
   {{ end }}
 {{ end }}
 
+<!-- TOC Tooltip (文章页面 TOC 悬浮提示) -->
+{{ $tocTooltipJs := resources.Get "js/toc-tooltip.js" }}
+{{ if $tocTooltipJs }}
+  {{ $tocTooltipJs = $tocTooltipJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $tocTooltipJs.RelPermalink }}"></script>
+{{ end }}
+
 <!-- Back to Top Button - 懒加载：滚动后再加载 -->
 {{ $backToTopJs := resources.Get "js/back-to-top.js" }}
 {{ if $backToTopJs }}
