@@ -590,8 +590,11 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   // Initialize slider
+  const intervalValue = parseInt(heroSection.dataset.interval) || 8000;
+  console.log(`⏱️  壁纸切换间隔: ${intervalValue}ms (${intervalValue / 1000}秒)`);
+
   new HeroBgSlider(images, {
-    interval: parseInt(heroSection.dataset.interval) || 5000,
+    interval: intervalValue,  // 默认 8 秒，与 hugo.toml 保持一致
     autoPlay: true,  // 走到这里说明已经启用
     apiUrl: apiUrl
   });
