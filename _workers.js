@@ -1,4 +1,3 @@
-// Cloudflare Workers 配置示例
 // 确保启用 Gzip/Brotli 压缩和其他优化
 
 export default {

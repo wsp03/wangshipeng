@@ -11,7 +11,11 @@ paths:
 
   # 内容目录
   content: "hugo-teek-site/content"
-  contentDocs: "docs"  # 改为项目根目录的 docs（与 hugo-teek-site 同级）
+  contentDocs: "hugo-teek-site/content/docs"  # 主文档目录（已有文档）
+
+  # 额外文档目录（可选，支持多个）
+  contentDocsAdditional:
+    - "docs"  # 项目根目录的 docs（新文档库）
 
   # 数据目录
   data: "hugo-teek-site/data"

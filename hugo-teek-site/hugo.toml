@@ -43,15 +43,23 @@ ignoreFiles = [
 [frontmatter]
   lastmod = [":fileModTime", ":default"]
 
-# Module 配置 - 挂载外部 docs 目录
+# Module 配置 - 支持多 docs 目录挂载
 [module]
+  # 挂载1：内部 content/docs（已有文档）
   [[module.mounts]]
-    source = "../docs"          # 挂载项目根目录的 docs 文件夹
-    target = "content/docs"     # 映射到 content/docs
+    source = "content/docs"
+    target = "content/docs"
 
+  # 挂载2：外部 docs 目录（新文档库）
   [[module.mounts]]
-    source = "content"          # 保留 content 目录的其他内容
+    source = "../docs"
+    target = "content/docs"
+
+  # 挂载3：content 其他内容（排除 docs 避免冲突）
+  [[module.mounts]]
+    source = "content"
     target = "content"
+    excludeFiles = ["docs"]
 
   [[module.mounts]]
     source = "static"
