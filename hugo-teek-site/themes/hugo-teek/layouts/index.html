@@ -1,6 +1,7 @@
 {{ define "main" }}
 <!-- Hero Background Configuration (Only load when enabled) -->
 {{ $firstImage := "" }}
+{{ $optimizedFirstImage := "" }}
 {{ if .Site.Params.heroBg.enabled }}
   {{ $heroBgData := index .Site.Data "hero-backgrounds" }}
 
@@ -10,10 +11,16 @@
       {{ if gt (len $images) 0 }}
         {{ $firstImage = (index $images 0).url }}
 
-        <!-- ⚡ LCP 优化：预加载首张背景图 -->
+        <!-- ⚡ 添加响应式 CDN 参数优化首屏加载 -->
+        {{ $optimizedFirstImage = $firstImage }}
+        {{ if strings.Contains $firstImage "img.xxdevops.cn" }}
+          {{ $optimizedFirstImage = printf "%s?w=1920&h=1080&q=85&fm=webp&fit=cover" $firstImage }}
+        {{ end }}
+
+        <!-- ⚡ LCP 优化：预加载优化后的首张背景图 -->
         <link rel="preload"
               as="image"
-              href="{{ $firstImage }}"
+              href="{{ $optimizedFirstImage }}"
               fetchpriority="high">
 
         <!-- 暴露静态图片列表给 JS -->
@@ -39,7 +46,7 @@
            data-interval="{{ .Site.Params.heroBg.interval }}"
            {{ end }}
            {{ if ne $firstImage "" }}
-           style="--hero-bg-image-1: url('{{ $firstImage }}');"
+           style="--hero-bg-image-1: url('{{ $optimizedFirstImage }}');"
            {{ end }}>
     {{/* 已移除 hero-overlay 遮罩层，使用背景模糊代替 */}}
     <div class="hero-content">

@@ -591,12 +591,12 @@ ignoreFiles = [
     interval = 8000  # 8秒切换（建议 8-12 秒，避免过快）
 
     # 混合模式配置
-    mode = "hybrid"  # hybrid（静态+API） | static（仅静态） | api（仅API）
+    mode = "static"  # hybrid（静态+API） | static（仅静态） | api（仅API）
     useStaticFirst = true  # 优先使用静态列表（性能最佳）
 
     # API 配置（作为备份/补充）
     apiUrl = "https://imgapi.xxdevops.cn/api/images"
-    apiEnabled = true  # 启用 API 动态获取
+    apiEnabled = false  # 启用 API 动态获取
     apiCacheDuration = 3600  # API 缓存时长（秒，1小时）
 
     # 性能优化配置

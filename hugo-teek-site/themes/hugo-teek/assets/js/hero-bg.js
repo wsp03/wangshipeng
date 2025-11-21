@@ -404,7 +404,7 @@ class HeroBgSlider {
       if (this.config.performance.predictivePreload) {
         this.startPredictivePreload();
       }
-    }, 2100);  // 等待过渡动画完全结束 (2s过渡 + 100ms缓冲)
+    }, 3600);  // 等待过渡动画完全结束 (3.5s过渡 + 100ms缓冲)
 
     // 禁用导航栏动态更新
     // if (typeof this.boundUpdateNavAppearance === 'function') {

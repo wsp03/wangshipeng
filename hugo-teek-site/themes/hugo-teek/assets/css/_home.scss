@@ -42,15 +42,15 @@
       background-position: center;
       opacity: var(--hero-bg-opacity-1, 1);
       z-index: 0;
-      transition: opacity 2s ease-in-out;
+      transition: opacity 3.5s cubic-bezier(0.4, 0, 0.2, 1);
 
       // 性能优化
-      will-change: opacity, transform;
+      will-change: opacity;
       backface-visibility: hidden;
       transform: translateZ(0);
 
-      // ✨ 呼吸动画（轻微缩放效果）
-      animation: hero-breathing 8s ease-in-out infinite;
+      // ✨ 呼吸动画（延迟 2 秒启动，避免首屏卡顿）
+      animation: hero-breathing 8s ease-in-out 2s infinite;
     }
 
     // 背景层2 - 清晰背景 + 呼吸动画
@@ -66,15 +66,15 @@
       background-position: center;
       opacity: var(--hero-bg-opacity-2, 0);
       z-index: 0;
-      transition: opacity 2s ease-in-out;
+      transition: opacity 3.5s cubic-bezier(0.4, 0, 0.2, 1);
 
       // 性能优化
-      will-change: opacity, transform;
+      will-change: opacity;
       backface-visibility: hidden;
       transform: translateZ(0);
 
-      // ✨ 呼吸动画（轻微缩放效果）
-      animation: hero-breathing 8s ease-in-out infinite;
+      // ✨ 呼吸动画（延迟 2 秒启动，避免首屏卡顿）
+      animation: hero-breathing 8s ease-in-out 2s infinite;
     }
 
     // ❌ 已移除 .hero-overlay（通过增强文字阴影确保可读性）
