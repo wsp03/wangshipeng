@@ -67,18 +67,38 @@ class HeroBgSlider {
       console.log('⚠️ 使用 Fallback 图片');
     }
 
-    // 首张图片已通过 index.html 内联样式设置，这里只更新索引
-    this.currentIndex = 0;
-    console.log('✅ 首张背景已就绪');
+    // 🎲 打乱图片列表（实现随机显示）
+    this.images = this.shuffleArray(this.images);
+    console.log('🔀 壁纸列表已随机打乱');
 
-    // 延迟预加载（避免阻塞 LCP）
+    // 🚀 预加载前两张随机图片
+    const imagesToPreload = this.images.slice(0, Math.min(2, this.images.length));
+    console.log('📥 开始预加载前两张图片...');
+
+    try {
+      await this.preloadImagesWithCallback(imagesToPreload);
+      console.log('✅ 前两张图片预加载完成');
+    } catch (error) {
+      console.warn('⚠️ 图片预加载失败，使用降级方案:', error);
+    }
+
+    // 设置第一张图片并显示（移除 loading 状态）
+    this.currentIndex = 0;
+    this.heroSection.style.setProperty('--hero-bg-image-1', `url('${this.images[0]}')`);
+    this.heroSection.style.setProperty('--hero-bg-opacity-1', '1');
+    this.heroSection.classList.remove('hero-loading');
+    console.log('✅ 首张背景已就绪并显示');
+
+    // 延迟预加载其余图片（避免阻塞）
     setTimeout(() => {
-      const preloadCount = this.config.performance.preloadCount;
-      this.preloadImages(preloadCount);
-      console.log(`📥 预加载前 ${preloadCount} 张图片`);
+      const remainingCount = this.config.performance.preloadCount - 2;
+      if (remainingCount > 0) {
+        this.preloadImages(remainingCount + 2); // 从第3张开始
+        console.log(`📥 预加载其余 ${remainingCount} 张图片`);
+      }
     }, this.config.performance.lazyLoadDelay);
 
-    // 启动自动轮播（确保首张图完整显示 interval 时长）
+    // 启动自动轮播
     if (this.autoPlay) {
       this.startAutoPlay();
     }
@@ -176,6 +196,39 @@ class HeroBgSlider {
       console.warn('应用响应式参数失败:', error);
       return imageUrl;
     }
+  }
+
+  /**
+   * 打乱数组 - Fisher-Yates 算法
+   */
+  shuffleArray(array) {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  /**
+   * 获取随机索引（不重复当前）
+   */
+  getRandomIndex() {
+    if (this.images.length <= 1) return 0;
+    let randomIndex;
+    do {
+      randomIndex = Math.floor(Math.random() * this.images.length);
+    } while (randomIndex === this.currentIndex);
+    return randomIndex;
+  }
+
+  /**
+   * 预加载多张图片并等待完成
+   */
+  preloadImagesWithCallback(urls) {
+    return Promise.all(
+      urls.map(url => this.preloadImage(url))
+    );
   }
 
   // 页面可见性优化 - 隐藏时暂停动画和轮播
@@ -461,7 +514,8 @@ class HeroBgSlider {
   // }
 
   next() {
-    const nextIndex = (this.currentIndex + 1) % this.images.length;
+    // 随机选择下一张（不重复当前）
+    const nextIndex = this.getRandomIndex();
     this.setBackground(nextIndex);
   }
 

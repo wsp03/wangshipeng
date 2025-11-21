@@ -77,6 +77,17 @@
       animation: hero-breathing 8s ease-in-out 2s infinite;
     }
 
+    // 🔄 Loading 状态：加载中显示占位渐变背景
+    &.hero-loading {
+      &::before,
+      &::after {
+        opacity: 0 !important;  // 隐藏背景图层
+      }
+
+      // 显示占位渐变（无过渡，立即显示）
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
     // ❌ 已移除 .hero-overlay（通过增强文字阴影确保可读性）
 
     .hero-content {
