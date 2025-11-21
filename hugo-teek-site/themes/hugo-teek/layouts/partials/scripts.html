@@ -354,7 +354,7 @@
     if ('requestIdleCallback' in window) {
       requestIdleCallback(loadBusuanzi);
     } else {
-      setTimeout(loadBusuanzi, 300);
+      setTimeout(loadBusuanzi, 1500);  // 延迟 1.5 秒，减少首屏资源竞争
     }
   } else {
     // 等待页面加载完成
@@ -362,7 +362,7 @@
       if ('requestIdleCallback' in window) {
         requestIdleCallback(loadBusuanzi);
       } else {
-        setTimeout(loadBusuanzi, 300);
+        setTimeout(loadBusuanzi, 1500);  // 延迟 1.5 秒，减少首屏资源竞争
       }
     });
   }

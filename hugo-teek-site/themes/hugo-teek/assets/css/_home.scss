@@ -13,6 +13,7 @@
   .hero-section-fullscreen {
     position: relative;
     width: 100vw;
+    min-height: 100vh;  // CLS 优化：确保容器始终撑满视口，防止布局跳动
     height: 100vh;
     // 完全撑满视口,从屏幕顶部开始(Header是fixed覆盖在上面)
     margin: 0;
