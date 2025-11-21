@@ -37,6 +37,11 @@ if not exist "bin\windows\hugo.exe" (
     exit /b 1
 )
 
+REM 检查并更新工具版本
+if exist "bin\windows\check-version.bat" (
+    call "bin\windows\check-version.bat"
+)
+
 echo ====================================================
 echo 清理旧文件
 echo ====================================================

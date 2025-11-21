@@ -1,4 +1,4 @@
-.PHONY: help dev build clean check-bins install-tools download-tools fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-doc-analysis gen-vp-convert start-config remove-coverimg rebuild-data stop-content-watcher cleanup-dev quick build-docker docker-build docker-build-ci docker-run docker-push
+.PHONY: help dev build clean check-bins install-tools download-tools fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-doc-analysis gen-vp-convert start-config remove-coverimg rebuild-data stop-content-watcher cleanup-dev quick build-docker docker-build docker-build-ci docker-run docker-push check-version
 
 # 默认目标
 help:
@@ -69,6 +69,12 @@ check-bins:
 	fi
 	@echo "✅ 构建工具检查通过 (hugo-teek-tools)"
 
+# 检查并更新工具版本
+check-version:
+	@if [ -f "bin/linux/check-version.sh" ]; then \
+		bash bin/linux/check-version.sh; \
+	fi
+
 # 修复缺失的 Front Matter
 fix-frontmatter: check-bins
 	@echo "🔧 检查和修复 Front Matter..."
@@ -101,7 +107,7 @@ gen-vp-convert: check-bins
 	@$(TOOLS_BIN) convert
 
 # 开发模式（含搜索功能 + 配置中心服务）
-dev: clean fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
+dev: check-version clean fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
 	@echo "🏗️  快速构建站点（用于生成搜索索引）..."
 	@hugo --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引..."
