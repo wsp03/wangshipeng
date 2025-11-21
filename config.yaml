@@ -11,7 +11,7 @@ paths:
 
   # 内容目录
   content: "hugo-teek-site/content"
-  contentDocs: "hugo-teek-site/content/docs"
+  contentDocs: "docs"  # 改为项目根目录的 docs（与 hugo-teek-site 同级）
 
   # 数据目录
   data: "hugo-teek-site/data"
@@ -113,7 +113,7 @@ convert:
 watch:
   enabled: true
   dirs:
-    - "content/docs"
+    - "docs"  # 监听项目根目录的 docs
   debounce: "500ms"  # 防抖延迟
   autoConvert: true  # 自动触发语法转换
 

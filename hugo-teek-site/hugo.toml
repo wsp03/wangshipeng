@@ -43,6 +43,40 @@ ignoreFiles = [
 [frontmatter]
   lastmod = [":fileModTime", ":default"]
 
+# Module 配置 - 挂载外部 docs 目录
+[module]
+  [[module.mounts]]
+    source = "../docs"          # 挂载项目根目录的 docs 文件夹
+    target = "content/docs"     # 映射到 content/docs
+
+  [[module.mounts]]
+    source = "content"          # 保留 content 目录的其他内容
+    target = "content"
+
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+
+  [[module.mounts]]
+    source = "i18n"
+    target = "i18n"
+
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.extensions]
