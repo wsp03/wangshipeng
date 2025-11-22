@@ -1932,19 +1932,19 @@ html {
 .content-container {
   // 默认状态：隐藏并微微下移
   opacity: 0;
-  transform: translateY(20px);
-  
-  // 页面加载完成后的淡入动画
+  transform: translateY(4px);
+
+  // 页面加载完成后的淡入动画（激进优化：150ms，4px位移）
   &.loaded {
-    animation: contentFadeIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    animation: contentFadeIn 0.15s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
   }
 }
 
-// 淡入关键帧 - 轻微而丝滑
+// 淡入关键帧 - 快速而流畅
 @keyframes contentFadeIn {
   0% {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(4px);
   }
   100% {
     opacity: 1;
@@ -1969,8 +1969,8 @@ html {
   flex-direction: column;
   gap: 1.5rem;
   opacity: 1;
-  transition: opacity 0.4s ease-out;
-  
+  transition: opacity 0.15s ease-out;
+
   &.hidden {
     opacity: 0;
     pointer-events: none;
