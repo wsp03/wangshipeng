@@ -99,7 +99,9 @@
 
     .search-icon,
     .tk-icon,
-    .VPSwitchAppearance {
+    .VPSwitchAppearance,
+    .social-link,
+    .VPSocialLink {
       color: #ffffff !important;
       transition: color 0.3s ease;
     }
@@ -155,7 +157,9 @@
 
     .search-icon,
     .tk-icon,
-    .VPSwitchAppearance {
+    .VPSwitchAppearance,
+    .social-link,
+    .VPSocialLink {
       color: var(--text-color) !important;
     }
 
