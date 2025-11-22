@@ -567,8 +567,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
   const bgDataElement = document.getElementById('hero-bg-data');
   const apiUrlElement = document.getElementById('hero-bg-api-url');
+  const apiEnabledElement = document.getElementById('hero-bg-api-enabled');
+  const modeElement = document.getElementById('hero-bg-mode');
   let images = [];
   let apiUrl = null;
+  let apiEnabled = false;
+  let mode = 'hybrid';  // 默认混合模式
 
   // 优先使用API URL
   if (apiUrlElement) {
@@ -577,6 +581,26 @@ document.addEventListener('DOMContentLoaded', function() {
       console.log('Hero background API URL:', apiUrl);
     } catch (e) {
       console.error('Failed to parse API URL:', e);
+    }
+  }
+
+  // 读取 API 启用状态
+  if (apiEnabledElement) {
+    try {
+      apiEnabled = apiEnabledElement.textContent.trim() === 'true';
+      console.log('Hero background API enabled:', apiEnabled);
+    } catch (e) {
+      console.error('Failed to parse API enabled status:', e);
+    }
+  }
+
+  // 读取模式配置
+  if (modeElement) {
+    try {
+      mode = modeElement.textContent.trim();
+      console.log('Hero background mode:', mode);
+    } catch (e) {
+      console.error('Failed to parse mode:', e);
     }
   }
 
@@ -596,6 +620,8 @@ document.addEventListener('DOMContentLoaded', function() {
   new HeroBgSlider(images, {
     interval: intervalValue,  // 默认 8 秒，与 hugo.toml 保持一致
     autoPlay: true,  // 走到这里说明已经启用
-    apiUrl: apiUrl
+    apiUrl: apiUrl,
+    apiEnabled: apiEnabled,  // 传递 API 启用状态
+    mode: mode  // 传递模式配置
   });
 });

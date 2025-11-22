@@ -20,6 +20,10 @@
   {{ if .Site.Params.heroBg.apiUrl }}
     <script id="hero-bg-api-url" type="text/plain">{{ .Site.Params.heroBg.apiUrl }}</script>
   {{ end }}
+  <script id="hero-bg-api-enabled" type="text/plain">{{ .Site.Params.heroBg.apiEnabled }}</script>
+  {{ if .Site.Params.heroBg.mode }}
+    <script id="hero-bg-mode" type="text/plain">{{ .Site.Params.heroBg.mode }}</script>
+  {{ end }}
 {{ end }}
 
 <div class="home-page">
