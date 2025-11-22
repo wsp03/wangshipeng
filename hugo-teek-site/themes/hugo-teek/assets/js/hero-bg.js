@@ -40,7 +40,7 @@ class HeroBgSlider {
     };
 
     this.heroSection = document.querySelector('.hero-section-fullscreen');
-    this.navBar = document.querySelector('.site-header');  // 导航栏元素
+    this.navBar = document.querySelector('.VPNavBar');  // 导航栏元素
 
     // VP风格的切换状态管理
     this.isTransitioning = false;  // 是否正在切换中
@@ -571,14 +571,21 @@ class HeroBgSlider {
    * @param {boolean} isLight - 是否为浅色壁纸
    */
   updateNavBarStyle(isLight) {
-    if (!this.navBar) return;
+    if (!this.navBar) {
+      console.warn('⚠️ 导航栏元素未找到 (.VPNavBar)');
+      return;
+    }
+
+    console.log('🔍 当前导航栏类:', this.navBar.className);
 
     if (isLight) {
       this.navBar.classList.add('light-bg');
       console.log('🌕 浅色背景 → 黑色文字');
+      console.log('✅ 已添加 .light-bg 类，当前类:', this.navBar.className);
     } else {
       this.navBar.classList.remove('light-bg');
       console.log('🌑 深色背景 → 白色文字');
+      console.log('✅ 已移除 .light-bg 类，当前类:', this.navBar.className);
     }
   }
 

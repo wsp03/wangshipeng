@@ -1,6 +1,6 @@
 // Header scroll effect for homepage
 (function() {
-  const header = document.querySelector('.site-header');
+  const header = document.querySelector('.VPNavBar');
   const isHomePage = document.querySelector('.home-page');
 
   if (!isHomePage || !header) {
