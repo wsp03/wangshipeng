@@ -341,8 +341,8 @@
 
       .home-sidebar {
         order: 2;
-        width: 100% !important;  // 修改：调整为 97%，右侧留白 3%
-        max-width: 100% !important;
+        width: 100%;
+        padding: 0 0.75rem;  // 添加左右内边距，确保对称留白
         overflow: visible !important; // 中文注释：允许侧边栏卡片光晕显示
         box-sizing: border-box !important;
         position: relative; // 中文注释：建立定位上下文
@@ -350,8 +350,8 @@
 
       .main-column {
         order: 1;
-        width: 100% !important;  // 调整为 97%，右侧留白 3%
-        max-width: 100% !important;
+        width: 100%;
+        padding: 0 0.75rem;  // 添加左右内边距，确保对称留白
         overflow: visible !important; // 中文注释：允许文章卡片光晕显示
         box-sizing: border-box !important;
         position: relative; // 中文注释：建立定位上下文
