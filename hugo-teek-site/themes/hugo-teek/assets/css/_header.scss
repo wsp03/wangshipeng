@@ -26,12 +26,17 @@
   // 🎯 首页顶部样式：根据壁纸亮度自动切换黑白文字（不受亮暗模式影响）
   .home-page &:not(.scrolled) {
     position: fixed;
-    background: rgba(0, 0, 0, 0.5) !important;  // 默认深色背景
-    backdrop-filter: blur(14px) saturate(180%);
-    -webkit-backdrop-filter: blur(14px) saturate(180%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    background: hsla(0, 0%, 0%, 0) !important;  // 完全透明，参考滚动后效果
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     transition: all 0.3s ease;  // 平滑过渡
+
+    .dark-mode & {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
 
     .container {
       background: transparent;
@@ -87,11 +92,9 @@
       }
     }
 
-    // 🌕 浅色背景模式：黑色文字 + 白色半透明背景
+    // 🌕 浅色壁纸模式：只改文字颜色为黑色，保持和深色模式相同的透明毛玻璃效果
     &.light-bg {
-      background: rgba(255, 255, 255, 0.7) !important;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      // 不修改背景、边框、阴影，保持透明毛玻璃效果
 
       .blogger-name,
       .VPNavBarMenu .text,
@@ -113,7 +116,6 @@
       }
 
       .DocSearch-Button {
-        background-color: rgba(255, 255, 255, 0.8);
         color: #1a1a1a;
 
         .DocSearch-Button-Placeholder {
@@ -122,8 +124,6 @@
       }
 
       #clock {
-        background-color: rgba(255, 255, 255, 0.3);
-
         .hour,
         .minute,
         .second,
