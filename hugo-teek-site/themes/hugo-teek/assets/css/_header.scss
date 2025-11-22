@@ -23,6 +23,50 @@
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
   }
 
+  // 🌕 首页浅色壁纸模式：无论是否滚动，都根据壁纸亮度动态切换文字颜色
+  .home-page &.light-bg {
+    .blogger-name,
+    .VPNavBarMenu .text,
+    .VPNavBarMenuGroup .text,
+    .VPNavBarMenuLink,
+    .VPNavBarTitle .title {
+      color: #1a1a1a !important;
+
+      &.active,
+      &:hover {
+        color: rgba(59, 130, 246, 1) !important;
+      }
+    }
+
+    .search-icon,
+    .tk-icon,
+    .VPSwitchAppearance,
+    .social-link,
+    .VPSocialLink {
+      color: #1a1a1a !important;
+    }
+
+    .DocSearch-Button {
+      color: #1a1a1a !important;
+
+      .DocSearch-Button-Placeholder {
+        color: rgba(0, 0, 0, 0.6) !important;
+      }
+    }
+
+    #clock,
+    .header-clock .clock-time {
+      color: #1a1a1a !important;
+
+      .hour,
+      .minute,
+      .second,
+      .separator {
+        color: #1a1a1a !important;
+      }
+    }
+  }
+
   // 🎯 首页顶部样式：根据壁纸亮度自动切换黑白文字（不受亮暗模式影响）
   .home-page &:not(.scrolled) {
     position: fixed;
@@ -89,47 +133,6 @@
       .second,
       .separator {
         color: #ffffff;
-      }
-    }
-
-    // 🌕 浅色壁纸模式：只改文字颜色为黑色，保持和深色模式相同的透明毛玻璃效果
-    &.light-bg {
-      // 不修改背景、边框、阴影，保持透明毛玻璃效果
-
-      .blogger-name,
-      .VPNavBarMenu .text,
-      .VPNavBarMenuGroup .text,
-      .VPNavBarMenuLink,
-      .VPNavBarTitle .title {
-        color: #1a1a1a !important;
-
-        &.active,
-        &:hover {
-          color: rgba(59, 130, 246, 1) !important;
-        }
-      }
-
-      .search-icon,
-      .tk-icon,
-      .VPSwitchAppearance {
-        color: #1a1a1a;
-      }
-
-      .DocSearch-Button {
-        color: #1a1a1a;
-
-        .DocSearch-Button-Placeholder {
-          color: rgba(0, 0, 0, 0.6);
-        }
-      }
-
-      #clock {
-        .hour,
-        .minute,
-        .second,
-        .separator {
-          color: #1a1a1a;
-        }
       }
     }
   }
