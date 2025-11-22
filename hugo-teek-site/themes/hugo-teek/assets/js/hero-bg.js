@@ -633,23 +633,25 @@ class HeroBgSlider {
 
           const newMode = hasLeftHero ? 'article' : 'wallpaper';
 
-          console.log(`📍 滚动检测: scrollY=${scrollY}px, 导航栏底部=${navBarBottom}px, 壁纸高度=${heroHeight}px, 当前模式=${this.currentDetectionMode}, 判断结果=${newMode}`);
-
           // 只在区域切换时才重新检测，避免在同一区域内频繁改变颜色
           if (newMode !== this.currentDetectionMode) {
             console.log(`🔄 区域切换: ${this.currentDetectionMode} → ${newMode}`);
             this.currentDetectionMode = newMode;
 
             if (newMode === 'article') {
-              // 导航栏离开壁纸区，进入文章区 - 移除 .light-bg 类，交给亮暗模式接管
-              console.log('📄 导航栏已完全离开壁纸区，移除 .light-bg 类，由亮暗模式接管');
+              // 导航栏离开壁纸区，进入文章区 - 移除 .light-bg，添加 .left-hero，交给亮暗模式接管
+              console.log('📄 导航栏已完全离开壁纸区，由亮暗模式接管');
               if (this.navBar) {
                 this.navBar.classList.remove('light-bg');
-                console.log('✅ 已移除 .light-bg 类，当前类:', this.navBar.className);
+                this.navBar.classList.add('left-hero');
+                console.log('✅ 已添加 .left-hero 类，当前类:', this.navBar.className);
               }
             } else {
-              // 导航栏返回壁纸区 - 使用壁纸亮度
+              // 导航栏返回壁纸区 - 移除 .left-hero，使用壁纸亮度
               console.log('🖼️ 导航栏返回壁纸区，使用壁纸亮度');
+              if (this.navBar) {
+                this.navBar.classList.remove('left-hero');
+              }
               const currentImageUrl = this.images[this.currentIndex];
               this.analyzeImageBrightness(currentImageUrl).then(isLight => {
                 this.updateNavBarStyle(isLight);

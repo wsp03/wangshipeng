@@ -69,10 +69,20 @@
         color: #1a1a1a !important;
       }
     }
+
+    // 分割竖线：深色
+    .content-body {
+      .menu + .appearance::before,
+      .menu + .social-links::before,
+      .appearance + .social-links::before,
+      .social-links + .extra::before {
+        background-color: rgba(0, 0, 0, 0.2) !important;
+      }
+    }
   }
 
   // 🌑 首页深色壁纸：白色文字（无论是否滚动）
-  .home-page &:not(.light-bg) {
+  .home-page &:not(.light-bg):not(.left-hero) {
     .blogger-name,
     .VPNavBarMenu .text,
     .VPNavBarMenuGroup .text,
@@ -113,6 +123,80 @@
       .second,
       .separator {
         color: #ffffff !important;
+      }
+    }
+
+    // 分割竖线：浅色
+    .content-body {
+      .menu + .appearance::before,
+      .menu + .social-links::before,
+      .appearance + .social-links::before,
+      .social-links + .extra::before {
+        background-color: rgba(255, 255, 255, 0.2) !important;
+      }
+    }
+  }
+
+  // 🚀 首页离开壁纸区：使用系统亮暗模式颜色
+  .home-page &.left-hero {
+    .blogger-name,
+    .VPNavBarMenu .text,
+    .VPNavBarMenuGroup .text,
+    .VPNavBarMenuLink,
+    .VPNavBarTitle .title {
+      color: var(--text-color) !important;
+      text-shadow: none;
+
+      &.active,
+      &:hover {
+        color: rgba(59, 130, 246, 1) !important;
+      }
+    }
+
+    .search-icon,
+    .tk-icon,
+    .VPSwitchAppearance {
+      color: var(--text-color) !important;
+    }
+
+    .DocSearch-Button {
+      background-color: var(--bg-color);
+      color: var(--text-color) !important;
+
+      .DocSearch-Button-Placeholder {
+        color: var(--text-secondary) !important;
+      }
+    }
+
+    #clock,
+    .header-clock .clock-time {
+      background-color: transparent;
+      color: var(--text-color) !important;
+
+      .hour,
+      .minute,
+      .second,
+      .separator {
+        color: var(--text-color) !important;
+      }
+    }
+
+    // 分割竖线：使用系统颜色
+    .content-body {
+      .menu + .appearance::before,
+      .menu + .social-links::before,
+      .appearance + .social-links::before,
+      .social-links + .extra::before {
+        background-color: var(--vp-c-divider, rgba(60, 60, 67, 0.12)) !important;
+      }
+    }
+
+    .dark-mode & .content-body {
+      .menu + .appearance::before,
+      .menu + .social-links::before,
+      .appearance + .social-links::before,
+      .social-links + .extra::before {
+        background-color: var(--vp-c-divider, rgba(84, 84, 88, 0.48)) !important;
       }
     }
   }
