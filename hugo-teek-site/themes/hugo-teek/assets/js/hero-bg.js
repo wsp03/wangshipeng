@@ -50,6 +50,10 @@ class HeroBgSlider {
     // 亮度检测缓存
     this.brightnessCache = new Map();
 
+    // 滚动位置检测状态
+    this.currentDetectionMode = 'wallpaper';  // 'wallpaper' | 'article'
+    this.lastDetectedBrightness = null;
+
     if (!this.heroSection) {
       return;
     }
@@ -95,6 +99,9 @@ class HeroBgSlider {
     this.analyzeImageBrightness(this.images[0]).then(isLight => {
       this.updateNavBarStyle(isLight);
     });
+
+    // 🎯 设置滚动监听器 - 根据滚动位置动态切换亮度检测模式
+    this.setupScrollListener();
 
     // 延迟预加载其余图片（避免阻塞）
     setTimeout(() => {
@@ -455,10 +462,16 @@ class HeroBgSlider {
       this.heroSection.style.setProperty('--hero-bg-opacity-2', '0');
     }
 
-    // 🎨 异步检测壁纸亮度并更新导航栏样式
-    this.analyzeImageBrightness(imageUrl).then(isLight => {
-      this.updateNavBarStyle(isLight);
-    });
+    // 🎨 只有在壁纸区时，壁纸切换才更新导航栏样式
+    // 如果在文章区，导航栏应该跟随文章区颜色，不受壁纸切换影响
+    if (this.currentDetectionMode === 'wallpaper') {
+      this.analyzeImageBrightness(imageUrl).then(isLight => {
+        this.updateNavBarStyle(isLight);
+        console.log('🎨 壁纸切换 → 更新导航栏颜色（当前在壁纸区）');
+      });
+    } else {
+      console.log('📄 壁纸切换 → 不更新导航栏（当前在文章区）');
+    }
 
     // 切换完成后重置状态并处理队列
     setTimeout(() => {
@@ -587,6 +600,101 @@ class HeroBgSlider {
       console.log('🌑 深色背景 → 白色文字');
       console.log('✅ 已移除 .light-bg 类，当前类:', this.navBar.className);
     }
+  }
+
+  /**
+   * 检测文章区域背景亮度
+   * @returns {boolean} - true: 浅色背景（需要黑色文字），false: 深色背景（需要白色文字）
+   */
+  getArticleAreaBrightness() {
+    console.log('🔍 开始检测文章区亮度...');
+
+    const articleSection = document.querySelector('.home-content-section');
+    if (!articleSection) {
+      console.warn('⚠️ 文章区域未找到 (.home-content-section)');
+      return false;
+    }
+
+    // 获取计算后的背景色
+    const computedStyle = window.getComputedStyle(articleSection);
+    const bgColor = computedStyle.backgroundColor;
+    console.log(`📐 文章区背景色: ${bgColor}`);
+
+    // 解析 RGB 值
+    const rgb = bgColor.match(/\d+/g);
+    if (!rgb || rgb.length < 3) {
+      console.warn('⚠️ 无法解析背景色:', bgColor);
+      return false;
+    }
+
+    const r = parseInt(rgb[0]);
+    const g = parseInt(rgb[1]);
+    const b = parseInt(rgb[2]);
+
+    // 使用与壁纸检测相同的亮度公式
+    const brightness = (0.299 * r + 0.587 * g + 0.114 * b);
+    const threshold = 130;
+    const isLight = brightness > threshold;
+
+    console.log(`📄 文章区亮度分析:`);
+    console.log(`   - RGB 值: (${r}, ${g}, ${b})`);
+    console.log(`   - 计算亮度: ${brightness.toFixed(2)}`);
+    console.log(`   - 判定阈值: ${threshold}`);
+    console.log(`   - 最终结果: ${isLight ? '🌕 浅色背景 → 需要黑色文字' : '🌑 深色背景 → 需要白色文字'}`);
+
+    return isLight;
+  }
+
+  /**
+   * 设置滚动监听器 - 检测导航栏是否完全离开壁纸区
+   */
+  setupScrollListener() {
+    let ticking = false;
+    const navBarHeight = 80;  // 导航栏高度
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const heroHeight = this.heroSection?.offsetHeight || 0;
+          const scrollY = window.scrollY;
+
+          // 导航栏底部位置 = 滚动位置 + 导航栏高度
+          const navBarBottom = scrollY + navBarHeight;
+
+          // 如果导航栏底部超过壁纸区域，说明导航栏完全离开了壁纸区
+          const hasLeftHero = navBarBottom > heroHeight;
+          const newMode = hasLeftHero ? 'article' : 'wallpaper';
+
+          console.log(`📍 滚动检测: scrollY=${scrollY}px, 导航栏底部=${navBarBottom}px, 壁纸高度=${heroHeight}px, 状态=${newMode}`);
+
+          // 只在区域切换时才重新检测，避免在同一区域内频繁改变颜色
+          if (newMode !== this.currentDetectionMode) {
+            console.log(`🔄 区域切换: ${this.currentDetectionMode} → ${newMode}`);
+            this.currentDetectionMode = newMode;
+
+            if (newMode === 'article') {
+              // 导航栏离开壁纸区，进入文章区 - 检测文章区亮度
+              console.log('📄 导航栏已完全离开壁纸区，切换到文章区亮度检测');
+              const isLight = this.getArticleAreaBrightness();
+              this.updateNavBarStyle(isLight);
+            } else {
+              // 导航栏返回壁纸区 - 使用壁纸亮度
+              console.log('🖼️ 导航栏返回壁纸区，使用壁纸亮度');
+              const currentImageUrl = this.images[this.currentIndex];
+              this.analyzeImageBrightness(currentImageUrl).then(isLight => {
+                this.updateNavBarStyle(isLight);
+              });
+            }
+          }
+          // 在同一区域内滚动 - 不做任何改变
+
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    console.log('✅ 滚动监听器已设置（检测导航栏是否离开壁纸区）');
   }
 
   next() {
