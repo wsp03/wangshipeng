@@ -23,7 +23,11 @@
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
   }
 
-  // 🌕 首页浅色壁纸模式：无论是否滚动，都根据壁纸亮度动态切换文字颜色
+  // ========================================
+  // 首页导航栏动态颜色切换
+  // ========================================
+
+  // 🌕 首页浅色壁纸：黑色文字（无论是否滚动）
   .home-page &.light-bg {
     .blogger-name,
     .VPNavBarMenu .text,
@@ -67,15 +71,61 @@
     }
   }
 
-  // 🎯 首页顶部样式：根据壁纸亮度自动切换黑白文字（不受亮暗模式影响）
+  // 🌑 首页深色壁纸：白色文字（无论是否滚动）
+  .home-page &:not(.light-bg) {
+    .blogger-name,
+    .VPNavBarMenu .text,
+    .VPNavBarMenuGroup .text,
+    .VPNavBarMenuLink,
+    .VPNavBarTitle .title {
+      color: #ffffff !important;
+      transition: color 0.3s ease;
+
+      &.active,
+      &:hover {
+        color: rgba(59, 130, 246, 1) !important;
+      }
+    }
+
+    .search-icon,
+    .tk-icon,
+    .VPSwitchAppearance {
+      color: #ffffff !important;
+      transition: color 0.3s ease;
+    }
+
+    .DocSearch-Button {
+      background-color: rgba(0, 0, 0, 0.5);
+      color: #ffffff !important;
+
+      .DocSearch-Button-Placeholder {
+        color: rgba(255, 255, 255, 0.8) !important;
+      }
+    }
+
+    #clock,
+    .header-clock .clock-time {
+      background-color: rgba(0, 0, 0, 0.2);
+      color: #ffffff !important;
+
+      .hour,
+      .minute,
+      .second,
+      .separator {
+        color: #ffffff !important;
+      }
+    }
+  }
+
+  // 🎯 首页未滚动时的样式（背景、边框等，不包含文字颜色）
   .home-page &:not(.scrolled) {
     position: fixed;
-    background: hsla(0, 0%, 0%, 0) !important;  // 完全透明，参考滚动后效果
+    background: hsla(0, 0%, 0%, 0) !important;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;  // 平滑过渡
+    transition: all 0.3s ease;
 
     .dark-mode & {
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -93,54 +143,10 @@
     .header-wrapper {
       background: transparent;
     }
-
-    // 🎨 默认深色背景：白色文字
-    .blogger-name,
-    .VPNavBarMenu .text,
-    .VPNavBarMenuGroup .text,
-    .VPNavBarMenuLink,
-    .VPNavBarTitle .title {
-      color: #ffffff !important;
-      transition: color 0.3s ease;
-
-      &.active,
-      &:hover {
-        color: rgba(59, 130, 246, 1) !important;  // 蓝色
-      }
-    }
-
-    .search-icon,
-    .tk-icon,
-    .VPSwitchAppearance {
-      color: #ffffff;
-      transition: color 0.3s ease;
-    }
-
-    .DocSearch-Button {
-      background-color: rgba(0, 0, 0, 0.5);
-      color: #ffffff;
-
-      .DocSearch-Button-Placeholder {
-        color: rgba(255, 255, 255, 0.8);
-      }
-    }
-
-    #clock {
-      background-color: rgba(0, 0, 0, 0.2);
-
-      .hour,
-      .minute,
-      .second,
-      .separator {
-        color: #ffffff;
-      }
-    }
   }
 
-  // 滚动后或非首页的Header样式
-  &.scrolled,
-  body:not(.home-page) & {
-    // 滚动后恢复模糊效果
+  // 滚动后样式（背景、边框等）
+  &.scrolled {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     background-color: hsla(0, 0%, 100%, 0);
@@ -154,14 +160,6 @@
 
     .header-wrapper {
       height: 60px;
-    }
-
-    // 恢复默认文字颜色
-    .brand-name,
-    .nav-link,
-    .header-icon-btn {
-      color: var(--text-color);
-      text-shadow: none;
     }
 
     .brand-avatar {
@@ -178,17 +176,35 @@
         color: var(--text-secondary);
       }
     }
+  }
+
+  // 非首页的Header样式（使用系统颜色）
+  body:not(.home-page) & {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background-color: hsla(0, 0%, 100%, 0);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+    .dark-mode & {
+      background-color: hsla(0, 0%, 0%, 0);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-name,
+    .nav-link,
+    .header-icon-btn {
+      color: var(--text-color);
+      text-shadow: none;
+    }
 
     .search-icon {
       color: var(--text-secondary);
     }
 
-    .header-clock {
-      // VitePress风格：滚动后时钟普通样式（无发光效果）
-      .clock-time {
-        color: var(--text-color);
-        text-shadow: none;
-      }
+    .header-clock .clock-time {
+      color: var(--text-color);
+      text-shadow: none;
     }
   }
 

@@ -24,6 +24,9 @@
     ticking = false;
   }
 
+  // 页面加载时立即检查一次（处理浏览器自动恢复滚动位置的情况）
+  updateHeader();
+
   window.addEventListener('scroll', function() {
     if (!ticking) {
       window.requestAnimationFrame(updateHeader);

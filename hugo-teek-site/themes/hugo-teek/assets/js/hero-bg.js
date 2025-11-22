@@ -52,7 +52,6 @@ class HeroBgSlider {
 
     // 滚动位置检测状态
     this.currentDetectionMode = 'wallpaper';  // 'wallpaper' | 'article'
-    this.lastDetectedBrightness = null;
 
     if (!this.heroSection) {
       return;
@@ -602,48 +601,6 @@ class HeroBgSlider {
     }
   }
 
-  /**
-   * 检测文章区域背景亮度
-   * @returns {boolean} - true: 浅色背景（需要黑色文字），false: 深色背景（需要白色文字）
-   */
-  getArticleAreaBrightness() {
-    console.log('🔍 开始检测文章区亮度...');
-
-    const articleSection = document.querySelector('.home-content-section');
-    if (!articleSection) {
-      console.warn('⚠️ 文章区域未找到 (.home-content-section)');
-      return false;
-    }
-
-    // 获取计算后的背景色
-    const computedStyle = window.getComputedStyle(articleSection);
-    const bgColor = computedStyle.backgroundColor;
-    console.log(`📐 文章区背景色: ${bgColor}`);
-
-    // 解析 RGB 值
-    const rgb = bgColor.match(/\d+/g);
-    if (!rgb || rgb.length < 3) {
-      console.warn('⚠️ 无法解析背景色:', bgColor);
-      return false;
-    }
-
-    const r = parseInt(rgb[0]);
-    const g = parseInt(rgb[1]);
-    const b = parseInt(rgb[2]);
-
-    // 使用与壁纸检测相同的亮度公式
-    const brightness = (0.299 * r + 0.587 * g + 0.114 * b);
-    const threshold = 130;
-    const isLight = brightness > threshold;
-
-    console.log(`📄 文章区亮度分析:`);
-    console.log(`   - RGB 值: (${r}, ${g}, ${b})`);
-    console.log(`   - 计算亮度: ${brightness.toFixed(2)}`);
-    console.log(`   - 判定阈值: ${threshold}`);
-    console.log(`   - 最终结果: ${isLight ? '🌕 浅色背景 → 需要黑色文字' : '🌑 深色背景 → 需要白色文字'}`);
-
-    return isLight;
-  }
 
   /**
    * 设置滚动监听器 - 检测导航栏是否完全离开壁纸区
@@ -651,6 +608,7 @@ class HeroBgSlider {
   setupScrollListener() {
     let ticking = false;
     const navBarHeight = 80;  // 导航栏高度
+    const hysteresis = 50;     // 迟滞带：50px 缓冲区，避免边界频繁切换
 
     window.addEventListener('scroll', () => {
       if (!ticking) {
@@ -661,11 +619,21 @@ class HeroBgSlider {
           // 导航栏底部位置 = 滚动位置 + 导航栏高度
           const navBarBottom = scrollY + navBarHeight;
 
-          // 如果导航栏底部超过壁纸区域，说明导航栏完全离开了壁纸区
-          const hasLeftHero = navBarBottom > heroHeight;
+          // 使用迟滞带避免频繁切换：
+          // - 如果当前在壁纸区，需要超过 heroHeight + hysteresis 才切换到文章区
+          // - 如果当前在文章区，需要低于 heroHeight - hysteresis 才切换回壁纸区
+          let hasLeftHero;
+          if (this.currentDetectionMode === 'wallpaper') {
+            // 当前在壁纸区，需要明确超出壁纸区才切换
+            hasLeftHero = navBarBottom > (heroHeight + hysteresis);
+          } else {
+            // 当前在文章区，需要明确回到壁纸区才切换
+            hasLeftHero = navBarBottom > (heroHeight - hysteresis);
+          }
+
           const newMode = hasLeftHero ? 'article' : 'wallpaper';
 
-          console.log(`📍 滚动检测: scrollY=${scrollY}px, 导航栏底部=${navBarBottom}px, 壁纸高度=${heroHeight}px, 状态=${newMode}`);
+          console.log(`📍 滚动检测: scrollY=${scrollY}px, 导航栏底部=${navBarBottom}px, 壁纸高度=${heroHeight}px, 当前模式=${this.currentDetectionMode}, 判断结果=${newMode}`);
 
           // 只在区域切换时才重新检测，避免在同一区域内频繁改变颜色
           if (newMode !== this.currentDetectionMode) {
@@ -673,10 +641,12 @@ class HeroBgSlider {
             this.currentDetectionMode = newMode;
 
             if (newMode === 'article') {
-              // 导航栏离开壁纸区，进入文章区 - 检测文章区亮度
-              console.log('📄 导航栏已完全离开壁纸区，切换到文章区亮度检测');
-              const isLight = this.getArticleAreaBrightness();
-              this.updateNavBarStyle(isLight);
+              // 导航栏离开壁纸区，进入文章区 - 移除 .light-bg 类，交给亮暗模式接管
+              console.log('📄 导航栏已完全离开壁纸区，移除 .light-bg 类，由亮暗模式接管');
+              if (this.navBar) {
+                this.navBar.classList.remove('light-bg');
+                console.log('✅ 已移除 .light-bg 类，当前类:', this.navBar.className);
+              }
             } else {
               // 导航栏返回壁纸区 - 使用壁纸亮度
               console.log('🖼️ 导航栏返回壁纸区，使用壁纸亮度');
@@ -694,7 +664,7 @@ class HeroBgSlider {
       }
     });
 
-    console.log('✅ 滚动监听器已设置（检测导航栏是否离开壁纸区）');
+    console.log('✅ 滚动监听器已设置（检测导航栏是否离开壁纸区，带50px迟滞带）');
   }
 
   next() {
