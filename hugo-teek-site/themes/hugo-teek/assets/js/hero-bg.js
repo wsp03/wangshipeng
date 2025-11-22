@@ -40,13 +40,15 @@ class HeroBgSlider {
     };
 
     this.heroSection = document.querySelector('.hero-section-fullscreen');
-    this.navBar = document.querySelector('.VPNavBar');
-    this.boundUpdateNavAppearance = null;
+    this.navBar = document.querySelector('.site-header');  // 导航栏元素
 
     // VP风格的切换状态管理
     this.isTransitioning = false;  // 是否正在切换中
     this.pendingSwitchQueue = [];  // 待处理的切换队列
     this.nextPreloadTimer = null;  // 预测性预加载定时器
+
+    // 亮度检测缓存
+    this.brightnessCache = new Map();
 
     if (!this.heroSection) {
       return;
@@ -88,6 +90,11 @@ class HeroBgSlider {
     this.heroSection.style.setProperty('--hero-bg-opacity-1', '1');
     this.heroSection.classList.remove('hero-loading');
     console.log('✅ 首张背景已就绪并显示');
+
+    // 🎨 检测首张壁纸亮度并更新导航栏样式
+    this.analyzeImageBrightness(this.images[0]).then(isLight => {
+      this.updateNavBarStyle(isLight);
+    });
 
     // 延迟预加载其余图片（避免阻塞）
     setTimeout(() => {
@@ -448,6 +455,11 @@ class HeroBgSlider {
       this.heroSection.style.setProperty('--hero-bg-opacity-2', '0');
     }
 
+    // 🎨 异步检测壁纸亮度并更新导航栏样式
+    this.analyzeImageBrightness(imageUrl).then(isLight => {
+      this.updateNavBarStyle(isLight);
+    });
+
     // 切换完成后重置状态并处理队列
     setTimeout(() => {
       this.isTransitioning = false;
@@ -458,11 +470,6 @@ class HeroBgSlider {
         this.startPredictivePreload();
       }
     }, 3600);  // 等待过渡动画完全结束 (3.5s过渡 + 100ms缓冲)
-
-    // 禁用导航栏动态更新
-    // if (typeof this.boundUpdateNavAppearance === 'function') {
-    //   requestAnimationFrame(this.boundUpdateNavAppearance);
-    // }
   }
 
   /**
@@ -488,30 +495,92 @@ class HeroBgSlider {
     }, preloadDelay);
   }
 
-  // 已废弃：setupNavAppearance 方法
-  // 由于首页和文章页导航栏已统一为玻璃拟态样式，不再需要动态切换 full-img-nav-bar 类
-  // setupNavAppearance() {
-  //   if (!this.navBar) return;
-  //
-  //   const getThreshold = () => {
-  //     const navHeight = this.navBar.offsetHeight || 64;
-  //     const heroHeight = this.heroSection?.offsetHeight || window.innerHeight;
-  //     return Math.max(0, heroHeight - navHeight * 1.2);
-  //   };
-  //
-  //   this.boundUpdateNavAppearance = () => {
-  //     const threshold = getThreshold();
-  //     if (window.scrollY <= threshold) {
-  //       this.navBar.classList.add('full-img-nav-bar');
-  //     } else {
-  //       this.navBar.classList.remove('full-img-nav-bar');
-  //     }
-  //   };
-  //
-  //   this.boundUpdateNavAppearance();
-  //   window.addEventListener('scroll', this.boundUpdateNavAppearance, { passive: true });
-  //   window.addEventListener('resize', this.boundUpdateNavAppearance);
-  // }
+  /**
+   * 简化的亮度检测 - 直接采样原始图片判断深浅
+   * @param {string} imageUrl - 图片 URL
+   * @returns {Promise<boolean>} - true: 浅色壁纸（需要黑色文字），false: 深色壁纸（需要白色文字）
+   */
+  async analyzeImageBrightness(imageUrl) {
+    // 检查缓存
+    if (this.brightnessCache.has(imageUrl)) {
+      return this.brightnessCache.get(imageUrl);
+    }
+
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'Anonymous';
+
+      img.onload = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+
+          // 缩小图片到 10% 以提升性能
+          const scale = 0.1;
+          canvas.width = Math.floor(img.width * scale);
+          canvas.height = Math.floor(img.height * scale);
+
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          // 只采样顶部 1/4 区域（导航栏位置）
+          const sampleHeight = Math.floor(canvas.height * 0.25);
+          const imageData = ctx.getImageData(0, 0, canvas.width, sampleHeight);
+          const pixels = imageData.data;
+
+          // 计算平均亮度（大幅降采样）
+          let totalBrightness = 0;
+          let count = 0;
+
+          for (let i = 0; i < pixels.length; i += 64) {  // 每隔 16 个像素
+            const r = pixels[i];
+            const g = pixels[i + 1];
+            const b = pixels[i + 2];
+            const brightness = (0.299 * r + 0.587 * g + 0.114 * b);
+            totalBrightness += brightness;
+            count++;
+          }
+
+          const avgBrightness = totalBrightness / count;
+
+          // 阈值 130（较保守，偏向深色模式）
+          const threshold = 130;
+          const isLight = avgBrightness > threshold;
+
+          console.log(`🎨 亮度: ${avgBrightness.toFixed(2)} → ${isLight ? '浅色' : '深色'} (阈值: ${threshold})`);
+
+          this.brightnessCache.set(imageUrl, isLight);
+          resolve(isLight);
+
+        } catch (error) {
+          console.warn('⚠️ 检测失败，使用深色模式:', error);
+          resolve(false);  // 默认深色
+        }
+      };
+
+      img.onerror = () => {
+        console.warn('⚠️ 图片加载失败，使用深色模式');
+        resolve(false);
+      };
+
+      img.src = imageUrl;
+    });
+  }
+
+  /**
+   * 更新导航栏样式
+   * @param {boolean} isLight - 是否为浅色壁纸
+   */
+  updateNavBarStyle(isLight) {
+    if (!this.navBar) return;
+
+    if (isLight) {
+      this.navBar.classList.add('light-bg');
+      console.log('🌕 浅色背景 → 黑色文字');
+    } else {
+      this.navBar.classList.remove('light-bg');
+      console.log('🌑 深色背景 → 白色文字');
+    }
+  }
 
   next() {
     // 随机选择下一张（不重复当前）

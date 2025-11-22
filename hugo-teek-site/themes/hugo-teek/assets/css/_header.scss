@@ -23,20 +23,19 @@
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
   }
 
-  // 首页顶部样式:深色半透明背景 + 毛玻璃效果，确保全场景可读
+  // 🎯 首页顶部样式：根据壁纸亮度自动切换黑白文字（不受亮暗模式影响）
   .home-page &:not(.scrolled) {
     position: fixed;
-    background: rgba(0, 0, 0, 0.5) !important;  // 加深背景到50%，确保深色壁纸下也清晰
-    backdrop-filter: blur(14px) saturate(180%);  // 增强毛玻璃效果
+    background: rgba(0, 0, 0, 0.5) !important;  // 默认深色背景
+    backdrop-filter: blur(14px) saturate(180%);
     -webkit-backdrop-filter: blur(14px) saturate(180%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);  // 更明显的边框
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);  // 增强阴影
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;  // 平滑过渡
 
-    // container和wrapper保持透明
     .container {
       background: transparent;
 
-      // 移动端首页增加更多空间
       @media (max-width: 768px) {
         gap: clamp(0.75rem, 4vw, 1.5rem);
       }
@@ -46,147 +45,92 @@
       background: transparent;
     }
 
-    // 文字颜色改为白色，描边+阴影确保全场景可读
+    // 🎨 默认深色背景：白色文字
     .blogger-name,
     .VPNavBarMenu .text,
     .VPNavBarMenuGroup .text,
     .VPNavBarMenuLink,
     .VPNavBarTitle .title {
-      color: white !important;
-      // 描边效果 - 确保任何背景下都清晰
-      -webkit-text-stroke: 0.5px rgba(0, 0, 0, 0.3);
-      // 简洁阴影
-      text-shadow:
-        0 1px 3px rgba(0, 0, 0, 0.8),
-        0 2px 6px rgba(0, 0, 0, 0.5);
-      transition:
-        color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-        text-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-        transform 0.2s ease;
+      color: #ffffff !important;
+      transition: color 0.3s ease;
 
-      // 悬停交互动画
+      &.active,
       &:hover {
-        color: rgba(100, 200, 255, 1) !important;  // 浅蓝色
-        text-shadow:
-          0 0 12px rgba(100, 200, 255, 0.8),       // 蓝色光晕
-          0 0 4px rgba(255, 255, 255, 1);          // 白色外光
-        transform: translateY(-1px);                // 轻微上浮
-      }
-
-      &:active {
-        transform: translateY(0);  // 点击时回弹
+        color: rgba(59, 130, 246, 1) !important;  // 蓝色
       }
     }
 
-    // 搜索按钮和主题切换按钮 - 双色投影
-    .DocSearch-Button,
-    .theme-toggle-btn,
-    button[aria-label] {
-      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6))  // 白色外发光
-              drop-shadow(0 0 4px rgba(255, 255, 255, 0.4))
-              drop-shadow(0 0 6px rgba(0, 0, 0, 0.9))       // 黑色阴影
-              drop-shadow(0 3px 10px rgba(0, 0, 0, 0.8))
-              drop-shadow(0 6px 18px rgba(0, 0, 0, 0.6));
-
-      &:hover {
-        filter: drop-shadow(0 0 12px rgba(100, 200, 255, 1))
-                drop-shadow(0 0 20px rgba(100, 200, 255, 0.7))
-                drop-shadow(0 0 8px rgba(255, 255, 255, 0.8))
-                drop-shadow(0 4px 14px rgba(0, 0, 0, 0.7));
-        background: rgba(100, 200, 255, 0.2) !important;
-      }
+    .search-icon,
+    .tk-icon,
+    .VPSwitchAppearance {
+      color: #ffffff;
+      transition: color 0.3s ease;
     }
 
-    // 博客头像光晕
-    .blogger-avatar {
-      box-shadow:
-        0 0 12px rgba(100, 200, 255, 0.4),      // 蓝色光晕
-        0 4px 16px rgba(0, 0, 0, 0.5),          // 深色投影
-        0 0 0 3px rgba(255, 255, 255, 0.3);     // 白色描边
-      transition: box-shadow 0.3s ease, transform 0.3s ease;
-
-      &:hover {
-        box-shadow:
-          0 0 20px rgba(100, 200, 255, 0.6),    // 增强蓝色光晕
-          0 6px 24px rgba(0, 0, 0, 0.6),        // 增强投影
-          0 0 0 4px rgba(255, 255, 255, 0.5);   // 增强描边
-        transform: scale(1.05) rotate(5deg);     // 轻微放大+旋转
-      }
-    }
-
-    // 搜索框增强 - 全场景可读
     .DocSearch-Button {
-      background: rgba(0, 0, 0, 0.5) !important;  // 加深背景确保对比度
-      backdrop-filter: blur(14px) saturate(180%);  // 增强毛玻璃
-      -webkit-backdrop-filter: blur(14px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.3) !important;  // 更明显的边框
-      border-radius: 8px;
-      color: white !important;
-      box-shadow:
-        0 0 8px rgba(255, 255, 255, 0.2),  // 白色外发光
-        0 0 12px rgba(0, 0, 0, 0.5),        // 黑色阴影
-        0 4px 16px rgba(0, 0, 0, 0.4),
-        inset 0 1px 3px rgba(255, 255, 255, 0.2);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background-color: rgba(0, 0, 0, 0.5);
+      color: #ffffff;
 
       .DocSearch-Button-Placeholder {
-        color: rgba(255, 255, 255, 0.95) !important;
-        text-shadow:
-          // 白色外发光
-          0 0 10px rgba(255, 255, 255, 0.7),
-          0 0 6px rgba(255, 255, 255, 0.5),
-          // 黑色内阴影
-          0 0 6px rgba(0, 0, 0, 1),
-          0 1px 3px rgba(0, 0, 0, 0.8);
-      }
-
-      &:hover {
-        background: rgba(0, 0, 0, 0.6) !important;
-        border-color: rgba(255, 255, 255, 0.4) !important;
-        box-shadow:
-          0 0 12px rgba(255, 255, 255, 0.3),
-          0 0 16px rgba(0, 0, 0, 0.6),
-          0 6px 20px rgba(0, 0, 0, 0.5);
-      }
-
-      &:focus {
-        background: rgba(0, 0, 0, 0.65) !important;
-        border-color: rgba(100, 200, 255, 0.7) !important;
-        outline: none;
-        box-shadow:
-          0 0 0 3px rgba(100, 200, 255, 0.4),
-          0 0 16px rgba(100, 200, 255, 0.5),
-          0 8px 24px rgba(0, 0, 0, 0.5);
+        color: rgba(255, 255, 255, 0.8);
       }
     }
 
-    .header-clock {
-      // VitePress风格：Banner范围内时钟双色光晕效果
-      .clock-time {
-        color: white;
-        text-shadow:
-          // 蓝色科技感光晕
-          0 0 25px rgba(10, 175, 230, 1),
-          0 0 18px rgba(10, 175, 230, 0.8),
-          // 白色外发光（深色背景）
-          0 0 15px rgba(255, 255, 255, 0.9),
-          0 0 10px rgba(255, 255, 255, 0.6),
-          // 黑色内阴影（浅色背景）
-          0 0 6px rgba(0, 0, 0, 1),
-          0 1px 4px rgba(0, 0, 0, 0.9),
-          1px 1px 3px rgba(0, 0, 0, 0.85),
-          -1px 1px 3px rgba(0, 0, 0, 0.85),
-          1px -1px 3px rgba(0, 0, 0, 0.85),
-          -1px -1px 3px rgba(0, 0, 0, 0.85);
+    #clock {
+      background-color: rgba(0, 0, 0, 0.2);
+
+      .hour,
+      .minute,
+      .second,
+      .separator {
+        color: #ffffff;
       }
     }
 
-    .search-icon {
-      color: rgba(255, 255, 255, 0.95);
-      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7))  // 白色外发光
-              drop-shadow(0 0 4px rgba(255, 255, 255, 0.5))
-              drop-shadow(0 0 5px rgba(0, 0, 0, 0.95))       // 黑色阴影
-              drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+    // 🌕 浅色背景模式：黑色文字 + 白色半透明背景
+    &.light-bg {
+      background: rgba(255, 255, 255, 0.7) !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+      .blogger-name,
+      .VPNavBarMenu .text,
+      .VPNavBarMenuGroup .text,
+      .VPNavBarMenuLink,
+      .VPNavBarTitle .title {
+        color: #1a1a1a !important;
+
+        &.active,
+        &:hover {
+          color: rgba(59, 130, 246, 1) !important;
+        }
+      }
+
+      .search-icon,
+      .tk-icon,
+      .VPSwitchAppearance {
+        color: #1a1a1a;
+      }
+
+      .DocSearch-Button {
+        background-color: rgba(255, 255, 255, 0.8);
+        color: #1a1a1a;
+
+        .DocSearch-Button-Placeholder {
+          color: rgba(0, 0, 0, 0.6);
+        }
+      }
+
+      #clock {
+        background-color: rgba(255, 255, 255, 0.3);
+
+        .hour,
+        .minute,
+        .second,
+        .separator {
+          color: #1a1a1a;
+        }
+      }
     }
   }
 
