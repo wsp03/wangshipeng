@@ -147,7 +147,7 @@
   .post-grid *,
   .article-card-compact,
   .article-card-compact * {
-    max-width: 100% !important;  // 强制使用相对宽度，而不是视口宽度
+    max-width: 95% !important;  // 强制使用相对宽度，而不是视口宽度
   }
 
   // 特别处理：确保这些容器类不使用 100vw
