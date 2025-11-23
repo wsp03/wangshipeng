@@ -473,7 +473,7 @@ ignoreFiles = [
   # 性能优化：减少首屏文章数量，加快 FCP 和 LCP
   [params.homepage]
     paginatePCSize = 15          # PC端每页显示数量（优化前: 27）
-    mobileInitialShow = 3        # 移动端初始显示数量（优化前: 5）
+    mobileInitialShow = 5        # 移动端初始显示数量（优化前: 5）
     mobileLoadMoreStep = 10      # 移动端每次加载数量
 
   # Section URL 映射配置（用于自动生成 _index.md 的 url 参数）

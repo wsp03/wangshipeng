@@ -408,7 +408,7 @@
     /* 移动端流式间距 */
     --card-gap: clamp(0.5rem, 2vw, 0.75rem);
     --card-padding: clamp(0.75rem, 3vw, 1rem);
-    --container-padding: clamp(0.75rem, 4vw, 1.25rem); // 增加最小边距，确保在所有设备可见
+    --container-padding: clamp(1rem, 4.5vw, 1.5rem); // ⬆️ 增大最小边距到1rem，确保所有机型右侧留白可见
     --card-border-radius: clamp(8px, 2vw, 12px);
     --card-cover-height: clamp(160px, 25vw, 200px);
 
@@ -427,13 +427,14 @@
     }
   }
 
-  /* 文章网格 */
+  /* 文章网格 - 移除嵌套padding，由外层home-content-section控制 */
   .post-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--card-gap);
-    padding: 0 var(--container-padding); // 确保网格本身也有左右边距
+    padding: 0;  // 移除padding，由home-content-section直接控制留白
     box-sizing: border-box;
+    width: 100%;  // 确保占满父容器
   }
 
   /* 卡片内容优化 */
@@ -567,6 +568,7 @@
   :root {
     --card-gap: 0.5rem;
     --card-padding: 0.6rem;
+    --container-padding: clamp(0.875rem, 5vw, 1.25rem); // ⬆️ 极小屏幕确保至少0.875rem的留白
     --card-border-radius: 6px;
     --card-title-size: 0.8rem;
     --card-excerpt-size: 0.7rem;

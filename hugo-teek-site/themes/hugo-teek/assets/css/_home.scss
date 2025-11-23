@@ -275,16 +275,18 @@
       padding: 4rem 3rem;
     }
 
-    // 移动端确保不溢出 - 移除左右padding，让container来控制
+    // 移动端确保不溢出 - 使用足够的左右padding确保留白
     @media (max-width: 768px) {
-      padding: 2rem 0;
+      padding: 2rem clamp(1rem, 4vw, 1.5rem); // 使用 clamp 确保在所有机型都有足够留白
       overflow: visible; // 中文注释：允许卡片光晕显示
     }
 
-    // 移动端的container
+    // 移动端的container - 取消额外padding，由home-content-section直接控制
     @media (max-width: 768px) {
       > .container {
-        padding: 0 1rem;
+        padding: 0;  // 移除padding，避免嵌套导致空间不足
+        width: 100%;
+        max-width: 100%;
       }
     }
   }
@@ -343,7 +345,7 @@
       .home-sidebar {
         order: 2;
         width: 100%;
-        padding: 0 0.75rem;  // 添加左右内边距，确保对称留白
+        padding: 0;  // 移除padding，由home-content-section统一控制留白
         overflow: visible !important; // 中文注释：允许侧边栏卡片光晕显示
         box-sizing: border-box !important;
         position: relative; // 中文注释：建立定位上下文
@@ -352,7 +354,7 @@
       .main-column {
         order: 1;
         width: 100%;
-        padding: 0 0.75rem;  // 添加左右内边距，确保对称留白
+        padding: 0;  // 移除padding，由post-grid自己控制留白
         overflow: visible !important; // 中文注释：允许文章卡片光晕显示
         box-sizing: border-box !important;
         position: relative; // 中文注释：建立定位上下文
