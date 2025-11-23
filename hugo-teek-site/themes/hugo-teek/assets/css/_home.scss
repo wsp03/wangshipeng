@@ -277,8 +277,11 @@
 
     // 移动端确保不溢出 - 使用足够的左右padding确保留白
     @media (max-width: 768px) {
-      padding: 2rem clamp(1rem, 4vw, 1.5rem); // 使用 clamp 确保在所有机型都有足够留白
+      padding: 2rem clamp(1rem, 4vw, 1.5rem) !important; // ⚠️ 使用!important确保优先级
       overflow: visible; // 中文注释：允许卡片光晕显示
+      width: 100% !important; // 防止100vw覆盖
+      max-width: 100% !important;
+      box-sizing: border-box !important;
     }
 
     // 移动端的container - 取消额外padding，由home-content-section直接控制

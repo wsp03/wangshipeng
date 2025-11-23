@@ -93,8 +93,11 @@
 // 移动端响应式 Mixin
 @mixin sidebar-card-mobile {
   @media (max-width: 768px) {
-    width: 100%;     // 修改：从 95% 改为 100%，避免与父容器 .home-sidebar (95%) 叠加
-    max-width: 100%; // 卡片应在父容器内占满 100% 宽度，由父容器控制整体留白
+    width: 100% !important;     // ⚠️ 使用!important确保优先级
+    max-width: 100% !important; // 卡片应在父容器内占满 100% 宽度，由父容器控制整体留白
+    margin-left: 0 !important;  // 防止额外margin导致布局问题
+    margin-right: 0 !important; // 由外层padding控制留白
+    box-sizing: border-box !important;
   }
 }
 

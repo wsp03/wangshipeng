@@ -434,7 +434,8 @@
     gap: var(--card-gap);
     padding: 0;  // 移除padding，由home-content-section直接控制留白
     box-sizing: border-box;
-    width: 100%;  // 确保占满父容器
+    width: 100% !important;  // ⚠️ 确保不使用100vw，使用!important确保优先级
+    max-width: 100% !important;
   }
 
   /* 卡片内容优化 */
