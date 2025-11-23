@@ -1,18 +1,17 @@
 ---
-title: Hugo Teek 主题测试文章
-date: "2025-10-14T18:00:00+08:00"
-draft: false
-description: 这是一篇用来测试Hugo Teek主题功能的文章
 categories:
     - 技术
+coverImg: https://img.xxdevops.cn/blog/article_cover/photo-1618005198919-d3d4b5a92ead.webp
+date: "2025-10-14T18:00:00+08:00"
+description: 这是一篇用来测试Hugo Teek主题功能的文章
+draft: false
 tags:
     - Hugo
     - 主题开发
     - 测试
-coverImg: https://img.xxdevops.cn/blog/article_cover/photo-1618005198919-d3d4b5a92ead.webp
-url: /topic/ighpk
+title: Hugo Teek 主题测试文章
+url: /topic//ighpk
 ---
-
 ## 欢迎使用 Hugo Teek 主题
 
 这是一个功能丰富的Hugo主题,从VitePress Teek主题迁移而来。

@@ -11,7 +11,7 @@ tags:
     - 主题开发
     - 教程
 title: Hugo 主题开发指南
-url: /topic/jefdd
+url: /topic//jefdd
 ---
 ## Hugo 主题结构
 

@@ -1,20 +1,19 @@
 ---
-title: Hugo 静态博客快速搭建指南
-date: "2025-10-17T14:00:00+08:00"
-draft: false
-description: 从零开始搭建一个基于 Hugo 的静态博客网站
+author: 余温Gueen
 categories:
     - 专题
+coverImg: https://img.xxdevops.cn/blog/article_cover/hugo-guide.webp
+date: "2025-10-17T14:00:00+08:00"
+description: 从零开始搭建一个基于 Hugo 的静态博客网站
+draft: false
 tags:
     - Hugo
     - 静态网站
     - 博客
     - Web开发
-coverImg: https://img.xxdevops.cn/blog/article_cover/hugo-guide.webp
-author: 余温Gueen
-url: /topic/gqrgt
+title: Hugo 静态博客快速搭建指南
+url: /topic//gqrgt
 ---
-
 ## 为什么选择 Hugo？
 
 Hugo 是用 Go 语言编写的静态网站生成器，具有以下优势：

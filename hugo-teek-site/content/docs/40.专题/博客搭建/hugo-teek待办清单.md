@@ -8,7 +8,7 @@ tags:
     - 博客
     - 主题
 title: hugo teek待办清单
-url: /topic/pgshr
+url: /topic//pgshr
 ---
 ## 相关清单由 [hugo-teek第一位粉丝]one 维护
 https://hugo-teek.onedayxyy.cn/hugo-teek/todo

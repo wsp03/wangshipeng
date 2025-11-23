@@ -43,23 +43,16 @@ ignoreFiles = [
 [frontmatter]
   lastmod = [":fileModTime", ":default"]
 
-# Module 配置 - 支持多 docs 目录挂载
+# Module 配置 - VitePress 语法转换 + 多目录支持
+# 工作原理：
+# 1. convert 工具将 content/ 和 docs/ 转换后输出到 .content-vp-converted/
+# 2. 通过 mounts 将转换后的目录挂载到 content，覆盖原始内容
+# 3. Hugo 读取 content 时实际读取的是转换后的内容
 [module]
-  # 挂载1：内部 content/docs（已有文档）
+  # 挂载转换后的内容目录，覆盖原始 content
   [[module.mounts]]
-    source = "content/docs"
-    target = "content/docs"
-
-  # 挂载2：外部 docs 目录（新文档库）
-  [[module.mounts]]
-    source = "../docs"
-    target = "content/docs"
-
-  # 挂载3：content 其他内容（排除 docs 避免冲突）
-  [[module.mounts]]
-    source = "content"
+    source = ".content-vp-converted"
     target = "content"
-    excludeFiles = ["docs"]
 
   [[module.mounts]]
     source = "static"
@@ -739,6 +732,105 @@ ignoreFiles = [
   [params.pageLoading]
     enabled = true
     text = "hugo-teek is loading..."
+
+  # ==================== Hugo Teek Tools 配置 ====================
+  # 构建工具配置（统一管理，无需单独的 config.yaml）
+  [params.teekTools]
+    version = "1.0"
+
+    # 路径配置
+    [params.teekTools.paths]
+      # 额外的文档目录（相对于项目根目录）
+      # 这些目录的内容会与主 contentDocs 目录合并处理
+      # 注意：如果存在同名文件，后面的目录会覆盖前面的
+      contentDocsAdditional = ["docs"]  # 项目根目录的 docs 文件夹
+
+    # Permalink 生成配置
+    [params.teekTools.permalink]
+      enabled = true
+      idLength = 5
+      defaultPrefix = "/docs"
+      namespace = "1b671a64-40d5-491e-99b0-da01ff1f3341"
+
+    # 文档分析配置
+    [params.teekTools.analysis]
+      enabled = true
+      outputFile = "data/docAnalysis.json"
+      chineseWordsPerMin = 300
+      englishWordsPerMin = 160
+      excludeDirs = [".git", ".hg", ".svn", ".DS_Store", "node_modules", "dist", "public", "resources"]
+
+    # 索引页生成配置
+    [params.teekTools.index]
+      enabled = true
+      autoGenerate = true
+      minimalMode = true
+      overwriteExisting = true
+
+    # Front Matter 修复配置
+    [params.teekTools.frontmatter]
+      enabled = true
+      coverImages = "data/coverImages.json"
+      coverImageIndex = "data/coverImageIndex.json"
+      defaultCoverImage = ""
+      autoFix = ["title", "date", "draft", "description", "coverImg"]
+
+    # 侧边栏排序配置
+    [params.teekTools.sidebar]
+      enabled = true
+      outputFile = "data/sidebarOrder.json"
+      defaultWeight = 9999
+      extractFromPrefix = true
+
+    # VitePress 语法转换配置
+    [params.teekTools.convert]
+      enabled = true
+      outputDir = "hugo-teek-site/.content-vp-converted"
+      smartMode = true
+      [params.teekTools.convert.containerMapping]
+        info = "INFO"
+        note = "NOTE"
+        tip = "TIP"
+        warning = "WARNING"
+        danger = "DANGER"
+        caution = "CAUTION"
+        important = "IMPORTANT"
+        details = "DETAILS"
+
+    # 内容监听配置
+    [params.teekTools.watch]
+      enabled = true
+      # 监听多个目录（相对于 hugo-teek-site/）
+      dirs = ["content/docs", "../docs"]
+      debounce = "500ms"
+      autoConvert = true
+
+    # 配置服务器
+    [params.teekTools.server]
+      enabled = true
+      host = "0.0.0.0"
+      port = 3001
+      [params.teekTools.server.cors]
+        enabled = true
+        allowOrigin = "*"
+        allowMethods = "GET, POST, PUT, DELETE, OPTIONS"
+        allowHeaders = "Content-Type"
+      [params.teekTools.server.paths]
+        friendLinks = "data/friendLinks.yaml"
+        sponsors = "data/sponsors.toml"
+
+    # 构建流程配置
+    [params.teekTools.build]
+      steps = ["frontmatter", "permalink", "sidebar", "index", "convert", "analysis"]
+      parallel = false
+      continueOnError = false
+
+    # 日志配置
+    [params.teekTools.logging]
+      level = "info"
+      format = "text"
+      color = true
+      showTimestamp = false
 
 [permalinks]
   posts = "/posts/:slug/"
