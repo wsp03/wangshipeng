@@ -408,7 +408,7 @@
     /* 移动端流式间距 */
     --card-gap: clamp(0.5rem, 2vw, 0.75rem);
     --card-padding: clamp(0.75rem, 3vw, 1rem);
-    --container-padding: clamp(0.5rem, 3vw, 1rem);
+    --container-padding: clamp(0.75rem, 4vw, 1.25rem); // 增加最小边距，确保在所有设备可见
     --card-border-radius: clamp(8px, 2vw, 12px);
     --card-cover-height: clamp(160px, 25vw, 200px);
 
@@ -432,6 +432,8 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--card-gap);
+    padding: 0 var(--container-padding); // 确保网格本身也有左右边距
+    box-sizing: border-box;
   }
 
   /* 卡片内容优化 */
