@@ -201,21 +201,19 @@
   // 友链描述（第二行）
   .tk-friend-desc {
     font-size: 12px;
-    color: var(--vp-c-text-1, var(--text-color)); // 使用主文本颜色提高对比度
+    color: var(--vp-c-text-2, var(--text-secondary)); // 使用次要文本颜色，无需 opacity
     line-height: 1.5;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    opacity: 0.75; // 降低不透明度来区分主标题
   }
 
   // 空状态
   .tk-friend-empty {
     text-align: center;
-    color: var(--vp-c-text-1, var(--text-color)); // 使用主文本颜色提高对比度
+    color: var(--vp-c-text-2, var(--text-secondary)); // 使用次要文本颜色
     font-size: 14px;
     padding: 60px 20px;
-    opacity: 0.6; // 适当降低不透明度
     min-height: 120px;
     display: flex;
     align-items: center;

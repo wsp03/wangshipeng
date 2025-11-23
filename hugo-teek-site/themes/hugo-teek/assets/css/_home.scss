@@ -750,3 +750,81 @@ body.hero-fullscreen-mode {
     margin-top: 100vh;  // 保持在Hero之下
   }
 }
+
+// ========================================
+// 全屏壁纸模式（F11 全屏时只显示壁纸）
+// ========================================
+.wallpaper-fullscreen-mode {
+  // 隐藏所有内容，只保留背景壁纸
+  overflow: hidden;
+
+  // 隐藏导航栏
+  .VPNavBar {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease;
+  }
+
+  // 隐藏 Hero 区域的所有文字和按钮内容
+  .hero-content {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease;
+  }
+
+  // 隐藏滚动提示
+  .hero-scroll-hint {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  // 隐藏波浪效果，展示完整壁纸
+  .hero-waves {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease;
+  }
+
+  // 隐藏文章列表区域
+  .home-content-section {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease;
+  }
+
+  // 隐藏侧边栏
+  .home-sidebar {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease;
+  }
+
+  // 隐藏页脚
+  .VPFooter {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease;
+  }
+
+  // Hero 区域全屏显示
+  .hero-section-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    z-index: 9999;
+    cursor: none !important; // 隐藏光标获得更纯净的壁纸效果
+  }
+
+  // 保持背景图片的呼吸动画
+  .hero-section-fullscreen::before,
+  .hero-section-fullscreen::after {
+    animation: heroBgBreathing 12s ease-in-out infinite;
+  }
+}
+

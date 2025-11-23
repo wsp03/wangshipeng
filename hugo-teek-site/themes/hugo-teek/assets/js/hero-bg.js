@@ -98,6 +98,9 @@ class HeroBgSlider {
     // 🎯 设置滚动监听器 - 根据滚动位置动态切换亮度检测模式
     this.setupScrollListener();
 
+    // 🖼️ 设置全屏监听器 - F11 全屏时只显示壁纸
+    this.setupFullscreenListener();
+
     // 延迟预加载其余图片（避免阻塞）
     setTimeout(() => {
       const remainingCount = this.config.performance.preloadCount - 2;
@@ -663,6 +666,38 @@ class HeroBgSlider {
     });
 
     console.log('✅ 滚动监听器已设置（检测导航栏是否离开壁纸区，带50px迟滞带）');
+  }
+
+  /**
+   * 设置全屏监听器 - F11 全屏时只显示壁纸
+   */
+  setupFullscreenListener() {
+    const handleFullscreenChange = () => {
+      const isFullscreen = !!(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement
+      );
+
+      if (isFullscreen) {
+        // 进入全屏 - 添加 class 隐藏其他内容
+        document.documentElement.classList.add('wallpaper-fullscreen-mode');
+        console.log('🖼️ 进入全屏壁纸模式');
+      } else {
+        // 退出全屏 - 移除 class 恢复显示
+        document.documentElement.classList.remove('wallpaper-fullscreen-mode');
+        console.log('📱 退出全屏壁纸模式');
+      }
+    };
+
+    // 监听各浏览器的全屏事件
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+    document.addEventListener('mozfullscreenchange', handleFullscreenChange);
+    document.addEventListener('MSFullscreenChange', handleFullscreenChange);
+
+    console.log('✅ 全屏监听器已设置（F11 全屏时只显示壁纸）');
   }
 
   next() {
