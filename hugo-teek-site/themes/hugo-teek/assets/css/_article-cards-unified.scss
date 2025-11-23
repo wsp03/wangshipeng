@@ -418,14 +418,15 @@
     --card-meta-size: clamp(0.7rem, 3vw, 0.8rem);
   }
 
-  /* 首页内容区 */
-  .home-content-section {
-    padding: 2rem 0;
-
-    > .container {
-      padding: 0 var(--container-padding);
-    }
-  }
+  /* 首页内容区 - 已由 _home.scss 和 _mobile-home-fix.scss 统一处理 */
+  /* 移除此处的重复设置，避免冲突 */
+  // .home-content-section {
+  //   padding: 2rem 0;
+  //
+  //   > .container {
+  //     padding: 0 var(--container-padding);
+  //   }
+  // }
 
   /* 文章网格 - 移除嵌套padding，由外层home-content-section控制 */
   .post-grid {
@@ -614,14 +615,16 @@
 // ========================================
 // 16. 全局容器样式
 // ========================================
+// 注意：首页内容区的 padding 已由 _home.scss 和 _mobile-home-fix.scss 统一管理
+// 此处只保留非首页的基础样式
 .home-content-section {
   position: relative;
   background: var(--bg-color);
-  padding: 4rem 1rem;
+  // padding 已移至 _home.scss，避免重复设置和冲突
 
   > .container {
     max-width: 100%;
-    padding: 0 var(--container-padding);
+    // padding 已移至 _home.scss，由外层统一控制
   }
 }
 
