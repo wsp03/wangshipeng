@@ -126,8 +126,8 @@
   .hot-tags-card,
   .site-info-card,
   .announcement-card {
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 91% !important;
+    max-width: 91% !important;
     box-sizing: border-box !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
@@ -147,7 +147,7 @@
   .post-grid *,
   .article-card-compact,
   .article-card-compact * {
-    max-width: 95% !important;  // 强制使用相对宽度，而不是视口宽度
+    max-width:100% !important;  // 强制使用相对宽度，而不是视口宽度
   }
 
   // 特别处理：确保这些容器类不使用 100vw
