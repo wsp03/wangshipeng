@@ -46,6 +46,7 @@
   display: flex;
   flex-direction: column;
   background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
   border-radius: var(--card-border-radius);
   overflow: visible; // 允许 tooltip 溢出
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
