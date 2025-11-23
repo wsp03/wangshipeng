@@ -22,7 +22,7 @@
   .home-page {
     width: 100% !important;
     max-width: 100% !important;
-    overflow-x: hidden !important;
+    overflow-x: visible !important;  // ✅ 改为 visible，不裁切内容
     box-sizing: border-box !important;
     position: relative !important;
   }
@@ -131,6 +131,34 @@
     box-sizing: border-box !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
+  }
+
+  // ========================================
+  // 强制覆盖所有可能使用 100vw 的元素
+  // ========================================
+  // 这是关键修复：防止元素使用 100vw 导致超出父容器被裁切
+  .home-content-section,
+  .home-content-section *,
+  .home-sidebar,
+  .home-sidebar *,
+  .main-column,
+  .main-column *,
+  .post-grid,
+  .post-grid *,
+  .article-card-compact,
+  .article-card-compact * {
+    max-width: 100% !important;  // 强制使用相对宽度，而不是视口宽度
+  }
+
+  // 特别处理：确保这些容器类不使用 100vw
+  html,
+  body,
+  .VPDoc,
+  .VPContent,
+  .container,
+  .content,
+  .content-container {
+    max-width: 100% !important;  // 覆盖 _mobile-content-optimize.scss 中的 100vw
   }
 }
 
