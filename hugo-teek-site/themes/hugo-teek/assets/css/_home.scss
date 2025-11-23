@@ -824,7 +824,7 @@ body.hero-fullscreen-mode {
   // 保持背景图片的呼吸动画
   .hero-section-fullscreen::before,
   .hero-section-fullscreen::after {
-    animation: heroBgBreathing 12s ease-in-out infinite;
+    animation: hero-breathing 8s ease-in-out 2s infinite !important;
   }
 }
 
