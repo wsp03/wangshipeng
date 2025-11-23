@@ -755,7 +755,7 @@ ignoreFiles = [
     # 文档分析配置
     [params.teekTools.analysis]
       enabled = true
-      outputFile = "data/docAnalysis.json"
+      outputFile = "hugo-teek-site/data/docAnalysis.json"
       chineseWordsPerMin = 300
       englishWordsPerMin = 160
       excludeDirs = [".git", ".hg", ".svn", ".DS_Store", "node_modules", "dist", "public", "resources"]
@@ -770,15 +770,15 @@ ignoreFiles = [
     # Front Matter 修复配置
     [params.teekTools.frontmatter]
       enabled = true
-      coverImages = "data/coverImages.json"
-      coverImageIndex = "data/coverImageIndex.json"
+      coverImages = "hugo-teek-site/data/coverImages.json"
+      coverImageIndex = "hugo-teek-site/data/coverImageIndex.json"
       defaultCoverImage = ""
       autoFix = ["title", "date", "draft", "description", "coverImg"]
 
     # 侧边栏排序配置
     [params.teekTools.sidebar]
       enabled = true
-      outputFile = "data/sidebarOrder.json"
+      outputFile = "hugo-teek-site/data/sidebarOrder.json"
       defaultWeight = 9999
       extractFromPrefix = true
 
@@ -816,8 +816,8 @@ ignoreFiles = [
         allowMethods = "GET, POST, PUT, DELETE, OPTIONS"
         allowHeaders = "Content-Type"
       [params.teekTools.server.paths]
-        friendLinks = "data/friendLinks.yaml"
-        sponsors = "data/sponsors.toml"
+        friendLinks = "hugo-teek-site/data/friendLinks.yaml"
+        sponsors = "hugo-teek-site/data/sponsors.toml"
 
     # 构建流程配置
     [params.teekTools.build]

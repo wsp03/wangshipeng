@@ -1,8 +1,14 @@
 {{/* 使用 docAnalysis.json 中的数据 */}}
 {{ $docAnalysis := .Site.Data.docAnalysis }}
-{{ $postsCount := len $docAnalysis.fileList }}
-{{ $totalWords := $docAnalysis.totalFileWords | default 0 }}
-{{ $eachFileWords := $docAnalysis.eachFileWords }}
+{{/* 空值检查：如果 docAnalysis 不存在，使用默认值 */}}
+{{ $postsCount := 0 }}
+{{ $totalWords := 0 }}
+{{ $eachFileWords := dict }}
+{{ if $docAnalysis }}
+  {{ $postsCount = len $docAnalysis.fileList }}
+  {{ $totalWords = $docAnalysis.totalFileWords | default 0 }}
+  {{ $eachFileWords = $docAnalysis.eachFileWords }}
+{{ end }}
 
 {{/* 从 docAnalysis.json 中计算近一周和近一月新增 */}}
 {{ $now := now }}
@@ -35,7 +41,10 @@
 <!-- 统计结果: 近一周 {{ $weekCount }} 篇, 近一月 {{ $monthCount }} 篇 -->
 
 {{/* 使用 lastCommitTime 作为最后活动时间 */}}
-{{ $lastCommitTime := $docAnalysis.lastCommitTime | default "" }}
+{{ $lastCommitTime := "" }}
+{{ if $docAnalysis }}
+  {{ $lastCommitTime = $docAnalysis.lastCommitTime | default "" }}
+{{ end }}
 {{ $latestDate := $now.AddDate -100 0 0 }}
 {{ if $lastCommitTime }}
   {{ $latestDate = time $lastCommitTime }}
