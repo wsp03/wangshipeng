@@ -28,7 +28,7 @@
 
 <div class="home-page">
   <!-- Full Screen Hero Section -->
-  <section class="hero-section-fullscreen hero-loading {{ if not .Site.Params.heroBg.enabled }}hero-static{{ end }}"
+  <section class="hero-section-fullscreen {{ if not .Site.Params.heroBg.enabled }}hero-static{{ end }}"
            {{ if .Site.Params.heroBg.enabled }}
            data-autoplay="{{ .Site.Params.heroBg.autoPlay }}"
            data-interval="{{ .Site.Params.heroBg.interval }}"

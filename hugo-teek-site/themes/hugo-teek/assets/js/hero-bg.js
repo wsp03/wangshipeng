@@ -76,23 +76,19 @@ class HeroBgSlider {
     this.images = this.shuffleArray(this.images);
     console.log('🔀 壁纸列表已随机打乱');
 
-    // 🚀 预加载前两张随机图片
-    const imagesToPreload = this.images.slice(0, Math.min(2, this.images.length));
-    console.log('📥 开始预加载前两张图片...');
-
-    try {
-      await this.preloadImagesWithCallback(imagesToPreload);
-      console.log('✅ 前两张图片预加载完成');
-    } catch (error) {
-      console.warn('⚠️ 图片预加载失败，使用降级方案:', error);
-    }
-
-    // 设置第一张图片并显示（移除 loading 状态）
+    // 🚀 立即设置第一张图片（不等待预加载）
     this.currentIndex = 0;
     this.heroSection.style.setProperty('--hero-bg-image-1', `url('${this.images[0]}')`);
     this.heroSection.style.setProperty('--hero-bg-opacity-1', '1');
-    this.heroSection.classList.remove('hero-loading');
-    console.log('✅ 首张背景已就绪并显示');
+    console.log('✅ 首张背景已设置，浏览器开始加载');
+
+    // 🚀 后台预加载前两张图片（非阻塞）
+    const imagesToPreload = this.images.slice(0, Math.min(2, this.images.length));
+    this.preloadImagesWithCallback(imagesToPreload).then(() => {
+      console.log('✅ 前两张图片预加载完成');
+    }).catch(error => {
+      console.warn('⚠️ 图片预加载失败:', error);
+    });
 
     // 🎨 检测首张壁纸亮度并更新导航栏样式
     this.analyzeImageBrightness(this.images[0]).then(isLight => {

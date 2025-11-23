@@ -97,7 +97,8 @@
       text-align: center;
       color: white;
       padding: 2rem;
-      animation: fadeInUp 1s ease-out;
+      // 移除入场动画，让首屏立即显示
+      // animation: fadeInUp 1s ease-out;
 
       // 顶部渐变遮罩 - 确保导航栏可读
       &::before {
