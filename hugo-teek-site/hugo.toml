@@ -491,7 +491,6 @@ ignoreFiles = [
     "85.兴趣" = "/hobby/"
     "90.关于" = "/about/"
     "100.Teek" = "/teek/"
-    "中国" = "/chine/"    
   [params.analytics]
     [params.analytics.busuanzi]
       enabled = true
