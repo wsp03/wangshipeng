@@ -115,7 +115,7 @@ dev: check-version clean fix-frontmatter gen-permalink gen-sidebar-order gen-ind
 	@echo "🚀 启动 Hugo 开发服务器..."
 	@echo "   📂 监听目录: 根据 hugo.toml 的 params.development.watchDir 配置"
 	@echo "   🔄 文件变化将自动触发 VitePress 语法转换"
-	@hugo server --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8080 --buildDrafts || $(MAKE) cleanup-dev
+	@hugo server --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8090 --buildDrafts || $(MAKE) cleanup-dev
 	@$(MAKE) cleanup-dev
 
 # 启动配置中心服务（旧工具，待迁移）
@@ -210,7 +210,7 @@ clean:
 # 快速预览（跳过数据生成和搜索索引）
 quick:
 	@echo "⚡ 快速启动（跳过数据生成和搜索索引）..."
-	@hugo server --source=hugo-teek-site --bind=0.0.0.0 --port=8080 --buildDrafts
+	@hugo server --source=hugo-teek-site --bind=0.0.0.0 --port=8090 --buildDrafts
 
 # 重新生成数据和索引（开发服务器运行时使用）
 rebuild-data:
