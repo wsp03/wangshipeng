@@ -411,18 +411,18 @@
   50% { filter: brightness(1.2); }
 }
 
-// Back to Top Button
+// Back to Top Button - VP火箭样式
 .back-to-top {
   position: fixed;
   bottom: 6rem;
   right: 2rem;
-  width: 48px;
-  height: 48px;
-  background: var(--card-bg);
+  width: 60px; // VP样式更大
+  height: 60px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); // VP渐变背景
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 20px rgba(107, 70, 193, 0.3); // VP紫色阴影
   display: flex;
   align-items: center;
   justify-content: center;
@@ -439,52 +439,109 @@
   }
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); // VP hover渐变
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(107, 70, 193, 0.4);
 
-    .arrow-icon {
-      transform: translateY(-2px);
+    .rocket-icon {
+      transform: translateY(-5px); // VP火箭上升效果
     }
   }
 
-  .progress-ring {
+  // 进度圆环
+  .progress-circle {
     position: absolute;
     top: 0;
     left: 0;
-    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3));
 
-    .progress-ring-bg {
-      stroke: var(--border-color);
-      opacity: 0.3;
+    .progress-circle-bg {
+      stroke-linecap: round;
     }
 
-    .progress-ring-progress {
-      stroke: var(--primary-color);
+    .progress-circle-bar {
       stroke-linecap: round;
-      transition: stroke-dashoffset 0.1s linear;
+      stroke-dasharray: 188.5; // 2 * PI * 30
+      stroke-dashoffset: 188.5;
+      transition: stroke-dashoffset 0.3s ease;
+      filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5));
     }
   }
 
-  .arrow-icon {
+  // 火箭图标
+  .rocket-icon {
     position: relative;
-    z-index: 1;
-    color: var(--primary-color);
-    transition: transform 0.3s;
+    width: 50%;
+    height: 50%;
+    z-index: 2;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.5));
+    transition: transform 0.3s ease;
+  }
+
+  // 发射动画
+  &.launching .rocket-icon {
+    animation: vp-rocket-launch 1s ease-in forwards;
+  }
+
+  // 发射轨迹
+  &.launching::after {
+    content: "";
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 0;
+    background: linear-gradient(to top, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8));
+    border-radius: 50%;
+    animation: vp-rocket-trail 0.5s ease-out forwards;
   }
 }
 
-// Scroll to Comment Button
+@keyframes vp-rocket-launch {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(-20px) scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-30px) scale(0.8);
+    opacity: 0.8;
+  }
+}
+
+@keyframes vp-rocket-trail {
+  0% {
+    height: 0;
+    opacity: 0;
+  }
+  50% {
+    height: 20px;
+    opacity: 1;
+  }
+  100% {
+    height: 30px;
+    opacity: 0;
+  }
+}
+
+// Scroll to Comment Button - 自定义蓝色
 .scroll-to-comment {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  width: 48px;
-  height: 48px;
-  background: var(--card-bg);
+  width: 52px;
+  height: 52px;
+  background: #3a5ccc !important; // 自定义蓝色
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 20px rgba(58, 92, 204, 0.3); // 蓝色阴影
   display: none;
   align-items: center;
   justify-content: center;
@@ -502,18 +559,19 @@
   }
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-    background: var(--primary-color);
+    background: #2d4aa8 !important; // hover时更深的蓝色
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(58, 92, 204, 0.4);
 
     .comment-icon {
-      color: white;
       transform: scale(1.1);
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
     }
   }
 
   .comment-icon {
-    color: var(--primary-color);
+    color: white !important; // 白色图标
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.3));
     transition: all 0.3s;
   }
 }
@@ -1124,19 +1182,19 @@
   .back-to-top {
     bottom: 5rem;
     right: 1.5rem;
-    width: 44px;
-    height: 44px;
+    width: 52px; // VP移动端尺寸
+    height: 52px;
   }
 
   .scroll-to-comment {
     bottom: 1.5rem;
     right: 1.5rem;
-    width: 44px;
-    height: 44px;
+    width: 46px; // VP移动端略小
+    height: 46px;
 
     .comment-icon {
-      width: 20px;
-      height: 20px;
+      width: 22px; // 稍大图标
+      height: 22px;
     }
   }
 

@@ -1,6 +1,6 @@
 // ========================================
-// 移动端 Back-to-Top 按钮位置修复
-// Mobile Back-to-Top Button Position Fix
+// 移动端 Back-to-Top 按钮位置修复 - VP火箭样式
+// Mobile Back-to-Top Button Position Fix - VP Rocket Style
 // ========================================
 
 // 修复移动端 back-to-top 按钮与 FAB 按钮的位置冲突
@@ -8,55 +8,64 @@
   .back-to-top {
     // 调整位置避免与右下角FAB按钮冲突
     bottom: 5.5rem !important;
-    right: 1rem !important; // 稍微向左移动
-    z-index: 1000 !important; // 确保在FAB按钮之上
-    
-    // 优化移动端尺寸
-    width: 48px !important;
-    height: 48px !important;
-    
-    // 优化SVG进度环的尺寸
-    .progress-ring {
-      width: 48px !important;
-      height: 48px !important;
-      
-      .progress-ring-bg,
-      .progress-ring-progress {
-        cx: 24 !important;
-        cy: 24 !important;
-        r: 20 !important;
-        stroke-width: 2.5 !important;
-      }
+    right: 1rem !important;
+    z-index: 1000 !important;
+
+    // VP移动端尺寸
+    width: 52px !important;
+    height: 52px !important;
+
+    // VP火箭样式 - 确保渐变生效
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+
+    &:hover {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
     }
-    
-    // 优化箭头图标尺寸
-    .arrow-icon {
-      width: 20px !important;
-      height: 20px !important;
+
+    // VP进度圆环尺寸（需要匹配HTML中的circle元素）
+    .progress-circle {
+      width: 52px !important;
+      height: 52px !important;
     }
-    
+
+    // VP火箭图标尺寸
+    .rocket-icon {
+      width: 50% !important;
+      height: 50% !important;
+    }
+
     // 增强移动端触摸反馈
     &:active {
       transform: translateY(-2px) scale(0.95) !important;
       transition: transform 0.1s ease !important;
     }
   }
-  
+
   .scroll-to-comment {
     // 调整评论按钮位置
     bottom: 1.5rem !important;
-    right: 1rem !important; // 与back-to-top保持一致
+    right: 1rem !important;
     z-index: 1000 !important;
-    
-    // 优化移动端尺寸
-    width: 48px !important;
-    height: 48px !important;
-    
+
+    // 移动端尺寸
+    width: 46px !important;
+    height: 46px !important;
+
+    // 自定义蓝色
+    background: #3a5ccc !important;
+    box-shadow: 0 4px 20px rgba(58, 92, 204, 0.3) !important;
+
+    &:hover {
+      background: #2d4aa8 !important;
+      box-shadow: 0 6px 25px rgba(58, 92, 204, 0.4) !important;
+    }
+
     .comment-icon {
       width: 22px !important;
       height: 22px !important;
+      color: white !important;
     }
-    
+
     // 增强移动端触摸反馈
     &:active {
       transform: translateY(-2px) scale(0.95) !important;
@@ -70,37 +79,32 @@
   .back-to-top {
     bottom: 4.5rem !important;
     right: 0.75rem !important;
-    width: 44px !important;
-    height: 44px !important;
-    
-    .progress-ring {
-      width: 44px !important;
-      height: 44px !important;
-      
-      .progress-ring-bg,
-      .progress-ring-progress {
-        cx: 22 !important;
-        cy: 22 !important;
-        r: 18 !important;
-        stroke-width: 2 !important;
-      }
+    width: 48px !important;
+    height: 48px !important;
+
+    .progress-circle {
+      width: 48px !important;
+      height: 48px !important;
     }
-    
-    .arrow-icon {
-      width: 18px !important;
-      height: 18px !important;
+
+    .rocket-icon {
+      width: 45% !important;
+      height: 45% !important;
     }
   }
-  
+
   .scroll-to-comment {
     bottom: 1rem !important;
     right: 0.75rem !important;
-    width: 44px !important;
-    height: 44px !important;
-    
+    width: 42px !important;
+    height: 42px !important;
+    background: #3a5ccc !important;
+    box-shadow: 0 4px 20px rgba(58, 92, 204, 0.3) !important;
+
     .comment-icon {
       width: 20px !important;
       height: 20px !important;
+      color: white !important;
     }
   }
 }
