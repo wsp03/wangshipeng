@@ -110,21 +110,28 @@
   }
 }
 
-// 移动端时钟
+// 移动端时钟 - VP风格
 .mobile-clock {
   display: flex;
   align-items: center;
-  gap: 1px; // 进一步减小间距到 1px
-  font-size: 11px; // 进一步缩小字体到 11px
-  font-weight: 500;
-  color: var(--vp-c-text-1, var(--text-color)); // 改用主文本色，更亮更清晰
+  text-align: center;
+  margin-left: 8px; // VP原版15px，移动端缩小
+  font-size: 14px; // VP原版16px，移动端略小
+  font-weight: bold; // VP使用bold
+  color: var(--vp-c-text-1, var(--text-color));
   font-family: 'Roboto Mono', 'Courier New', monospace;
-  flex-shrink: 0; // 不允许收缩，保持时钟完整显示
+  flex-shrink: 0;
+  order: 99; // VP使用order控制位置
 
   .clock-time {
+    contain: content; // VP性能优化
+    letter-spacing: 0.05em; // VP字母间距
     display: flex;
     align-items: center;
-    gap: 0.5px; // 减小内部间距
+
+    span {
+      display: inline-block; // VP独立绘制单元优化
+    }
 
     .separator {
       animation: blink 1.5s infinite;

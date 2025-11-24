@@ -449,13 +449,25 @@
 .VPNavBarExtra .header-clock {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 14px;
-  font-weight: 500;
+  text-align: center;
+  margin-left: 15px; // VP原版margin-left
+  font-size: 16px; // VP原版字体大小
+  font-weight: bold; // VP使用bold
   font-family: var(--vp-font-family-mono, 'Monaco', 'Menlo', 'Consolas', monospace);
   color: var(--vp-c-text-1, var(--text-color));
   opacity: 0.85;
   transition: opacity 0.25s ease;
+
+  .clock-time {
+    contain: content; // VP性能优化
+    letter-spacing: 0.05em; // VP字母间距
+    display: flex;
+    align-items: center;
+
+    span {
+      display: inline-block; // VP独立绘制单元优化
+    }
+  }
 }
 
 .VPNavBarExtra .header-clock:hover {
