@@ -11,7 +11,7 @@ tags:
     - 博客
     - 主题
 title: 欢迎来到 Hugo Teek 主题
-url: /topic//qfljr
+url: /topic/qfljr
 ---
 ## 欢迎
 

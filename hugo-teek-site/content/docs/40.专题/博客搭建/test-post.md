@@ -10,7 +10,7 @@ tags:
     - 主题开发
     - 测试
 title: Hugo Teek 主题测试文章
-url: /topic//ighpk
+url: /topic/ighpk
 ---
 ## 欢迎使用 Hugo Teek 主题
 

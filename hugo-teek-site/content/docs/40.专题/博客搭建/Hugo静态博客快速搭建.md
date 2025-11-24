@@ -12,7 +12,7 @@ tags:
     - 博客
     - Web开发
 title: Hugo 静态博客快速搭建指南
-url: /topic//gqrgt
+url: /topic/gqrgt
 ---
 ## 为什么选择 Hugo？
 

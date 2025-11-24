@@ -8,7 +8,7 @@ draft: false
 tags:
     - Teek
 title: hugo-theme-teek
-url: /topic//n17ym
+url: /topic/n17ym
 ---
 ## hugo-theme-teek
 
