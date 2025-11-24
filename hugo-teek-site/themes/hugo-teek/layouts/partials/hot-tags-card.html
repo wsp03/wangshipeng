@@ -22,8 +22,10 @@
       {{ $tagCount := dict }}
       {{ range $currentPageArticles }}
         {{ range .Params.tags }}
-          {{ $count := index $tagCount . | default 0 }}
-          {{ $tagCount = merge $tagCount (dict . (add $count 1)) }}
+          {{ if . }}{{/* 过滤掉 nil 或空值 */}}
+            {{ $count := index $tagCount . | default 0 }}
+            {{ $tagCount = merge $tagCount (dict . (add $count 1)) }}
+          {{ end }}
         {{ end }}
       {{ end }}
 
