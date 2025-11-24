@@ -575,6 +575,8 @@ pre.chroma,
         width: auto !important;
         max-width: 100% !important;
         min-width: 0 !important;
+        font-size: 13px !important;    // 移动端统一字体大小
+        line-height: 1.6 !important;   // 移动端统一行高
       }
     }
 
@@ -596,20 +598,38 @@ pre.chroma,
         &:first-child {
           width: 1%;
           white-space: nowrap;
+
+          // 关键修复：行号列字体大小和行高与代码列同步
+          pre {
+            font-size: 13px !important;
+            line-height: 1.6 !important;
+          }
         }
 
         &:last-child {
           width: 99%;
+
+          pre {
+            font-size: 13px !important;
+            line-height: 1.6 !important;
+          }
         }
 
         pre {
           overflow-x: visible;
           max-width: 100%;
+
+          code {
+            font-size: 13px !important;
+            line-height: 1.6 !important;
+          }
         }
 
         code {
           display: inline;
           width: auto;
+          font-size: 13px !important;
+          line-height: 1.6 !important;
         }
       }
     }
@@ -621,5 +641,57 @@ pre.chroma,
       width: auto !important;
       max-width: none !important;
     }
+  }
+
+  // 全局行号样式覆盖（移动端）
+  .highlight .lntd:first-child pre,
+  .chroma .lntd:first-child pre {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+
+  .highlight .lnt,
+  .highlight .ln,
+  .chroma .lnt,
+  .chroma .ln {
+    font-size: 13px !important;
+  }
+}
+
+// 小屏幕进一步优化
+@media (max-width: 640px) {
+  .vp-doc div[class*="language-"],
+  .highlight,
+  div[class*="language-"] {
+    pre code {
+      font-size: 12px !important;
+      line-height: 1.5 !important;
+    }
+
+    .lntable .lntd {
+      pre {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+      }
+
+      code {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+      }
+    }
+  }
+
+  // 小屏幕行号样式覆盖
+  .highlight .lntd:first-child pre,
+  .chroma .lntd:first-child pre {
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+  }
+
+  .highlight .lnt,
+  .highlight .ln,
+  .chroma .lnt,
+  .chroma .ln {
+    font-size: 12px !important;
   }
 }

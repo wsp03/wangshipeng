@@ -32,55 +32,11 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Check and initialize config file
-if not exist "config.yaml" (
-    if not exist "tools\config.yaml" (
-        echo.
-        echo ====================================================
-        echo Initialize Config File
-        echo ====================================================
-        echo.
-        echo Config file not found, creating default config...
-
-        REM Try to copy from example first
-        if exist "config.yaml.example" (
-            echo Copying from config.yaml.example...
-            copy config.yaml.example config.yaml >nul
-            if exist "config.yaml" (
-                echo Config file created from example
-            ) else (
-                echo Failed to copy, trying init command...
-                bin\windows\hugo-teek-tools.exe init
-            )
-        ) else (
-            echo Running hugo-teek-tools init...
-            bin\windows\hugo-teek-tools.exe init
-        )
-
-        if not exist "config.yaml" (
-            if not exist "tools\config.yaml" (
-                echo [ERROR] Config file creation failed
-                echo Please manually copy: copy config.yaml.example config.yaml
-                pause
-                exit /b 1
-            )
-        )
-        echo.
-    )
-)
-
-REM Ensure tools\config.yaml exists (for hugo-teek-tools to find)
-if exist "config.yaml" (
-    if not exist "tools\config.yaml" (
-        echo [*] Copying config.yaml to tools\config.yaml...
-        if not exist "tools" mkdir "tools"
-        copy config.yaml tools\config.yaml >nul 2>nul
-    )
-) else if exist "tools\config.yaml" (
-    echo [*] Using config from tools\config.yaml
-) else (
-    echo [ERROR] No config file found
-    echo Please run: copy config.yaml.example config.yaml
+REM Verify hugo.toml exists
+if not exist "hugo-teek-site\hugo.toml" (
+    echo.
+    echo [ERROR] Configuration file not found: hugo-teek-site\hugo.toml
+    echo This is the main configuration file for Hugo Teek.
     pause
     exit /b 1
 )

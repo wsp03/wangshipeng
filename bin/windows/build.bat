@@ -24,38 +24,11 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Check and initialize config file (same logic as start.bat)
-if not exist "config.yaml" (
-    if not exist "tools\config.yaml" (
-        echo.
-        echo ====================================================
-        echo Initialize Config File
-        echo ====================================================
-        echo.
-        if exist "config.yaml.example" (
-            echo Copying from config.yaml.example...
-            copy config.yaml.example config.yaml >nul
-        ) else (
-            echo Running hugo-teek-tools init...
-            bin\windows\hugo-teek-tools.exe init
-        )
-        if not exist "config.yaml" if not exist "tools\config.yaml" (
-            echo [ERROR] Config file creation failed
-            pause
-            exit /b 1
-        )
-        echo.
-    )
-)
-
-REM Ensure tools\config.yaml exists
-if exist "config.yaml" (
-    if not exist "tools\config.yaml" (
-        if not exist "tools" mkdir "tools"
-        copy config.yaml tools\config.yaml >nul 2>nul
-    )
-) else if not exist "tools\config.yaml" (
-    echo [ERROR] No config file found
+REM Verify hugo.toml exists
+if not exist "hugo-teek-site\hugo.toml" (
+    echo.
+    echo [ERROR] Configuration file not found: hugo-teek-site\hugo.toml
+    echo This is the main configuration file for Hugo Teek.
     pause
     exit /b 1
 )
