@@ -15,7 +15,8 @@
 // 使用多层防御策略，从外到内强制确保留白
 // ========================================
 
-@media (max-width: 768px) {
+// ⚠️ 使用 @media (max-width: 960px) 确保覆盖 _mobile-content-optimize.scss 中的 100vw 设置
+@media (max-width: 960px) {
   // ========================================
   // 1. 最外层容器 - .home-page
   // ========================================
@@ -126,8 +127,8 @@
   .hot-tags-card,
   .site-info-card,
   .announcement-card {
-    width: 91% !important;
-    max-width: 91% !important;
+    width: 100% !important;
+    max-width: 100% !important;
     box-sizing: border-box !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
@@ -170,6 +171,29 @@
     // 确保极小屏幕也有足够留白
     padding-left: clamp(0.875rem, 5vw, 1.25rem) !important;
     padding-right: clamp(0.875rem, 5vw, 1.25rem) !important;
+  }
+
+  // 极小屏幕侧边栏卡片特殊处理
+  // 在极小屏幕上，卡片宽度略小于 100%，确保右侧有可见留白
+  .sidebar-card-base,
+  .sidebar-widget,
+  .blogger-card,
+  .tk-page-card,
+  .tk-widget-card,
+  .featured-posts-card,
+  .wechat-official-card-wrapper,
+  .tk-sponsors-card,
+  .friend-links-card,
+  .calendar-widget,
+  .time-progress-card,
+  .categories-card,
+  .hot-tags-card,
+  .site-info-card,
+  .announcement-card {
+    width: 98% !important;
+    max-width: 98% !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
   }
 }
 
