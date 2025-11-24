@@ -1821,7 +1821,7 @@ body.sidebar-collapsed {
 @media (max-width: 960px) {
   .VPDoc.has-sidebar .container {
     padding: 20px 16px 48px 16px;
-    max-width: 100vw;
+    max-width: 100%;
     overflow-x: hidden;
   }
 
@@ -1880,10 +1880,9 @@ html {
 // ========================================
 // 移动端适配样式
 // ========================================
-@import 'mobile-fab';
+// 注意: mobile-fab, mobile-sidebar-drawer, mobile-toc-drawer, mobile-content-optimize
+// 已在 main.scss 中导入，此处删除避免重复
 @import 'mobile-sidebar-drawer';
-@import 'mobile-toc-drawer';
-@import 'mobile-content-optimize';
 
 // ========================================
 // 移动端全局防溢出（最高优先级）
@@ -1891,14 +1890,14 @@ html {
 @media (max-width: 960px) {
   html,
   body {
-    max-width: 100vw;
+    max-width: 100%;
     overflow-x: hidden;
   }
 
   // 主容器严格限制宽度
   .VPContent,
   .VPDoc {
-    max-width: 100vw;
+    max-width: 100%;
     overflow-x: hidden;
   }
 }

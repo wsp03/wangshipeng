@@ -1153,7 +1153,7 @@
     
     // 确保在移动端不超出容器
     @media (max-width: 768px) {
-      max-width: 100vw !important;
+      max-width: 100% !important;
       overflow-x: hidden;
     }
 
@@ -1166,7 +1166,7 @@
       
       // 确保内容区域在移动端不超出
       @media (max-width: 768px) {
-        max-width: 100vw !important;
+        max-width: 100% !important;
         overflow-x: hidden;
       }
 
@@ -1261,7 +1261,8 @@
 // ========================================
 // 移动端卡片宽度强制修复 - 最高优先级
 // ========================================
-@media screen and (max-width: 768px) {
+// 注意：使用 min-width: 361px 避免覆盖极小屏幕（≤360px）的 90% 宽度设置
+@media screen and (min-width: 361px) and (max-width: 768px) {
   // 强制修复所有卡片宽度
   .article-card-compact {
     width: 100% !important;
@@ -1270,7 +1271,7 @@
     flex: none !important;
     box-sizing: border-box !important;
   }
-  
+
   // 强制修复网格布局
   .post-grid {
     grid-template-columns: 1fr !important;
@@ -1278,22 +1279,22 @@
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
-  
+
   // 强制修复容器
   .home-content-section .container {
     padding-left: 0.75rem !important;
     padding-right: 0.75rem !important;
-    max-width: 100vw !important;
+    max-width: 100% !important;
     box-sizing: border-box !important;
   }
-  
+
   .home-content {
     width: 100% !important;
     max-width: 100% !important;
     padding: 0 !important;
     margin: 0 !important;
   }
-  
+
   .main-column {
     width: 100% !important;
     max-width: 100% !important;

@@ -185,7 +185,7 @@
 
 html {
   width: 100%;
-  max-width: 100vw;
+  max-width: 100%;
   overflow-x: hidden; // 防止水平滚动条
   overflow-y: auto; // 明确允许垂直滚动
   box-sizing: border-box;
@@ -195,7 +195,7 @@ html {
 
 body {
   width: 100%;
-  max-width: 100vw;
+  max-width: 100%;
   overflow-x: hidden; // 防止水平滚动条
   overflow-y: auto; // 明确允许垂直滚动
   box-sizing: border-box;
@@ -272,7 +272,7 @@ textarea {
 #app {
   position: relative;
   width: 100%;
-  max-width: 100vw;
+  max-width: 100%;
   overflow-x: hidden; // 防止子元素溢出
   box-sizing: border-box;
 }
@@ -286,7 +286,7 @@ textarea {
 @media (max-width: 768px) {
   html, body, #app {
     overflow-x: hidden !important;
-    max-width: 100vw !important;
+    max-width: 100% !important;
   }
 
   // 所有直接容器都不能超出
@@ -295,7 +295,7 @@ textarea {
   .main-content > *,
   .post-grid > *,
   .article-card-compact {
-    max-width: 100vw !important;
+    max-width: 100% !important;
     overflow-x: hidden !important;
   }
 }
@@ -972,3 +972,72 @@ textarea {
 // ========================================
 // Footer Styles - VitePress Teek Style (Simplified & Modern)
 // ========================================
+
+// ========================================
+// 🔥 移动端右侧被裁切问题终极修复（最高优先级）
+// Mobile Right-side Clipping Ultimate Fix (Highest Priority)
+// 必须放在文件最末尾，确保覆盖所有可能的100vw设置
+// ========================================
+@media (max-width: 960px) {
+  // 全局强制覆盖：所有元素使用相对宽度而非视口宽度
+  html, body, #app,
+  .VPDoc, .VPContent, .VPSidebar,
+  .container, .content, .content-container,
+  .home-page, .home-content-section, .home-sidebar,
+  .main-column, .post-grid,
+  .article-card-compact, .card-content-compact,
+  .docs-container, .docs-content,
+  .tk-nav-card-container, .tk-img-card-container, .tk-share-card-container,
+  .sidebar-card-base, .sidebar-widget, .blogger-card,
+  .tk-page-card, .tk-widget-card, .featured-posts-card,
+  .wechat-official-card-wrapper, .tk-sponsors-card,
+  .friend-links-card, .calendar-widget, .time-progress-card,
+  .categories-card, .hot-tags-card, .site-info-card, .announcement-card {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  // 通配符兜底（除了hero全屏组件）
+  body *:not(.hero-section-fullscreen):not(.hero-section-fullscreen *) {
+    max-width: 100%;
+  }
+}
+
+// ========================================
+// 🔥🔥 极小屏幕特殊修复（≤360px）- 超高优先级
+// Ultra Small Screen Fix - Highest Priority
+// 必须放在所有CSS的最末尾，确保在354px设备上生效
+// ========================================
+@media (max-width: 360px) {
+  // 极小屏幕文章卡片区域：90% 宽度，确保右侧有10%留白
+  .main-column,
+  .post-grid,
+  .article-card-compact {
+    width: 90% !important;
+    max-width: 90% !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+
+  // 极小屏幕侧边栏卡片：90% 宽度，确保右侧有10%留白
+  .sidebar-card-base,
+  .sidebar-widget,
+  .blogger-card,
+  .tk-page-card,
+  .tk-widget-card,
+  .featured-posts-card,
+  .wechat-official-card-wrapper,
+  .tk-sponsors-card,
+  .friend-links-card,
+  .calendar-widget,
+  .time-progress-card,
+  .categories-card,
+  .hot-tags-card,
+  .site-info-card,
+  .announcement-card {
+    width: 90% !important;
+    max-width: 90% !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+  }
+}

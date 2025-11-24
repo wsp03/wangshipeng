@@ -68,8 +68,8 @@
   // 4. 主内容区 - .main-column
   // ========================================
   .main-column {
-    width: 100% !important;
-    max-width: 100% !important;
+    width: 90% !important;
+    max-width: 90% !important;
     padding: 0 !important;
     box-sizing: border-box !important;
     overflow: visible !important; // 允许文章卡片光晕
@@ -148,7 +148,7 @@
   .post-grid *,
   .article-card-compact,
   .article-card-compact * {
-    max-width:100% !important;  // 强制使用相对宽度，而不是视口宽度
+    max-width: 100% !important;  // 强制使用相对宽度，而不是视口宽度
   }
 
   // 特别处理：确保这些容器类不使用 100vw
@@ -161,6 +161,18 @@
   .content-container {
     max-width: 100% !important;  // 覆盖 _mobile-content-optimize.scss 中的 100vw
   }
+
+  // ========================================
+  // 全局修复：确保所有页面都不会右侧被裁切
+  // ========================================
+  // 覆盖任何可能导致 100vw 问题的样式
+  * {
+    &[style*="max-width: 100vw"],
+    &[style*="width: 100vw"] {
+      max-width: 100% !important;
+      width: auto !important;
+    }
+  }
 }
 
 // ========================================
@@ -171,6 +183,17 @@
     // 确保极小屏幕也有足够留白
     padding-left: clamp(0.875rem, 5vw, 1.25rem) !important;
     padding-right: clamp(0.875rem, 5vw, 1.25rem) !important;
+  }
+
+  // 极小屏幕文章卡片区域特殊处理
+  // 文章网格和卡片设置为 90% 宽度，确保右侧有可见留白
+  .main-column,
+  .post-grid,
+  .article-card-compact {
+    width: 90% !important;
+    max-width: 90% !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
   }
 
   // 极小屏幕侧边栏卡片特殊处理
@@ -190,8 +213,8 @@
   .hot-tags-card,
   .site-info-card,
   .announcement-card {
-    width: 98% !important;
-    max-width: 98% !important;
+    width: 90% !important;
+    max-width: 90% !important;
     margin-left: 0 !important;
     margin-right: auto !important;
   }

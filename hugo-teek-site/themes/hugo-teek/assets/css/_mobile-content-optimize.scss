@@ -8,7 +8,7 @@
   // 防止任何元素超出屏幕宽度
   html,
   body {
-    max-width: 100vw !important;
+    max-width: 100% !important;
     overflow-x: hidden !important;
   }
 
@@ -18,7 +18,7 @@
   .container,
   .content,
   .content-container {
-    max-width: 100vw !important;
+    max-width: 100% !important;
     overflow-x: hidden !important;
   }
 
@@ -38,13 +38,13 @@
     &.article-card-compact {
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      max-width: 100vw !important;
+      max-width: 100% !important;
     }
   }
 
   // 通用选择器 - 所有元素都不超出视口（最后一道防线）
   * {
-    max-width: 100vw;
+    max-width: 100%;
   }
 
   // 但内容区的元素限制在父容器内
@@ -67,7 +67,7 @@
     
     // 确保网格容器不超出屏幕
     .post-grid {
-      max-width: 100vw !important;
+      max-width: 100% !important;
       overflow-x: hidden !important;
       width: 100% !important;
       box-sizing: border-box;
