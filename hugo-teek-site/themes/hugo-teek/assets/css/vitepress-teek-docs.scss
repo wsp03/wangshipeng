@@ -644,7 +644,7 @@ body.sidebar-collapsed {
 .VPDoc.has-sidebar .container > .content {
   flex: 1 1 auto !important;  // 允许伸缩
   min-width: 0 !important;  // 关键：允许flex子元素收缩到0
-  margin-left: 20px !important;  // 与左侧侧边栏的间距
+  margin-left: 0px !important;  // 与左侧侧边栏的间距
   overflow: hidden !important;  // 防止内容溢出
 }
 
@@ -1833,7 +1833,7 @@ body.sidebar-collapsed {
   .VPDoc.has-sidebar .container > .content {
     max-width: 100%;
     margin-left: 0;
-    padding-right: 0;
+    // padding-right: 0;
     overflow-x: hidden;
   }
 

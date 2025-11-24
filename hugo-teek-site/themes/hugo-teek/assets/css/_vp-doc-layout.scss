@@ -15,7 +15,7 @@
 
   .VPDoc {
     width: 100%;
-    padding: 32px 24px 96px;
+    padding: 0; // 移动端不占据空间，像固定定位的侧边栏一样
 
     &.has-sidebar {
       padding: 0;
@@ -43,6 +43,7 @@
       position: relative;
       margin: 0 auto;
       width: 100%;
+      padding: 32px 16px 96px; // 移动端正文区域的留白，从容器转移到内容区
     }
 
     .content-container {
@@ -371,5 +372,48 @@
     width: 100%;
     margin-left: 0;
     justify-content: flex-start;
+  }
+}
+
+// ========================================
+// 移动端代码块占满宽度（640px - 960px）
+// ========================================
+@media (max-width: 960px) {
+  .VPContent .VPDoc .content {
+    // 代码块突破padding，占满全宽
+    .vp-code-block,
+    div[class*='language-'],
+    pre[class*='language-'] {
+      margin-left: -16px;
+      margin-right: -16px;
+      border-radius: 0; // 移除圆角，贴合边缘
+    }
+  }
+}
+
+// ========================================
+// 小屏幕优化（< 640px）- 最大化内容显示区域
+// ========================================
+@media (max-width: 640px) {
+  .VPContent .VPDoc {
+    padding: 0; // 容器完全不占空间
+
+    .content {
+      padding: 24px 12px 64px; // 进一步减少正文区padding：上下24px/64px，左右12px
+
+      // 代码块突破padding，占满全宽
+      .vp-code-block,
+      div[class*='language-'],
+      pre[class*='language-'] {
+        margin-left: -12px;
+        margin-right: -12px;
+        border-radius: 0; // 移除圆角，贴合边缘
+      }
+    }
+  }
+
+  .VPSidebar {
+    padding: 24px 16px 64px; // 侧边栏也减少padding
+    width: calc(100vw - 32px); // 宽度调整匹配padding
   }
 }
