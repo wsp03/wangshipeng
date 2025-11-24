@@ -275,22 +275,24 @@
       padding: 4rem 3rem;
     }
 
-    // 移动端确保不溢出 - 使用足够的左右padding确保留白
+    // ========================================
+    // VitePress标准移动端样式（对称留白）
+    // ========================================
     @media (max-width: 768px) {
-      padding: 2rem clamp(1rem, 4vw, 1.5rem) !important; // ⚠️ 使用!important确保优先级
-      overflow: visible; // 中文注释：允许卡片光晕显示
-      width: 100% !important; // 防止100vw覆盖
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-    }
+      padding: 2rem 1.5rem; // 上下2rem，左右1.5rem（完全对称）
+      overflow: visible; // 允许卡片光晕显示
 
-    // 移动端的container - 取消额外padding，由home-content-section直接控制
-    @media (max-width: 768px) {
       > .container {
-        padding: 0;  // 移除padding，避免嵌套导致空间不足
+        padding: 0; // 容器不添加额外padding
         width: 100%;
         max-width: 100%;
+        margin: 0; // 确保居中对齐
       }
+    }
+
+    // 极小屏幕优化
+    @media (max-width: 480px) {
+      padding: 1.5rem 1rem; // 更小的屏幕稍微减小留白
     }
   }
 
@@ -336,31 +338,26 @@
       gap: 1.5rem;
     }
 
-    // 小屏幕 - 单列布局
+    // ========================================
+    // VitePress标准移动端布局（单列堆叠）
+    // ========================================
     @media (max-width: 768px) {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      width: 100% !important;
-      max-width: 100% !important;
+      grid-template-columns: 1fr; // 单列布局
+      gap: 2rem; // 文章列表和侧边栏之间的间距
       padding: 0;
-      overflow: visible !important; // 中文注释：允许光晕显示
 
       .home-sidebar {
-        order: 2;
+        order: 2; // 侧边栏在下方
         width: 100%;
-        padding: 0;  // 移除padding，由home-content-section统一控制留白
-        overflow: visible !important; // 中文注释：允许侧边栏卡片光晕显示
-        box-sizing: border-box !important;
-        position: relative; // 中文注释：建立定位上下文
+        margin: 0; // 完全对称，不使用auto
+        padding: 0;
       }
 
       .main-column {
-        order: 1;
+        order: 1; // 主内容在上方
         width: 100%;
-        padding: 0;  // 移除padding，由post-grid自己控制留白
-        overflow: visible !important; // 中文注释：允许文章卡片光晕显示
-        box-sizing: border-box !important;
-        position: relative; // 中文注释：建立定位上下文
+        margin: 0; // 完全对称，不使用auto
+        padding: 0;
       }
     }
   }
