@@ -250,57 +250,45 @@ div[class*="language-"] pre code {
 }
 
 // ========================================
-// Chroma 行号样式优化
+// Chroma 内联行号样式 (lineNumbersInTable = false)
+// 使用VitePress风格的内联行号，行号和代码天然对齐
 // ========================================
-.highlight .lntd {
-  padding: 0;
-  margin: 0;
-  border: 0;
-  vertical-align: top;
+
+// 内联行号基础样式
+.highlight .ln,
+.highlight .lnt,
+.chroma .ln,
+.chroma .lnt {
+  display: inline-block;
+  width: 32px;           // 固定宽度
+  margin-right: 12px;    // 与代码的间距
+  padding-right: 8px;    // 右边距
+  text-align: right;     // 右对齐
+  color: var(--vp-code-line-number-color, rgba(255, 255, 255, 0.3));
+  user-select: none;     // 禁止选中行号
+  border-right: 1px solid var(--vp-code-block-divider-color, rgba(255, 255, 255, 0.15));
+  // 行号和代码使用相同的字体设置，确保对齐
+  font-family: var(--vp-font-family-mono, 'Fira Code', 'Monaco', 'Menlo', monospace);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
-// 覆盖表格样式中的 min-width，避免行号列太宽
-.vp-doc .highlight .lntd,
-.vp-doc .highlight td {
-  min-width: 0 !important;  // 覆盖 tk-table.scss 中的 min-width: 30px
+// 暗色模式行号颜色
+.dark-mode .highlight .ln,
+.dark-mode .highlight .lnt,
+.dark-mode .chroma .ln,
+.dark-mode .chroma .lnt {
+  color: rgba(255, 255, 255, 0.35);
+  border-right-color: rgba(255, 255, 255, 0.15);
 }
 
-.highlight .lntd:first-child {
-  width: 1%;
-  user-select: none;
-  position: relative;  // 为伪元素定位
-
-  // 用伪元素画竖线，从第二行（代码内容）开始
-  &::before {
-    content: '';
-    position: absolute;
-    top: var(--tk-code-block-fold-height, 40px);  // 从工具栏下方开始
-    right: 0;
-    bottom: 0;
-    width: 1px;
-    background: rgba(0, 0, 0, 0.15);  // 黑色竖线
-    z-index: 10;
-  }
-}
-
-.dark-mode .highlight .lntd:first-child {
-  &::before {
-    background: rgba(255, 255, 255, 0.15);  // 暗色模式浅色竖线
-  }
-}
-
-.highlight .lntd:first-child pre {
-  padding-right: 6px !important;   // 行号右边距（减少以靠近代码）- 强制覆盖
-  padding-left: 8px;  // 进一步减小左边距，使行号列更紧凑
-  color: rgba(255, 255, 255, 0.3);
-  text-align: center !important;  // 行号居中显示
-  border-right: none !important;  // 不在 pre 上画竖线
-  line-height: 1.7 !important;    // 与代码列保持一致的行高
-  font-size: 14px !important;     // 关键：与代码列保持一致的字体大小
-}
-
-.highlight .lntd:last-child pre {
-  padding-left: 6px !important;    // 代码左边距（减少以靠近行号）- 强制覆盖
+// 亮色模式行号颜色
+html:not(.dark-mode) .highlight .ln,
+html:not(.dark-mode) .highlight .lnt,
+html:not(.dark-mode) .chroma .ln,
+html:not(.dark-mode) .chroma .lnt {
+  color: rgba(0, 0, 0, 0.35);
+  border-right-color: rgba(0, 0, 0, 0.1);
 }
 
 // ========================================
@@ -498,57 +486,7 @@ pre.chroma,
 }
 
 // ========================================
-// 全局强制覆盖 - 行号和代码间距
-// ========================================
-// 为 .chroma 也添加伪元素画竖线
-.highlight .lntd:first-child,
-.chroma .lntd:first-child {
-  position: relative;
-
-  // 用伪元素画竖线，从第二行（代码内容）开始
-  &::before {
-    content: '';
-    position: absolute;
-    top: var(--tk-code-block-fold-height, 40px);
-    right: 0;
-    bottom: 0;
-    width: 1px;
-    background: rgba(0, 0, 0, 0.15);
-    z-index: 10;
-  }
-}
-
-.dark-mode .highlight .lntd:first-child,
-.dark-mode .chroma .lntd:first-child {
-  &::before {
-    background: rgba(255, 255, 255, 0.15);
-  }
-}
-
-.highlight .lntd:first-child pre,
-.chroma .lntd:first-child pre {
-  padding-right: 6px !important;
-  text-align: center !important;  // 行号居中显示
-  border-right: none !important;  // 不在 pre 上画竖线，使用伪元素
-  line-height: 1.7 !important;    // 与代码列保持一致的行高
-  font-size: 14px !important;     // 关键：与代码列保持一致的字体大小
-}
-
-.highlight .lntd:last-child pre,
-.chroma .lntd:last-child pre {
-  padding-left: 6px !important;
-}
-
-// 也覆盖行号本身的padding
-.highlight .lnt,
-.highlight .ln,
-.chroma .lnt,
-.chroma .ln {
-  padding-right: 6px !important;
-}
-
-// ========================================
-// 移动端响应式优化
+// 移动端响应式优化（内联行号模式）
 // ========================================
 @media (max-width: 960px) {
   // 代码块容器不超出屏幕
@@ -575,62 +513,8 @@ pre.chroma,
         width: auto !important;
         max-width: 100% !important;
         min-width: 0 !important;
-        font-size: 13px !important;    // 移动端统一字体大小
-        line-height: 1.6 !important;   // 移动端统一行高
-      }
-    }
-
-    // 表格布局的代码块
-    .lntable {
-      max-width: 100% !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      display: table !important;
-      table-layout: fixed !important;
-      border-spacing: 0;
-      box-sizing: border-box !important;
-
-      .lntd {
-        padding: 0;
-        max-width: none;
-        box-sizing: border-box;
-
-        &:first-child {
-          width: 1%;
-          white-space: nowrap;
-
-          // 关键修复：行号列字体大小和行高与代码列同步
-          pre {
-            font-size: 13px !important;
-            line-height: 1.6 !important;
-          }
-        }
-
-        &:last-child {
-          width: 99%;
-
-          pre {
-            font-size: 13px !important;
-            line-height: 1.6 !important;
-          }
-        }
-
-        pre {
-          overflow-x: visible;
-          max-width: 100%;
-
-          code {
-            font-size: 13px !important;
-            line-height: 1.6 !important;
-          }
-        }
-
-        code {
-          display: inline;
-          width: auto;
-          font-size: 13px !important;
-          line-height: 1.6 !important;
-        }
+        font-size: 13px !important;
+        line-height: 1.6 !important;
       }
     }
 
@@ -643,18 +527,16 @@ pre.chroma,
     }
   }
 
-  // 全局行号样式覆盖（移动端）
-  .highlight .lntd:first-child pre,
-  .chroma .lntd:first-child pre {
+  // 移动端内联行号样式（与代码同步）
+  .highlight .ln,
+  .highlight .lnt,
+  .chroma .ln,
+  .chroma .lnt {
+    width: 28px;
+    margin-right: 8px;
+    padding-right: 6px;
     font-size: 13px !important;
     line-height: 1.6 !important;
-  }
-
-  .highlight .lnt,
-  .highlight .ln,
-  .chroma .lnt,
-  .chroma .ln {
-    font-size: 13px !important;
   }
 }
 
@@ -667,31 +549,17 @@ pre.chroma,
       font-size: 12px !important;
       line-height: 1.5 !important;
     }
-
-    .lntable .lntd {
-      pre {
-        font-size: 12px !important;
-        line-height: 1.5 !important;
-      }
-
-      code {
-        font-size: 12px !important;
-        line-height: 1.5 !important;
-      }
-    }
   }
 
-  // 小屏幕行号样式覆盖
-  .highlight .lntd:first-child pre,
-  .chroma .lntd:first-child pre {
+  // 小屏幕内联行号样式（与代码同步）
+  .highlight .ln,
+  .highlight .lnt,
+  .chroma .ln,
+  .chroma .lnt {
+    width: 24px;
+    margin-right: 6px;
+    padding-right: 4px;
     font-size: 12px !important;
     line-height: 1.5 !important;
-  }
-
-  .highlight .lnt,
-  .highlight .ln,
-  .chroma .lnt,
-  .chroma .ln {
-    font-size: 12px !important;
   }
 }

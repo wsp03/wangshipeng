@@ -102,33 +102,18 @@ div[class*='language-'] pre code,
 }
 
 // ========================================
-// 行号样式
+// 内联行号样式 (lineNumbersInTable = false)
 // ========================================
-.highlight .lntd,
+.highlight .ln,
 .highlight .lnt {
-  padding: 0;
-  margin: 0;
-  border: 0;
-  vertical-align: top;
-}
-
-.highlight .lntd:first-child {
-  width: 1%;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  user-select: none;
-}
-
-.highlight .lntd:first-child pre {
-  padding-right: 12px;
-  padding-left: 24px;
+  display: inline-block;
+  width: 32px;
+  margin-right: 12px;
+  padding-right: 8px;
+  text-align: right;
   color: rgba(255, 255, 255, 0.3);
-  text-align: center;
+  user-select: none;
   border-right: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.highlight .lntd:last-child pre {
-  padding-left: 16px;
 }
 
 // ========================================
@@ -375,8 +360,12 @@ td code {
     font-size: 13px;
   }
 
-  .highlight .lntd:first-child pre {
-    padding-left: 12px;
+  // 移动端内联行号
+  .highlight .ln,
+  .highlight .lnt {
+    width: 28px;
+    margin-right: 8px;
+    font-size: 13px;
   }
 
   .highlight::before,
@@ -396,11 +385,8 @@ td code {
 // ========================================
 .chroma {
   .err { color: #f92672; } /* Error */
-  .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
-  .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
   .hl { background-color: var(--code-line-highlight); }
-  .lnt { color: rgba(255, 255, 255, 0.3); padding-right: 12px; }
-  .ln { color: rgba(255, 255, 255, 0.3); padding-right: 12px; }
+  // 内联行号样式已在上方定义
   .k { color: #66d9ef; } /* Keyword */
   .kc { color: #66d9ef; } /* KeywordConstant */
   .kd { color: #66d9ef; } /* KeywordDeclaration */
