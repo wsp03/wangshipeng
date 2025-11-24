@@ -161,10 +161,65 @@
 
 // Responsive
 @media (max-width: 768px) {
+  // 确保分页栏容器完全居中
+  .pagination-wrapper {
+    width: 100%;
+    margin-top: 2rem; // 减小顶部间距
+    padding: 0 0.75rem; // 减小左右间距
+    box-sizing: border-box;
+    overflow-x: auto; // 防止内容溢出
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; // iOS 平滑滚动
+  }
+
   .pagination {
     flex-wrap: wrap;
     justify-content: center;
     padding: 0.5rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    gap: 0.25rem; // 减小间距
+
+    // 缩小箭头和页码按钮尺寸
+    .pagination-arrow {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      font-size: 0.75rem;
+    }
+
+    .pagination-numbers {
+      gap: 0.25rem; // 减小间距
+      margin: 0;
+      position: relative; // 为省略号定位提供参照
+
+      .pagination-number {
+        min-width: 28px;
+        height: 28px;
+        padding: 0 0.4rem;
+        font-size: 0.8rem;
+        position: relative; // 为::after定位
+      }
+
+      // 移动端智能隐藏页码：只保留前3个、最后2个，中间的用CSS隐藏
+      // 如果有很多页码（>6个），隐藏中间的
+      .pagination-number:nth-child(n+4):nth-last-child(n+3) {
+        display: none;
+      }
+
+      // 在第3个页码后添加省略号提示（仅当有隐藏页码时）
+      .pagination-number:nth-child(3):not(:nth-last-child(-n+3))::after {
+        content: '...';
+        position: absolute;
+        right: -12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-secondary);
+        pointer-events: none;
+        font-size: 0.75rem;
+      }
+    }
 
     .pagination-info {
       width: 100%;
@@ -175,6 +230,13 @@
       border-left: none;
       border-top: 1px solid var(--border-color);
       justify-content: center;
+      font-size: 0.8rem;
+
+      .pagination-input {
+        width: 45px;
+        height: 26px;
+        font-size: 0.8rem;
+      }
     }
   }
 }
