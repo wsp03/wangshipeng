@@ -266,6 +266,13 @@
   <script defer src="{{ $imageViewerJs.RelPermalink }}"></script>
 {{ end }}
 
+<!-- Cursor Particle Effect (VP光标彩色粒子效果 - Global) -->
+{{ $cursorParticleJs := resources.Get "js/cursor-particle-effect.js" }}
+{{ if $cursorParticleJs }}
+  {{ $cursorParticleJs = $cursorParticleJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $cursorParticleJs.RelPermalink }}"></script>
+{{ end }}
+
 <!-- Code Block Features (post pages only) -->
 {{ if .IsPage }}
   <!-- VitePress Style Code Blocks (复刻 vitepress-theme-teek 效果) -->
