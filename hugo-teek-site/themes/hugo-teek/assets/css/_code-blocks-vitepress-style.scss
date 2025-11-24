@@ -38,7 +38,8 @@ div[class*="language-"] {
   background: #F4F1FF !important;  // 淡紫色背景（编辑器风格）- 强制覆盖
   border-radius: 8px;
   overflow: hidden;
-  transition: height var(--tk-transition-duration, 0.3s) ease-in-out, background-color 0.3s;
+  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s;
+  will-change: height;  // 性能优化：提示浏览器优化高度动画
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);  // 浅色阴影，适配亮色背景
 
   // 代码内容区域需要上边距，为三个圆点和语言标签留出空间
@@ -200,20 +201,32 @@ div[class*="language-"] {
     height: 70px;
     background: linear-gradient(rgba(10, 10, 10, 0), rgba(10, 10, 10, 0.95));
     z-index: 10;
-    display: none !important; // 默认强制隐藏，只有 JS 主动设置 display: flex 时才显示
+    display: flex; // 始终保持flex布局
     align-items: center;
     justify-content: center;
     cursor: pointer;
     color: rgba(255, 255, 255, 0.9);
-    font-size: 16px;
+    font-size: 20px; // VitePress 原版字体大小
     font-weight: 500;
-    transition:
-      opacity var(--tk-transition-duration, 0.3s) ease,
-      color var(--tk-transition-duration, 0.3s) ease;
     padding: 0 24px;
 
+    // 默认隐藏状态（使用 opacity 和 visibility 实现平滑过渡）
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.2s ease;
+
+    // 可见状态
+    &.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
     &:hover {
-      opacity: 0.8;
       color: #ffffff;
     }
 

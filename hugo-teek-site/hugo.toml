@@ -587,7 +587,7 @@ ignoreFiles = [
     pageSpeed = 4000.0
   [params.codeBlock]
     autoCollapse = true
-    collapseHeight = 700.0
+    collapseHeight = 400.0
     copyButton = true
   [params.comment]
     enabled = true

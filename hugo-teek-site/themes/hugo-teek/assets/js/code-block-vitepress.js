@@ -7,16 +7,41 @@
 (function () {
   'use strict';
 
-  // 配置选项
+  // 基础配置选项
   const config = {
     enabled: true,
-    collapseHeight: 700, // 代码块超过此高度时自动折叠
     overlay: true, // 是否显示遮罩层
-    overlayHeight: 400, // 折叠后的高度
     foldHeight: 40, // 顶部工具栏高度
     copiedDuration: 2000, // 复制成功提示持续时间（毫秒）
     highlightLines: true, // 是否支持高亮行
   };
+
+  /**
+   * 获取响应式的折叠配置（根据屏幕宽度动态调整）
+   */
+  function getResponsiveConfig() {
+    const width = window.innerWidth;
+
+    if (width <= 640) {
+      // 小屏幕（手机竖屏）：12px × 1.5 = 18px/行
+      return {
+        collapseHeight: 450,  // 约25行触发折叠
+        overlayHeight: 250,   // 折叠后显示约14行（确保有足够内容隐藏）
+      };
+    } else if (width <= 960) {
+      // 中等屏幕（平板/手机横屏）：13px × 1.6 = 20.8px/行
+      return {
+        collapseHeight: 500,  // 约24行触发折叠
+        overlayHeight: 280,   // 折叠后显示约13行
+      };
+    } else {
+      // 桌面端：14px × 1.7 = 23.8px/行
+      return {
+        collapseHeight: 600,  // 约25行触发折叠
+        overlayHeight: 350,   // 折叠后显示约15行
+      };
+    }
+  }
 
   // 等待 DOM 加载完成
   if (document.readyState === 'loading') {
@@ -397,73 +422,46 @@
   }
 
   /**
-   * 设置折叠/展开功能
+   * 设置折叠/展开功能（优化版：流畅动画 + 响应式配置）
    */
   function setupToggle(arrow, block) {
+    // 获取响应式配置
+    const responsiveConfig = getResponsiveConfig();
+    const { collapseHeight, overlayHeight } = responsiveConfig;
+
     // 获取原始高度
     const originalHeight = block.offsetHeight;
     block.style.height = `${originalHeight}px`;
 
-    const pre = block.querySelector('pre');
-    const lineNumbers = block.querySelector('.line-numbers-wrapper');
     const overlay = block.querySelector('.code-block-overlay');
+    const foldedHeight = config.overlay ? overlayHeight : config.foldHeight;
 
-    // 折叠/展开状态配置
-    const states = {
-      expanded: {
-        height: originalHeight,
-        display: 'block',
-        overlayDisplay: 'none',
-        speed: 80,
-      },
-      folded: {
-        height: config.overlay ? config.overlayHeight : config.foldHeight,
-        display: config.overlay ? 'block' : 'none',
-        overlayDisplay: 'flex',
-        speed: 400,
-      },
-    };
-
-    let timeout = null;
-
-    // 切换函数
+    // 切换函数（优化版：移除定时器，使用CSS class控制）
     const toggle = () => {
       const isFolded = arrow.classList.contains('fold');
-      const state = states[isFolded ? 'expanded' : 'folded'];
 
-      // 设置高度
-      block.style.height = `${state.height}px`;
-
-      // 清除之前的定时器
-      if (timeout) {
-        clearTimeout(timeout);
-      }
-
-      // 延迟显示/隐藏内容
-      timeout = setTimeout(() => {
-        if (pre) pre.style.display = state.display;
-        if (lineNumbers) lineNumbers.style.display = state.display;
-        if (overlay) overlay.style.display = state.overlayDisplay;
-      }, state.speed);
-
-      // 切换折叠状态
+      // 立即切换箭头状态（避免延迟感）
       arrow.classList.toggle('fold');
+
+      // 设置高度（CSS transition 会自动处理动画）
+      block.style.height = isFolded
+        ? `${originalHeight}px`     // 展开
+        : `${foldedHeight}px`;       // 折叠
+
+      // 切换遮罩层可见性（通过 class 控制 opacity 和 visibility）
+      if (overlay) {
+        overlay.classList.toggle('visible', !isFolded);
+      }
     };
 
     // 绑定点击事件
     arrow.addEventListener('click', toggle);
 
-    // 判断是否需要自动折叠
-    if (typeof config.collapseHeight === 'boolean') {
-      if (config.collapseHeight) {
-        toggle(); // 强制折叠
-      } else if (overlay) {
-        overlay.style.display = 'none'; // 不折叠则隐藏遮罩
-      }
-    } else if (config.collapseHeight && originalHeight > config.collapseHeight) {
-      toggle(); // 超过高度限制时折叠
-    } else if (overlay) {
-      overlay.style.display = 'none'; // 不折叠则隐藏遮罩
+    // 判断是否需要自动折叠（使用响应式阈值）
+    const shouldCollapse = originalHeight > collapseHeight;
+
+    if (shouldCollapse) {
+      toggle(); // 自动折叠
     }
   }
 
