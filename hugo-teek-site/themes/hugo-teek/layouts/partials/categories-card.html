@@ -10,28 +10,9 @@
 
   <div class="tk-carousel-container">
     <div class="tk-category-list">
-      {{/* 只统计首页当前页的文章分类 */}}
-      {{ $mainSections := .Site.Params.mainSections | default (slice "docs") }}
-      {{ $pages := where .Site.RegularPages "Type" "in" $mainSections }}
-      {{ $sortedPages := sort $pages "Date" "desc" }}
-      {{ $paginator := .Paginate $sortedPages 27 }}
-      {{ $currentPageArticles := $paginator.Pages }}
-
-      {{/* 统计当前页每个分类的文章数 */}}
-      {{ $categoryCount := dict }}
-      {{ range $currentPageArticles }}
-        {{ range .Params.categories }}
-          {{ $count := index $categoryCount . | default 0 }}
-          {{ $categoryCount = merge $categoryCount (dict . (add $count 1)) }}
-        {{ end }}
-      {{ end }}
-
-      {{/* 按文章数排序分类 */}}
-      {{ $sortedCategories := slice }}
-      {{ range $name, $count := $categoryCount }}
-        {{ $sortedCategories = $sortedCategories | append (dict "name" $name "count" $count) }}
-      {{ end }}
-      {{ $sortedCategories = sort $sortedCategories "count" "desc" }}
+      {{/* 直接从 docAnalysis.json 读取全站分类统计 */}}
+      {{ $docAnalysis := .Site.Data.docAnalysis }}
+      {{ $sortedCategories := $docAnalysis.categoryStats | default slice }}
 
       {{ $limit := .Site.Params.category.limit | default 5 }}
       {{ range $index, $category := $sortedCategories }}

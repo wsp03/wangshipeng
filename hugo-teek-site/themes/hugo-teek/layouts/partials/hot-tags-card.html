@@ -11,30 +11,9 @@
 
   <div class="tk-carousel-container">
     <div class="tk-tags-cloud">
-      {{/* 只统计首页当前页的文章标签 */}}
-      {{ $mainSections := .Site.Params.mainSections | default (slice "docs") }}
-      {{ $pages := where .Site.RegularPages "Type" "in" $mainSections }}
-      {{ $sortedPages := sort $pages "Date" "desc" }}
-      {{ $paginator := .Paginate $sortedPages 27 }}
-      {{ $currentPageArticles := $paginator.Pages }}
-
-      {{/* 统计当前页每个标签的文章数 */}}
-      {{ $tagCount := dict }}
-      {{ range $currentPageArticles }}
-        {{ range .Params.tags }}
-          {{ if . }}{{/* 过滤掉 nil 或空值 */}}
-            {{ $count := index $tagCount . | default 0 }}
-            {{ $tagCount = merge $tagCount (dict . (add $count 1)) }}
-          {{ end }}
-        {{ end }}
-      {{ end }}
-
-      {{/* 按文章数排序标签 */}}
-      {{ $sortedTags := slice }}
-      {{ range $name, $count := $tagCount }}
-        {{ $sortedTags = $sortedTags | append (dict "name" $name "count" $count) }}
-      {{ end }}
-      {{ $sortedTags = sort $sortedTags "count" "desc" }}
+      {{/* 直接从 docAnalysis.json 读取全站标签统计 */}}
+      {{ $docAnalysis := .Site.Data.docAnalysis }}
+      {{ $sortedTags := $docAnalysis.tagStats | default slice }}
 
       {{ $limit := .Site.Params.tag.limit | default 21 }}
       {{ $tagColors := slice
