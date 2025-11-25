@@ -85,6 +85,11 @@ check-version:
 		bash bin/linux/check-version.sh; \
 	fi
 
+# 合并配置文件（teek-plugins → params.toml）
+merge-config: check-bins
+	@echo "⚙️  合并配置文件..."
+	@$(TOOLS_BIN) config merge
+
 # 修复缺失的 Front Matter
 fix-frontmatter: check-bins
 	@echo "🔧 检查和修复 Front Matter..."
@@ -117,7 +122,7 @@ gen-vp-convert: check-bins
 	@$(TOOLS_BIN) convert
 
 # 开发模式（含搜索功能 + 配置中心服务）
-dev: check-version clean fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
+dev: check-version merge-config clean fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
 	@echo "🏗️  快速构建站点（用于生成搜索索引）..."
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引..."
@@ -169,7 +174,7 @@ cleanup-dev:
 	@$(MAKE) stop-content-watcher
 
 # 本地生产构建(如果有hugo 和 pagefind 在当前代码目录下)
-build: fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
+build: merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
 	@echo "🏗️  构建生产版本..."
 	@echo "   🎨 当前主题: $(THEME)"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
