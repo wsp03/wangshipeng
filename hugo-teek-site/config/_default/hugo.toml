@@ -1,0 +1,126 @@
+# ========================================
+# Hugo 核心配置文件 (Hugo Core Configuration)
+# ========================================
+# 这个文件包含适用于所有主题的 Hugo 核心配置。
+# 这些设置与主题无关，切换主题时保持不变。
+#
+# 注意：主题专属配置在 config/themes/<theme-name>.toml
+# ========================================
+
+# ========================================
+# 站点基础信息 (Site Information)
+# ========================================
+baseURL = "https://wiki.xxdevops.cn"
+title = "余温Gueen"
+theme = "hugo-teek"
+
+# Hugo 核心设置 (Hugo Core Settings)
+contentDir = "content"
+publishDir = "public"
+languageCode = "zh-CN"
+enableEmoji = true
+enableGitInfo = true
+enableRobotsTXT = true
+
+# ========================================
+# 构建优化 (Build Optimization)
+# ========================================
+# 启用 HTML/CSS/JS/JSON/XML 最小化
+# 边缘反代会自动压缩，但我们先在构建时最小化
+[minify]
+  disableCSS = false
+  disableHTML = false
+  disableJS = false
+  disableJSON = false
+  disableSVG = false
+  disableXML = false
+  minifyOutput = true
+  [minify.tdewolff.html]
+    keepWhitespace = false
+  [minify.tdewolff.css]
+    keepCSS2 = false
+  [minify.tdewolff.js]
+    keepVarNames = false
+
+# ========================================
+# 文件处理 (File Processing)
+# ========================================
+# 忽略以下划线开头的文件和目录（递归），但保留 _index.md
+# 使用多个模式匹配不同情况，添加 .* 确保递归匹配整个路径
+ignoreFiles = [
+  "/_[^i].*",           # 匹配 /_X 开头的任何路径，其中 X 不是 i（如 /_test/, /_draft/）
+  "/_i[^n].*",          # 匹配 /_iX 开头的任何路径，其中 X 不是 n
+  "/_in[^d].*",         # 匹配 /_inX 开头的任何路径，其中 X 不是 d
+  "/_ind[^e].*",        # 匹配 /_indX 开头的任何路径，其中 X 不是 e
+  "/_inde[^x].*",       # 匹配 /_indeX 开头的任何路径，其中 X 不是 x
+  "/_index[^\\.].*",    # 匹配 /_indexX 开头的任何路径，其中 X 不是 .
+  "/_index\\.[^m].*",   # 匹配 /_index.X 开头的任何路径，其中 X 不是 m
+  "/_index\\.m[^d].*",  # 匹配 /_index.mX 开头的任何路径，其中 X 不是 d
+  "/_index\\.md..*"     # 匹配 /_index.md 后面还有字符的路径
+]
+
+# Front Matter 配置 - 最后更新时间使用文件修改时间
+[frontmatter]
+  lastmod = [":fileModTime", ":default"]
+
+# ========================================
+# Markdown 渲染配置 (Markdown Rendering)
+# ========================================
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      attributes = true
+      definitionList = true
+      footnote = true
+      linkify = true
+      strikethrough = true
+      table = true
+      taskList = true
+      typographer = true
+    [markup.goldmark.parser]
+      autoHeadingID = true
+      [markup.goldmark.parser.attribute]
+        block = true
+        title = true
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    lineNos = true
+    lineNumbersInTable = false  # 使用VitePress风格的绝对定位行号，而非table布局
+    noClasses = false
+    style = "monokai"
+    tabWidth = 2.0
+  [markup.tableOfContents]
+    endLevel = 4.0
+    ordered = false
+    startLevel = 1.0  # 从 h1 开始，支持内容区h1标题（如websites页面）
+
+# ========================================
+# 输出格式配置 (Output Formats)
+# ========================================
+[outputFormats]
+  [outputFormats.RSS]
+    baseName = "feed"
+    mediatype = "application/rss+xml"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  page = ["HTML"]
+  section = ["HTML", "RSS"]
+
+[pagination]
+  defaultContentLanguage = "zh-cn"
+  pagerSize = 12.0
+  path = "page"
+
+# ========================================
+# 分类法配置 (Taxonomies)
+# ========================================
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[permalinks]
+  posts = "/posts/:slug/"

@@ -1,0 +1,342 @@
+# ========================================
+# 菜单配置文件 (Menus Configuration)
+# ========================================
+# 这个文件包含站点的所有导航菜单配置。
+# 菜单结构是站点个人化内容，切换主题时可能需要调整图标和样式。
+#
+# 注意：在 config/_default/ 目录模式下，文件名 menus.toml
+# 本身就代表 [menu] 配置段，所以直接使用 [[main]] 即可。
+# ========================================
+
+# ==========================================
+# 首页 (Home)
+# ==========================================
+[[main]]
+  name = "🏡 首页"
+  url = "/"
+  weight = 1.0
+
+  # ==========================================
+  # 技术分类 (Tech Categories)
+  # ==========================================
+  # 注意：有两组相同的技术分类菜单
+  # - 第一组: parent = "docs-devops" (可能用于某个特定位置)
+  # - 第二组: parent = "tech" (技术分类下拉菜单)
+
+  # 技术分类 - 第一组 (docs-devops)
+  [[main]]
+    name = "🖥️ 运维"
+    parent = "docs-devops"
+    url = "/linux/"
+    weight = 1.0
+    [main.params]
+      description = "Linux、Docker、K8s"
+      icon = "monitor"
+
+  [[main]]
+    name = "🎨 前端"
+    parent = "docs-devops"
+    url = "/frontend/"
+    weight = 2.0
+    [main.params]
+      description = "Vue、React、前端工程化"
+      icon = "code"
+
+  [[main]]
+    name = "💻 编程"
+    parent = "docs-devops"
+    url = "/code/"
+    weight = 3.0
+    [main.params]
+      description = "Python、Go、算法"
+      icon = "code-slash"
+
+  [[main]]
+    name = "🔐 黑客"
+    parent = "docs-devops"
+    url = "/hacker/"
+    weight = 4.0
+    [main.params]
+      description = "安全、渗透、漏洞"
+      icon = "shield"
+
+  # 技术分类 - 第二组 (tech)
+  [[main]]
+    identifier = "tech"
+    name = "📚 技术分类"
+    url = "#"
+    weight = 3.0
+
+  [[main]]
+    name = "🖥️ 运维"
+    parent = "tech"
+    url = "/linux/"
+    weight = 1.0
+    [main.params]
+      icon = "monitor"
+
+  [[main]]
+    name = "🎨 前端"
+    parent = "tech"
+    url = "/frontend/"
+    weight = 2.0
+    [main.params]
+      icon = "code"
+
+  [[main]]
+    name = "💻 编程"
+    parent = "tech"
+    url = "/code/"
+    weight = 3.0
+    [main.params]
+      icon = "code-slash"
+
+  [[main]]
+    name = "🔐 黑客"
+    parent = "tech"
+    url = "/hacker/"
+    weight = 4.0
+    [main.params]
+      icon = "shield"
+
+  # ==========================================
+  # 专题 (Topics)
+  # ==========================================
+  [[main]]
+    identifier = "topics"
+    name = "🛠️ 专题"
+    url = "#"
+    weight = 4.0
+
+  [[main]]
+    name = "📝 博客搭建"
+    parent = "topics"
+    url = "/topic/"
+    weight = 1.0
+    [main.params]
+      icon = "book"
+
+  [[main]]
+    name = "🎯 前端Demo"
+    parent = "topics"
+    url = "/topic/qianduan-demo/"
+    weight = 2.0
+    [main.params]
+      icon = "layout"
+
+  [[main]]
+    name = "🔧 Git"
+    parent = "topics"
+    url = "/topic/git/"
+    weight = 3.0
+    [main.params]
+      icon = "git-branch"
+
+  [[main]]
+    name = "💼 面试"
+    parent = "topics"
+    url = "/topic/mianshi/"
+    weight = 4.0
+    [main.params]
+      icon = "briefcase"
+
+  [[main]]
+    name = "🗄️ NAS"
+    parent = "topics"
+    url = "/topic/nas/"
+    weight = 5.0
+    [main.params]
+      icon = "database"
+
+  [[main]]
+    name = "📜 脚本"
+    parent = "topics"
+    url = "/topic/scripts/"
+    weight = 6.0
+    [main.params]
+      icon = "file-code"
+
+  [[main]]
+    name = "🔨 工具"
+    parent = "topics"
+    url = "/tools/"
+    weight = 7.0
+    [main.params]
+      icon = "tool"
+
+  [[main]]
+    name = "🌟 开源项目"
+    parent = "topics"
+    url = "/topic/opensource/"
+    weight = 8.0
+    [main.params]
+      icon = "github"
+
+  # ==========================================
+  # 娱乐 (Entertainment)
+  # ==========================================
+  [[main]]
+    identifier = "fun"
+    name = "🏓 娱乐"
+    url = "#"
+    weight = 5.0
+
+  [[main]]
+    name = "📷 相册"
+    parent = "fun"
+    url = "/fun/photo/"
+    weight = 1.0
+    [main.params]
+      icon = "camera"
+
+  [[main]]
+    name = "🎬 电影"
+    parent = "fun"
+    url = "/fun/movie/"
+    weight = 2.0
+    [main.params]
+      icon = "film"
+
+  [[main]]
+    name = "🎵 音乐"
+    parent = "fun"
+    url = "/fun/music/"
+    weight = 3.0
+    [main.params]
+      icon = "music"
+
+  # ==========================================
+  # 索引 (Index Pages)
+  # ==========================================
+  [[main]]
+    identifier = "index"
+    name = "👏 索引"
+    url = "#"
+    weight = 6.0
+
+  [[main]]
+    name = "📃 分类页"
+    parent = "index"
+    url = "/categories/"
+    weight = 1.0
+    [main.params]
+      icon = "folder"
+
+  [[main]]
+    name = "🔖 标签页"
+    parent = "index"
+    url = "/tags/"
+    weight = 2.0
+    [main.params]
+      icon = "tag"
+
+  [[main]]
+    name = "📚 归档页"
+    parent = "index"
+    url = "/archives/"
+    weight = 3.0
+    [main.params]
+      icon = "archive"
+
+  [[main]]
+    name = "📋 清单页"
+    parent = "index"
+    url = "/articleOverview/"
+    weight = 4.0
+    [main.params]
+      icon = "list"
+
+  # ==========================================
+  # 关于 (About)
+  # ==========================================
+  [[main]]
+    identifier = "about"
+    name = "🍷 关于"
+    url = "#"
+    weight = 7.0
+
+  [[main]]
+    name = "👋 关于我"
+    parent = "about"
+    url = "/about/me/"
+    weight = 1.0
+    [main.params]
+      icon = "user"
+
+  [[main]]
+    name = "🎉 关于本站"
+    parent = "about"
+    url = "/about/website/"
+    weight = 2.0
+    [main.params]
+      icon = "info"
+
+  [[main]]
+    name = "💖 友链"
+    parent = "about"
+    url = "/about/friend-links/"
+    weight = 3.0
+    [main.params]
+      icon = "link"
+
+  [[main]]
+    name = "🌐 网站导航"
+    parent = "about"
+    url = "/about/websites/"
+    weight = 4.0
+    [main.params]
+      icon = "compass"
+
+  [[main]]
+    name = "👂 留言区"
+    parent = "about"
+    url = "/about/liuyanqu/"
+    weight = 5.0
+    [main.params]
+      icon = "message"
+
+  [[main]]
+    name = "💡 思考"
+    parent = "about"
+    url = "/about/thinking/"
+    weight = 6.0
+    [main.params]
+      icon = "lightbulb"
+
+  [[main]]
+    name = "⏱️ 时间轴"
+    parent = "about"
+    url = "https://wiki.xxdevops.cn/"
+    weight = 7.0
+    [main.params]
+      external = true
+      icon = "clock"
+      target = "_blank"
+
+  [[main]]
+    name = "📊 网站统计"
+    parent = "about"
+    url = "https://umami.xxdevops.cn/share/qccg5h22ZNjycizb/xxdevops.cn"
+    weight = 8.0
+    [main.params]
+      external = true
+      icon = "bar-chart"
+      target = "_blank"
+
+  [[main]]
+    name = "🔍 站点监控"
+    parent = "about"
+    url = "https://status.xxdevops.cn/status/dashboard"
+    weight = 9.0
+    [main.params]
+      external = true
+      icon = "activity"
+      target = "_blank"
+
+  [[main]]
+    name = "🙏 致谢名单"
+    parent = "about"
+    url = "/about/thanks/"
+    weight = 10.0
+    [main.params]
+      icon = "heart"

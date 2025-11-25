@@ -11,6 +11,11 @@ help:
 	@echo "  make build-docker   - 构建生产版本（Docker 容器环境）"
 	@echo "  make clean          - 清理构建文件"
 	@echo ""
+	@echo "主题切换:"
+	@echo "  make dev THEME=hugo-teek    - 使用 hugo-teek 主题启动开发服务器"
+	@echo "  make dev THEME=hugo-simple  - 使用 hugo-simple 主题启动开发服务器"
+	@echo "  当前主题: $(THEME)"
+	@echo ""
 	@echo "数据生成命令:"
 	@echo "  make fix-frontmatter    - 修复缺失的 Front Matter"
 	@echo "  make gen-permalink      - 生成 SEO 友好的 permalink"
@@ -48,6 +53,11 @@ help:
 # 工具二进制目录
 BIN_DIR = bin/linux
 TOOLS_BIN = $(BIN_DIR)/hugo-teek-tools
+
+# Hugo 配置（使用标准 config/ 目录结构 + 环境目录）
+# 主题切换通过 --environment 参数实现
+THEME ?= hugo-teek
+HUGO_ENV = --environment=$(THEME)
 
 # 安装构建工具
 install-tools:
@@ -109,13 +119,14 @@ gen-vp-convert: check-bins
 # 开发模式（含搜索功能 + 配置中心服务）
 dev: check-version clean fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
 	@echo "🏗️  快速构建站点（用于生成搜索索引）..."
-	@hugo --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引..."
 	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
 	@echo "🚀 启动 Hugo 开发服务器..."
-	@echo "   📂 监听目录: 根据 hugo.toml 的 params.development.watchDir 配置"
+	@echo "   📂 监听目录: 根据 config/_default/params.toml 的 params.development.watchDir 配置"
 	@echo "   🔄 文件变化将自动触发 VitePress 语法转换"
-	@hugo server --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8090 --buildDrafts || $(MAKE) cleanup-dev
+	@echo "   🎨 当前主题: $(THEME)"
+	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8090 --buildDrafts || $(MAKE) cleanup-dev
 	@$(MAKE) cleanup-dev
 
 # 启动配置中心服务（旧工具，待迁移）
@@ -160,7 +171,8 @@ cleanup-dev:
 # 本地生产构建(如果有hugo 和 pagefind 在当前代码目录下)
 build: fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
 	@echo "🏗️  构建生产版本..."
-	@hugo --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+	@echo "   🎨 当前主题: $(THEME)"
+	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引..."
 	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
@@ -210,7 +222,8 @@ clean:
 # 快速预览（跳过数据生成和搜索索引）
 quick:
 	@echo "⚡ 快速启动（跳过数据生成和搜索索引）..."
-	@hugo server --source=hugo-teek-site --bind=0.0.0.0 --port=8090 --buildDrafts
+	@echo "   🎨 当前主题: $(THEME)"
+	@hugo server $(HUGO_ENV) --source=hugo-teek-site --bind=0.0.0.0 --port=8090 --buildDrafts
 
 # 重新生成数据和索引（开发服务器运行时使用）
 rebuild-data:
@@ -243,7 +256,8 @@ build-new: check-bins
 	@echo "🚀 使用 hugo-teek-tools 执行完整构建..."
 	@$(TOOLS_BIN) build
 	@echo "🏗️  构建站点..."
-	@hugo --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+	@echo "   🎨 当前主题: $(THEME)"
+	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引..."
 	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
 	@echo "✅ 构建完成！"
