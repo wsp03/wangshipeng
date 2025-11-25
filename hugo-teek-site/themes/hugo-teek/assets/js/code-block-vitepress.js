@@ -275,6 +275,23 @@
   }
 
   /**
+   * 从元素中获取文本内容，排除行号元素
+   * @param {Element} element - 要提取文本的元素
+   * @returns {string} - 提取的纯文本（不含行号）
+   */
+  function getTextWithoutLineNumbers(element) {
+    // 克隆节点以避免修改原始DOM
+    const clone = element.cloneNode(true);
+
+    // 移除所有行号元素（.lnt 和 .ln）
+    const lineNumbers = clone.querySelectorAll('.lnt, .ln');
+    lineNumbers.forEach(ln => ln.remove());
+
+    // 返回纯文本
+    return clone.innerText || clone.textContent || '';
+  }
+
+  /**
    * 获取代码内容（排除行号）
    */
   function getCodeContent(block) {
@@ -291,10 +308,9 @@
           // 方案1: 尝试从 .cl 元素中提取（每个.cl代表一行代码）
           const clElements = codeElement.querySelectorAll(':scope > .cl');
           if (clElements.length > 0) {
-            // 使用innerText而不是textContent，避免获取隐藏内容
+            // 使用辅助函数排除行号元素
             const lines = Array.from(clElements).map(cl => {
-              // 只获取当前元素的文本，不包括子元素
-              return cl.innerText || cl.textContent;
+              return getTextWithoutLineNumbers(cl);
             });
             // 去重：如果连续两行完全相同，可能是重复bug
             const dedupedLines = [];
@@ -310,34 +326,34 @@
           // 方案2: 如果没有.cl，尝试直接从pre获取
           const preElement = codeCell.querySelector('pre');
           if (preElement) {
-            // 使用innerText获取可见文本，会自动排除行号
-            return preElement.innerText || preElement.textContent || '';
+            // 使用辅助函数排除行号
+            return getTextWithoutLineNumbers(preElement);
           }
 
-          // 方案3: 回退到code元素的innerText
-          return codeElement.innerText || codeElement.textContent || '';
+          // 方案3: 回退到code元素
+          return getTextWithoutLineNumbers(codeElement);
         }
         // 最后回退：直接从td获取文本
-        return codeCell.innerText || codeCell.textContent || '';
+        return getTextWithoutLineNumbers(codeCell);
       }
     }
 
-    // 处理普通代码块（没有行号表格）
+    // 处理普通代码块（没有行号表格） - 这是最常用的情况
     const pre = block.querySelector('pre');
     if (!pre) return '';
 
     const code = pre.querySelector('code');
-    if (!code) return pre.innerText || pre.textContent || '';
+    if (!code) return getTextWithoutLineNumbers(pre);
 
     // 提取 .cl 元素的文本（使用:scope确保只选直接子元素）
     const clElements = code.querySelectorAll(':scope > .cl');
     if (clElements.length > 0) {
       return Array.from(clElements)
-        .map(cl => cl.innerText || cl.textContent)
+        .map(cl => getTextWithoutLineNumbers(cl))
         .join('\n');
     }
 
-    return code.innerText || code.textContent || '';
+    return getTextWithoutLineNumbers(code);
   }
 
   /**
