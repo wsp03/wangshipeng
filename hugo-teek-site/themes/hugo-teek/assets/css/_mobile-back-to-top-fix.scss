@@ -7,13 +7,13 @@
 @media (max-width: 960px) {
   .back-to-top {
     // 调整位置避免与右下角FAB按钮冲突
-    bottom: 5.5rem !important;
+    bottom: 4rem !important;
     right: 1rem !important;
     z-index: 1000 !important;
 
     // 缩小按钮尺寸，与评论按钮保持一致
-    width: 30px !important;
-    height: 30px !important;
+    width: 35px !important;
+    height: 35px !important;
 
     // VP火箭样式 - 确保渐变生效
     background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
@@ -24,8 +24,8 @@
 
     // VP进度圆环尺寸（需要匹配HTML中的circle元素）
     .progress-circle {
-      width: 30px !important;
-      height: 30px !important;
+      width: 35px !important;
+      height: 35px !important;
     }
 
     // VP火箭图标尺寸 - 缩小
@@ -48,8 +48,8 @@
     z-index: 1000 !important;
 
     // 移动端尺寸 - 与火箭按钮保持一致
-    width: 44px !important;
-    height: 44px !important;
+    width: 35px !important;
+    height: 35px !important;
 
     // 自定义蓝色
     background: #3a5ccc !important;
@@ -77,14 +77,14 @@
 // 超小屏幕优化（小于480px）
 @media (max-width: 480px) {
   .back-to-top {
-    bottom: 4.5rem !important;
+    bottom: 3.5rem !important;
     right: 0.75rem !important;
-    width: 48px !important;
-    height: 48px !important;
+    width: 35px !important;
+    height: 35px !important;
 
     .progress-circle {
-      width: 48px !important;
-      height: 48px !important;
+      width: 35px !important;
+      height: 35px !important;
     }
 
     .rocket-icon {
@@ -96,8 +96,8 @@
   .scroll-to-comment {
     bottom: 1rem !important;
     right: 0.75rem !important;
-    width: 42px !important;
-    height: 42px !important;
+    width: 35px !important;
+    height: 35px !important;
     background: #3a5ccc !important;
     box-shadow: 0 4px 20px rgba(58, 92, 204, 0.3) !important;
 

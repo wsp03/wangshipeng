@@ -414,10 +414,10 @@
 // Back to Top Button - VP火箭样式
 .back-to-top {
   position: fixed;
-  bottom: 6rem;
+  bottom: 4.5rem;
   right: 2rem;
-  width: 60px; // VP样式更大
-  height: 60px;
+  width: 35px;
+  height: 35px;
   background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); // VP渐变背景
   border: none;
   border-radius: 50%;
@@ -535,8 +535,8 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  width: 52px;
-  height: 52px;
+  width: 35px;
+  height: 35px;
   background: #3a5ccc !important; // 自定义蓝色
   border: none;
   border-radius: 50%;
