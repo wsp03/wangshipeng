@@ -38,8 +38,15 @@ div[class*="language-"] {
   background: #F4F1FF !important;  // 淡紫色背景（编辑器风格）- 强制覆盖
   border-radius: 8px;
   overflow: hidden;
-  transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s;
-  will-change: height;  // 性能优化：提示浏览器优化高度动画
+  // 性能优化：使用 max-height 代替 height，减少重排
+  // 使用更快的缓动曲线 easeInOutCubic 提升流畅度
+  transition: max-height 0.5s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.3s;
+  will-change: max-height;  // 提示浏览器优化
+  // 隔离重排范围，避免影响页面其他元素
+  contain: layout style paint;
+  // 启用GPU硬件加速
+  transform: translateZ(0);
+  backface-visibility: hidden;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);  // 浅色阴影，适配亮色背景
 
   // 代码内容区域需要上边距，为三个圆点和语言标签留出空间
@@ -214,9 +221,10 @@ div[class*="language-"] {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+    // 统一过渡时间和缓动函数，与容器高度变化同步
     transition:
-      opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-      visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.5s cubic-bezier(0.65, 0, 0.35, 1),
+      visibility 0.5s cubic-bezier(0.65, 0, 0.35, 1),
       color 0.2s ease;
 
     // 可见状态
@@ -509,9 +517,8 @@ pre.chroma,
     max-width: 100% !important;
     width: 100% !important;
     min-width: 0 !important;
-    // 容器不滚动，隐藏溢出
-    overflow-x: hidden !important;
-    overflow-y: visible !important;
+    // 容器不滚动，完全隐藏溢出（修复移动端下拉空白问题）
+    overflow: hidden !important;
     box-sizing: border-box !important;
     position: relative !important;
 

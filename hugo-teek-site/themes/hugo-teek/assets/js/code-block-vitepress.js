@@ -444,7 +444,7 @@
   }
 
   /**
-   * 设置折叠/展开功能（优化版：流畅动画 + 响应式配置）
+   * 设置折叠/展开功能（优化版：使用 max-height 提升性能）
    */
   function setupToggle(arrow, block) {
     // 获取响应式配置
@@ -453,27 +453,31 @@
 
     // 获取原始高度
     const originalHeight = block.offsetHeight;
-    block.style.height = `${originalHeight}px`;
+    // 使用 max-height 代替 height，减少重排开销
+    block.style.maxHeight = `${originalHeight}px`;
 
     const overlay = block.querySelector('.code-block-overlay');
     const foldedHeight = config.overlay ? overlayHeight : config.foldHeight;
 
-    // 切换函数（优化版：移除定时器，使用CSS class控制）
+    // 切换函数（优化版：使用 max-height + requestAnimationFrame）
     const toggle = () => {
       const isFolded = arrow.classList.contains('fold');
 
       // 立即切换箭头状态（避免延迟感）
       arrow.classList.toggle('fold');
 
-      // 设置高度（CSS transition 会自动处理动画）
-      block.style.height = isFolded
-        ? `${originalHeight}px`     // 展开
-        : `${foldedHeight}px`;       // 折叠
+      // 使用 requestAnimationFrame 确保浏览器在下一帧开始前应用样式变化
+      requestAnimationFrame(() => {
+        // 设置 max-height（性能优于 height，减少重排）
+        block.style.maxHeight = isFolded
+          ? `${originalHeight}px`     // 展开
+          : `${foldedHeight}px`;       // 折叠
 
-      // 切换遮罩层可见性（通过 class 控制 opacity 和 visibility）
-      if (overlay) {
-        overlay.classList.toggle('visible', !isFolded);
-      }
+        // 切换遮罩层可见性（通过 class 控制 opacity 和 visibility）
+        if (overlay) {
+          overlay.classList.toggle('visible', !isFolded);
+        }
+      });
     };
 
     // 绑定点击事件
