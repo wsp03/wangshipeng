@@ -509,23 +509,41 @@ pre.chroma,
     max-width: 100% !important;
     width: 100% !important;
     min-width: 0 !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
+    // 容器不滚动，隐藏溢出
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
     box-sizing: border-box !important;
+    position: relative !important;
 
-    // 确保pre和code不撑开容器
+    // 工具栏元素确保在容器内绝对定位
+    &::before,
+    &::after {
+      position: absolute !important;
+      z-index: 10 !important;
+      pointer-events: none !important;  // 不阻挡代码选择
+    }
+
+    .copy-code-button,
+    .code-arrow {
+      position: absolute !important;
+      z-index: 10 !important;
+    }
+
+    // pre 元素是唯一的滚动容器
     pre,
     .vp-code {
       max-width: 100% !important;
       width: 100% !important;
+      // 内容区域可以横向滚动
       overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch;
       box-sizing: border-box !important;
 
       code {
         display: block !important;
-        width: auto !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
+        min-width: 100% !important;
+        width: max-content !important;
         font-size: 13px !important;
         line-height: 1.6 !important;
       }

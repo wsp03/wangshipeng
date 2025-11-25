@@ -18,27 +18,29 @@
 
   /**
    * 获取响应式的折叠配置（根据屏幕宽度动态调整）
+   * 注意：高度需要加上工具栏高度(40px)，因为 offsetHeight 包含工具栏
    */
   function getResponsiveConfig() {
     const width = window.innerWidth;
+    const toolbarHeight = 40; // 工具栏高度
 
     if (width <= 640) {
       // 小屏幕（手机竖屏）：12px × 1.5 = 18px/行
       return {
-        collapseHeight: 450,  // 约25行触发折叠
-        overlayHeight: 250,   // 折叠后显示约14行（确保有足够内容隐藏）
+        collapseHeight: 216 + toolbarHeight,  // 12行触发折叠 (18px × 12 + 40px)
+        overlayHeight: 144 + toolbarHeight,   // 折叠后显示8行 (18px × 8 + 40px)
       };
     } else if (width <= 960) {
       // 中等屏幕（平板/手机横屏）：13px × 1.6 = 20.8px/行
       return {
-        collapseHeight: 500,  // 约24行触发折叠
-        overlayHeight: 280,   // 折叠后显示约13行
+        collapseHeight: 250 + toolbarHeight,  // 12行触发折叠 (20.8px × 12 + 40px)
+        overlayHeight: 166 + toolbarHeight,   // 折叠后显示8行 (20.8px × 8 + 40px)
       };
     } else {
       // 桌面端：14px × 1.7 = 23.8px/行
       return {
-        collapseHeight: 600,  // 约25行触发折叠
-        overlayHeight: 350,   // 折叠后显示约15行
+        collapseHeight: 286 + toolbarHeight,  // 12行触发折叠 (23.8px × 12 + 40px)
+        overlayHeight: 190 + toolbarHeight,   // 折叠后显示8行 (23.8px × 8 + 40px)
       };
     }
   }
@@ -390,9 +392,13 @@
     // 如果已经有箭头，跳过
     if (block.querySelector('.code-arrow')) return;
 
+    // 获取响应式配置
+    const responsiveConfig = getResponsiveConfig();
+    const { collapseHeight } = responsiveConfig;
+
     // 先获取原始高度，判断是否需要折叠
     const originalHeight = block.offsetHeight;
-    const needsCollapse = config.collapseHeight && originalHeight > config.collapseHeight;
+    const needsCollapse = collapseHeight && originalHeight > collapseHeight;
 
     // 小代码块不需要折叠功能，直接返回（避免点击箭头时容器被拉伸）
     if (!needsCollapse) {
