@@ -1,9 +1,15 @@
 # ========================================
-# 插件配置文件 (Plugins Configuration)
+# 通用参数配置 (Common Parameters Configuration)
 # ========================================
-# 这个文件包含对 Hugo 配置的插件补充和扩展功能。
-# 主要包含构建工具 (teekTools) 和开发模式配置。
-# 这些配置与主题相对独立,但为主题提供增强功能。
+# 本文件包含通用的、不属于特定分类的参数配置。
+# 大部分配置已拆分到专门的配置文件中：
+#   - services.toml    : 外部服务（统计、评论等）
+#   - sections.toml    : Section URL 映射
+#   - content.toml     : 内容目录配置
+#   - homepage.toml    : 首页信息卡片
+#   - teektools.toml   : 构建工具配置
+#
+# 如果未来有新的通用配置，可以添加在此文件中。
 # ========================================
 
 [params]
@@ -11,146 +17,8 @@
   # ========================================
   # 开发模式配置 (Development Configuration)
   # ========================================
+  # 保留此节点用于未来扩展
+  # 当前开发模式的监听目录配置已移至 content.toml
   [params.development]
-    # 开发模式监听的内容目录（支持相对路径和绝对路径）
-    # Watched directories in development mode (supports relative and absolute paths)
-    #
-    # 格式 (Format):
-    #   1. 相对路径（相对于 hugo-teek-site/）
-    #      Relative path (relative to hugo-teek-site/): "content/docs"
-    #   2. 绝对路径（跨平台）
-    #      Absolute path (cross-platform):
-    #        - Linux/Mac: "/home/user/my-docs"
-    #        - Windows: "D:/my-docs" 或 "D:\\my-docs"
-    #   3. 多个目录（数组）
-    #      Multiple directories (array): ["content/docs", "/absolute/path"]
-    #
-    # 默认值 (Default): "content/docs"
-    watchDir = "content/docs"
-
-    # 示例配置 (Examples):
-    # watchDir = "content"  # 监听整个 content 目录
-    # watchDir = "D:/external-blog/content"  # Windows 绝对路径
-    # watchDir = "/home/user/hugo-content"  # Linux/Mac 绝对路径
-    # watchDir = ["content/docs", "content/posts"]  # 多个相对路径
-    # watchDir = ["content/docs", "D:/external-docs"]  # 混合路径
-
-  # ========================================
-  # Section URL 映射配置
-  # ========================================
-  # Section URL 映射配置（用于自动生成 _index.md 的 url 参数）
-  # 构建时工具会读取此配置，为每个 Section 生成最小化的 _index.md
-  [params.sectionMapping]
-    "11.运维" = "/linux"
-    "20.前端" = "/frontend"
-    "30.编程" = "/code"
-    "35.黑客" = "/hacker"
-    "40.专题" = "/topic"
-    "50.工具" = "/tools"
-    "60.生活" = "/life"
-    "70.精神小屋" = "/love"
-    "80.娱乐" = "/entertainment"
-    "85.兴趣" = "/hobby"
-    "90.关于" = "/about"
-    "100.Teek" = "/teek"
-
-  # ========================================
-  # Hugo Teek Tools 配置
-  # ========================================
-  # 构建工具配置（统一管理，无需单独的 config.yaml）
-  [params.teekTools]
-    version = "1.0"
-
-    # 路径配置
-    [params.teekTools.paths]
-      # 额外的文档目录（相对于项目根目录）
-      # 这些目录的内容会与主 contentDocs 目录合并处理
-      # 注意：如果存在同名文件，后面的目录会覆盖前面的
-      contentDocsAdditional = ["docs"]  # 项目根目录的 docs 文件夹
-
-    # Permalink 生成配置
-    [params.teekTools.permalink]
-      enabled = true
-      idLength = 5
-      defaultPrefix = "/docs"
-      namespace = "1b671a64-40d5-491e-99b0-da01ff1f3341"
-
-    # 文档分析配置
-    [params.teekTools.analysis]
-      enabled = true
-      outputFile = "hugo-teek-site/data/docAnalysis.json"
-      chineseWordsPerMin = 300
-      englishWordsPerMin = 160
-      excludeDirs = [".git", ".hg", ".svn", ".DS_Store", "node_modules", "dist", "public", "resources"]
-
-    # 索引页生成配置
-    [params.teekTools.index]
-      enabled = true
-      autoGenerate = true
-      minimalMode = true
-      overwriteExisting = true
-
-    # Front Matter 修复配置
-    [params.teekTools.frontmatter]
-      enabled = true
-      coverImages = "hugo-teek-site/data/coverImages.json"
-      coverImageIndex = "hugo-teek-site/data/coverImageIndex.json"
-      defaultCoverImage = ""
-      autoFix = ["title", "date", "draft", "description", "coverImg"]
-
-    # 侧边栏排序配置
-    [params.teekTools.sidebar]
-      enabled = true
-      outputFile = "hugo-teek-site/data/sidebarOrder.json"
-      defaultWeight = 9999
-      extractFromPrefix = true
-
-    # VitePress 语法转换配置
-    [params.teekTools.convert]
-      enabled = true
-      outputDir = "hugo-teek-site/.content-vp-converted"
-      smartMode = true
-      [params.teekTools.convert.containerMapping]
-        info = "INFO"
-        note = "NOTE"
-        tip = "TIP"
-        warning = "WARNING"
-        danger = "DANGER"
-        caution = "CAUTION"
-        important = "IMPORTANT"
-        details = "DETAILS"
-
-    # 内容监听配置
-    [params.teekTools.watch]
-      enabled = true
-      # 监听多个目录（相对于 hugo-teek-site/）
-      dirs = ["content/docs", "../docs"]
-      debounce = "500ms"
-      autoConvert = true
-
-    # 配置服务器
-    [params.teekTools.server]
-      enabled = true
-      host = "0.0.0.0"
-      port = 3001
-      [params.teekTools.server.cors]
-        enabled = true
-        allowOrigin = "*"
-        allowMethods = "GET, POST, PUT, DELETE, OPTIONS"
-        allowHeaders = "Content-Type"
-      [params.teekTools.server.paths]
-        friendLinks = "hugo-teek-site/data/friendLinks.yaml"
-        sponsors = "hugo-teek-site/data/sponsors.toml"
-
-    # 构建流程配置
-    [params.teekTools.build]
-      steps = ["frontmatter", "permalink", "sidebar", "index", "convert", "analysis"]
-      parallel = false
-      continueOnError = false
-
-    # 日志配置
-    [params.teekTools.logging]
-      level = "info"
-      format = "text"
-      color = true
-      showTimestamp = false
+    # 占位配置（可根据需要添加其他开发配置）
+    # 例如：debug 模式、性能分析等

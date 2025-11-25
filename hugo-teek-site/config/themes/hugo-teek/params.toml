@@ -23,23 +23,7 @@ defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.webp"
     mobileInitialShow = 5        # 移动端初始显示数量（优化前: 5）
     mobileLoadMoreStep = 10      # 移动端每次加载数量
 
-# ========================================
-# 统计分析 (Analytics)
-# ========================================
-[analytics]
-[analytics.busuanzi]
-      enabled = true
-      url = "https://cdn.xxdevops.cn/projects/busuanzi/js/busuanzi.js"
-      prefix = "busuanzi"
-      style = "comma"
-      pjax = false
-      page_pv = true
-      site_pv = true
-      site_uv = true
-[analytics.umami]
-      enabled = true
-      url = "https://umami.xxdevops.cn"
-      websiteId = "a50c01fa-f866-488d-a328-3ac73aa639f7"
+# 统计分析配置已移至 config/_default/services.toml
 
 # ========================================
 # 打赏配置 (Appreciation)
@@ -100,40 +84,7 @@ defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.webp"
       icon = "weichat"  # 微信图标（文件名是 weichat.svg）
       url = "#"  # 微信可以设置为弹出二维码或其他
 
-# ========================================
-# 首页侧边栏卡片 (Homepage Sidebar Cards)
-# ========================================
-# 首页侧边栏卡片显示控制（博主信息卡始终显示）
-[homeSidebar]
-    # 公告卡片
-[homeSidebar.announcement]
-      enabled = true  # 显示公告卡片（还需要 data/announcement.yaml 存在）
-    # 日历卡片
-[homeSidebar.calendar]
-      enabled = true  # 显示日历卡片
-    # 时间进度卡片
-[homeSidebar.timeProgress]
-      enabled = true  # 显示时间进度卡片
-    # 最近评论卡片
-[homeSidebar.recentComments]
-      enabled = true   # 显示最近评论卡片
-      pageSize = 5     # 每页显示评论数量（默认 5）
-      totalSize = 50   # 总共获取评论数量（默认 50）
-    # 精选文章卡片
-[homeSidebar.featuredPosts]
-      enabled = true  # 显示精选文章卡片（还需要文章设置 featured: true）
-    # 分类卡片
-[homeSidebar.categories]
-      enabled = true  # 显示分类卡片
-    # 热门标签卡片
-[homeSidebar.hotTags]
-      enabled = true  # 显示热门标签卡片
-    # 友链卡片
-[homeSidebar.friendLinks]
-      enabled = true  # 显示友链卡片（还需要 data/friendLinks.yaml 存在）
-    # 站点信息卡片
-[homeSidebar.siteInfo]
-      enabled = true  # 显示站点信息卡片
+# 首页侧边栏卡片配置已移至 config/_default/homepage.toml
 
 # ========================================
 # 分类配置 (Category)
@@ -152,15 +103,7 @@ defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.webp"
     collapseHeight = 400.0
     copyButton = true
 
-# ========================================
-# 评论系统 (Comment System)
-# ========================================
-[comment]
-    enabled = true
-    envId = "https://twikoo.xxdevops.cn/"
-    hideAdmin = false
-    provider = "twikoo"
-    version = "1.6.41"
+# 评论系统配置已移至 config/_default/services.toml
 
 # ========================================
 # 文档版权 (Document Copyright)
@@ -183,10 +126,8 @@ defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.webp"
     custom_message = "初闻不知曲中意，再听已是曲中人"
     show_services = true
     show_theme_info = true
-[footer.analytics]
-      la_widget_enabled = true
-      la_widget_id = "3LmZHLhDZIDpMaT0"
-      la_widget_theme = "#1690FF,#333333,#999999,#007BFF,#FFFFFF,#1690FF,12"
+    # footer.analytics 配置已移至 config/_default/services.toml
+
 [footer.icp]
       enabled = true
       number = "苏ICP备2024144209号"
