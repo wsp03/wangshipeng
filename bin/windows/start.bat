@@ -41,7 +41,7 @@ if not exist "hugo-teek-site\hugo.toml" (
     exit /b 1
 )
 
-echo ====================================================
+echoREM ====================================================
 echo Clean Old Files
 echo ====================================================
 echo.
@@ -50,11 +50,18 @@ bin\windows\hugo-teek-tools.exe clean
 
 echo.
 echo ====================================================
-echo Generate Data
+echo Merge Configurations
 echo ====================================================
 echo.
 
-REM Fix Front Matter
+REM Merge Configurations
+echo [0/6] Merge Configurations...
+bin\windows\hugo-teek-tools.exe config merge
+
+echo.
+echo ====================================================
+echo Generate Data
+echo ==================================================== Fix Front Matter
 echo [1/6] Fix Front Matter...
 bin\windows\hugo-teek-tools.exe frontmatter
 

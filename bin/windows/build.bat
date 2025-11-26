@@ -39,6 +39,16 @@ echo ====================================================
 echo.
 
 REM Execute full build process
+echo [*] Merging configurations...
+bin\windows\hugo-teek-tools.exe config merge
+if errorlevel 1 (
+    echo.
+    echo [ERROR] Config merge failed
+    pause
+    exit /b 1
+)
+
+echo [*] Executing build pipeline...
 bin\windows\hugo-teek-tools.exe build
 if errorlevel 1 (
     echo.
