@@ -1,0 +1,46 @@
+{{ define "main" }}
+
+{{ partial "hero.html" . }}
+
+<div class="container">
+    <div class="article-list">
+        {{ $paginator := .Paginate (where .Site.RegularPages "Type" "in" (slice "docs" "posts")) 10 }}
+
+        {{ range $paginator.Pages }}
+        <article class="article-card">
+            {{ $coverImg := .Params.coverImg | default "https://img.xxdevops.cn/blog/wallpaper/default.webp" }}
+            <a href="{{ .RelPermalink }}" class="card-link">
+                <div class="card-image" style="background-image: url('{{ $coverImg }}');"></div>
+                <div class="card-content">
+                    <h2 class="card-title">{{ .Title }}</h2>
+                    <div class="card-meta">
+                        <span class="meta-author">{{ .Site.Params.author | default "admin" }}</span>
+                        <span class="meta-separator">·</span>
+                        <span class="meta-date">{{ .Date.Format "2006-01-02" }}</span>
+                        {{ if .Params.categories }}
+                        <span class="meta-separator">·</span>
+                        <span class="meta-category">{{ index .Params.categories 0 }}</span>
+                        {{ end }}
+                    </div>
+                </div>
+            </a>
+        </article>
+        {{ end }}
+
+        {{ if gt $paginator.TotalPages 1 }}
+        <div class="pagination">
+            {{ if $paginator.HasPrev }}
+            <a href="{{ $paginator.Prev.URL }}" class="pagination-btn pagination-prev">← 上一页</a>
+            {{ end }}
+
+            <span class="pagination-info">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
+
+            {{ if $paginator.HasNext }}
+            <a href="{{ $paginator.Next.URL }}" class="pagination-btn pagination-next">下一页 →</a>
+            {{ end }}
+        </div>
+        {{ end }}
+    </div>
+</div>
+
+{{ end }}

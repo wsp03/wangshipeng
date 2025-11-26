@@ -50,4 +50,5 @@ docs/
 # config.yaml.example 会被提交作为模板参考
 
 hugo-teek-site/config/_default/params.toml
-hugo-teek-site/config/_default/params.toml
+hugo-teek-site/config/_default/menus.toml
+hugo-teek-site/config/_default/module.toml

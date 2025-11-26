@@ -1,0 +1,23 @@
+# ========================================
+# hugo-simple 主题菜单配置
+# ========================================
+
+[[main]]
+  identifier = "categories"
+  name = "分类"
+  weight = 2
+
+[[main]]
+  name = "好友"
+  url = "/friends/"
+  weight = 3
+
+[[main]]
+  name = "关于"
+  url = "/about/"
+  weight = 4
+
+[[main]]
+  name = "归档"
+  url = "/archives/"
+  weight = 5

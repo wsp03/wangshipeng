@@ -21,6 +21,9 @@
 # ========================================
 
 # 站点基础信息 (Site Information)
-baseURL = "https://wiki.xxdevops.cn"
-title = "余温Gueen"
-theme = "hugo-teek"
+
+# ========================================
+# 注意：主题专属配置已迁移到 config/themes/{theme}/ 目录
+# 请勿在此文件中添加 [params] 或 [[menu.main]] 配置
+# 这些配置会通过 'make config merge' 命令自动合并
+# ========================================

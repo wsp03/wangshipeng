@@ -12,9 +12,10 @@ help:
 	@echo "  make clean          - 清理构建文件"
 	@echo ""
 	@echo "主题切换:"
-	@echo "  make dev THEME=hugo-teek    - 使用 hugo-teek 主题启动开发服务器"
-	@echo "  make dev THEME=hugo-simple  - 使用 hugo-simple 主题启动开发服务器"
-	@echo "  当前主题: $(THEME)"
+	@echo "  1. 编辑 hugo-teek-site/hugo.toml 修改 theme 字段"
+	@echo "  2. 运行 make dev （自动检测主题）"
+	@echo "  3. 或手动指定: make dev THEME=hugo-simple"
+	@echo "  当前检测到的主题: $(THEME) $(if $(DETECTED_THEME),(自动检测),(默认值))"
 	@echo ""
 	@echo "数据生成命令:"
 	@echo "  make fix-frontmatter    - 修复缺失的 Front Matter"
@@ -56,7 +57,9 @@ TOOLS_BIN = $(BIN_DIR)/hugo-teek-tools
 
 # Hugo 配置（使用标准 config/ 目录结构 + 环境目录）
 # 主题切换通过 --environment 参数实现
-THEME ?= hugo-teek
+# 自动从 config/_default/hugo.toml 检测主题（如果未手动指定）
+DETECTED_THEME := $(shell grep '^theme = ' hugo-teek-site/config/_default/hugo.toml 2>/dev/null | sed 's/.*["'\'']\(.*\)["'\''].*/\1/' | head -1)
+THEME ?= $(if $(DETECTED_THEME),$(DETECTED_THEME),hugo-teek)
 HUGO_ENV = --environment=$(THEME)
 
 # 安装构建工具
@@ -85,7 +88,7 @@ check-version:
 		bash bin/linux/check-version.sh; \
 	fi
 
-# 合并配置文件（teek-plugins → params.toml）
+# 合并配置文件（teek-plugins + themes/{theme} → _default）
 merge-config: check-bins
 	@echo "⚙️  合并配置文件..."
 	@$(TOOLS_BIN) config merge
@@ -121,16 +124,33 @@ gen-vp-convert: check-bins
 	@rm -rf hugo-teek-site/.content-vp-converted
 	@$(TOOLS_BIN) convert
 
-# 开发模式（含搜索功能 + 配置中心服务）
-dev: check-version merge-config clean fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
+# 开发模式（根据主题自动选择启动方式）
+dev: check-version clean merge-config
+	@if [ "$(THEME)" = "hugo-simple" ]; then \
+		$(MAKE) dev-simple; \
+	else \
+		$(MAKE) dev-teek; \
+	fi
+
+# hugo-simple 主题开发模式（简化版，无搜索索引）
+dev-simple: fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
+	@echo "🚀 启动 Hugo 开发服务器（hugo-simple 主题）..."
+	@echo "   🎨 当前主题: hugo-simple $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
+	@echo "   📂 内容目录: .content-vp-converted（VitePress 语法已转换）"
+	@echo "   💡 提示: hugo-simple 主题，跳过搜索索引生成"
+	@hugo server --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8090 --buildDrafts || $(MAKE) cleanup-dev
+
+# hugo-teek 主题开发模式（完整版）
+dev-teek: fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
 	@echo "🏗️  快速构建站点（用于生成搜索索引）..."
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引..."
 	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
-	@echo "🚀 启动 Hugo 开发服务器..."
+	@echo "🚀 启动 Hugo 开发服务器（hugo-teek 主题）..."
 	@echo "   📂 监听目录: 根据 config/_default/params.toml 的 params.development.watchDir 配置"
 	@echo "   🔄 文件变化将自动触发 VitePress 语法转换"
-	@echo "   🎨 当前主题: $(THEME)"
+	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
+	@echo "   💡 提示: 可通过 'make dev THEME=主题名' 手动覆盖"
 	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8090 --buildDrafts || $(MAKE) cleanup-dev
 	@$(MAKE) cleanup-dev
 
@@ -176,7 +196,7 @@ cleanup-dev:
 # 本地生产构建(如果有hugo 和 pagefind 在当前代码目录下)
 build: merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
 	@echo "🏗️  构建生产版本..."
-	@echo "   🎨 当前主题: $(THEME)"
+	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引..."
 	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
@@ -221,6 +241,7 @@ clean:
 		rm -rf hugo-teek-site/public; \
 		rm -rf hugo-teek-site/resources; \
 		rm -rf hugo-teek-site/.content-vp-converted; \
+		rm -rf hugo-teek-site/config/_default/params.toml; \
 	fi
 	@echo "✅ 清理完成"
 

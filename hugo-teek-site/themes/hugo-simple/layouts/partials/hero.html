@@ -1,0 +1,7 @@
+<section class="hero" style="background-image: url('{{ .Site.Params.heroBgImage }}');">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1 class="hero-title">{{ .Site.Params.heroTitle | default .Site.Title }}</h1>
+        <p class="hero-subtitle">{{ .Site.Params.heroSubtitle | default "Welcome to my blog" }}</p>
+    </div>
+</section>

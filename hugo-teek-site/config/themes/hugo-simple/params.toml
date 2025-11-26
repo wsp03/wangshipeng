@@ -1,0 +1,30 @@
+# ========================================
+# hugo-simple 主题参数配置
+# ========================================
+
+[params]
+  # 作者信息
+  author = "admin"
+  description = "简约优雅的技术博客"
+
+  # Hero 区域配置
+  heroTitle = "blog.srehro.cn | 旗麟小栈"
+  heroSubtitle = "Welcome To Here. Peace, Love."
+  heroBgImage = "https://img.xxdevops.cn/blog/wallpaper/sunset.webp"
+
+  # 头像配置
+  avatarImage = "https://img.xxdevops.cn/blog/avatar/wechat.jpg"
+  avatarLink = "/about/"
+
+# 分类配置（用于下拉菜单）
+[[params.categories]]
+  name = "编码"
+  url = "/categories/编码/"
+
+[[params.categories]]
+  name = "旅行"
+  url = "/categories/旅行/"
+
+[[params.categories]]
+  name = "杂谈"
+  url = "/categories/杂谈/"
