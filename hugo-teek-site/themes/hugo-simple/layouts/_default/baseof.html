@@ -8,7 +8,9 @@
     <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 
     <!-- Content Security Policy - 防止 XSS 攻击 -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://img.xxdevops.cn data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+    <!-- 注意: frame-ancestors 等指令需要通过 HTTP 响应头设置，详见 SECURITY.md -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://img.xxdevops.cn data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';">
+    <meta http-equiv="X-Frame-Options" content="DENY">
 
     <!-- 安全相关 meta 标签 -->
     <meta name="referrer" content="strict-origin-when-cross-origin">

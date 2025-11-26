@@ -53,6 +53,29 @@ hugo server --buildDrafts
 
 ## 配置说明
 
+### 安全配置（推荐）
+
+为了获得完整的安全保护，建议配置 HTTP 响应头：
+
+```bash
+# 1. 复制配置模板
+cp themes/hugo-simple/static/_headers.example static/_headers
+
+# 2. 根据你的 CDN 修改 img-src 指令
+# 3. 重新构建站点
+make build
+```
+
+详细说明请参考：[SECURITY.md](./SECURITY.md)
+
+**支持的托管平台**:
+- ✅ Netlify
+- ✅ Cloudflare Pages
+- ✅ Vercel
+- ✅ Nginx
+- ✅ Apache
+- ❌ GitHub Pages（需要 Cloudflare CDN 代理）
+
 ### Hero 区域配置
 
 ```toml
