@@ -34,6 +34,17 @@ a {
 
 a:hover {
     color: var(--link-hover);
+    text-decoration: underline;
+}
+
+/* 为文章内容中的链接添加下划线，提升可访问性 */
+.article-content a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.article-content a:hover {
+    text-decoration-thickness: 2px;
 }
 
 .container {
@@ -532,6 +543,12 @@ a:hover {
 
 .footer-content a {
     color: var(--link-color);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.footer-content a:hover {
+    text-decoration-thickness: 2px;
 }
 
 /* ==================== 响应式设计 ==================== */
