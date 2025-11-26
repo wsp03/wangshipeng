@@ -6,6 +6,17 @@
     <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 
+    <!-- 预连接到图片 CDN，加速资源加载 -->
+    <link rel="preconnect" href="https://img.xxdevops.cn">
+    <link rel="dns-prefetch" href="https://img.xxdevops.cn">
+
+    <!-- 预加载首页 Hero 背景图 -->
+    {{ if .IsHome }}
+    {{ with .Site.Params.heroBgImage }}
+    <link rel="preload" as="image" href="{{ . }}">
+    {{ end }}
+    {{ end }}
+
     {{ $style := resources.Get "css/style.css" }}
     {{ if $style }}
       {{ $style = $style | resources.Minify }}
@@ -20,5 +31,43 @@
     </main>
 
     {{ partial "footer.html" . }}
+
+    <script>
+        // 图片懒加载 - 使用 Intersection Observer API
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查浏览器是否支持 Intersection Observer
+            if ('IntersectionObserver' in window) {
+                const lazyBgObserver = new IntersectionObserver(function(entries, observer) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            const lazyBg = entry.target;
+                            const bgUrl = lazyBg.getAttribute('data-bg');
+                            if (bgUrl) {
+                                lazyBg.style.backgroundImage = "url('" + bgUrl + "')";
+                                lazyBg.classList.remove('lazy-bg');
+                                lazyBgObserver.unobserve(lazyBg);
+                            }
+                        }
+                    });
+                }, {
+                    rootMargin: '50px 0px', // 提前50px开始加载
+                    threshold: 0.01
+                });
+
+                // 观察所有带有 lazy-bg 类的元素
+                document.querySelectorAll('.lazy-bg').forEach(function(lazyBg) {
+                    lazyBgObserver.observe(lazyBg);
+                });
+            } else {
+                // 降级方案：不支持 Intersection Observer 则直接加载所有图片
+                document.querySelectorAll('.lazy-bg').forEach(function(lazyBg) {
+                    const bgUrl = lazyBg.getAttribute('data-bg');
+                    if (bgUrl) {
+                        lazyBg.style.backgroundImage = "url('" + bgUrl + "')";
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>

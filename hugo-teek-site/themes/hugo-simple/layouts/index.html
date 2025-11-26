@@ -6,8 +6,9 @@
     <div class="article-list">
         {{ $paginator := .Paginate (where .Site.RegularPages "Type" "in" (slice "docs" "posts")) 10 }}
 
-        {{ range $paginator.Pages }}
-        <article class="article-card" style="background-image: url('{{ .Params.coverImg | default "https://img.xxdevops.cn/blog/wallpaper/default.webp" }}');">
+        {{ range $index, $page := $paginator.Pages }}
+        {{ $coverImg := .Params.coverImg | default "https://img.xxdevops.cn/blog/wallpaper/default.webp" }}
+        <article class="article-card {{ if gt $index 2 }}lazy-bg{{ end }}" {{ if le $index 2 }}style="background-image: url('{{ $coverImg }}');"{{ else }}data-bg="{{ $coverImg }}"{{ end }}>
             <a href="{{ .RelPermalink }}" class="card-link">
                 <div class="card-overlay"></div>
                 <div class="card-content">
