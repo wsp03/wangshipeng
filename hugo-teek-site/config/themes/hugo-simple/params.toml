@@ -15,16 +15,3 @@
   # 头像配置
   avatarImage = "https://img.xxdevops.cn/blog/avatar/wechat.jpg"
   avatarLink = "/about/"
-
-# 分类配置（用于下拉菜单）
-[[params.categories]]
-  name = "编码"
-  url = "/categories/编码/"
-
-[[params.categories]]
-  name = "旅行"
-  url = "/categories/旅行/"
-
-[[params.categories]]
-  name = "杂谈"
-  url = "/categories/杂谈/"

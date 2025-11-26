@@ -6,21 +6,21 @@
                 <a href="{{ .Site.BaseURL }}" class="site-brand">{{ .Site.Title }}</a>
 
                 <nav class="site-nav">
-                    <!-- 分类下拉菜单 -->
-                    <div class="dropdown">
-                        <a href="#" class="nav-link dropdown-toggle">分类 ▼</a>
-                        <div class="dropdown-menu">
-                            {{ range .Site.Params.categories }}
-                            <a href="{{ .url }}" class="dropdown-item">{{ .name }}</a>
-                            {{ end }}
-                        </div>
-                    </div>
-
-                    <!-- 其他菜单项 -->
                     {{ range .Site.Menus.main }}
-                    {{ if ne .Identifier "categories" }}
-                    <a href="{{ .URL }}" class="nav-link">{{ .Name }}</a>
-                    {{ end }}
+                        {{ if .HasChildren }}
+                        <!-- 有子菜单的下拉菜单 -->
+                        <div class="dropdown">
+                            <a href="{{ .URL }}" class="nav-link dropdown-toggle">{{ .Name }} ▼</a>
+                            <div class="dropdown-menu">
+                                {{ range .Children }}
+                                <a href="{{ .URL }}" class="dropdown-item">{{ .Name }}</a>
+                                {{ end }}
+                            </div>
+                        </div>
+                        {{ else }}
+                        <!-- 普通菜单项 -->
+                        <a href="{{ .URL }}" class="nav-link">{{ .Name }}</a>
+                        {{ end }}
                     {{ end }}
                 </nav>
             </div>
