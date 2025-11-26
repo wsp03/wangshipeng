@@ -7,6 +7,10 @@
   author = "admin"
   description = "简约优雅的技术博客"
 
+  # 搜索功能配置（hugo-simple 主题暂不支持搜索）
+  [params.search]
+    enabled = false
+
   # Hero 区域配置
   heroTitle = "wiki.xxdevops.cn | 余温小站"
   heroSubtitle = "Welcome To Here. Peace, Love."
