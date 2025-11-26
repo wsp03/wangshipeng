@@ -91,6 +91,9 @@ check-version:
 # 合并配置文件（teek-plugins + themes/{theme} → _default）
 merge-config: check-bins
 	@echo "⚙️  合并配置文件..."
+	@echo "  → 合并主题配置 ($(THEME))..."
+	@$(TOOLS_BIN) config theme-merge --theme $(THEME)
+	@echo "  → 合并插件配置..."
 	@$(TOOLS_BIN) config merge
 
 # 修复缺失的 Front Matter
@@ -206,28 +209,31 @@ build: merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index ge
 build-docker:
 	@echo "🏗️  Docker 容器内构建..."
 	@echo ""
-	@echo "🔧 [1/7] 修复 Front Matter..."
-	@/usr/bin/hugo-teek-tools frontmatter
+	@echo "⚙️  [0/8] 合并主题配置..."
+	@/usr/bin/hugo-teek-tools config theme-merge --base-dir /workspace --theme hugo-simple
 	@echo ""
-	@echo "🔗 [2/7] 生成 Permalink..."
-	@/usr/bin/hugo-teek-tools permalink
+	@echo "🔧 [1/8] 修复 Front Matter..."
+	@/usr/bin/hugo-teek-tools frontmatter --base-dir /workspace
 	@echo ""
-	@echo "📊 [3/7] 生成侧边栏排序..."
-	@/usr/bin/hugo-teek-tools sidebar
+	@echo "🔗 [2/8] 生成 Permalink..."
+	@/usr/bin/hugo-teek-tools permalink --base-dir /workspace
 	@echo ""
-	@echo "📄 [4/7] 生成索引页..."
-	@/usr/bin/hugo-teek-tools index
+	@echo "📊 [3/8] 生成侧边栏排序..."
+	@/usr/bin/hugo-teek-tools sidebar --base-dir /workspace
 	@echo ""
-	@echo "🔄 [5/7] VitePress 语法转换..."
-	@/usr/bin/hugo-teek-tools convert
+	@echo "📄 [4/8] 生成索引页..."
+	@/usr/bin/hugo-teek-tools index --base-dir /workspace
 	@echo ""
-	@echo "📊 [6/7] 文档分析..."
-	@/usr/bin/hugo-teek-tools analysis
+	@echo "🔄 [5/8] VitePress 语法转换..."
+	@/usr/bin/hugo-teek-tools convert --base-dir /workspace
 	@echo ""
-	@echo "🏗️  [7/7] 构建站点..."
+	@echo "📊 [6/8] 文档分析..."
+	@/usr/bin/hugo-teek-tools analysis --base-dir /workspace
+	@echo ""
+	@echo "🏗️  [7/8] 构建站点..."
 	@/usr/local/bin/hugo --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo ""
-	@echo "🔍 生成 Pagefind 搜索索引..."
+	@echo "🔍 [8/8] 生成 Pagefind 搜索索引..."
 	@/usr/local/bin/pagefind --site hugo-teek-site/public --output-subdir _pagefind
 	@echo ""
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
