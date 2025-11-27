@@ -304,7 +304,106 @@ body {
 .toast.success { border-left-color: var(--success-color); }
 .toast.error { border-left-color: var(--danger-color); }
 
-@keyframes slideIn {
-    from { transform: translateX(100%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
+/* Mobile Responsive Styles */
+
+/* 默认隐藏移动端菜单按钮和遮罩 */
+.mobile-menu-btn {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 20;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+@media (max-width: 768px) {
+    /* 显示移动端菜单按钮 */
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    /* 侧边栏初始隐藏，移动到屏幕外 */
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in-out;
+        box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    }
+
+    /* 侧边栏激活状态 */
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    /* 显示遮罩层 */
+    .sidebar-overlay.active {
+        display: block;
+        opacity: 1;
+    }
+
+    /* 主内容区域占满全宽，不再留出侧边栏空间 */
+    .main-content {
+        margin-left: 0;
+    }
+
+    /* 顶部栏调整 */
+    .top-bar {
+        padding: 0 16px;
+        padding-left: 64px; /* 为菜单按钮留出空间 */
+    }
+
+    /* 页面内容边距调整 */
+    .page-container {
+        padding: 16px;
+    }
+
+    /* 统计卡片网格调整 */
+    .stat-grid {
+        grid-template-columns: 1fr; /* 单列显示 */
+        gap: 16px;
+    }
+
+    /* 隐藏面包屑中的部分内容，避免拥挤 */
+    .breadcrumb {
+        font-size: 0.8rem;
+    }
+
+    /* 文章列表布局调整 */
+    .post-layout {
+        flex-direction: column !important;
+        height: auto !important;
+    }
+    
+    .tree-card, .list-card {
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .tree-card {
+        max-height: 300px;
+    }
+
+    /* 表格横向滚动 */
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    /* 弹窗调整 */
+    #create-post-modal .card {
+        width: 95% !important;
+        margin: 10px;
+    }
 }
