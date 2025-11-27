@@ -1,7 +1,8 @@
 // 配置中心前端逻辑
 // 默认配置 (会被 teektools.toml 中的配置覆盖)
 let CONFIG = {
-    apiBase: 'http://127.0.0.1:8888/api/v1',
+    // 自动适配当前访问的主机名，解决内网 IP 访问问题
+    apiBase: `http://${window.location.hostname}:8888/api/v1`,
     fetchTimeout: 5000
 };
 
@@ -314,22 +315,37 @@ async function renderSettings() {
 // 渲染文章列表
 async function renderPosts() {
     let posts = [];
+    let config = null;
+
     try {
-        const response = await fetchWithTimeout(`${getApiBase()}/posts`);
-        if (response.ok) {
-            posts = await response.json();
+        // 并行获取文章列表和配置
+        const [postsResponse, configResponse] = await Promise.all([
+            fetchWithTimeout(`${getApiBase()}/posts`),
+            fetchWithTimeout(`${getApiBase()}/config`)
+        ]);
+
+        if (postsResponse.ok) {
+            posts = await postsResponse.json();
         } else {
             showToast('获取文章列表失败', 'error');
-            throw new Error(`API Error: ${response.status}`);
+            throw new Error(`API Error: ${postsResponse.status}`);
+        }
+
+        if (configResponse.ok) {
+            const configData = await configResponse.json();
+            // 解析配置中的 additionalDocs
+            if (configData && configData.params && configData.params.content && configData.params.content.additionalDocs) {
+                config = configData;
+            }
         }
     } catch (e) {
-        console.error('Error fetching posts:', e);
+        console.error('Error fetching data:', e);
         showToast('无法连接到后端服务', 'error');
         throw e;
     }
 
-    // 构建目录树结构
-    const tree = buildDirectoryTree(posts);
+    // 构建目录树结构 (传入配置以支持多根目录)
+    const tree = buildDirectoryTree(posts, config);
     
     // 绑定事件
     setTimeout(() => {
@@ -499,9 +515,23 @@ async function renderPosts() {
 }
 
 // 构建目录树
-function buildDirectoryTree(posts) {
+function buildDirectoryTree(posts, config) {
+    // 根节点现在是一个虚拟节点，包含多个顶层目录作为子节点
     const root = { name: '全部文章', path: '', type: 'root', children: {} };
     
+    // 默认的 content 目录（通常对应 posts）
+    // 但根据现在的逻辑，posts 可能直接位于根目录下，或者在 content/posts 下
+    // 我们需要根据路径的前缀来判断属于哪个顶层目录
+    
+    // 获取配置中的额外目录
+    let rootDirs = ['content']; // 默认包含 content
+    if (config && config.params && config.params.content && config.params.content.additionalDocs) {
+        rootDirs = rootDirs.concat(config.params.content.additionalDocs);
+    }
+    
+    // 规范化 rootDirs，去除可能的路径分隔符
+    rootDirs = rootDirs.map(d => d.replace(/^\/|\/$/g, ''));
+
     posts.forEach(post => {
         const parts = post.path.split('/');
         // 移除文件名，只保留目录
@@ -509,6 +539,11 @@ function buildDirectoryTree(posts) {
         
         let current = root;
         let currentPath = '';
+        
+        // 尝试匹配顶层目录
+        // 注意：后端返回的 path 已经是相对于某个 rootDir 的相对路径，或者是相对于项目根目录的相对路径
+        // 在 posts.go 中，如果使用了 BaseDir 计算相对路径，那么 path 就会包含 rootDir 的前缀 (例如 hugo-teek-site/content/posts/a.md)
+        // 或者 docs/b.md
         
         parts.forEach(part => {
             if (!current.children[part]) {

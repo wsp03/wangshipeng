@@ -30,7 +30,7 @@
   # 注意事项：
   #   - 所有额外目录的内容会与主 docs 目录合并处理
   #   - 确保目录存在，否则构建时会报错
-  additionalDocs = ["docs"]  # 项目根目录的 docs 文件夹
+  additionalDocs = ["docs", "hugo-teek-site/content"]  # 项目根目录的 docs 文件夹 和 hugo 站点内容目录
 
   # 示例配置 (Examples):
   # additionalDocs = []  # 不使用额外目录
