@@ -21,6 +21,13 @@
   version = "1.0"
 
   # ========================================
+  # 前端配置 (Frontend Configuration)
+  # ========================================
+  [params.teekTools.frontend]
+    apiBase = "http://172.17.0.201:8888/api/v1"  # 后端 API 地址
+    fetchTimeout = 5000                       # 请求超时时间 (ms)
+    
+  # ========================================
   # 路径配置 (Paths Configuration)
   # ========================================
   # 注意：此配置已移至 config/_default/content.toml

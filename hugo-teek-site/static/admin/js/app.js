@@ -1,0 +1,654 @@
+// 配置中心前端逻辑
+// 默认配置 (会被 teektools.toml 中的配置覆盖)
+let CONFIG = {
+    apiBase: 'http://127.0.0.1:8888/api/v1',
+    fetchTimeout: 5000
+};
+
+// 获取 API 基础地址
+function getApiBase() {
+    return CONFIG.apiBase;
+}
+
+// 页面路由配置
+const routes = {
+    dashboard: renderDashboard,
+    posts: renderPosts,
+    media: () => renderPlaceholder('图片库'),
+    comments: () => renderPlaceholder('评论管理'),
+    theme: () => renderPlaceholder('主题定制'),
+    menu: () => renderPlaceholder('菜单管理'),
+    settings: renderSettings,
+    backup: () => renderPlaceholder('备份还原'),
+    build: () => renderPlaceholder('构建发布')
+};
+
+// 初始化应用
+document.addEventListener('DOMContentLoaded', async () => {
+    await loadFrontendConfig();
+    initRouter();
+    initSidebar();
+    checkBackendHealth();
+});
+
+// 加载前端配置
+async function loadFrontendConfig() {
+    try {
+        // 尝试从 Hugo 渲染的 config.json 获取配置 (如果已集成到 data 目录)
+        // 或者尝试直接访问后端获取配置
+        const response = await fetch(`${CONFIG.apiBase}/config`);
+        if (response.ok) {
+            const data = await response.json();
+            if (data.params && data.params.teekTools && data.params.teekTools.frontend) {
+                const feConfig = data.params.teekTools.frontend;
+                if (feConfig.apiBase) CONFIG.apiBase = feConfig.apiBase;
+                if (feConfig.fetchTimeout) CONFIG.fetchTimeout = feConfig.fetchTimeout;
+                console.log('✅ 前端配置已加载:', CONFIG);
+            }
+        }
+    } catch (e) {
+        console.warn('⚠️ 加载前端配置失败，使用默认配置:', e);
+    }
+}
+
+// 路由初始化
+function initRouter() {
+    window.addEventListener('hashchange', handleRoute);
+    handleRoute(); // 处理初始路由
+}
+
+function handleRoute() {
+    let hash = window.location.hash.slice(1) || 'dashboard';
+    
+    // 处理带参数的路由 (例如 posts/edit?path=...)
+    let query = {};
+    if (hash.includes('?')) {
+        const parts = hash.split('?');
+        hash = parts[0];
+        const searchParams = new URLSearchParams(parts[1]);
+        for (const [key, value] of searchParams) {
+            query[key] = value;
+        }
+    }
+
+    // 处理子路由 (例如 posts/edit)
+    let routeHandler = routes[hash];
+    if (!routeHandler) {
+        // 尝试匹配父级路由，如果需要的话 (这里主要针对 edit)
+        if (hash === 'posts/edit') {
+            routeHandler = () => renderPostEditor(query.path);
+        }
+    }
+
+    const pageTitle = document.querySelector('.nav-item[href="#' + hash.split('/')[0] + '"] span')?.textContent || '配置中心';
+    
+    // 更新面包屑和标题
+    document.getElementById('page-title').textContent = pageTitle;
+    
+    // 更新侧边栏激活状态
+    const baseHash = hash.split('/')[0];
+    document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+    document.querySelector(`.nav-item[href="#${baseHash}"]`)?.classList.add('active');
+
+    // 渲染内容
+    const contentContainer = document.getElementById('page-content');
+    contentContainer.innerHTML = '<div class="loading-state"><div class="spinner"></div><p>正在加载...</p></div>';
+
+    // 延迟执行以确保 loading 状态可见
+    setTimeout(async () => {
+        try {
+            if (routeHandler) {
+                const html = await routeHandler();
+                contentContainer.innerHTML = html;
+            } else {
+                contentContainer.innerHTML = render404();
+            }
+        } catch (error) {
+            console.error('Render failed:', error);
+            contentContainer.innerHTML = `
+                <div class="error-state" style="text-align: center; padding: 48px;">
+                    <i class="ph ph-warning-circle" style="font-size: 48px; color: var(--danger-color); margin-bottom: 16px;"></i>
+                    <h3>加载失败</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">无法连接到后端服务或发生未知错误</p>
+                    <p style="font-family: monospace; background: #f5f5f5; padding: 8px; border-radius: 4px; display: inline-block; margin-bottom: 24px;">${error.message}</p>
+                    <div>
+                        <button class="btn btn-primary" onclick="window.location.reload()">🔄 重试</button>
+                    </div>
+                </div>
+            `;
+        }
+    }, 100);
+}
+
+// 侧边栏交互
+function initSidebar() {
+    // 可以在这里添加侧边栏折叠等逻辑
+}
+
+// 工具函数：带超时的 fetch
+async function fetchWithTimeout(resource, options = {}) {
+    const { timeout = CONFIG.fetchTimeout } = options;
+    
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), timeout);
+    
+    try {
+        const response = await fetch(resource, {
+            ...options,
+            signal: controller.signal  
+        });
+        clearTimeout(id);
+        return response;
+    } catch (error) {
+        clearTimeout(id);
+        throw error;
+    }
+}
+
+// 检查后端健康状态
+async function checkBackendHealth() {
+    try {
+        const response = await fetchWithTimeout(`${getApiBase()}/../ping`, { timeout: 3000 }); // 相对路径调整
+        if (response.ok) {
+            showToast('后端服务连接正常', 'success');
+        } else {
+            showToast('后端服务异常', 'error');
+        }
+    } catch (e) {
+        showToast(`无法连接到后端服务 (${getApiBase()})`, 'error');
+        console.error('Backend connection failed:', e);
+    }
+}
+
+// 渲染仪表盘
+async function renderDashboard() {
+    let stats = {
+        totalFiles: 0,
+        totalWords: 0,
+        totalCategories: 0,
+        totalTags: 0
+    };
+
+    try {
+        const response = await fetchWithTimeout(`${getApiBase()}/dashboard`);
+        if (response.ok) {
+            const data = await response.json();
+            stats.totalFiles = data.fileList ? data.fileList.length : 0;
+            stats.totalWords = data.totalFileWords || 0;
+            stats.totalCategories = data.totalCategories || 0;
+            stats.totalTags = data.totalTags || 0;
+        } else {
+            console.error('Failed to fetch dashboard data');
+            showToast('获取仪表盘数据失败', 'error');
+            // 抛出错误以便被 handleRoute 捕获并显示错误页面
+            throw new Error(`API Error: ${response.status} ${response.statusText}`);
+        }
+    } catch (e) {
+        console.error('Error fetching dashboard data:', e);
+        showToast('无法连接到后端服务', 'error');
+        throw e; // 重新抛出错误
+    }
+
+    return `
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="ph ph-article"></i></div>
+                <div class="stat-info">
+                    <h3>${stats.totalFiles}</h3>
+                    <p>总文章数</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="ph ph-tag"></i></div>
+                <div class="stat-info">
+                    <h3>${stats.totalTags}</h3>
+                    <p>标签数量</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="ph ph-folder"></i></div>
+                <div class="stat-info">
+                    <h3>${stats.totalCategories}</h3>
+                    <p>分类数量</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="ph ph-text-t"></i></div>
+                <div class="stat-info">
+                    <h3>${(stats.totalWords / 1000).toFixed(1)}k</h3>
+                    <p>总字数</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">系统状态</h3>
+            </div>
+            <div style="padding: 20px; background: #f9fafb; border-radius: 6px;">
+                <p>Hugo 版本: v0.120.0</p>
+                <p>主题版本: v1.0.0</p>
+                <p>上次构建: 2023-11-26 14:30:00</p>
+            </div>
+        </div>
+    `;
+}
+
+// 渲染配置页面
+async function renderSettings() {
+    let configContent = '';
+    let configPath = '';
+
+    try {
+        const response = await fetchWithTimeout(`${getApiBase()}/config`);
+        if (response.ok) {
+            const data = await response.json();
+            configContent = data.content;
+            configPath = data.path;
+        } else {
+            showToast('获取配置失败', 'error');
+            throw new Error(`API Error: ${response.status}`);
+        }
+    } catch (e) {
+        console.error('Error fetching config:', e);
+        showToast('无法连接到后端服务', 'error');
+        throw e;
+    }
+
+    // 绑定保存事件 (利用事件委托，或者在渲染后绑定)
+    setTimeout(() => {
+        const saveBtn = document.getElementById('save-config-btn');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', async () => {
+                const newContent = document.getElementById('config-editor').value;
+                try {
+                    const response = await fetchWithTimeout(`${getApiBase()}/config`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ content: newContent })
+                    });
+                    
+                    if (response.ok) {
+                        const res = await response.json();
+                        showToast('配置保存成功', 'success');
+                        if (res.backup) {
+                            console.log('Backup created at:', res.backup);
+                        }
+                    } else {
+                        const err = await response.json();
+                        showToast(`保存失败: ${err.error}`, 'error');
+                    }
+                } catch (e) {
+                    showToast('保存配置时发生错误', 'error');
+                    console.error(e);
+                }
+            });
+        }
+    }, 100);
+
+    return `
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3 class="card-title">通用设置</h3>
+                    <p style="color: #6b7280; font-size: 0.9rem; margin-top: 4px;">当前配置文件: ${configPath}</p>
+                </div>
+                <button id="save-config-btn" class="btn btn-primary">
+                    <i class="ph ph-floppy-disk"></i> 保存更改
+                </button>
+            </div>
+            <div style="padding: 20px;">
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">配置文件内容 (TOML)</label>
+                    <textarea id="config-editor" 
+                        style="width: 100%; height: 500px; padding: 12px; font-family: monospace; border: 1px solid #e5e7eb; border-radius: 6px; resize: vertical; background: #f9fafb;"
+                        spellcheck="false">${configContent}</textarea>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// 渲染文章列表
+async function renderPosts() {
+    let posts = [];
+    try {
+        const response = await fetchWithTimeout(`${getApiBase()}/posts`);
+        if (response.ok) {
+            posts = await response.json();
+        } else {
+            showToast('获取文章列表失败', 'error');
+            throw new Error(`API Error: ${response.status}`);
+        }
+    } catch (e) {
+        console.error('Error fetching posts:', e);
+        showToast('无法连接到后端服务', 'error');
+        throw e;
+    }
+
+    // 绑定事件
+    setTimeout(() => {
+        // 编辑按钮
+        document.querySelectorAll('.edit-post-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const path = e.currentTarget.dataset.path;
+                window.location.hash = `posts/edit?path=${encodeURIComponent(path)}`;
+            });
+        });
+
+        // 删除按钮
+        document.querySelectorAll('.delete-post-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const path = e.currentTarget.dataset.path;
+                if (confirm('确定要删除这篇文章吗？此操作不可恢复。')) {
+                    try {
+                        const response = await fetchWithTimeout(`${getApiBase()}/posts?path=${encodeURIComponent(path)}`, {
+                            method: 'DELETE'
+                        });
+                        if (response.ok) {
+                            showToast('删除成功', 'success');
+                            // 刷新列表
+                            renderPosts().then(html => {
+                                document.getElementById('page-content').innerHTML = html;
+                            });
+                        } else {
+                            const err = await response.json();
+                            showToast(`删除失败: ${err.error || '未知错误'}`, 'error');
+                        }
+                    } catch (e) {
+                        showToast('无法连接到后端服务', 'error');
+                    }
+                }
+            });
+        });
+
+        // 新建按钮
+        const createBtn = document.getElementById('create-post-btn');
+        if (createBtn) {
+            createBtn.addEventListener('click', () => {
+                showCreatePostModal();
+            });
+        }
+    }, 100);
+
+    const rows = posts.map(post => `
+        <tr>
+            <td>
+                <div style="font-weight: 500; color: #111827;">${post.title || '无标题'}</div>
+                <div style="font-size: 0.85rem; color: #6b7280;">${post.path}</div>
+            </td>
+            <td>${post.date || '-'}</td>
+            <td>
+                ${post.draft 
+                    ? '<span style="padding: 2px 8px; border-radius: 99px; background: #fef3c7; color: #d97706; font-size: 0.75rem;">草稿</span>' 
+                    : '<span style="padding: 2px 8px; border-radius: 99px; background: #d1fae5; color: #059669; font-size: 0.75rem;">已发布</span>'}
+            </td>
+            <td>
+                <button class="btn btn-sm edit-post-btn" data-path="${post.path}" style="padding: 4px 8px;">
+                    <i class="ph ph-pencil-simple"></i> 编辑
+                </button>
+                <button class="btn btn-sm delete-post-btn" data-path="${post.path}" style="padding: 4px 8px; color: #ef4444;">
+                    <i class="ph ph-trash"></i> 删除
+                </button>
+            </td>
+        </tr>
+    `).join('');
+
+    return `
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 class="card-title">文章管理</h3>
+                <button id="create-post-btn" class="btn btn-primary">
+                    <i class="ph ph-plus"></i> 新建文章
+                </button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">标题 / 路径</th>
+                            <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">日期</th>
+                            <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">状态</th>
+                            <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows.length > 0 ? rows : '<tr><td colspan="4" style="padding: 24px; text-align: center; color: #6b7280;">暂无文章</td></tr>'}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    `;
+}
+
+// 显示新建文章弹窗
+function showCreatePostModal() {
+    // 移除已存在的弹窗
+    const existingModal = document.getElementById('create-post-modal');
+    if (existingModal) existingModal.remove();
+
+    const modalHtml = `
+        <div id="create-post-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000;">
+            <div class="card" style="width: 500px; max-width: 90%;">
+                <div class="card-header">
+                    <h3 class="card-title">新建文章</h3>
+                </div>
+                <div style="padding: 24px;">
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">标题</label>
+                        <input type="text" id="new-post-title" class="form-control" placeholder="输入文章标题">
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">路径 (可选)</label>
+                        <input type="text" id="new-post-path" class="form-control" placeholder="posts/my-new-post.md">
+                        <small style="color: #6b7280;">默认将根据标题生成路径</small>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                        <button id="cancel-create-btn" class="btn btn-secondary">取消</button>
+                        <button id="confirm-create-btn" class="btn btn-primary">创建</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+    // 绑定事件
+    document.getElementById('cancel-create-btn').addEventListener('click', () => {
+        document.getElementById('create-post-modal').remove();
+    });
+
+    document.getElementById('confirm-create-btn').addEventListener('click', async () => {
+        const title = document.getElementById('new-post-title').value.trim();
+        let path = document.getElementById('new-post-path').value.trim();
+
+        if (!title) {
+            showToast('请输入文章标题', 'error');
+            return;
+        }
+
+        if (!path) {
+            // 简单的 slugify
+            const slug = title.toLowerCase()
+                .replace(/[^a-z0-9\u4e00-\u9fa5]/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+            path = `posts/${slug}.md`;
+        } else if (!path.endsWith('.md')) {
+            path += '.md';
+        }
+
+        // 创建初始内容
+        const date = new Date().toISOString().split('T')[0];
+        const content = `+++
+title = '${title}'
+date = ${date}
+draft = true
++++
+
+这里是文章内容...
+`;
+
+        try {
+            const response = await fetchWithTimeout(`${getApiBase()}/posts`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    path: path,
+                    content: content
+                })
+            });
+
+            if (response.ok) {
+                showToast('文章创建成功', 'success');
+                document.getElementById('create-post-modal').remove();
+                // 刷新列表
+                renderPosts().then(html => {
+                    document.getElementById('page-content').innerHTML = html;
+                });
+                // 跳转到编辑页
+                window.location.hash = `posts/edit?path=${encodeURIComponent(path)}`;
+            } else {
+                const err = await response.json();
+                showToast(`创建失败: ${err.error || '未知错误'}`, 'error');
+            }
+        } catch (e) {
+            showToast('无法连接到后端服务', 'error');
+        }
+    });
+}
+
+// 渲染文章编辑器
+async function renderPostEditor(path) {
+    let content = '';
+    
+    try {
+        const response = await fetchWithTimeout(`${getApiBase()}/posts/detail?path=${encodeURIComponent(path)}`);
+        if (response.ok) {
+            const data = await response.json();
+            content = data.content;
+        } else {
+            showToast('获取文章内容失败', 'error');
+            throw new Error(`API Error: ${response.status}`);
+        }
+    } catch (e) {
+        console.error('Error fetching post detail:', e);
+        showToast('无法连接到后端服务', 'error');
+        throw e;
+    }
+
+    // 绑定保存事件
+    setTimeout(() => {
+        const saveBtn = document.getElementById('save-post-btn');
+        if (saveBtn) {
+            saveBtn.addEventListener('click', async () => {
+                const newContent = document.getElementById('post-editor').value;
+                try {
+                    const response = await fetchWithTimeout(`${getApiBase()}/posts`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ 
+                            path: path,
+                            content: newContent 
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        showToast('文章保存成功', 'success');
+                    } else {
+                        const err = await response.json();
+                        showToast(`保存失败: ${err.error}`, 'error');
+                    }
+                } catch (e) {
+                    showToast('保存文章时发生错误', 'error');
+                    console.error(e);
+                }
+            });
+        }
+        
+        // 返回按钮
+        const backBtn = document.getElementById('back-btn');
+        if (backBtn) {
+            backBtn.addEventListener('click', () => {
+                window.location.hash = 'posts';
+            });
+        }
+    }, 100);
+
+    return `
+        <div class="card">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <button id="back-btn" class="btn" style="padding: 6px;">
+                        <i class="ph ph-arrow-left"></i>
+                    </button>
+                    <div>
+                        <h3 class="card-title">编辑文章</h3>
+                        <p style="color: #6b7280; font-size: 0.9rem; margin-top: 4px;">${path}</p>
+                    </div>
+                </div>
+                <button id="save-post-btn" class="btn btn-primary">
+                    <i class="ph ph-floppy-disk"></i> 保存
+                </button>
+            </div>
+            <div style="padding: 20px;">
+                <textarea id="post-editor" 
+                    style="width: 100%; height: 600px; padding: 16px; font-family: monospace; border: 1px solid #e5e7eb; border-radius: 6px; resize: vertical; background: #f9fafb; line-height: 1.5; font-size: 14px;"
+                    spellcheck="false">${content}</textarea>
+            </div>
+        </div>
+    `;
+}
+
+// 渲染占位页面 (用于尚未开发的模块)
+function renderPlaceholder(title) {
+    return `
+        <div class="card">
+            <div class="loading-state">
+                <i class="ph ph-cone" style="font-size: 48px; margin-bottom: 16px; color: var(--primary-color);"></i>
+                <h3>${title}</h3>
+                <p>该功能正在开发中...</p>
+            </div>
+        </div>
+    `;
+}
+
+// 渲染 404
+function render404() {
+    return `
+        <div class="loading-state">
+            <h3>404 - 页面未找到</h3>
+            <p>请检查 URL 是否正确</p>
+        </div>
+    `;
+}
+
+// 全局 Toast 提示
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    
+    let icon = 'info';
+    if (type === 'success') icon = 'check-circle';
+    if (type === 'error') icon = 'warning-circle';
+
+    toast.innerHTML = `
+        <i class="ph ph-${icon}" style="font-size: 1.2rem;"></i>
+        <span>${message}</span>
+    `;
+
+    container.appendChild(toast);
+
+    // 3秒后自动消失
+    setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(100%)';
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
+}

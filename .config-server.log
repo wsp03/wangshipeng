@@ -1,0 +1,30 @@
+[34mℹ️  [INFO][0m 正在启动配置中心后端服务...
+[34mℹ️  [INFO][0m 运行目录: /home/xuguoqun/code/private/hugo-teek-theme
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /ping                     --> hugo-teek-tools/config-server.Start.func1 (4 handlers)
+[GIN-debug] GET    /api/v1/config            --> hugo-teek-tools/config-server.handleGetConfig (4 handlers)
+[GIN-debug] POST   /api/v1/config            --> hugo-teek-tools/config-server.handleUpdateConfig (4 handlers)
+[GIN-debug] GET    /api/v1/dashboard         --> hugo-teek-tools/config-server.handleGetDashboard (4 handlers)
+[GIN-debug] GET    /api/v1/posts             --> hugo-teek-tools/config-server.handleGetPosts (4 handlers)
+[GIN-debug] GET    /api/v1/posts/detail      --> hugo-teek-tools/config-server.handleGetPostDetail (4 handlers)
+[GIN-debug] POST   /api/v1/posts             --> hugo-teek-tools/config-server.handleSavePost (4 handlers)
+[GIN-debug] DELETE /api/v1/posts             --> hugo-teek-tools/config-server.handleDeletePost (4 handlers)
+[34mℹ️  [INFO][0m 配置中心服务启动，监听端口: :8888
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8888
+[GIN] 2025/11/27 - 13:39:41 | 200 |     179.281µs |       127.0.0.1 | GET      "/api/v1/config"
+[GIN] 2025/11/27 - 13:39:41 | 404 |       7.541µs |       127.0.0.1 | GET      "/api/ping"
+[GIN] 2025/11/27 - 13:39:41 | 200 |     837.925µs |       127.0.0.1 | GET      "/api/v1/posts"
+[GIN] 2025/11/27 - 13:39:50 | 200 |     145.634µs |       127.0.0.1 | GET      "/api/v1/config"
+[GIN] 2025/11/27 - 13:39:57 | 200 |    2.427298ms |       127.0.0.1 | GET      "/api/v1/posts"
+[GIN] 2025/11/27 - 13:40:03 | 200 |     123.338µs |       127.0.0.1 | GET      "/api/v1/posts/detail?path=archives.md"
+[GIN] 2025/11/27 - 13:40:04 | 200 |     737.635µs |       127.0.0.1 | GET      "/api/v1/posts"
+[GIN] 2025/11/27 - 13:40:05 | 200 |      88.365µs |       127.0.0.1 | GET      "/api/v1/posts/detail?path=archives.md"
+[GIN] 2025/11/27 - 13:40:08 | 200 |     637.608µs |       127.0.0.1 | GET      "/api/v1/posts"
+[GIN] 2025/11/27 - 13:40:38 | 200 |     770.468µs |       127.0.0.1 | GET      "/api/v1/posts"

@@ -150,19 +150,35 @@ dev: check-version clean merge-config fix-frontmatter gen-permalink gen-sidebar-
 	@echo "🚀 启动 Hugo 开发服务器..."
 	@echo "   📂 内容目录: .content-vp-converted（VitePress 语法已转换）"
 	@echo "   🔄 文件变化将自动触发 VitePress 语法转换"
+	@echo "   ⚙️  配置中心前端已集成: http://localhost:8090/admin/"
 	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8090 --buildDrafts || $(MAKE) cleanup-dev
 	@$(MAKE) cleanup-dev
 
-# 启动配置中心服务（旧工具，待迁移）
+# 启动配置中心服务
 start-config:
-	@echo "🚀 启动配置中心服务（端口 3001）..."
-	@if [ -f "$(BIN_DIR)/config-server" ]; then \
-		$(BIN_DIR)/config-server > /dev/null 2>&1 & \
-		sleep 1; \
-		echo "✅ 配置中心服务已启动: http://localhost:3001"; \
-		echo "🔧 配置管理页面: http://localhost:8080/settings/"; \
-	else \
-		echo "⚠️  config-server 未找到，跳过启动"; \
+	@echo "🚀 启动配置中心后端服务 (端口 8888)..."
+	@if [ -f .config-server.pid ]; then \
+		PID=$$(cat .config-server.pid); \
+		if kill -0 $$PID 2>/dev/null; then \
+			echo "⚠️  服务已在运行 (PID: $$PID)，正在重启..."; \
+			kill $$PID 2>/dev/null || true; \
+			rm .config-server.pid; \
+		else \
+			echo "⚠️  发现过期的 PID 文件 (PID: $$PID)，正在清理..."; \
+			rm .config-server.pid; \
+		fi; \
+	fi
+	@nohup $(TOOLS_BIN) server --port 8888 > .config-server.log 2>&1 & echo $$! > .config-server.pid
+	@sleep 1
+	@echo "✅ 后端服务已启动"
+
+# 停止配置中心服务
+stop-config:
+	@echo "🛑 停止配置中心服务..."
+	@if [ -f .config-server.pid ]; then \
+		kill $$(cat .config-server.pid) 2>/dev/null || true; \
+		rm .config-server.pid; \
+		echo "✅ 服务已停止"; \
 	fi
 
 # 启动内容监听器（自动转换 VitePress 语法）（旧工具，待迁移）
@@ -170,9 +186,18 @@ start-content-watcher:
 	@echo "👁️  启动内容监听器..."
 	@if [ ! -f "$(BIN_DIR)/content-watcher" ]; then \
 		echo "⚠️  content-watcher 未找到，跳过启动"; \
-	elif [ -f .content-watcher.pid ]; then \
-		echo "⚠️  监听器已在运行（PID: $$(cat .content-watcher.pid)）"; \
 	else \
+		if [ -f .content-watcher.pid ]; then \
+			PID=$$(cat .content-watcher.pid); \
+			if kill -0 $$PID 2>/dev/null; then \
+				echo "⚠️  监听器已在运行 (PID: $$PID)，正在重启..."; \
+				kill $$PID 2>/dev/null || true; \
+				rm .content-watcher.pid; \
+			else \
+				echo "⚠️  发现过期的 PID 文件 (PID: $$PID)，正在清理..."; \
+				rm .content-watcher.pid; \
+			fi; \
+		fi; \
 		nohup $(BIN_DIR)/content-watcher $(CURDIR) > .content-watcher.log 2>&1 & echo $$! > .content-watcher.pid && \
 		sleep 1 && \
 		echo "✅ 内容监听器已启动（监听配置见 hugo.toml 的 params.development.watchDir）" && \
@@ -191,6 +216,7 @@ stop-content-watcher:
 # 清理开发资源
 cleanup-dev:
 	@$(MAKE) stop-content-watcher
+	@$(MAKE) stop-config
 
 # 本地生产构建(如果有hugo 和 pagefind 在当前代码目录下)
 build: merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
