@@ -328,20 +328,47 @@ async function renderPosts() {
         throw e;
     }
 
+    // 构建目录树结构
+    const tree = buildDirectoryTree(posts);
+    
     // 绑定事件
     setTimeout(() => {
-        // 编辑按钮
-        document.querySelectorAll('.edit-post-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const path = e.currentTarget.dataset.path;
-                window.location.hash = `posts/edit?path=${encodeURIComponent(path)}`;
+        // 树节点点击事件
+        document.querySelectorAll('.tree-node-content').forEach(node => {
+            node.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // 切换展开状态
+                const parent = node.parentElement;
+                parent.classList.toggle('expanded');
+                
+                // 更新选中状态
+                document.querySelectorAll('.tree-node-content').forEach(n => n.classList.remove('active'));
+                node.classList.add('active');
+                
+                // 筛选列表
+                const path = node.dataset.path;
+                filterPostsByPath(path, posts);
             });
         });
 
+        // 默认选中根目录
+        const rootNode = document.querySelector('.tree-node-content[data-path=""]');
+        if (rootNode) rootNode.classList.add('active');
+
+        // 编辑按钮
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.edit-post-btn');
+            if (btn) {
+                const path = btn.dataset.path;
+                window.location.hash = `posts/edit?path=${encodeURIComponent(path)}`;
+            }
+        });
+
         // 删除按钮
-        document.querySelectorAll('.delete-post-btn').forEach(btn => {
-            btn.addEventListener('click', async (e) => {
-                const path = e.currentTarget.dataset.path;
+        document.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.delete-post-btn');
+            if (btn) {
+                const path = btn.dataset.path;
                 if (confirm('确定要删除这篇文章吗？此操作不可恢复。')) {
                     try {
                         const response = await fetchWithTimeout(`${getApiBase()}/posts?path=${encodeURIComponent(path)}`, {
@@ -361,7 +388,7 @@ async function renderPosts() {
                         showToast('无法连接到后端服务', 'error');
                     }
                 }
-            });
+            }
         });
 
         // 新建按钮
@@ -371,9 +398,186 @@ async function renderPosts() {
                 showCreatePostModal();
             });
         }
+        
+        // 初始渲染所有文章
+        renderPostTable(posts);
     }, 100);
 
-    const rows = posts.map(post => `
+    return `
+        <div style="display: flex; gap: 20px; height: calc(100vh - 100px);">
+            <!-- 左侧目录树 -->
+            <div class="card" style="width: 280px; display: flex; flex-direction: column; overflow: hidden;">
+                <div class="card-header">
+                    <h3 class="card-title">目录结构</h3>
+                </div>
+                <div class="tree-container" style="flex: 1; overflow-y: auto; padding: 12px;">
+                    ${renderTree(tree)}
+                </div>
+            </div>
+
+            <!-- 右侧文章列表 -->
+            <div class="card" style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 class="card-title">文章管理</h3>
+                    <button id="create-post-btn" class="btn btn-primary">
+                        <i class="ph ph-plus"></i> 新建文章
+                    </button>
+                </div>
+                <div style="flex: 1; overflow-y: auto; overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; background: white; z-index: 10;">
+                                <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">标题 / 路径</th>
+                                <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">日期</th>
+                                <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">状态</th>
+                                <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="posts-table-body">
+                            <!-- 列表内容由 JS 动态渲染 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <style>
+            .tree-node {
+                list-style: none;
+                padding-left: 20px;
+            }
+            .tree-root {
+                padding-left: 0;
+            }
+            .tree-node-content {
+                display: flex;
+                align-items: center;
+                padding: 6px 8px;
+                cursor: pointer;
+                border-radius: 4px;
+                color: #374151;
+                transition: all 0.2s;
+            }
+            .tree-node-content:hover {
+                background: #f3f4f6;
+            }
+            .tree-node-content.active {
+                background: #e0f2fe;
+                color: #0284c7;
+            }
+            .tree-icon {
+                margin-right: 6px;
+                color: #9ca3af;
+                font-size: 1.1em;
+            }
+            .tree-children {
+                display: none;
+            }
+            .tree-node.expanded > .tree-children {
+                display: block;
+            }
+            .tree-arrow {
+                width: 16px;
+                height: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-right: 4px;
+                transition: transform 0.2s;
+                opacity: 0.6;
+            }
+            .tree-node.expanded > .tree-node-content > .tree-arrow {
+                transform: rotate(90deg);
+            }
+            .tree-label {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        </style>
+    `;
+}
+
+// 构建目录树
+function buildDirectoryTree(posts) {
+    const root = { name: '全部文章', path: '', type: 'root', children: {} };
+    
+    posts.forEach(post => {
+        const parts = post.path.split('/');
+        // 移除文件名，只保留目录
+        parts.pop();
+        
+        let current = root;
+        let currentPath = '';
+        
+        parts.forEach(part => {
+            if (!current.children[part]) {
+                currentPath = currentPath ? `${currentPath}/${part}` : part;
+                current.children[part] = {
+                    name: part,
+                    path: currentPath,
+                    type: 'dir',
+                    children: {}
+                };
+            }
+            current = current.children[part];
+        });
+    });
+    
+    return root;
+}
+
+// 渲染目录树 HTML
+function renderTree(node) {
+    const hasChildren = Object.keys(node.children).length > 0;
+    const arrow = hasChildren 
+        ? '<i class="ph ph-caret-right tree-arrow"></i>' 
+        : '<span class="tree-arrow"></span>';
+    
+    const icon = node.type === 'root' 
+        ? '<i class="ph ph-house tree-icon"></i>'
+        : '<i class="ph ph-folder tree-icon"></i>';
+        
+    let html = `
+        <div class="tree-node ${node.type === 'root' ? 'expanded' : ''}">
+            <div class="tree-node-content" data-path="${node.path}">
+                ${arrow}
+                ${icon}
+                <span class="tree-label">${node.name}</span>
+            </div>
+    `;
+    
+    if (hasChildren) {
+        html += `<div class="tree-children">`;
+        Object.values(node.children).forEach(child => {
+            html += renderTree(child);
+        });
+        html += `</div>`;
+    }
+    
+    html += `</div>`;
+    return html;
+}
+
+// 根据路径筛选文章
+function filterPostsByPath(path, posts) {
+    const filtered = path 
+        ? posts.filter(post => post.path.startsWith(path + '/') || post.path === path)
+        : posts;
+    renderPostTable(filtered);
+}
+
+// 渲染文章表格内容
+function renderPostTable(posts) {
+    const tbody = document.getElementById('posts-table-body');
+    if (!tbody) return;
+    
+    if (posts.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="padding: 24px; text-align: center; color: #6b7280;">暂无文章</td></tr>';
+        return;
+    }
+    
+    tbody.innerHTML = posts.map(post => `
         <tr>
             <td>
                 <div style="font-weight: 500; color: #111827;">${post.title || '无标题'}</div>
@@ -395,32 +599,6 @@ async function renderPosts() {
             </td>
         </tr>
     `).join('');
-
-    return `
-        <div class="card">
-            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
-                <h3 class="card-title">文章管理</h3>
-                <button id="create-post-btn" class="btn btn-primary">
-                    <i class="ph ph-plus"></i> 新建文章
-                </button>
-            </div>
-            <div style="overflow-x: auto;">
-                <table style="width: 100%; border-collapse: collapse; text-align: left;">
-                    <thead>
-                        <tr style="border-bottom: 1px solid #e5e7eb;">
-                            <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">标题 / 路径</th>
-                            <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">日期</th>
-                            <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">状态</th>
-                            <th style="padding: 12px 16px; color: #6b7280; font-weight: 500;">操作</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${rows.length > 0 ? rows : '<tr><td colspan="4" style="padding: 24px; text-align: center; color: #6b7280;">暂无文章</td></tr>'}
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    `;
 }
 
 // 显示新建文章弹窗
