@@ -63,8 +63,8 @@
       }
 
       // 重新初始化代码块功能
-      if (window.initCodeBlocks) {
-        window.initCodeBlocks();
+      if (window.initCodeBlocksVitePress) {
+        window.initCodeBlocksVitePress();
       }
 
       // 滚动到顶部或锚点
