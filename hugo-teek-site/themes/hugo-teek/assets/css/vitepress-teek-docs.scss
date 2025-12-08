@@ -1952,8 +1952,9 @@ html {
 }
 
 // ========================================
-// 加载遮罩层 - hugo-teek is loading...
+// 加载遮罩层 - 已禁用（Swup 接管页面过渡）
 // ========================================
+/*
 .page-loading-overlay {
   position: fixed;
   top: 0;
@@ -2003,7 +2004,7 @@ html {
   font-weight: 500;
   color: var(--vp-c-text-1, var(--text-color));
   letter-spacing: 0.5px;
-  
+
   // 闪烁效果
   animation: pulse 1.5s ease-in-out infinite;
 }
@@ -2021,6 +2022,7 @@ html {
 .dark-mode .page-loading-overlay {
   background: var(--vp-c-bg, #1a1a1a);
 }
+*/
 
 // ========================================
 // 页面过渡动画 - 丝滑淡入淡出效果

@@ -1,0 +1,56 @@
+// ========================================
+// Swup.js 页面过渡动画（最小化版本 - 无白屏）
+// ========================================
+
+// 基础过渡 - 极快的淡入淡出，几乎察觉不到
+.transition-fade {
+  transition: opacity 0.1s ease-out;
+  opacity: 1;
+}
+
+// 页面切换出去时（旧页面）- 快速淡出
+html.is-changing .transition-fade {
+  opacity: 0.95;
+}
+
+// 页面切换进来时（新页面）- 立即显示
+html.is-animating .transition-fade {
+  opacity: 1;
+}
+
+// 侧边栏保持不动（不参与过渡）
+.VPSidebar {
+  transition: none !important;
+}
+
+// 确保侧边栏在页面切换时不闪烁
+html.is-changing .VPSidebar,
+html.is-animating .VPSidebar {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+// 页面切换时禁用指针事件，避免重复点击
+html.is-changing {
+  pointer-events: none;
+}
+
+// 确保主内容区域渲染优化
+#swup {
+  contain: layout style paint;
+}
+
+// 处理固定定位的元素（确保不参与过渡）
+header,
+.back-to-top,
+.search-modal,
+.VPSidebar {
+  transition: none !important;
+}
+
+// 页面切换时保持 header 可见
+html.is-changing header,
+html.is-animating header {
+  opacity: 1 !important;
+  transform: none !important;
+}

@@ -72,7 +72,9 @@
       </main>
     {{ else if $isDocs }}
       <main id="VPContent" class="VPContent has-sidebar">
-        {{ block "main" . }}{{ end }}
+        <div id="swup" class="transition-fade">
+          {{ block "main" . }}{{ end }}
+        </div>
       </main>
     {{ else if or (eq .Kind "404") (in (slice "friend-links" "thanks" "album" "websites" "archives") .Layout) }}
       {{/* 独立页面: 404/友链/致谢/相册/网站导航/归档等 - 全宽画布，无侧边栏 */}}

@@ -643,4 +643,126 @@
       setTimeout(() => toast.remove(), 280);
     }, 2600);
   }
+
+  // ========================================
+  // Swup 页面过渡状态管理
+  // ========================================
+
+  // 保存侧边栏状态到 sessionStorage（用于 Swup 页面切换）
+  function saveSidebarState() {
+    try {
+      const expandedItems = [];
+      const scrollTop = document.querySelector('.VPSidebar')?.scrollTop || 0;
+
+      document.querySelectorAll('.VPSidebarItem.expanded').forEach(item => {
+        const link = item.querySelector('.item .text');
+        if (link) {
+          expandedItems.push(link.textContent.trim());
+        }
+      });
+
+      const state = {
+        expanded: expandedItems,
+        scrollTop: scrollTop,
+        timestamp: Date.now()
+      };
+
+      sessionStorage.setItem('sidebarSwupState', JSON.stringify(state));
+      console.log('[Sidebar] 状态已保存 (Swup):', state);
+    } catch (e) {
+      console.warn('[Sidebar] 无法保存状态:', e);
+    }
+  }
+
+  // 恢复侧边栏状态（用于 Swup 页面切换后）
+  function restoreSidebarState() {
+    try {
+      const stateStr = sessionStorage.getItem('sidebarSwupState');
+      if (!stateStr) return;
+
+      const state = JSON.parse(stateStr);
+      const now = Date.now();
+
+      // 状态有效期 5 分钟
+      if (now - state.timestamp > 300000) {
+        sessionStorage.removeItem('sidebarSwupState');
+        return;
+      }
+
+      console.log('[Sidebar] 恢复状态 (Swup):', state);
+
+      // 恢复展开状态
+      if (state.expanded && state.expanded.length > 0) {
+        state.expanded.forEach(title => {
+          const item = Array.from(document.querySelectorAll('.VPSidebarItem.collapsible > .item'))
+            .find(el => el.querySelector('.text')?.textContent.trim() === title);
+
+          if (item) {
+            const parent = item.parentElement;
+            const children = parent.querySelector('.items');
+
+            if (children && !parent.classList.contains('expanded')) {
+              parent.classList.add('expanded');
+              parent.classList.remove('collapsed');
+
+              // 计算并设置高度
+              const height = children.scrollHeight;
+              children.style.maxHeight = `${height + 50}px`;
+            }
+          }
+        });
+      }
+
+      // 恢复滚动位置
+      if (state.scrollTop) {
+        const sidebar = document.querySelector('.VPSidebar');
+        if (sidebar) {
+          // 延迟恢复滚动位置，确保 DOM 已更新
+          setTimeout(() => {
+            sidebar.scrollTop = state.scrollTop;
+          }, 100);
+        }
+      }
+    } catch (e) {
+      console.warn('[Sidebar] 无法恢复状态:', e);
+    }
+  }
+
+  // 在点击折叠/展开时保存状态
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.VPSidebarItem.collapsible > .item')) {
+      // 延迟保存，确保状态已更新
+      setTimeout(saveSidebarState, 100);
+    }
+  });
+
+  // 页面加载时恢复状态
+  document.addEventListener('DOMContentLoaded', () => {
+    // 给现有的初始化一些时间完成
+    setTimeout(restoreSidebarState, 200);
+  });
+
+  // Swup 页面切换后恢复状态
+  if (window.swup) {
+    window.swup.hooks.on('page:view', () => {
+      console.log('[Sidebar] Swup 页面切换，恢复状态');
+      // 等待新页面的 DOMContentLoaded
+      setTimeout(restoreSidebarState, 300);
+    });
+  } else {
+    // 如果 Swup 还未初始化，监听其初始化
+    window.addEventListener('load', () => {
+      if (window.swup) {
+        window.swup.hooks.on('page:view', () => {
+          console.log('[Sidebar] Swup 页面切换，恢复状态');
+          setTimeout(restoreSidebarState, 300);
+        });
+      }
+    });
+  }
+
+  // 导出函数供 swup-init.js 使用
+  window.initTocHighlight = initTocHighlight;
+  window.saveSidebarState = saveSidebarState;
+  window.restoreSidebarState = restoreSidebarState;
 })();
