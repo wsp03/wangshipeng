@@ -48,7 +48,7 @@ master:
             find .deploy-tmp -mindepth 1 \
               -not -name ".git" \
               -not -name ".gitkeep" \
-              -exec rm -rf {} +
+              -exec rm -rf {} + >/dev/null || true
             cp -rf ./hugo-teek-site/public/* ./.deploy-tmp/
         - name: 部署
           script: |
