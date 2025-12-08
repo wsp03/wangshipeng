@@ -93,32 +93,29 @@ function handleRoute() {
 
     // 渲染内容
     const contentContainer = document.getElementById('page-content');
-    contentContainer.innerHTML = '<div class="loading-state"><div class="spinner"></div><p>正在加载...</p></div>';
 
-    // 延迟执行以确保 loading 状态可见
-    setTimeout(async () => {
-        try {
-            if (routeHandler) {
-                const html = await routeHandler();
-                contentContainer.innerHTML = html;
-            } else {
-                contentContainer.innerHTML = render404();
-            }
-        } catch (error) {
-            console.error('Render failed:', error);
-            contentContainer.innerHTML = `
-                <div class="error-state" style="text-align: center; padding: 48px;">
-                    <i class="ph ph-warning-circle" style="font-size: 48px; color: var(--danger-color); margin-bottom: 16px;"></i>
-                    <h3>加载失败</h3>
-                    <p style="color: var(--text-secondary); margin-bottom: 24px;">无法连接到后端服务或发生未知错误</p>
-                    <p style="font-family: monospace; background: #f5f5f5; padding: 8px; border-radius: 4px; display: inline-block; margin-bottom: 24px;">${error.message}</p>
-                    <div>
-                        <button class="btn btn-primary" onclick="window.location.reload()">🔄 重试</button>
-                    </div>
-                </div>
-            `;
+    // 直接渲染，无加载遮罩
+    try {
+        if (routeHandler) {
+            const html = await routeHandler();
+            contentContainer.innerHTML = html;
+        } else {
+            contentContainer.innerHTML = render404();
         }
-    }, 100);
+    } catch (error) {
+        console.error('Render failed:', error);
+        contentContainer.innerHTML = `
+            <div class="error-state" style="text-align: center; padding: 48px;">
+                <i class="ph ph-warning-circle" style="font-size: 48px; color: var(--danger-color); margin-bottom: 16px;"></i>
+                <h3>加载失败</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 24px;">无法连接到后端服务或发生未知错误</p>
+                <p style="font-family: monospace; background: #f5f5f5; padding: 8px; border-radius: 4px; display: inline-block; margin-bottom: 24px;">${error.message}</p>
+                <div>
+                    <button class="btn btn-primary" onclick="window.location.reload()">🔄 重试</button>
+                </div>
+            </div>
+        `;
+    }
 }
 
 // 侧边栏交互

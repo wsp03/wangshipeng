@@ -286,5 +286,5 @@ defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.avif"
 # 页面加载动画 (Page Loading)
 # ========================================
 [pageLoading]
-    enabled = true
+    enabled = false
     text = "hugo-teek is loading..."
