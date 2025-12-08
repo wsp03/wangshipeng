@@ -498,8 +498,10 @@
   font-size: 32px;
   font-weight: 600;
   line-height: 40px;
-  margin: 0 0 24px;
+  margin: 48px 0 24px;
+  padding-top: 24px; // 添加顶部内边距
   letter-spacing: -0.02em;
+  border-top: 1px solid var(--vp-c-divider); // 添加顶部分割线
   background: linear-gradient(120deg, #bd34fe 30%, #e43498 100%);
   background-clip: text;
   -webkit-background-clip: text;

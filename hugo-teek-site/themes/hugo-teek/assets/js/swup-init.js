@@ -63,6 +63,7 @@
         if (window.initTocResize) window.initTocResize();
         if (window.initAppreciation) window.initAppreciation();
         if (window.initTwikoo) window.initTwikoo();
+        if (window.initInlineToc) window.initInlineToc(); // 重新渲染内嵌目录 [[toc]]
         // 注意：initContentFadeIn已移除，不再需要
       }, 0);
 
