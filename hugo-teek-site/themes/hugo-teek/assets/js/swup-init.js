@@ -60,6 +60,7 @@
         if (window.initMobileFab) window.initMobileFab();
         if (window.initCodeBlocksVitePress) window.initCodeBlocksVitePress();
         if (window.initTocTooltip) window.initTocTooltip();
+        if (window.initTocResize) window.initTocResize();
         if (window.initAppreciation) window.initAppreciation();
         if (window.initTwikoo) window.initTwikoo();
         // 注意：initContentFadeIn已移除，不再需要

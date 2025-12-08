@@ -140,6 +140,11 @@
     }
   }
 
+  // 导出到全局，供Swup调用
+  window.initTocResize = function() {
+    init();
+  };
+
   // 页面加载完成后初始化
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
