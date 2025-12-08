@@ -78,6 +78,13 @@
 
     if (!overlay) return;
 
+    // 导出清理函数到全局，供 Swup 在页面切换时调用
+    window.closeMobileDrawers = function() {
+      closeSidebar();
+      closeTocDrawer();
+      collapseButton();
+    };
+
     // 按钮展开/收起逻辑 - 支持独立控制
     // 展开指定按钮（不传参数则展开所有）
     function expandButton(btn) {
@@ -408,4 +415,13 @@
       }
     }, 100);
   }
+
+  // 导出到全局，供 Swup 调用
+  window.initMobileFab = function() {
+    // 只在移动端执行初始化
+    if (window.innerWidth <= 960) {
+      initMobileFab();
+      initMobileTocHighlight();
+    }
+  };
 })();

@@ -50,12 +50,14 @@
           </div>
         </div>
       </aside>
+
+      {{/* 移动端组件 - FAB按钮和TOC抽屉需要在Swup容器内，以便随页面更新 */}}
+      {{ partial "mobile-fab-buttons.html" . }}
+      {{ partial "mobile-toc-drawer.html" . }}
     </div>
   </div>
 
-  {{/* 移动端组件 */}}
-  {{ partial "mobile-fab-buttons.html" . }}
+  {{/* 移动端侧边栏抽屉 - 保持在Swup容器外，因为显示的是全局导航 */}}
   {{ partial "mobile-sidebar-drawer.html" . }}
-  {{ partial "mobile-toc-drawer.html" . }}
 </div>
 {{ end }}

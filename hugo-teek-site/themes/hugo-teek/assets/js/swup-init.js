@@ -87,6 +87,10 @@
     // 页面切换开始时的处理
     swup.hooks.on('animation:out:start', () => {
       console.log('[Swup] 页面切换开始');
+      // 关闭所有移动端抽屉（sidebar和TOC drawer）
+      if (window.closeMobileDrawers) {
+        window.closeMobileDrawers();
+      }
     });
 
     // 页面切换结束时的处理

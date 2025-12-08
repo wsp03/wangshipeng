@@ -1933,19 +1933,7 @@ html {
   }
 }
 
-// 淡入关键帧已禁用
-/*
-@keyframes contentFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-*/
+// 淡入关键帧已移除（不再需要）
 
 // ========================================
 // 加载遮罩层 - 已禁用（Swup 接管页面过渡）
