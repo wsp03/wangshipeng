@@ -309,7 +309,7 @@ const configMaps = {
 
         appreciation: [
             { key: 'appreciationEnabled', label: '启用赞赏功能', type: 'boolean', path: 'params.appreciation.enabled' },
-            { key: 'appreciationWechat', label: '微信赞赏码 URL', type: 'url', path: 'params.appreciation.wechatQR', placeholder: 'https://img.example.com/wechat.webp' },
+            { key: 'appreciationWechat', label: '微信赞赏码 URL', type: 'url', path: 'params.appreciation.wechatQR', placeholder: 'https://img.example.com/wechat.avif' },
             { key: 'appreciationAlipay', label: '支付宝赞赏码 URL', type: 'url', path: 'params.appreciation.alipayQR', placeholder: 'https://img.example.com/alipay.png' }
         ]
     },

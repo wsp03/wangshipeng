@@ -412,9 +412,9 @@ class HeroBgSlider {
 
   getFallbackImages() {
     return [
-      'https://img.xxdevops.cn/blog/article_cover/photo-1618005182384-a83a8bd57fbe.webp',
-      'https://img.xxdevops.cn/blog/article_cover/photo-1614850523459-c2f4c699c52e.webp',
-      'https://img.xxdevops.cn/blog/article_cover/photo-1550745165-9bc0b252726f.webp'
+      'https://img.xxdevops.cn/blog/article_cover/photo-1618005182384-a83a8bd57fbe.avif',
+      'https://img.xxdevops.cn/blog/article_cover/photo-1614850523459-c2f4c699c52e.avif',
+      'https://img.xxdevops.cn/blog/article_cover/photo-1550745165-9bc0b252726f.avif'
     ];
   }
 

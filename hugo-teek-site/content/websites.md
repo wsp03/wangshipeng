@@ -1,5 +1,5 @@
 ---
-coverImg: https://img.xxdevops.cn/blog/wallpaper/bg18.webp
+coverImg: https://img.xxdevops.cn/blog/wallpaper/bg18.avif
 date: 2025-11-17T20:00:00+08:00
 description: 精选优质网站导航，包括技术博客、开发工具、静态站点生成器等资源
 draft: false

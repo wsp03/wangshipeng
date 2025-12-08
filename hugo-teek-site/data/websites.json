@@ -77,13 +77,13 @@
         {
           "name": "云雀Lark",
           "desc": "类似 无名小栈 风格网站",
-          "img": "https://img.onedayxyy.cn/images/Teek/Teekwebsite/cloudlark.cn.webp",
+          "img": "https://img.onedayxyy.cn/images/Teek/Teekwebsite/cloudlark.cn.avif",
           "link": "https://cloudlark.cn/"
         },
         {
           "name": "Lumen Enhanced Theme",
           "desc": "集成 Vue 功能组件和主题美化的 VitePress 插件",
-          "img": "https://img.onedayxyy.cn/images/Teek/Teekwebsite/lumen.theojs.cn-logo.webp",
+          "img": "https://img.onedayxyy.cn/images/Teek/Teekwebsite/lumen.theojs.cn-logo.avif",
           "link": "https://lumen.theojs.cn/"
         },
         {
@@ -165,7 +165,7 @@
         {
           "name": "愧怍",
           "desc": "编程爱好者，编写所感兴趣的项目，现主攻js/ts全栈，希望能为开源社区做出一份贡献",
-          "img": "https://kuizuo.cn/img/logo.webp",
+          "img": "https://kuizuo.cn/img/logo.avif",
           "link": "https://kuizuo.cn/"
         },
         {

@@ -1,5 +1,5 @@
 ---
-coverImg: https://img.xxdevops.cn/blog/wallpaper/bg17.webp
+coverImg: https://img.xxdevops.cn/blog/wallpaper/bg17.avif
 date: 2025-11-17T20:00:00+08:00
 description: ' '
 draft: false

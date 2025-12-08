@@ -1,6 +1,6 @@
 ---
 comment: true
-coverImg: https://img.xxdevops.cn/blog/wallpaper/bg07.webp
+coverImg: https://img.xxdevops.cn/blog/wallpaper/bg07.avif
 date: 2022-02-28T14:32:38+08:00
 description: ' '
 draft: false

@@ -82,7 +82,7 @@ make build
 [params]
   heroTitle = "blog.srehro.cn | 旗麟小栈"
   heroSubtitle = "Welcome To Here. Peace, Love."
-  heroBgImage = "https://img.xxdevops.cn/blog/wallpaper/sunset.webp"
+  heroBgImage = "https://img.xxdevops.cn/blog/wallpaper/sunset.avif"
 ```
 
 ### 头像配置

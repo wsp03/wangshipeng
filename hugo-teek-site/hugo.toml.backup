@@ -440,7 +440,7 @@ ignoreFiles = [
   keywords = ["技术博客", "DevOps", "Linux", "Docker", "Kubernetes", "前端开发", "编程"]
   layoutMode = "bothWidthAdjustable"
   siteStartDate = "2024-11-11"
-  defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.webp"
+  defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.avif"
 
   # ========================================
   # 开发模式配置（Development Configuration）
@@ -507,22 +507,22 @@ ignoreFiles = [
       websiteId = "a50c01fa-f866-488d-a328-3ac73aa639f7"
   [params.appreciation]
     enabled = true  # 启用打赏支持功能
-    alipayQR = "https://img.xxdevops.cn/blog/appreciation_code/zhifubao.webp"
-    wechatQR = "https://img.xxdevops.cn/blog/appreciation_code/wechat.webp"
+    alipayQR = "https://img.xxdevops.cn/blog/appreciation_code/zhifubao.avif"
+    wechatQR = "https://img.xxdevops.cn/blog/appreciation_code/wechat.avif"
   [params.wechatOfficial]
     enabled = true  # 启用微信公众号卡片
     name = "我的公众号"  # 公众号名称
     description = "分享前端开发技巧、运维知识、VitePress使用技巧和技术成长心得，欢迎关注交流！"  # 公众号描述
-    qrcodeImage = "https://img.xxdevops.cn/blog/wechatOfficial/hugo-teek.webp"  # 二维码图片URL
-    qrcodeUrl = "https://img.xxdevops.cn/blog/wechatOfficial/hugo-teek.webp"  # 点击"扫码关注"按钮跳转的URL
+    qrcodeImage = "https://img.xxdevops.cn/blog/wechatOfficial/hugo-teek.avif"  # 二维码图片URL
+    qrcodeUrl = "https://img.xxdevops.cn/blog/wechatOfficial/hugo-teek.avif"  # 点击"扫码关注"按钮跳转的URL
   [params.author]
     email = ""
     link = "https://xxdevops.cn"
     name = "余温Gueen"
   [params.blogger]
-    avatar = "https://img.xxdevops.cn/blog/avatar/yuwen_avatar.webp?w=150&h=150&fit=crop&fm=webp&q=80"
-    backgroundImage = "https://img.xxdevops.cn/blog/wallpaper/bg14.webp"  # 博主卡片背景图（可选，留空则使用纯色背景）
-    circleBgImg = "https://img.xxdevops.cn/blog/avatar/yuwen_avatar.webp?w=300&h=300&fit=crop&fm=webp&q=80"
+    avatar = "https://img.xxdevops.cn/blog/avatar/yuwen_avatar.avif?w=150&h=150&fit=crop&fm=webp&q=80"
+    backgroundImage = "https://img.xxdevops.cn/blog/wallpaper/bg14.avif"  # 博主卡片背景图（可选，留空则使用纯色背景）
+    circleBgImg = "https://img.xxdevops.cn/blog/avatar/yuwen_avatar.avif?w=300&h=300&fit=crop&fm=webp&q=80"
     circleBgMask = false
     name = "余温Gueen"
     shape = "circle-rotate"

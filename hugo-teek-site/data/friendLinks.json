@@ -7,14 +7,14 @@
         {
           "name": "One",
           "url": "https://onedayxyy.cn/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/xyy-logo.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/xyy-logo.avif",
           "description": "明心静性，爱自己（基于vitepress）",
           "irregular": true
         },
         {
           "name": "One",
           "url": "https://zola.onedayxyy.cn/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/xyy-logo.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/xyy-logo.avif",
           "description": "明心静性，爱自己（基于rust开发的zola，移植自张洪heo博客）",
           "irregular": true
         }
@@ -27,7 +27,7 @@
         {
           "name": "vitepress-theme-teek",
           "url": "https://vp.teek.top/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/logo.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/logo.avif",
           "description": "一个轻量、简洁高效、灵活配置，易于扩展的 VitePress 主题",
           "irregular": true
         },
@@ -47,7 +47,7 @@
         {
           "name": "天客 - Teeker",
           "url": "https://notes.teek.top/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/notes.teek.top.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/notes.teek.top.avif",
           "description": "朝圣的使徒，正在走向编程的至高殿堂！（Teek作者，大佬666）",
           "badge": "Teek作者",
           "irregular": true
@@ -62,7 +62,7 @@
         {
           "name": "Hyde Blog",
           "url": "https://teek.seasir.top/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/hyde.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/hyde.avif",
           "description": "前端大佬,666",
           "badge": "前端大佬",
           "irregular": true
@@ -70,14 +70,14 @@
         {
           "name": "二丫讲梵",
           "url": "https://jenkinsguide.opsre.top/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/eryajiangfan.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/eryajiangfan.avif",
           "description": "💻学习📝记录🔗分享",
           "irregular": true
         },
         {
           "name": "威威 Blog",
           "url": "https://dl-web.top/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/dl-web.top.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/dl-web.top.avif",
           "description": "teek伙伴",
           "irregular": true
         },
@@ -105,7 +105,7 @@
         {
           "name": "SnowLin Blog",
           "url": "https://blog.snowlinlan.com/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/SnowLinBlog-logo.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/SnowLinBlog-logo.avif",
           "description": "喵喵(?",
           "irregular": true
         },
@@ -126,7 +126,7 @@
         {
           "name": "OpForge",
           "url": "https://opforge.srebro.cn/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/opforge.srebro.cn.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/opforge.srebro.cn.avif",
           "description": "运维锻造，知识沉淀",
           "irregular": true
         },
@@ -140,7 +140,7 @@
         {
           "name": "记得勇敢",
           "url": "https://vp.xiaoying.org.cn/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/vp.xiaoying.org.cn.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/vp.xiaoying.org.cn.avif",
           "description": "常用组件及代码封装",
           "irregular": true
         },
@@ -154,7 +154,7 @@
         {
           "name": "MaraPython",
           "url": "https://marapython.com/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/marapython.com.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/marapython.com.avif",
           "description": "行而不辍，未来可期",
           "irregular": true
         },
@@ -168,7 +168,7 @@
         {
           "name": "白木",
           "url": "https://st.samgame.cn/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/st.samgame.cn.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/st.samgame.cn.avif",
           "description": "SCUM中文服务器后台说明文档",
           "irregular": true
         }
@@ -181,7 +181,7 @@
         {
           "name": "王嘉祥",
           "url": "https://blog.jiaxiang.wang/",
-          "avatar": "https://img.xxdevops.cn/blog/friend-logo/blog.jiaxiang.wang.webp",
+          "avatar": "https://img.xxdevops.cn/blog/friend-logo/blog.jiaxiang.wang.avif",
           "description": "唱响科普和人生兴事，分享科技与美好生活（rust写的zola主题，移植于张洪heo）",
           "irregular": true
         }

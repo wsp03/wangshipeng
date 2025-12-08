@@ -14,8 +14,8 @@
   # Hero 区域配置
   heroTitle = "wiki.xxdevops.cn | 余温小站"
   heroSubtitle = "Welcome To Here. Peace, Love."
-  heroBgImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.webp"
+  heroBgImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.avif"
 
   # 头像配置
-  avatarImage = "https://img.xxdevops.cn/blog/avatar/yuwen_avatar.webp"
+  avatarImage = "https://img.xxdevops.cn/blog/avatar/yuwen_avatar.avif"
   avatarLink = "/about/"
