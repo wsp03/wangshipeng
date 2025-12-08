@@ -162,8 +162,8 @@
   flex-direction: column;
   gap: 20px;
   margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--vp-c-divider);
+  padding-bottom: 12px;
+  // border-bottom: 1px solid var(--vp-c-divider); // 已移除下分割线
 }
 
 // 第一行：面包屑 + 元信息
