@@ -53,3 +53,4 @@ hugo-teek-site/config/_default/params.toml
 hugo-teek-site/config/_default/menus.toml
 hugo-teek-site/config/_default/module.toml
 .config-server.log
+vditor.tar.gz

@@ -734,88 +734,291 @@ draft = true
     });
 }
 
-// 渲染文章编辑器
+// 全局编辑器实例
+let currentEditor = null;
+let currentFMEditor = null;
+
+// 渲染文章编辑器 (新版 Vditor)
 async function renderPostEditor(path) {
-    let content = '';
-    
-    try {
-        const response = await fetchWithTimeout(`${getApiBase()}/posts/detail?path=${encodeURIComponent(path)}`);
-        if (response.ok) {
-            const data = await response.json();
-            content = data.content;
-        } else {
-            showToast('获取文章内容失败', 'error');
-            throw new Error(`API Error: ${response.status}`);
-        }
-    } catch (e) {
-        console.error('Error fetching post detail:', e);
-        showToast('无法连接到后端服务', 'error');
-        throw e;
+    if (!path) {
+        showToast('未指定文章路径', 'error');
+        window.location.hash = '#posts';
+        return '';
     }
 
-    // 绑定保存事件
-    setTimeout(() => {
-        const saveBtn = document.getElementById('save-post-btn');
-        if (saveBtn) {
-            saveBtn.addEventListener('click', async () => {
-                const newContent = document.getElementById('post-editor').value;
-                try {
-                    const response = await fetchWithTimeout(`${getApiBase()}/posts`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify({ 
-                            path: path,
-                            content: newContent 
-                        })
-                    });
-                    
-                    if (response.ok) {
-                        showToast('文章保存成功', 'success');
-                    } else {
-                        const err = await response.json();
-                        showToast(`保存失败: ${err.error}`, 'error');
-                    }
-                } catch (e) {
-                    showToast('保存文章时发生错误', 'error');
-                    console.error(e);
-                }
-            });
+    try {
+        // 获取文章内容
+        const response = await fetchWithTimeout(`${getApiBase()}/posts/detail?path=${encodeURIComponent(path)}`);
+        if (!response.ok) {
+            throw new Error(`API Error: ${response.status}`);
         }
-        
-        // 返回按钮
-        const backBtn = document.getElementById('back-btn');
-        if (backBtn) {
-            backBtn.addEventListener('click', () => {
-                window.location.hash = 'posts';
-            });
-        }
-    }, 100);
 
-    return `
-        <div class="card">
-            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
-                <div style="display: flex; align-items: center; gap: 12px;">
-                    <button id="back-btn" class="btn" style="padding: 6px;">
-                        <i class="ph ph-arrow-left"></i>
-                    </button>
-                    <div>
-                        <h3 class="card-title">编辑文章</h3>
-                        <p style="color: #6b7280; font-size: 0.9rem; margin-top: 4px;">${path}</p>
+        const data = await response.json();
+        if (!data || !data.content) {
+            throw new Error('文章内容为空');
+        }
+
+        const content = data.content;
+
+        // 解析 Front Matter 和正文
+        const { frontMatter, body } = parseFrontMatter(content);
+
+        // 销毁旧实例
+        if (currentEditor) {
+            currentEditor.destroy();
+            currentEditor = null;
+        }
+        if (currentFMEditor) {
+            currentFMEditor.destroy();
+            currentFMEditor = null;
+        }
+
+        // 渲染 HTML（不包含编辑器初始化）
+        const html = `
+            <div class="card">
+                <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <button id="back-btn" class="btn">
+                            <i class="ph ph-arrow-left"></i>
+                        </button>
+                        <div>
+                            <h3 class="card-title">编辑文章</h3>
+                            <p style="color: #6b7280; font-size: 0.9rem; margin-top: 4px;">${escapeHtml(path)}</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button id="restore-draft-btn" class="btn" style="display: none;">
+                            <i class="ph ph-clock-counter-clockwise"></i> 恢复草稿
+                        </button>
+                        <button id="save-post-btn" class="btn btn-primary">
+                            <i class="ph ph-floppy-disk"></i> 保存
+                        </button>
                     </div>
                 </div>
-                <button id="save-post-btn" class="btn btn-primary">
-                    <i class="ph ph-floppy-disk"></i> 保存
-                </button>
+                <div style="padding: 20px;">
+                    <!-- Front Matter 编辑器 -->
+                    <div id="frontmatter-container"></div>
+
+                    <!-- Markdown 编辑器 -->
+                    <div id="vditor-container"></div>
+                </div>
             </div>
-            <div style="padding: 20px;">
-                <textarea id="post-editor" 
-                    style="width: 100%; height: 600px; padding: 16px; font-family: monospace; border: 1px solid #e5e7eb; border-radius: 6px; resize: vertical; background: #f9fafb; line-height: 1.5; font-size: 14px;"
-                    spellcheck="false">${content}</textarea>
+        `;
+
+        // 延迟初始化编辑器（等待 DOM 渲染）
+        setTimeout(() => {
+            initEditors(path, frontMatter, body);
+        }, 100);
+
+        return html;
+
+    } catch (error) {
+        console.error('加载文章失败:', error);
+        showToast('加载文章失败: ' + error.message, 'error');
+        return `
+            <div class="card">
+                <div class="loading-state">
+                    <i class="ph ph-warning-circle" style="font-size: 48px; color: #ef4444;"></i>
+                    <h3>加载失败</h3>
+                    <p>${escapeHtml(error.message)}</p>
+                    <button class="btn btn-primary" onclick="window.location.hash='posts'">返回列表</button>
+                </div>
             </div>
-        </div>
-    `;
+        `;
+    }
+}
+
+// 初始化编辑器
+async function initEditors(path, frontMatter, body) {
+    // 初始化 Front Matter 编辑器
+    try {
+        currentFMEditor = new FrontMatterEditor('#frontmatter-container', {
+            value: frontMatter,
+            onChange: (fm) => {
+                console.log('Front Matter changed:', fm);
+            }
+        });
+    } catch (error) {
+        console.error('Front Matter 编辑器初始化失败:', error);
+        showToast('Front Matter 编辑器初始化失败', 'warning');
+    }
+
+    // 检查是否有草稿
+    const draftKey = `draft-${path}`;
+    const draftContent = localStorage.getItem(draftKey);
+    const draftTime = localStorage.getItem(`${draftKey}-time`);
+
+    if (draftContent && draftTime) {
+        const btn = document.getElementById('restore-draft-btn');
+        if (btn) {
+            btn.style.display = 'block';
+            btn.onclick = () => {
+                const timeStr = new Date(draftTime).toLocaleString('zh-CN');
+                if (confirm(`发现 ${timeStr} 的自动保存草稿，是否恢复？`)) {
+                    if (currentEditor) {
+                        currentEditor.setValue(draftContent);
+                    }
+                    localStorage.removeItem(draftKey);
+                    localStorage.removeItem(`${draftKey}-time`);
+                    btn.style.display = 'none';
+                    showToast('草稿已恢复', 'success');
+                }
+            };
+        }
+    }
+
+    // 初始化 Vditor 编辑器
+    try {
+        currentEditor = new MarkdownEditor('#vditor-container', {
+            value: body,
+            uploadUrl: `${getApiBase()}/upload`,
+            onChange: (content) => {
+                // 自动保存在 MarkdownEditor 内部处理
+            }
+        });
+    } catch (error) {
+        console.error('Vditor 编辑器初始化失败:', error);
+        showToast('编辑器初始化失败，请刷新页面重试', 'error');
+    }
+
+    // 绑定保存按钮
+    const saveBtn = document.getElementById('save-post-btn');
+    if (saveBtn) {
+        saveBtn.onclick = async () => {
+            await savePost(path);
+        };
+    }
+
+    // 绑定返回按钮
+    const backBtn = document.getElementById('back-btn');
+    if (backBtn) {
+        backBtn.onclick = () => {
+            const hasUnsaved = localStorage.getItem(`draft-${path}`);
+            if (hasUnsaved) {
+                if (confirm('确定要离开吗？未保存的更改将丢失。')) {
+                    window.location.hash = '#posts';
+                }
+            } else {
+                window.location.hash = '#posts';
+            }
+        };
+    }
+}
+
+// 解析 Front Matter
+function parseFrontMatter(content) {
+    const yamlRegex = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
+    const tomlRegex = /^\+\+\+\n([\s\S]*?)\n\+\+\+\n([\s\S]*)$/;
+
+    let match = content.match(yamlRegex);
+    if (match) {
+        try {
+            return {
+                frontMatter: {
+                    type: 'yaml',
+                    raw: match[1],
+                    data: jsyaml.load(match[1]) || {}
+                },
+                body: match[2]
+            };
+        } catch (error) {
+            console.error('YAML 解析失败:', error);
+        }
+    }
+
+    match = content.match(tomlRegex);
+    if (match) {
+        try {
+            return {
+                frontMatter: {
+                    type: 'toml',
+                    raw: match[1],
+                    data: TOML.parse(match[1]) || {}
+                },
+                body: match[2]
+            };
+        } catch (error) {
+            console.error('TOML 解析失败:', error);
+        }
+    }
+
+    // 没有 Front Matter
+    return {
+        frontMatter: { type: 'yaml', raw: '', data: {} },
+        body: content
+    };
+}
+
+// 保存文章
+async function savePost(path) {
+    try {
+        showToast('正在保存...', 'info');
+
+        // 获取 Front Matter
+        const fm = currentFMEditor ? currentFMEditor.getValue() : null;
+
+        // 获取正文
+        const body = currentEditor ? currentEditor.getValue() : '';
+
+        // 组合完整内容
+        let fullContent = body;
+
+        if (fm && fm.data && Object.keys(fm.data).length > 0) {
+            if (fm.type === 'yaml') {
+                const yamlStr = jsyaml.dump(fm.data, {
+                    indent: 2,
+                    lineWidth: -1,
+                    noRefs: true
+                });
+                fullContent = `---\n${yamlStr}---\n${body}`;
+            } else if (fm.type === 'toml') {
+                const tomlStr = TOML.stringify(fm.data);
+                fullContent = `+++\n${tomlStr}+++\n${body}`;
+            }
+        }
+
+        // 发送保存请求
+        const response = await fetchWithTimeout(`${getApiBase()}/posts`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ path, content: fullContent })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            showToast('保存成功！', 'success');
+            // 清除草稿
+            localStorage.removeItem(`draft-${path}`);
+            localStorage.removeItem(`draft-${path}-time`);
+
+            // 隐藏恢复按钮
+            const restoreBtn = document.getElementById('restore-draft-btn');
+            if (restoreBtn) {
+                restoreBtn.style.display = 'none';
+            }
+        } else {
+            throw new Error(result.error || '保存失败');
+        }
+    } catch (error) {
+        console.error('保存失败:', error);
+        showToast('保存失败: ' + error.message, 'error');
+    }
+}
+
+// HTML 转义
+function escapeHtml(text) {
+    if (typeof text !== 'string') {
+        return '';
+    }
+    const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, m => map[m]);
 }
 
 // 渲染占位页面 (用于尚未开发的模块)

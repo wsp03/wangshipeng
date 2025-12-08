@@ -407,3 +407,404 @@ body {
         margin: 10px;
     }
 }
+
+/* ========================================
+   Front Matter & Markdown 编辑器样式
+   ======================================== */
+
+/* Front Matter 编辑器 */
+.fm-editor {
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+}
+
+.fm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #f9fafb;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.fm-header h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.fm-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fm-type-select {
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 12px;
+    background: white;
+    cursor: pointer;
+}
+
+.fm-type-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.fm-visual, .fm-raw {
+    padding: 16px;
+}
+
+.fm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #374151;
+}
+
+.form-group label .required {
+    color: var(--danger-color);
+    margin-left: 2px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-hint {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* 标签输入 */
+.tag-input {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    min-height: 40px;
+    background: white;
+    align-items: center;
+}
+
+.tag-input:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: #e0e7ff;
+    color: var(--primary-color);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tag-category {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.tag-remove {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 4px;
+    color: inherit;
+    font-size: 16px;
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.tag-remove:hover {
+    opacity: 1;
+}
+
+.tag-input-field {
+    flex: 1;
+    min-width: 120px;
+    border: none;
+    outline: none;
+    padding: 4px;
+    font-size: 14px;
+}
+
+/* 自定义字段 */
+.custom-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.custom-field-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.custom-field-key, .custom-field-value {
+    flex: 1;
+}
+
+.custom-field-remove {
+    flex-shrink: 0;
+}
+
+/* 原始模式 */
+.fm-raw-textarea {
+    font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.fm-actions {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-color);
+    background: #f9fafb;
+}
+
+/* Vditor 容器 */
+#vditor-container {
+    margin-top: 16px;
+}
+
+/* VitePress 容器样式（预览中） */
+.vitepress-content .custom-block,
+.custom-block {
+    padding: 16px;
+    border-left: 4px solid;
+    border-radius: 4px;
+    margin: 16px 0;
+}
+
+.custom-block-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.custom-block-tip {
+    background: #f0fdf4;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+.custom-block-warning {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+.custom-block-danger {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+.custom-block-info {
+    background: #eff6ff;
+    border-color: #3b82f6;
+    color: #1e40af;
+}
+
+.custom-block-details {
+    background: #f3f4f6;
+    border-color: #6b7280;
+    color: #374151;
+}
+
+/* Vditor 编辑器样式覆盖 */
+.vditor-toolbar {
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.vditor-toolbar button {
+    color: var(--text-color);
+}
+
+.vditor-toolbar button:hover {
+    background: var(--bg-color);
+}
+
+.vditor-content {
+    background: white;
+}
+
+/* ========================================
+   移动端适配 - 编辑器
+   ======================================== */
+
+@media (max-width: 768px) {
+    /* Front Matter 编辑器移动端 */
+    .fm-editor {
+        border-radius: 0;
+        margin-left: -20px;
+        margin-right: -20px;
+        border-left: none;
+        border-right: none;
+    }
+
+    .fm-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .form-group {
+        margin-bottom: 0;
+    }
+
+    .fm-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .fm-header-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    /* Vditor 移动端优化 */
+    #vditor-container {
+        margin-left: -20px;
+        margin-right: -20px;
+        border-radius: 0;
+    }
+
+    .vditor {
+        border-left: none;
+        border-right: none;
+    }
+
+    .vditor-toolbar {
+        flex-wrap: wrap;
+        overflow-x: auto;
+    }
+
+    .vditor-toolbar button {
+        min-width: 36px;
+        height: 36px;
+    }
+
+    .vditor-content {
+        min-height: calc(100vh - 400px);
+    }
+
+    /* 标签输入移动端 */
+    .tag-input {
+        padding: 6px;
+    }
+
+    .tag {
+        font-size: 12px;
+        padding: 3px 8px;
+    }
+
+    .tag-input-field {
+        min-width: 100px;
+        font-size: 13px;
+    }
+
+    /* 自定义字段移动端 */
+    .custom-field-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .custom-field-key, .custom-field-value {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   编辑器按钮增强
+   ======================================== */
+
+.btn-sm {
+    padding: 4px 12px;
+    font-size: 13px;
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+}
+
+/* ========================================
+   加载状态优化
+   ======================================== */
+
+.vditor-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.vditor-loading::after {
+    content: '编辑器加载中...';
+    margin-left: 8px;
+}
