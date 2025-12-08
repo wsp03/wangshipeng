@@ -11,8 +11,9 @@
       {{ partial "docs-sidebar.html" . }}
     </aside>
 
-    <div class="content">
-      <div class="content-container">
+    <div id="swup" class="transition-fade">
+      <div class="content">
+        <div class="content-container">
         {{/* 统一使用文章模板样式的布局 */}}
         <header class="tk-doc-header">
           <div class="tk-doc-header__info" aria-label="文章信息">
@@ -39,6 +40,7 @@
           {{ partial "comment.html" . }}
         </div>
         {{ end }}
+        </div>
       </div>
     </div>
 
