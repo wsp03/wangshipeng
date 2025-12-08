@@ -1,21 +1,28 @@
 // ========================================
-// Swup.js 页面过渡动画（最小化版本 - 无白屏）
+// Swup.js 页面过渡动画（完全禁用 - 即时切换，类似Vue SPA）
 // ========================================
 
-// 基础过渡 - 极快的淡入淡出，几乎察觉不到
+// 基础过渡 - 完全禁用所有动画
 .transition-fade {
-  transition: opacity 0.1s ease-out;
+  transition: none !important; // 禁用所有过渡
   opacity: 1;
 }
 
-// 页面切换出去时（旧页面）- 快速淡出
+// 页面切换出去时（旧页面）- 保持可见
 html.is-changing .transition-fade {
-  opacity: 0.95;
+  opacity: 1;
 }
 
 // 页面切换进来时（新页面）- 立即显示
 html.is-animating .transition-fade {
   opacity: 1;
+}
+
+// 页面切换时禁用所有元素的过渡动画和CSS动画
+html.is-changing *,
+html.is-animating * {
+  transition: none !important;
+  animation: none !important;
 }
 
 // Swup 容器不影响布局

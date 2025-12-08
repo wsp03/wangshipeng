@@ -28,52 +28,48 @@
       animationSelector: '[class*="transition-"]'
     });
 
-    // 页面切换后重新初始化 JavaScript
+    // 页面切换后重新初始化 JavaScript（三级优先级，异步优化）
     swup.hooks.on('page:view', () => {
-      console.log('[Swup] 页面切换完成，重新初始化脚本');
+      console.log('[Swup] 页面即时切换完成');
 
-      // 重新初始化代码高亮
-      if (window.Prism) {
-        Prism.highlightAll();
-      }
-
-      // 重新初始化搜索
-      if (window.initSearch) {
-        window.initSearch();
-      }
-
-      // 重新初始化 TOC 高亮
+      // ============================================================
+      // 优先级1：立即执行 - 关键路径脚本（阻塞主线程）
+      // ============================================================
       if (window.initTocHighlight) {
         window.initTocHighlight();
       }
 
-      // 重新初始化 TOC 悬浮提示
-      if (window.initTocTooltip) {
-        window.initTocTooltip();
-      }
+      // ============================================================
+      // 优先级2：异步执行 - 高优先级脚本（微任务队列）
+      // ============================================================
+      Promise.resolve().then(() => {
+        // 代码高亮 - 只高亮Swup容器内的代码块
+        if (window.Prism) {
+          const swupContainer = document.querySelector('#swup');
+          if (swupContainer) {
+            Prism.highlightAllUnder(swupContainer);
+          }
+        }
+      });
 
-      // 重新初始化移动端 FAB 按钮
-      if (window.initMobileFab) {
-        window.initMobileFab();
-      }
+      // ============================================================
+      // 优先级3：延迟执行 - 低优先级脚本（宏任务队列）
+      // ============================================================
+      setTimeout(() => {
+        if (window.initSearch) window.initSearch();
+        if (window.initMobileFab) window.initMobileFab();
+        if (window.initCodeBlocksVitePress) window.initCodeBlocksVitePress();
+        if (window.initTocTooltip) window.initTocTooltip();
+        // 注意：initContentFadeIn已移除，不再需要
+      }, 0);
 
-      // 重新初始化内容淡入动画
-      if (window.initContentFadeIn) {
-        window.initContentFadeIn();
-      }
-
-      // 重新初始化代码块功能
-      if (window.initCodeBlocksVitePress) {
-        window.initCodeBlocksVitePress();
-      }
-
-      // 滚动到顶部或锚点
+      // ============================================================
+      // 滚动处理（即时执行）
+      // ============================================================
       if (window.location.hash) {
         const target = document.querySelector(window.location.hash);
         if (target) {
-          setTimeout(() => {
-            target.scrollIntoView({ behavior: 'smooth' });
-          }, 100);
+          setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 50);
         }
       } else {
         window.scrollTo({ top: 0, behavior: 'instant' });

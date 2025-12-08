@@ -356,12 +356,14 @@
     {{ $mobileFabJs = $mobileFabJs | resources.Minify | resources.Fingerprint }}
     <script defer src="{{ $mobileFabJs.RelPermalink }}"></script>
   {{ end }}
-  {{/* 文章内容丝滑淡入 */}}
+  {{/* 文章内容丝滑淡入 - 已禁用（实现即时切换效果） */}}
+  {{/*
   {{ $contentFadeInJs := resources.Get "js/content-fade-in.js" }}
   {{ if $contentFadeInJs }}
     {{ $contentFadeInJs = $contentFadeInJs | resources.Minify | resources.Fingerprint }}
     <script defer src="{{ $contentFadeInJs.RelPermalink }}"></script>
   {{ end }}
+  */}}
 {{ end }}
 
 {{ if or (.HasShortcode "confetti") (.Params.confetti) }}

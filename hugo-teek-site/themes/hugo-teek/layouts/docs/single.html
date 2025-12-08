@@ -38,19 +38,19 @@
         {{ end }}
         </div>
       </div>
-    </div>
 
-    <aside class="aside" aria-label="页面目录">
-      <div class="aside-container">
-        <div class="aside-curtain"></div>
-        <div class="aside-content">
-          <div class="content tk-toc-wrapper">
-            {{ partial "docs-share-card.html" . }}
-            {{ partial "docs-toc.html" (dict "page" . "variant" "docs") }}
+      <aside class="aside" aria-label="页面目录">
+        <div class="aside-container">
+          <div class="aside-curtain"></div>
+          <div class="aside-content">
+            <div class="content tk-toc-wrapper">
+              {{ partial "docs-share-card.html" . }}
+              {{ partial "docs-toc.html" (dict "page" . "variant" "docs") }}
+            </div>
           </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </div>
   </div>
 
   {{/* 移动端组件 */}}

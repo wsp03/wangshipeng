@@ -550,15 +550,10 @@ body.sidebar-collapsed {
   will-change: margin-left, max-width;
 }
 
-// 正文容器宽度过渡 - 弹性效果
+// 正文容器宽度过渡 - 已禁用（即时切换）
 .VPDoc.has-sidebar .container > .content .content-container {
-  transition:
-    max-width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  will-change: max-width;
-  // 硬件加速优化
-  backface-visibility: hidden;
-  perspective: 1000px;
+  transition: none !important; // 禁用所有过渡，实现即时切换
+  // 移除will-change和硬件加速优化，不再需要
 }
 
 // 右侧TOC保持稳定，移除所有过渡动画
@@ -1925,21 +1920,21 @@ html {
 }
 
 // ========================================
-// 文章内容丝滑淡入效果
-// 只在页面首次加载时触发，轻微而自然
+// 文章内容即时显示（已禁用动画，实现Vue SPA效果）
 // ========================================
 .content-container {
-  // 默认状态：隐藏并微微下移
-  opacity: 0;
-  transform: translateY(4px);
+  // 移除淡入动画，内容即时显示
+  opacity: 1;
+  transform: none;
 
-  // 页面加载完成后的淡入动画（激进优化：150ms，4px位移）
+  // 移除loaded类的动画效果
   &.loaded {
-    animation: contentFadeIn 0.15s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    // 无需动画，保持即时显示
   }
 }
 
-// 淡入关键帧 - 快速而流畅
+// 淡入关键帧已禁用
+/*
 @keyframes contentFadeIn {
   0% {
     opacity: 0;
@@ -1950,6 +1945,7 @@ html {
     transform: translateY(0);
   }
 }
+*/
 
 // ========================================
 // 加载遮罩层 - 已禁用（Swup 接管页面过渡）
