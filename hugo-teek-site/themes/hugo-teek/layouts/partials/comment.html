@@ -19,6 +19,9 @@
       }
     }
 
+    // 导出到全局，供Swup调用
+    window.initTwikoo = initTwikoo;
+
     // Start initialization when DOM is ready
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initTwikoo);

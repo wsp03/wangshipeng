@@ -97,6 +97,12 @@
     console.log('[Appreciation] ✅ Initialization complete');
   }
 
+  // 导出到全局，供Swup调用
+  window.initAppreciation = function() {
+    initAttempts = 0; // 重置计数器
+    initAppreciation();
+  };
+
   // 多重初始化策略
   function tryInit() {
     console.log('[Appreciation] Starting initialization sequence...');
