@@ -235,7 +235,22 @@
     console.log('[Sidebar] Global toggle initialized (always expanded on refresh)');
   }
 
+  let tocObserver = null; // 全局变量存储观察者实例
+  let tocCleanup = null;  // 全局变量存储清理函数
+
   function initTocHighlight() {
+    // 1. 清理旧的副作用（观察者、事件监听器等）
+    if (tocCleanup) {
+      tocCleanup();
+      tocCleanup = null;
+    }
+
+    if (tocObserver) {
+      tocObserver.disconnect();
+      tocObserver = null;
+    }
+
+    // 2. 获取 DOM 元素
     const toc = document.querySelector('.VPDocAsideOutline');
     if (!toc) return;
 
@@ -245,6 +260,7 @@
     const scrollContainer = toc.querySelector('[data-outline-scroll]');
     const marker = toc.querySelector('.outline-marker');
 
+    // 3. 构建链接映射
     const linkMap = new Map();
     links.forEach((link) => {
       const hash = decodeURIComponent(link.getAttribute('href') || '').replace(/^#/, '');
@@ -257,6 +273,7 @@
 
     if (!linkMap.size) return;
 
+    // 4. 定义内部状态和辅助函数
     const scrollTarget = scrollContainer || toc;
     let activeLink = null;
 
@@ -270,6 +287,8 @@
         return;
       }
 
+      // 计算相对位置，确保 marker 定位准确
+      // 使用 offsetTop 加上固定的头部偏移
       marker.style.top = link.offsetTop + 39 + 'px';
       marker.style.opacity = '1';
       marker.classList.add('visible');
@@ -293,23 +312,8 @@
           // 查找实际的滚动容器 - .aside-container 才是真正滚动的容器
           const scrollContainer = document.querySelector('.aside .aside-container');
 
-          console.log('[TOC] 滚动检测:', {
-            找到滚动容器: !!scrollContainer,
-            容器类名: scrollContainer?.className,
-            scrollHeight: scrollContainer?.scrollHeight,
-            clientHeight: scrollContainer?.clientHeight,
-            当前scrollTop: scrollContainer?.scrollTop
-          });
-
           if (scrollContainer) {
             const isScrollable = scrollContainer.scrollHeight > scrollContainer.clientHeight + 8;
-
-            console.log('[TOC] 可滚动性:', {
-              可以滚动: isScrollable,
-              内容高度: scrollContainer.scrollHeight,
-              容器高度: scrollContainer.clientHeight,
-              差值: scrollContainer.scrollHeight - scrollContainer.clientHeight
-            });
 
             if (isScrollable) {
               // 计算链接在滚动容器中的位置
@@ -323,31 +327,15 @@
 
               // 检查链接是否在可见区域的中间部分（25%-75%）
               const visibleTop = currentScrollTop;
-              const visibleBottom = currentScrollTop + containerHeight;
+              // const visibleBottom = currentScrollTop + containerHeight;
               const targetTop = visibleTop + containerHeight * 0.25;
               const targetBottom = visibleTop + containerHeight * 0.75;
 
               const needScroll = linkRelativeTop < targetTop || linkRelativeTop > targetBottom;
 
-              console.log('[TOC] 位置检查:', {
-                链接文本: link.textContent?.trim(),
-                链接相对位置: linkRelativeTop,
-                可见区域顶部: visibleTop,
-                可见区域底部: visibleBottom,
-                目标区域上限: targetTop,
-                目标区域下限: targetBottom,
-                需要滚动: needScroll
-              });
-
               if (needScroll) {
                 // 计算目标滚动位置：让链接出现在容器的 35% 位置
                 const targetScrollTop = Math.max(0, linkRelativeTop - containerHeight * 0.35);
-
-                console.log('[TOC] 🚀 执行滚动!', {
-                  从: currentScrollTop,
-                  到: targetScrollTop,
-                  链接: link.textContent?.trim()
-                });
 
                 scrollContainer.scrollTo({
                   top: targetScrollTop,
@@ -357,11 +345,7 @@
                 setTimeout(() => updateMarker(link), 250);
                 return;
               }
-            } else {
-              console.log('[TOC] ⚠️ 内容不够长，无需滚动');
             }
-          } else {
-            console.warn('[TOC] ❌ 未找到 [data-outline-scroll] 容器');
           }
         }
 
@@ -374,7 +358,8 @@
 
     let activeHeading = null;
 
-    const observer = new IntersectionObserver((entries) => {
+    // 5. 初始化 IntersectionObserver
+    tocObserver = new IntersectionObserver((entries) => {
       // 收集所有可见的标题
       const visibleHeadings = [];
 
@@ -405,9 +390,9 @@
       threshold: [0, 0.5, 1]
     });
 
-    linkMap.forEach((_, heading) => observer.observe(heading));
+    linkMap.forEach((_, heading) => tocObserver.observe(heading));
 
-    // 滚动时手动检测最近的标题（防抖优化）
+    // 6. 绑定滚动同步事件
     let scrollTimeout;
     const updateActiveOnScroll = () => {
       clearTimeout(scrollTimeout);
@@ -454,6 +439,9 @@
 
     window.addEventListener('resize', syncMarker, { passive: true });
 
+    // 7. 绑定点击事件
+    const clickHandlers = new Map(); // 存储点击处理函数以便清理
+
     links.forEach((link) => {
       // 防止重复绑定：检查是否已经绑定过
       if (link.hasAttribute('data-toc-initialized')) {
@@ -461,7 +449,7 @@
       }
       link.setAttribute('data-toc-initialized', 'true');
 
-      link.addEventListener('click', (event) => {
+      const clickHandler = (event) => {
         event.preventDefault();
         event.stopPropagation(); // 阻止事件冒泡
 
@@ -484,11 +472,32 @@
           history.replaceState(null, '', `#${hash}`);
           setActive(link);
         }
-      }, { passive: false }); // 明确设置为非被动模式，确保可以preventDefault
+      };
+      
+      link.addEventListener('click', clickHandler, { passive: false });
+      clickHandlers.set(link, clickHandler);
     });
 
+    // 8. 注册清理函数
+    tocCleanup = () => {
+        window.removeEventListener('scroll', updateActiveOnScroll);
+        window.removeEventListener('resize', syncMarker);
+        if (scrollContainer) {
+            scrollContainer.removeEventListener('scroll', syncMarker);
+        }
+        // 清理点击事件（虽然元素可能被移除了，但为了保险）
+        clickHandlers.forEach((handler, link) => {
+            link.removeEventListener('click', handler);
+        });
+        clearTimeout(scrollTimeout);
+    };
+
+    // 9. 初始激活
     // Initialize on page load - check current hash or first visible heading
     setTimeout(() => {
+      // 再次检查是否已被清理，防止异步回调在清理后执行
+      if (!tocObserver && tocCleanup === null) return;
+      
       const currentHash = location.hash.replace(/^#/, '');
       if (currentHash) {
         const currentLink = toc.querySelector(`a[href="#${currentHash}"]`);

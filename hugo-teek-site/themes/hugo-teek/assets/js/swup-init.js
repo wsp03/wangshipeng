@@ -55,11 +55,11 @@
         // 注意：VPFlyout 主要靠 :hover 触发，但 aria-expanded 用于点击触发或无障碍
       });
 
-      // TOC 高亮：尝试使用 requestAnimationFrame 避免在这一帧过度计算
+      // TOC 高亮：给一点时间让 DOM 布局稳定，确保能正确获取元素高度
       if (window.initTocHighlight) {
-        requestAnimationFrame(() => {
+        setTimeout(() => {
              window.initTocHighlight();
-        });
+        }, 150);
       }
 
       // ============================================================
@@ -138,6 +138,10 @@
     // 页面切换结束时的处理
     swup.hooks.on('animation:in:end', () => {
       console.log('[Swup] 页面动画结束');
+      // 双重保险：动画结束后再次初始化 TOC，确保位置计算准确
+      if (window.initTocHighlight) {
+         window.initTocHighlight();
+      }
     });
 
     // 将 swup 实例挂载到 window，供其他脚本使用

@@ -42,23 +42,26 @@
         {{ end }}
         </div>
       </div>
-    </div>
 
-    <aside class="aside" aria-label="页面目录">
-      <div class="aside-container">
-        <div class="aside-curtain"></div>
-        <div class="aside-content">
-          <div class="content tk-toc-wrapper">
-            {{/* 始终显示分享按钮 + TOC */}}
-            {{ partial "docs-toc.html" (dict "page" . "variant" "docs") }}
+      <aside class="aside" aria-label="页面目录">
+        <div class="aside-container">
+          <div class="aside-curtain"></div>
+          <div class="aside-content">
+            <div class="content tk-toc-wrapper">
+              {{/* 始终显示分享按钮 + TOC */}}
+              {{ partial "docs-toc.html" (dict "page" . "variant" "docs") }}
+            </div>
           </div>
         </div>
-      </div>
-    </aside>
+      </aside>
+
+      {{/* 移动端组件 */}}
+      {{ partial "mobile-fab-buttons.html" . }}
+      {{ partial "mobile-toc-drawer.html" . }}
+    </div>
   </div>
 
-  {{/* 移动端组件 */}}
-  {{ partial "mobile-fab-buttons.html" . }}
-  {{ partial "mobile-toc-drawer.html" . }}
+  {{/* 移动端侧边栏抽屉 - 保持在Swup容器外，因为显示的是全局导航 */}}
+  {{ partial "mobile-sidebar-drawer.html" . }}
 </div>
 {{ end }}
