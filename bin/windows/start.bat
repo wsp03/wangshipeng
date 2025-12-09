@@ -94,7 +94,7 @@ echo Access URL: http://localhost:8080
 echo Press Ctrl+C to stop server
 echo.
 
-bin\windows\hugo.exe server --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8080 --buildDrafts
+bin\windows\hugo.exe server --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8080 --buildDrafts --logLevel info
 if errorlevel 1 (
     echo.
     echo [ERROR] Hugo server failed to start

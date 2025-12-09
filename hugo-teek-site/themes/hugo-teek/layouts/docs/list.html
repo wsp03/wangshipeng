@@ -8,7 +8,7 @@
   <div class="container">
     <aside class="VPSidebar" id="VPSidebarContainer" aria-label="文档导航">
       <!-- <div class="curtain"></div> -->
-      {{ partial "docs-sidebar.html" . }}
+      {{ partialCached "docs-sidebar.html" . .Site }}
     </aside>
 
     <div id="swup" class="transition-fade">
