@@ -45,6 +45,7 @@
     {{- if $variant }}
       {{- $classes = $classes | append (printf "tk-aside-outline--%s" $variant) -}}
     {{- end }}
+    {{ partial "docs-share-card.html" $page }}
     <nav class="{{ delimit $classes " " }}" aria-labelledby="doc-outline-aria-label" role="navigation">
       <div class="outline-content" data-outline-scroll>
         <div class="outline-marker" aria-hidden="true"></div>

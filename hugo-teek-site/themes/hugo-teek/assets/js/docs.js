@@ -7,6 +7,11 @@
     // initSidebarMarker();  // 暂时禁用，调试中
   });
 
+  window.initShareButton = initShareButton;
+  window.initSidebarToggle = initSidebarToggle;
+  window.initSidebarGlobalToggle = initSidebarGlobalToggle;
+  window.initTocHighlight = initTocHighlight;
+
   function initShareButton() {
     const shareBtn = document.querySelector('[data-doc-share]');
     if (!shareBtn) return;
@@ -118,6 +123,12 @@
     };
 
     items.forEach((item) => {
+      // 防止重复初始化（Swup替换侧边栏后会重新调用此函数）
+      if (item.dataset.sidebarToggleInitialized) {
+        return;
+      }
+      item.dataset.sidebarToggleInitialized = 'true';
+
       const parent = item.parentElement;
       const children = parent.querySelector('.items');
       if (!children) return;
@@ -742,23 +753,43 @@
   });
 
   // Swup 页面切换后恢复状态
-  if (window.swup) {
-    window.swup.hooks.on('page:view', () => {
-      console.log('[Sidebar] Swup 页面切换，恢复状态');
-      // 等待新页面的 DOMContentLoaded
-      setTimeout(restoreSidebarState, 300);
-    });
-  } else {
-    // 如果 Swup 还未初始化，监听其初始化
-    window.addEventListener('load', () => {
-      if (window.swup) {
-        window.swup.hooks.on('page:view', () => {
-          console.log('[Sidebar] Swup 页面切换，恢复状态');
-          setTimeout(restoreSidebarState, 300);
-        });
-      }
-    });
+  function registerSwupHooks() {
+    if (window.swup && window.swup.hooks) {
+      // 避免重复注册
+      if (window.swup._docsHooksRegistered) return;
+      window.swup._docsHooksRegistered = true;
+
+      window.swup.hooks.on('page:view', () => {
+        console.log('[Sidebar] Swup 页面切换，恢复状态');
+        // 等待新页面的 DOMContentLoaded
+        setTimeout(restoreSidebarState, 300);
+      });
+      console.log('[Docs] Swup hooks registered');
+    }
   }
+
+  // 尝试注册 hooks
+  if (window.swup) {
+    registerSwupHooks();
+  }
+
+  // 如果 Swup 还未初始化，监听 load 事件再次尝试
+  window.addEventListener('load', () => {
+    registerSwupHooks();
+    // 双重保险：如果 swup-init.js 在 load 之后才执行
+    if (!window.swup) {
+      let checkCount = 0;
+      const checkSwup = setInterval(() => {
+        checkCount++;
+        if (window.swup) {
+          registerSwupHooks();
+          clearInterval(checkSwup);
+        } else if (checkCount > 50) { // 5秒后放弃
+          clearInterval(checkSwup);
+        }
+      }, 100);
+    }
+  });
 
   // 导出函数供 swup-init.js 使用
   window.initTocHighlight = initTocHighlight;

@@ -11,7 +11,9 @@
 
     // 初始化 Swup
     const swup = new Swup({
-      containers: ['#swup'],  // 只替换主内容区域（侧边栏手动更新激活状态）
+      // 将侧边栏容器 #VPSidebarContainer 加入到替换列表
+      // 这样在切换大分类（如从运维 -> 专题）时，侧边栏内容会随之更新
+      containers: ['#swup', '#VPSidebarContainer'],
 
       plugins: [
         new SwupPreloadPlugin(),  // 鼠标悬停时预加载
@@ -35,49 +37,68 @@
       // ============================================================
       // 优先级1：立即执行 - 关键路径脚本（阻塞主线程）
       // ============================================================
+      // 侧边栏折叠交互：必须尽快绑定事件，否则用户点击无反应
+      if (window.initSidebarToggle) {
+        window.initSidebarToggle();
+      }
+      
+      // 分享按钮初始化：必须尽快绑定，否则点击无反应
+      if (window.initShareButton) {
+        window.initShareButton();
+      }
+
+      // TOC 高亮：尝试使用 requestAnimationFrame 避免在这一帧过度计算
       if (window.initTocHighlight) {
-        window.initTocHighlight();
+        requestAnimationFrame(() => {
+             window.initTocHighlight();
+        });
       }
 
       // ============================================================
       // 优先级2：异步执行 - 代码高亮（requestIdleCallback优化）
       // ============================================================
       // 使用requestIdleCallback延迟高亮，避免阻塞主线程
+      const highlightCode = () => {
+          if (window.Prism) {
+            const swupContainer = document.querySelector('#swup');
+            if (swupContainer) {
+              Prism.highlightAllUnder(swupContainer);
+            }
+          }
+      };
+
       if ('requestIdleCallback' in window) {
-        requestIdleCallback(() => {
-          if (window.Prism) {
-            const swupContainer = document.querySelector('#swup');
-            if (swupContainer) {
-              Prism.highlightAllUnder(swupContainer);
-            }
-          }
-        }, { timeout: 2000 });
+        requestIdleCallback(highlightCode, { timeout: 2000 });
       } else {
-        // 降级方案：使用setTimeout
-        setTimeout(() => {
-          if (window.Prism) {
-            const swupContainer = document.querySelector('#swup');
-            if (swupContainer) {
-              Prism.highlightAllUnder(swupContainer);
-            }
-          }
-        }, 100);
+        setTimeout(highlightCode, 50);
       }
 
       // ============================================================
-      // 优先级3：延迟执行 - 低优先级脚本（宏任务队列）
+      // 优先级3：延迟执行 - 低优先级脚本（分批执行，避免长任务）
       // ============================================================
-      setTimeout(() => {
-        if (window.initSearch) window.initSearch();
-        if (window.initMobileFab) window.initMobileFab();
-        if (window.initCodeBlocksVitePress) window.initCodeBlocksVitePress();
-        if (window.initTocTooltip) window.initTocTooltip();
-        if (window.initTocResize) window.initTocResize();
-        if (window.initAppreciation) window.initAppreciation();
-        if (window.initTwikoo) window.initTwikoo();
-        if (window.initInlineToc) window.initInlineToc(); // 重新渲染内嵌目录 [[toc]]
-        // initSidebarToggle 已移除：侧边栏不再被Swup替换，无需重新初始化
-      }, 0);
+      const lowPriorityTasks = [
+        () => window.initSearch && window.initSearch(),
+        () => window.initMobileFab && window.initMobileFab(),
+        () => window.initCodeBlocksVitePress && window.initCodeBlocksVitePress(),
+        () => window.initTocTooltip && window.initTocTooltip(),
+        () => window.initTocResize && window.initTocResize(),
+        () => window.initAppreciation && window.initAppreciation(),
+        () => window.initTwikoo && window.initTwikoo(),
+        () => window.initInlineToc && window.initInlineToc()
+      ];
+
+      // 使用简单的任务队列分批执行
+      const processTask = () => {
+          if (lowPriorityTasks.length > 0) {
+              const task = lowPriorityTasks.shift();
+              task();
+              // 再次调度下一个任务，留出时间给主线程处理 UI 响应
+              setTimeout(processTask, 10); 
+          }
+      };
+      
+      // 启动低优先级任务队列
+      setTimeout(processTask, 100);
 
       // ============================================================
       // 滚动处理（即时执行）
@@ -117,22 +138,25 @@
     console.log('[Swup] 初始化完成');
   }
 
-  // 更新侧边栏当前页面高亮
+  // 更新侧边栏当前页面高亮（性能优化版）
   function updateSidebarActiveState() {
     const currentPath = window.location.pathname;
 
-    // 移除所有 active 类（外层和内层）
-    document.querySelectorAll('.VPSidebarItem').forEach(item => {
-      item.classList.remove('is-active');
-      // 同时移除内层 .item 的 is-active 类
-      const innerItem = item.querySelector('.item');
-      if (innerItem) {
-        innerItem.classList.remove('is-active');
-      }
-    });
+    // 1. 快速清理旧状态：仅针对已知有 active 类的元素操作，避免全量遍历
+    const activeItems = document.querySelectorAll('.VPSidebarItem.is-active, .VPSidebarItem .item.is-active');
+    activeItems.forEach(el => el.classList.remove('is-active'));
 
-    // 添加当前页面的 active 类
-    const activeLink = document.querySelector(`.VPSidebarItem a[href="${currentPath}"]`);
+    // 2. 查找新激活项
+    // 注意：Hugo 生成的链接可能包含也可能不包含尾部斜杠，做简单适配
+    // 尝试精确匹配
+    let activeLink = document.querySelector(`.VPSidebarItem a[href="${currentPath}"]`);
+    
+    // 如果没找到，尝试匹配带/不带斜杠的版本
+    if (!activeLink) {
+        const altPath = currentPath.endsWith('/') ? currentPath.slice(0, -1) : currentPath + '/';
+        activeLink = document.querySelector(`.VPSidebarItem a[href="${altPath}"]`);
+    }
+
     if (activeLink) {
       const parentItem = activeLink.closest('.VPSidebarItem');
       if (parentItem) {
@@ -145,15 +169,26 @@
           innerItem.classList.add('is-active');
         }
 
-        // 展开所有父级目录
+        // 3. 展开父级目录
+        // 仅在父级未展开时操作 DOM
         let parent = parentItem.parentElement;
         while (parent) {
           if (parent.classList.contains('VPSidebarItem')) {
-            parent.classList.add('expanded');
-            parent.classList.remove('collapsed');
+             // 检查是否已经是展开状态，避免重复操作 classList 导致重排
+             if (!parent.classList.contains('expanded')) {
+                parent.classList.add('expanded');
+                parent.classList.remove('collapsed');
+             }
           }
           parent = parent.parentElement;
         }
+        
+        // 4. 滚动侧边栏到可见区域
+        // 使用 scrollIntoView 的 smooth 模式可能会在页面切换时造成视觉干扰，改用 auto
+        // 延迟执行以确保 DOM 稳定
+        setTimeout(() => {
+            activeLink.scrollIntoView({ block: 'center', behavior: 'auto' });
+        }, 100);
       }
     }
   }
