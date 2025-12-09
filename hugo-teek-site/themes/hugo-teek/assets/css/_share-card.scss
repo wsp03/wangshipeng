@@ -4,10 +4,13 @@
 
 // TOC Wrapper - 完全隔离的样式作用域
 .tk-toc-wrapper {
-  // 重置所有可能影响布局的属性
-  all: unset !important;
+  // 不使用 all: unset,而是精确重置可能冲突的属性
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
 
-  // 重新设置必要的显示属性
+  // 设置必要的显示属性
   display: flex !important;
   flex-direction: column !important;
   flex: 1 !important;
@@ -17,18 +20,15 @@
   min-width: 200px !important;
   max-width: 100% !important;
 
-  // 重置所有文字相关属性
+  // 文字相关属性
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif !important;
   font-size: 14px !important;
   line-height: 1.6 !important;
   color: var(--vp-c-text-1) !important;
 
-  // 确保所有子元素都可见
-  * {
-    visibility: visible !important;
-    opacity: 1 !important;
-    max-width: 100% !important;
-  }
+  // 确保可见性
+  visibility: visible !important;
+  opacity: 1 !important;
 
   // 强制所有 span 元素可见且有内容
   span {

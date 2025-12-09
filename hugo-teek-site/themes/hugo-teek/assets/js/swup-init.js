@@ -42,10 +42,18 @@
         window.initSidebarToggle();
       }
       
-      // 分享按钮初始化：必须尽快绑定，否则点击无反应
-      if (window.initShareButton) {
-        window.initShareButton();
+      // 分享按钮初始化:必须尽快绑定,否则点击无反应
+      if (window.initShareButtons) {
+        window.initShareButtons();
       }
+
+      // 折叠所有导航下拉框 (修复切换分类时下拉框不收起的问题)
+      const dropdownButtons = document.querySelectorAll('.VPFlyout .button[aria-expanded="true"]');
+      dropdownButtons.forEach(button => {
+        button.setAttribute('aria-expanded', 'false');
+        // 下拉框内容由 CSS :hover 或 aria-expanded 控制显示，重置状态即可
+        // 注意：VPFlyout 主要靠 :hover 触发，但 aria-expanded 用于点击触发或无障碍
+      });
 
       // TOC 高亮：尝试使用 requestAnimationFrame 避免在这一帧过度计算
       if (window.initTocHighlight) {

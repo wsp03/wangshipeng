@@ -1,57 +1,14 @@
 (function () {
   document.addEventListener('DOMContentLoaded', function () {
-    initShareButton();
     initSidebarToggle();
     initSidebarGlobalToggle();
     initTocHighlight();
     // initSidebarMarker();  // 暂时禁用，调试中
   });
 
-  window.initShareButton = initShareButton;
   window.initSidebarToggle = initSidebarToggle;
   window.initSidebarGlobalToggle = initSidebarGlobalToggle;
   window.initTocHighlight = initTocHighlight;
-
-  function initShareButton() {
-    const shareBtn = document.querySelector('[data-doc-share]');
-    if (!shareBtn) return;
-
-    const shareText = shareBtn.getAttribute('data-share-text') || '分享 / 复制链接';
-    const copiedText = shareBtn.getAttribute('data-copied-text') || '链接已复制';
-
-    shareBtn.addEventListener('click', function () {
-      const url = window.location.href;
-      const title = document.title;
-
-      const onSuccess = (message) => {
-        shareBtn.classList.add('copied');
-        shareBtn.setAttribute('aria-label', copiedText);
-        setTimeout(() => {
-          shareBtn.classList.remove('copied');
-          shareBtn.setAttribute('aria-label', shareText);
-        }, 1800);
-        showToast(message || copiedText, 'success');
-      };
-
-      const onError = (err) => {
-        console.error('分享失败:', err);
-        showToast('分享失败，请稍后再试。', 'error');
-      };
-
-      if (navigator.share) {
-        navigator.share({ title, url })
-          .then(() => onSuccess('分享成功！'))
-          .catch((error) => {
-            if (error.name === 'AbortError') {
-              return;
-            }
-            copyToClipboard(url).then(() => onSuccess()).catch(onError);
-          });
-      } else {
-        copyToClipboard(url).then(() => onSuccess()).catch(onError);
-      }
-    });
-  }
 
   function initSidebarToggle() {
     const items = document.querySelectorAll('.VPSidebarItem.collapsible > .item');
@@ -601,57 +558,6 @@
         updateMarker(currentActive);
       }
     }, { passive: true });
-  }
-
-  function copyToClipboard(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
-
-    return new Promise((resolve, reject) => {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.left = '-9999px';
-      textarea.style.top = '-9999px';
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-
-      try {
-        const successful = document.execCommand('copy');
-        textarea.remove();
-        if (successful) {
-          resolve();
-        } else {
-          reject(new Error('execCommand 复制失败'));
-        }
-      } catch (err) {
-        textarea.remove();
-        reject(err);
-      }
-    });
-  }
-
-  function showToast(message, type) {
-    const existingToast = document.querySelector('.docs-toast');
-    if (existingToast) {
-      existingToast.remove();
-    }
-
-    const toast = document.createElement('div');
-    toast.className = `docs-toast docs-toast--${type || 'info'}`;
-    toast.textContent = message;
-    document.body.appendChild(toast);
-
-    requestAnimationFrame(() => {
-      toast.classList.add('docs-toast--show');
-    });
-
-    setTimeout(() => {
-      toast.classList.remove('docs-toast--show');
-      setTimeout(() => toast.remove(), 280);
-    }, 2600);
   }
 
   // ========================================
