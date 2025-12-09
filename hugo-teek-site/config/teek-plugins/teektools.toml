@@ -44,6 +44,19 @@
     enabled = true
     coverImages = "hugo-teek-site/data/coverImages.json"
 
+  # 侧边栏配置
+  [teekTools.sidebar]
+    enabled = true
+    outputFile = "hugo-teek-site/data/sidebar-order.json"
+    defaultWeight = 50
+    extractFromPrefix = true
+
+  # VitePress 语法转换配置
+  [teekTools.convert]
+    enabled = true
+    outputDir = "hugo-teek-site/.content-vp-converted"
+    smartMode = true
+
   # 构建流程配置
   [teekTools.build]
     steps = ["frontmatter", "permalink", "sidebar", "index", "convert", "analysis"]

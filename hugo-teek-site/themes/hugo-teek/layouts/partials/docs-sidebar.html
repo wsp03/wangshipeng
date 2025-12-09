@@ -133,6 +133,7 @@
           {{- $relPath = strings.TrimPrefix ".content-vp-converted/docs/" $relPath -}}
           {{- $relPath = strings.TrimPrefix "content/docs/" $relPath -}}
           {{- $relPath = strings.TrimPrefix "docs/" $relPath -}}
+          {{- $relPath = replace $relPath "\\" "/" -}}
           {{- $weight := index $weights $relPath | default 9999 -}}
           {{- $sortedSections = $sortedSections | append (dict "item" . "weight" $weight) -}}
         {{- end -}}
@@ -148,6 +149,7 @@
           {{- $relPath = strings.TrimPrefix ".content-vp-converted/docs/" $relPath -}}
           {{- $relPath = strings.TrimPrefix "content/docs/" $relPath -}}
           {{- $relPath = strings.TrimPrefix "docs/" $relPath -}}
+          {{- $relPath = replace $relPath "\\" "/" -}}
           {{- $weight := index $weights $relPath | default 9999 -}}
           {{- $sortedPages = $sortedPages | append (dict "item" . "weight" $weight) -}}
         {{- end -}}
