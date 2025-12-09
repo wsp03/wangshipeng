@@ -9,7 +9,11 @@
 {{/* 处理子 sections - 按权重排序（与侧边栏逻辑相同） */}}
 {{- $sortedSections := slice -}}
 {{- range $childSections -}}
-  {{- $relPath := strings.TrimPrefix "content/" (strings.TrimPrefix "/" .File.Path) -}}
+  {{- $relPath := .File.Path -}}
+  {{- $relPath = strings.TrimPrefix "/" $relPath -}}
+  {{- $relPath = strings.TrimPrefix ".content-vp-converted/docs/" $relPath -}}
+  {{- $relPath = strings.TrimPrefix "content/docs/" $relPath -}}
+  {{- $relPath = strings.TrimPrefix "docs/" $relPath -}}
   {{- $weight := index $weights $relPath | default 9999 -}}
   {{- $sortedSections = $sortedSections | append (dict "item" . "weight" $weight) -}}
 {{- end -}}
@@ -17,7 +21,11 @@
 {{/* 处理子 pages - 按权重排序（与侧边栏逻辑相同） */}}
 {{- $sortedPages := slice -}}
 {{- range $childPages -}}
-  {{- $relPath := strings.TrimPrefix "content/" (strings.TrimPrefix "/" .File.Path) -}}
+  {{- $relPath := .File.Path -}}
+  {{- $relPath = strings.TrimPrefix "/" $relPath -}}
+  {{- $relPath = strings.TrimPrefix ".content-vp-converted/docs/" $relPath -}}
+  {{- $relPath = strings.TrimPrefix "content/docs/" $relPath -}}
+  {{- $relPath = strings.TrimPrefix "docs/" $relPath -}}
   {{- $weight := index $weights $relPath | default 9999 -}}
   {{- $sortedPages = $sortedPages | append (dict "item" . "weight" $weight) -}}
 {{- end -}}
