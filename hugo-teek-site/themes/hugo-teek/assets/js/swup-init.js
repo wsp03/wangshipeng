@@ -11,7 +11,7 @@
 
     // 初始化 Swup
     const swup = new Swup({
-      containers: ['#swup'],  // 只替换主内容区域
+      containers: ['#swup', '#VPSidebarContainer'],  // 替换主内容和侧边栏
 
       plugins: [
         new SwupPreloadPlugin(),  // 鼠标悬停时预加载
@@ -64,6 +64,7 @@
         if (window.initAppreciation) window.initAppreciation();
         if (window.initTwikoo) window.initTwikoo();
         if (window.initInlineToc) window.initInlineToc(); // 重新渲染内嵌目录 [[toc]]
+        if (window.initSidebarToggle) window.initSidebarToggle(); // 重新初始化侧边栏展开/折叠
         // 注意：initContentFadeIn已移除，不再需要
       }, 0);
 

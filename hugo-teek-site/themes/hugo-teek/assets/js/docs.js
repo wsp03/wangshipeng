@@ -762,6 +762,7 @@
 
   // 导出函数供 swup-init.js 使用
   window.initTocHighlight = initTocHighlight;
+  window.initSidebarToggle = initSidebarToggle;
   window.saveSidebarState = saveSidebarState;
   window.restoreSidebarState = restoreSidebarState;
 })();
