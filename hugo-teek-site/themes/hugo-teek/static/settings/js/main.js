@@ -1,5 +1,6 @@
 // 依赖全局变量：API_BASE
 // 由 single.html 注入
+const API_BASE = window.API_BASE;
 
 let currentView = 'dashboard';
 let currentArticle = null;
@@ -127,7 +128,7 @@ function loadDashboard() {
 
 async function fetchStats() {
     try {
-        const response = await fetch(`${API_BASE}/articles`);
+        const response = await fetch(`${API_BASE}/posts`);
         if (response.ok) {
             const articles = await response.json();
             const drafts = articles.filter(a => a.draft).length;
@@ -174,7 +175,7 @@ async function loadArticles() {
     content.innerHTML = '<div class="loading">加载中...</div>';
     
     try {
-        const response = await fetch(`${API_BASE}/articles`);
+        const response = await fetch(`${API_BASE}/posts`);
         if (!response.ok) throw new Error('Failed to fetch articles');
         const articles = await response.json();
         
@@ -221,7 +222,13 @@ async function loadArticles() {
         `;
         content.innerHTML = html;
     } catch (error) {
-        content.innerHTML = `<div class="error">Error loading articles: ${error.message}</div>`;
+        console.error('Failed to load articles:', error);
+        content.innerHTML = `<div class="error">
+            <h3>数据加载失败</h3>
+            <p>错误信息: ${error.message}</p>
+            <p>API地址: ${API_BASE}/posts</p>
+            <p>请确保后端服务已启动，且端口配置正确。</p>
+        </div>`;
     }
 }
 
@@ -231,7 +238,7 @@ async function editArticle(path) {
     content.innerHTML = '<div class="loading">加载文章内容...</div>';
     
     try {
-        const response = await fetch(`${API_BASE}/articles/${path}`);
+        const response = await fetch(`${API_BASE}/posts/detail?path=${encodeURIComponent(path)}`);
         if (!response.ok) throw new Error('Failed to fetch article');
         currentArticle = await response.json();
         renderArticleEditor();
@@ -356,10 +363,13 @@ async function saveArticle() {
     }
     
     try {
-        const response = await fetch(`${API_BASE}/articles/${currentArticle.path}`, {
-            method: 'PUT',
+        const response = await fetch(`${API_BASE}/posts`, {
+            method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(currentArticle)
+            body: JSON.stringify({
+                path: currentArticle.path,
+                content: generatePostContent(currentArticle)
+            })
         });
         
         if (response.ok) {
@@ -379,12 +389,42 @@ async function saveArticle() {
     }
 }
 
+// Generate full post content with Front Matter
+function generatePostContent(article) {
+    const fm = {
+        title: article.title,
+        date: article.date,
+        tags: article.tags,
+        draft: article.draft
+    };
+    
+    // Merge other existing front matter if any
+    if (article.frontMatter) {
+        Object.assign(fm, article.frontMatter);
+    }
+    
+    // Simple YAML stringify
+    let yaml = '---\n';
+    for (const [key, value] of Object.entries(fm)) {
+        if (Array.isArray(value)) {
+            yaml += `${key}: [${value.map(v => `"${v}"`).join(', ')}]\n`;
+        } else if (typeof value === 'boolean') {
+            yaml += `${key}: ${value}\n`;
+        } else {
+            yaml += `${key}: "${value}"\n`;
+        }
+    }
+    yaml += '---\n\n';
+    
+    return yaml + article.content;
+}
+
 // Delete article
 async function deleteArticle(path) {
     if (!confirm('确定要删除这篇文章吗？此操作不可恢复。')) return;
     
     try {
-        const response = await fetch(`${API_BASE}/articles/${path}`, {
+        const response = await fetch(`${API_BASE}/posts?path=${encodeURIComponent(path)}`, {
             method: 'DELETE'
         });
         

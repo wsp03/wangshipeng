@@ -128,7 +128,7 @@
     <script>
         // 动态读取配置中的 API 地址，默认值为 http://localhost:8888/api/v1
         // 这个变量会被 main.js 使用
-        const API_BASE = '{{ .Site.Params.teekTools.frontend.apiBase | default "http://localhost:8888/api/v1" }}';
+        window.API_BASE = '{{ .Site.Params.teekTools.frontend.apiBase | default "http://localhost:8888/api/v1" }}';
     </script>
     
     <!-- Admin Logic -->

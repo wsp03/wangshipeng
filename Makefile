@@ -72,6 +72,33 @@ SEARCH_ENABLED = $(shell grep -A 1 '^\[search\]' hugo-teek-site/config/_default/
 # 使用方法: make dev PAGEFIND_GLOB="docs/**/*.html"
 PAGEFIND_GLOB ?= "**/*.html"
 
+# 端口配置
+FRONTEND_PORT ?= 8090
+# 尝试从 teektools.toml 读取后端端口，默认 8888
+BACKEND_PORT ?= $(shell grep "port =" hugo-teek-site/config/teek-plugins/teektools.toml 2>/dev/null | head -1 | awk -F'=' '{print $$2}' | tr -d ' ' || echo 8888)
+
+# 清理端口占用
+clean-ports:
+	@echo "🧹 检查并清理端口占用..."
+	@# 尝试使用 lsof 清理
+	@if command -v lsof >/dev/null 2>&1; then \
+		PID=$$(lsof -ti :$(FRONTEND_PORT)); \
+		if [ -n "$$PID" ]; then \
+			echo "   - 释放前端端口 $(FRONTEND_PORT) (PID: $$PID)..."; \
+			kill -9 $$PID 2>/dev/null || true; \
+		fi; \
+		PID=$$(lsof -ti :$(BACKEND_PORT)); \
+		if [ -n "$$PID" ]; then \
+			echo "   - 释放后端端口 $(BACKEND_PORT) (PID: $$PID)..."; \
+			kill -9 $$PID 2>/dev/null || true; \
+		fi; \
+	else \
+		echo "⚠️  lsof 未安装，尝试使用 fuser..."; \
+		fuser -k $(FRONTEND_PORT)/tcp >/dev/null 2>&1 || true; \
+		fuser -k $(BACKEND_PORT)/tcp >/dev/null 2>&1 || true; \
+	fi
+	@echo "✅ 端口清理完成"
+
 # 安装构建工具
 install-tools:
 	@echo "🔨 编译安装 Hugo Teek Tools..."
@@ -135,7 +162,7 @@ gen-vp-convert: check-bins
 	@$(TOOLS_BIN) convert
 
 # 开发模式（统一流程，配置驱动）
-dev: check-version clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
+dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
 	@echo "🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@echo "   💡 提示: 可通过 'make dev THEME=主题名' 手动覆盖"
 	@echo ""
@@ -155,13 +182,13 @@ dev: check-version clean merge-config fix-frontmatter gen-permalink gen-sidebar-
 	@echo "🚀 启动 Hugo 开发服务器..."
 	@echo "   📂 内容目录: .content-vp-converted（VitePress 语法已转换）"
 	@echo "   🔄 文件变化将自动触发 VitePress 语法转换"
-	@echo "   ⚙️  配置中心前端已集成: http://localhost:8090/admin/"
-	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8090 --buildDrafts || $(MAKE) cleanup-dev
+	@echo "   ⚙️  配置中心前端已集成: http://localhost:$(FRONTEND_PORT)/admin/"
+	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --buildDrafts || $(MAKE) cleanup-dev
 	@$(MAKE) cleanup-dev
 
 # 启动配置中心服务
 start-config:
-	@echo "🚀 启动配置中心后端服务 (端口 8888)..."
+	@echo "🚀 启动配置中心后端服务 (端口 $(BACKEND_PORT))..."
 	@if [ -f .config-server.pid ]; then \
 		PID=$$(cat .config-server.pid); \
 		if kill -0 $$PID 2>/dev/null; then \
@@ -173,7 +200,7 @@ start-config:
 			rm .config-server.pid; \
 		fi; \
 	fi
-	@nohup $(TOOLS_BIN) server --port 8888 > .config-server.log 2>&1 & echo $$! > .config-server.pid
+	@nohup $(TOOLS_BIN) server --port $(BACKEND_PORT) > .config-server.log 2>&1 & echo $$! > .config-server.pid
 	@sleep 1
 	@echo "✅ 后端服务已启动"
 

@@ -58,7 +58,7 @@ function initRouter() {
     handleRoute(); // 处理初始路由
 }
 
-function handleRoute() {
+async function handleRoute() {
     let hash = window.location.hash.slice(1) || 'dashboard';
     
     // 处理带参数的路由 (例如 posts/edit?path=...)
