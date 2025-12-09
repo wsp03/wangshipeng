@@ -67,6 +67,11 @@ HUGO_ENV = --environment=$(THEME)
 # 注意：需要在 merge-config 之后才能读取到正确的值
 SEARCH_ENABLED = $(shell grep -A 1 '^\[search\]' hugo-teek-site/config/_default/params.toml 2>/dev/null | grep 'enabled = true' >/dev/null && echo "yes" || echo "no")
 
+# Pagefind 索引范围配置
+# 默认索引所有 HTML 文件。如果构建太慢，可以指定只索引特定目录，例如: "{docs,posts}/**/*.html"
+# 使用方法: make dev PAGEFIND_GLOB="docs/**/*.html"
+PAGEFIND_GLOB ?= "**/*.html"
+
 # 安装构建工具
 install-tools:
 	@echo "🔨 编译安装 Hugo Teek Tools..."
@@ -140,8 +145,8 @@ dev: check-version clean merge-config fix-frontmatter gen-permalink gen-sidebar-
 	if [ "$$SEARCH_CHECK" = "yes" ]; then \
 		echo "🏗️  构建站点用于搜索索引..."; \
 		hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify; \
-		echo "🔍 生成 Pagefind 搜索索引..."; \
-		pagefind --site hugo-teek-site/public --output-subdir _pagefind; \
+		echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."; \
+		pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "$(PAGEFIND_GLOB)"; \
 		echo ""; \
 	else \
 		echo "💡 当前主题未启用搜索功能，跳过索引生成"; \
@@ -223,8 +228,8 @@ build: merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index ge
 	@echo "🏗️  构建生产版本..."
 	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
-	@echo "🔍 生成 Pagefind 搜索索引..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
+	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."
+	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "$(PAGEFIND_GLOB)"
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
 # docker镜像生产构建(容器内置 hugo 和 pagefind)
@@ -315,8 +320,8 @@ build-new: check-bins
 	@echo "🏗️  构建站点..."
 	@echo "   🎨 当前主题: $(THEME)"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
-	@echo "🔍 生成 Pagefind 搜索索引..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind
+	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."
+	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "$(PAGEFIND_GLOB)"
 	@echo "✅ 构建完成！"
 
 # ============================================
