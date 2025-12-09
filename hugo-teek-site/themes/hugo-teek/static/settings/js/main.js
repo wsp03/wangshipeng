@@ -130,7 +130,8 @@ async function fetchStats() {
     try {
         const response = await fetch(`${API_BASE}/posts`);
         if (response.ok) {
-            const articles = await response.json();
+            const res = await response.json();
+            const articles = res.data || [];
             const drafts = articles.filter(a => a.draft).length;
             const tags = new Set();
             articles.forEach(a => (a.tags || []).forEach(t => tags.add(t)));
@@ -177,7 +178,8 @@ async function loadArticles() {
     try {
         const response = await fetch(`${API_BASE}/posts`);
         if (!response.ok) throw new Error('Failed to fetch articles');
-        const articles = await response.json();
+        const res = await response.json();
+        const articles = res.data || [];
         
         const html = `
             <div class="articles-header">
@@ -240,7 +242,8 @@ async function editArticle(path) {
     try {
         const response = await fetch(`${API_BASE}/posts/detail?path=${encodeURIComponent(path)}`);
         if (!response.ok) throw new Error('Failed to fetch article');
-        currentArticle = await response.json();
+        const res = await response.json();
+        currentArticle = res.data;
         renderArticleEditor();
     } catch (error) {
         content.innerHTML = `<div class="error">Error: ${error.message}</div>`;

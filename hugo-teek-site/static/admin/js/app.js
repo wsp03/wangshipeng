@@ -322,23 +322,41 @@ async function renderPosts() {
         ]);
 
         if (postsResponse.ok) {
-            posts = await postsResponse.json();
+            const res = await postsResponse.json();
+            posts = res.data || [];
         } else {
             showToast('获取文章列表失败', 'error');
             throw new Error(`API Error: ${postsResponse.status}`);
         }
 
         if (configResponse.ok) {
-            const configData = await configResponse.json();
+            const res = await configResponse.json();
+            const configData = res.data ? res.data.params : (res.params || {});
             // 解析配置中的 additionalDocs
-            if (configData && configData.params && configData.params.content && configData.params.content.additionalDocs) {
-                config = configData;
+            if (configData && configData.teekTools && configData.teekTools.paths && configData.teekTools.paths.contentDocsAdditional) {
+                // 适配新版配置结构
+                config = {
+                    params: {
+                        content: {
+                            additionalDocs: configData.teekTools.paths.contentDocsAdditional
+                        }
+                    }
+                };
+            } else if (configData && configData.content && configData.content.additionalDocs) {
+                // 适配旧版配置结构
+                config = { params: configData };
             }
         }
     } catch (e) {
         console.error('Error fetching data:', e);
         showToast('无法连接到后端服务', 'error');
         throw e;
+    }
+
+    // 确保 posts 是数组
+    if (!Array.isArray(posts)) {
+        console.warn('Posts data is not an array:', posts);
+        posts = [];
     }
 
     // 构建目录树结构 (传入配置以支持多根目录)
