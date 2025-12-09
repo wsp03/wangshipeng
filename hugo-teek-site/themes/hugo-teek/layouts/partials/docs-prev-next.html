@@ -21,7 +21,15 @@
 {{- $sidebarOrder := site.Data.sidebarOrder -}}
 {{- $weights := dict -}}
 {{- if $sidebarOrder -}}
-  {{- $weights = $sidebarOrder.weights -}}
+  {{/* 支持新的数组格式，转换为map以保持兼容 */}}
+  {{- if reflect.IsSlice $sidebarOrder.weights -}}
+    {{- range $sidebarOrder.weights -}}
+      {{- $weights = merge $weights (dict .path .weight) -}}
+    {{- end -}}
+  {{- else -}}
+    {{/* 兼容旧的map格式 */}}
+    {{- $weights = $sidebarOrder.weights -}}
+  {{- end -}}
 {{- end -}}
 
 {{/* 构建按侧边栏顺序排列的扁平页面列表 */}}

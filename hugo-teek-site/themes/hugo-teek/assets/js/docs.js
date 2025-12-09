@@ -67,24 +67,15 @@
 
     // 递归计算实际高度（使用 scrollHeight 获取真实高度）
     const calculateActualHeight = (element) => {
-      // 临时设置为 auto 以获取真实高度
-      const originalMaxHeight = element.style.maxHeight;
-      element.style.maxHeight = 'none';
-
-      let totalHeight = element.scrollHeight;
-
-      // 恢复原始值
-      element.style.maxHeight = originalMaxHeight;
-
-      return totalHeight;
+      // 使用 scrollHeight 直接获取，避免临时修改样式
+      return element.scrollHeight;
     };
 
     // 更新元素的最大高度
     const updateMaxHeight = (parent, children) => {
       if (parent.classList.contains('expanded')) {
-        const height = calculateActualHeight(children);
-        // 增加 50px 缓冲空间，防止内容被截断
-        children.style.maxHeight = `${height + 50}px`;
+        // 使用一个足够大的值来避免计算
+        children.style.maxHeight = '9999px';
       } else {
         children.style.maxHeight = '0';
       }
@@ -97,8 +88,8 @@
         if (current.classList.contains('VPSidebarItem') && current.classList.contains('expanded')) {
           const itemsContainer = current.querySelector('.items');
           if (itemsContainer) {
-            const height = calculateActualHeight(itemsContainer);
-            itemsContainer.style.maxHeight = `${height + 50}px`;
+            // 使用一个足够大的值
+            itemsContainer.style.maxHeight = '9999px';
           }
         }
         current = current.parentElement;
@@ -496,8 +487,16 @@
     window.addEventListener('resize', syncMarker, { passive: true });
 
     links.forEach((link) => {
+      // 防止重复绑定：检查是否已经绑定过
+      if (link.hasAttribute('data-toc-initialized')) {
+        return;
+      }
+      link.setAttribute('data-toc-initialized', 'true');
+
       link.addEventListener('click', (event) => {
         event.preventDefault();
+        event.stopPropagation(); // 阻止事件冒泡
+
         const hash = decodeURIComponent(link.getAttribute('href') || '').replace(/^#/, '');
         if (!hash) return;
         const heading = document.getElementById(hash);
@@ -517,7 +516,7 @@
           history.replaceState(null, '', `#${hash}`);
           setActive(link);
         }
-      });
+      }, { passive: false }); // 明确设置为非被动模式，确保可以preventDefault
     });
 
     // Initialize on page load - check current hash or first visible heading
