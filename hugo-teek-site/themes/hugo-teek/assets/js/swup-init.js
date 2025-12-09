@@ -42,9 +42,9 @@
         window.initSidebarToggle();
       }
       
-      // 分享按钮初始化:必须尽快绑定,否则点击无反应
-      if (window.initShareButtons) {
-        window.initShareButtons();
+      // 分享按钮初始化：必须尽快绑定，否则点击无反应
+      if (window.initShareButton) {
+        window.initShareButton();
       }
 
       // 折叠所有导航下拉框 (修复切换分类时下拉框不收起的问题)

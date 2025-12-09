@@ -116,7 +116,4 @@
       setTimeout(() => toast.remove(), 300);
     }, 2500);
   }
-
-  // 导出函数供 swup-init.js 使用
-  window.initShareButtons = initShareButtons;
 })();
