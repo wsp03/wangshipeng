@@ -111,10 +111,14 @@
         }
       });
 
-      // 鼠标移动（更新tooltip位置）
+      // 鼠标移动（更新tooltip位置，使用requestAnimationFrame节流）
+      let rafId = null;
       link.addEventListener('mousemove', function(e) {
-        if (currentLink === link) {
-          updateTooltipPosition(e);
+        if (currentLink === link && !rafId) {
+          rafId = requestAnimationFrame(() => {
+            updateTooltipPosition(e);
+            rafId = null;
+          });
         }
       });
 

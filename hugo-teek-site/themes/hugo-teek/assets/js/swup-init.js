@@ -11,7 +11,7 @@
 
     // 初始化 Swup
     const swup = new Swup({
-      containers: ['#swup', '#VPSidebarContainer'],  // 替换主内容和侧边栏
+      containers: ['#swup'],  // 只替换主内容区域（侧边栏手动更新激活状态）
 
       plugins: [
         new SwupPreloadPlugin(),  // 鼠标悬停时预加载
@@ -40,17 +40,29 @@
       }
 
       // ============================================================
-      // 优先级2：异步执行 - 高优先级脚本（微任务队列）
+      // 优先级2：异步执行 - 代码高亮（requestIdleCallback优化）
       // ============================================================
-      Promise.resolve().then(() => {
-        // 代码高亮 - 只高亮Swup容器内的代码块
-        if (window.Prism) {
-          const swupContainer = document.querySelector('#swup');
-          if (swupContainer) {
-            Prism.highlightAllUnder(swupContainer);
+      // 使用requestIdleCallback延迟高亮，避免阻塞主线程
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(() => {
+          if (window.Prism) {
+            const swupContainer = document.querySelector('#swup');
+            if (swupContainer) {
+              Prism.highlightAllUnder(swupContainer);
+            }
           }
-        }
-      });
+        }, { timeout: 2000 });
+      } else {
+        // 降级方案：使用setTimeout
+        setTimeout(() => {
+          if (window.Prism) {
+            const swupContainer = document.querySelector('#swup');
+            if (swupContainer) {
+              Prism.highlightAllUnder(swupContainer);
+            }
+          }
+        }, 100);
+      }
 
       // ============================================================
       // 优先级3：延迟执行 - 低优先级脚本（宏任务队列）
@@ -64,8 +76,7 @@
         if (window.initAppreciation) window.initAppreciation();
         if (window.initTwikoo) window.initTwikoo();
         if (window.initInlineToc) window.initInlineToc(); // 重新渲染内嵌目录 [[toc]]
-        if (window.initSidebarToggle) window.initSidebarToggle(); // 重新初始化侧边栏展开/折叠
-        // 注意：initContentFadeIn已移除，不再需要
+        // initSidebarToggle 已移除：侧边栏不再被Swup替换，无需重新初始化
       }, 0);
 
       // ============================================================

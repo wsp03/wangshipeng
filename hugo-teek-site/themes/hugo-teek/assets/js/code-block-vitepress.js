@@ -386,26 +386,13 @@
   }
 
   /**
-   * 添加折叠/展开功能
+   * 添加折叠/展开功能（批量读写分离优化）
    */
   function addToggleFeature(block) {
     // 如果已经有箭头，跳过
     if (block.querySelector('.code-arrow')) return;
 
-    // 获取响应式配置
-    const responsiveConfig = getResponsiveConfig();
-    const { collapseHeight } = responsiveConfig;
-
-    // 先获取原始高度，判断是否需要折叠
-    const originalHeight = block.offsetHeight;
-    const needsCollapse = collapseHeight && originalHeight > collapseHeight;
-
-    // 小代码块不需要折叠功能，直接返回（避免点击箭头时容器被拉伸）
-    if (!needsCollapse) {
-      return;
-    }
-
-    // 创建箭头元素
+    // 预先创建箭头和遮罩层元素（减少DOM操作）
     const arrow = document.createElement('div');
     arrow.className = 'code-arrow';
     arrow.setAttribute('aria-hidden', 'true');
@@ -415,16 +402,35 @@
       </svg>
     `;
 
-    // 添加遮罩层（此时 needsCollapse 必为 true）
-    if (config.overlay) {
-      const overlay = createOverlay(() => arrow.click());
-      block.appendChild(overlay);
-    }
+    const overlay = config.overlay ? createOverlay(() => arrow.click()) : null;
 
-    // 添加点击事件
-    setupToggle(arrow, block);
+    // 批量读取阶段（第一个 rAF）
+    requestAnimationFrame(() => {
+      const responsiveConfig = getResponsiveConfig();
+      const { collapseHeight } = responsiveConfig;
+      const originalHeight = block.offsetHeight;
+      const needsCollapse = collapseHeight && originalHeight > collapseHeight;
 
-    block.appendChild(arrow);
+      // 批量写入阶段（第二个 rAF）
+      requestAnimationFrame(() => {
+        if (needsCollapse) {
+          // 添加遮罩层
+          if (overlay) {
+            block.appendChild(overlay);
+          }
+
+          // 添加点击事件
+          setupToggle(arrow, block, originalHeight);
+
+          // 添加箭头
+          block.appendChild(arrow);
+        } else {
+          // 不需要折叠功能，清理预创建的元素
+          arrow.remove();
+          if (overlay) overlay.remove();
+        }
+      });
+    });
   }
 
   /**
@@ -444,15 +450,14 @@
   }
 
   /**
-   * 设置折叠/展开功能（优化版：使用 max-height 提升性能）
+   * 设置折叠/展开功能（优化版：使用 max-height 提升性能 + 批量读写分离）
    */
-  function setupToggle(arrow, block) {
+  function setupToggle(arrow, block, originalHeight) {
     // 获取响应式配置
     const responsiveConfig = getResponsiveConfig();
     const { collapseHeight, overlayHeight } = responsiveConfig;
 
-    // 获取原始高度
-    const originalHeight = block.offsetHeight;
+    // 使用传入的 originalHeight（已在 addToggleFeature 中批量读取，避免重复触发 layout）
     // 使用 max-height 代替 height，减少重排开销
     block.style.maxHeight = `${originalHeight}px`;
 
