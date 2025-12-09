@@ -121,9 +121,14 @@
   function updateSidebarActiveState() {
     const currentPath = window.location.pathname;
 
-    // 移除所有 active 类
+    // 移除所有 active 类（外层和内层）
     document.querySelectorAll('.VPSidebarItem').forEach(item => {
       item.classList.remove('is-active');
+      // 同时移除内层 .item 的 is-active 类
+      const innerItem = item.querySelector('.item');
+      if (innerItem) {
+        innerItem.classList.remove('is-active');
+      }
     });
 
     // 添加当前页面的 active 类
@@ -131,7 +136,14 @@
     if (activeLink) {
       const parentItem = activeLink.closest('.VPSidebarItem');
       if (parentItem) {
+        // 添加外层 is-active
         parentItem.classList.add('is-active');
+
+        // 添加内层 .item 的 is-active 类（显示蓝色指示条）
+        const innerItem = parentItem.querySelector('.item');
+        if (innerItem) {
+          innerItem.classList.add('is-active');
+        }
 
         // 展开所有父级目录
         let parent = parentItem.parentElement;
