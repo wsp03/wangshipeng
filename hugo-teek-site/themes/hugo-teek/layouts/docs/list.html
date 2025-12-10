@@ -22,7 +22,7 @@
           {{- end -}}
         {{- end -}}
       {{- end -}}
-      {{ partialCached "docs-sidebar.html" . $topSection.RelPermalink }}
+      {{ partialCached "docs-sidebar.html" $topSection $topSection.RelPermalink }}
     </aside>
 
     <div id="swup" class="transition-fade">
