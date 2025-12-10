@@ -235,8 +235,9 @@
                          max="{{ $paginator.TotalPages }}"
                          value="{{ $paginator.PageNumber }}"
                          data-total-pages="{{ $paginator.TotalPages }}"
+                         data-base-url="{{ .Paginator.First.URL }}"
                          aria-label="页码">
-                  <span class="pagination-goto">页</span>
+                  <button class="pagination-goto-btn" aria-label="跳转">跳转</button>
                   <span class="pagination-total">共 {{ $paginator.TotalNumberOfElements }} 条</span>
                 </div>
               </nav>
@@ -246,15 +247,44 @@
             <script>
               document.addEventListener('DOMContentLoaded', function() {
                 const paginationInput = document.querySelector('.pagination-input');
+                const gotoBtn = document.querySelector('.pagination-goto-btn');
+
+                function goToPage() {
+                  if (!paginationInput) return;
+
+                  const page = parseInt(paginationInput.value);
+                  const totalPages = parseInt(paginationInput.dataset.totalPages);
+                  const baseUrl = paginationInput.dataset.baseUrl || '/';
+
+                  if (isNaN(page) || page < 1 || page > totalPages) {
+                    alert('请输入有效的页码（1-' + totalPages + '）');
+                    return;
+                  }
+
+                  // 构造目标 URL
+                  let targetUrl;
+                  if (page === 1) {
+                    // 第1页：使用 baseUrl（移除 /page/X/ 部分）
+                    targetUrl = baseUrl.replace(/\/page\/\d+\/$/, '/');
+                  } else {
+                    // 其他页：baseUrl + /page/N/
+                    const cleanBase = baseUrl.replace(/\/page\/\d+\/$/, '/');
+                    targetUrl = cleanBase + 'page/' + page + '/';
+                  }
+
+                  window.location.href = targetUrl;
+                }
+
+                // 按钮点击事件
+                if (gotoBtn) {
+                  gotoBtn.addEventListener('click', goToPage);
+                }
+
+                // 输入框按 Enter 键
                 if (paginationInput) {
                   paginationInput.addEventListener('keypress', function(e) {
                     if (e.key === 'Enter') {
-                      const page = parseInt(this.value);
-                      const totalPages = parseInt(this.dataset.totalPages);
-                      if (page >= 1 && page <= totalPages) {
-                        const baseUrl = window.location.pathname.split('/page/')[0];
-                        window.location.href = page === 1 ? baseUrl : baseUrl + '/page/' + page + '/';
-                      }
+                      goToPage();
                     }
                   });
                 }
