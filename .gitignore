@@ -61,3 +61,6 @@ tools/admin-server/web/dist/
 .admin-server.log
 admin-frontend/
 !admin-frontend/dist
+
+# 环境变量配置（不提交）
+.env

@@ -422,8 +422,8 @@ dev-admin: admin-install
 	@echo "🚀 启动 Admin 管理后台..."
 	@echo ""
 	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-	@# 后台启动后端
-	@cd tools/admin-server && go run ./cmd/admin-server --port 8888 &
+	@# 后台启动后端（在 tools 目录运行，但设置项目根目录）
+	@cd tools && HUGO_TEEK_BASE_DIR=$(shell pwd) go run ./admin-server/cmd/admin-server --port 8888 &
 	@echo $$! > .admin-server.pid
 	@sleep 2
 	@echo "✅ 后端服务: http://localhost:8888"
