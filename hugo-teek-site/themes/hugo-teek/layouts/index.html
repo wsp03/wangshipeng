@@ -170,18 +170,44 @@
                   {{ $currentPage := $paginator.PageNumber }}
                   {{ $totalPages := $paginator.TotalPages }}
 
-                  {{ if le $totalPages 6 }}
+                  {{ if le $totalPages 7 }}
+                    {{/* 总页数 ≤ 7：显示所有页码 */}}
                     {{ range $paginator.Pagers }}
                     <a href="{{ .URL }}" class="pagination-number {{ if eq .PageNumber $currentPage }}active{{ end }}">
                       {{ .PageNumber }}
                     </a>
                     {{ end }}
                   {{ else }}
-                    {{ range first 6 $paginator.Pagers }}
-                    <a href="{{ .URL }}" class="pagination-number {{ if eq .PageNumber $currentPage }}active{{ end }}">
-                      {{ .PageNumber }}
-                    </a>
+                    {{/* 总页数 > 7：智能显示 [1] ... [当前-1] [当前] [当前+1] ... [最后] */}}
+                    {{/* 始终显示第1页 */}}
+                    <a href="{{ (index $paginator.Pagers 0).URL }}" class="pagination-number {{ if eq $currentPage 1 }}active{{ end }}">1</a>
+
+                    {{ if gt $currentPage 3 }}
+                      <span class="pagination-ellipsis">...</span>
                     {{ end }}
+
+                    {{/* 显示当前页附近的页码 */}}
+                    {{ $start := sub $currentPage 1 }}
+                    {{ $end := add $currentPage 1 }}
+                    {{ if lt $start 2 }}{{ $start = 2 }}{{ end }}
+                    {{ if gt $end (sub $totalPages 1) }}{{ $end = sub $totalPages 1 }}{{ end }}
+
+                    {{ range $paginator.Pagers }}
+                      {{ if and (ge .PageNumber $start) (le .PageNumber $end) }}
+                      <a href="{{ .URL }}" class="pagination-number {{ if eq .PageNumber $currentPage }}active{{ end }}">
+                        {{ .PageNumber }}
+                      </a>
+                      {{ end }}
+                    {{ end }}
+
+                    {{ if lt $currentPage (sub $totalPages 2) }}
+                      <span class="pagination-ellipsis">...</span>
+                    {{ end }}
+
+                    {{/* 始终显示最后一页 */}}
+                    <a href="{{ (index $paginator.Pagers (sub $totalPages 1)).URL }}" class="pagination-number {{ if eq $currentPage $totalPages }}active{{ end }}">
+                      {{ $totalPages }}
+                    </a>
                   {{ end }}
                 </div>
 

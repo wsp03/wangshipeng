@@ -121,7 +121,7 @@ ignoreFiles = [
 
 [pagination]
   defaultContentLanguage = "zh-cn"
-  pagerSize = 12.0
+  pagerSize = 15.0
   path = "page"
 
 # ========================================
