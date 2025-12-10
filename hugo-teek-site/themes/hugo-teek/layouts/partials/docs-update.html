@@ -3,8 +3,12 @@
 {{- $limit = cond (gt (int $limit) 0) (int $limit) 3 -}}
 {{- $moreURL := $cfg.moreURL | default "/archives/" -}}
 {{- $current := . -}}
-{{- $allDocs := where .Site.RegularPages "Section" "docs" -}}
-{{- $sorted := sort $allDocs "Date" "desc" -}}
+{{/*
+  性能优化：使用缓存的全站文档查询
+  - 原来每个页面都执行 where + sort（1687次）
+  - 现在使用 partialCached 全局缓存（仅1次）
+*/}}
+{{- $sorted := partialCached "docs-update-cached.html" . "global" -}}
 {{- $recommended := slice -}}
 {{- range $page := $sorted }}
   {{- if ne $page.RelPermalink $current.RelPermalink }}

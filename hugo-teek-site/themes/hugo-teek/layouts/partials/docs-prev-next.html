@@ -32,11 +32,13 @@
   {{- end -}}
 {{- end -}}
 
-{{/* 构建按侧边栏顺序排列的扁平页面列表 */}}
-{{- $flatPages := slice -}}
-{{- if ne $topSection.RelPermalink "/docs/" -}}
-  {{- $flatPages = partial "docs-prev-next-flatten" (dict "section" $topSection "weights" $weights "pages" $flatPages) -}}
-{{- end -}}
+{{/*
+  性能优化：使用缓存的扁平化页面列表
+  - 原来每个页面都执行递归扁平化和排序
+  - 现在使用 partialCached 按 topSection 缓存
+  - 同一分类下的页面共享缓存
+*/}}
+{{- $flatPages := partialCached "docs-prev-next-cached.html" (dict "topSection" $topSection "weights" $weights) $topSection.RelPermalink -}}
 
 {{/* 找到当前页面在列表中的索引 */}}
 {{- $currentIndex := -1 -}}

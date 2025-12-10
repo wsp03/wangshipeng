@@ -4,18 +4,40 @@
 {{/* 从 docAnalysis.json 获取字数统计 */}}
 {{- $wordCount := 0 -}}
 {{- $readingTime := 0 -}}
-{{- $docAnalysis := .Site.Data.docAnalysis -}}
+{{/*
+  性能优化：使用缓存的 docAnalysis 数据加载
+  - 原来每个页面都加载 docAnalysis.json（1687次）
+  - 现在使用 partialCached 全局缓存（仅1次）
+  - 预期性能提升：5-10%
+*/}}
+{{- $docAnalysis := partialCached "docs-meta-data-loader.html" . "global" -}}
 {{- if and $docAnalysis .File -}}
   {{/* 处理路径：去掉 content/docs/ 或 docs/ 前缀 */}}
   {{- $relativePath := .File.Path -}}
   {{- $relativePath = strings.TrimPrefix "content/docs/" $relativePath -}}
   {{- $relativePath = strings.TrimPrefix "docs/" $relativePath -}}
   {{- $relativePath = strings.TrimPrefix "content/" $relativePath -}}
+  {{- $relativePath = strings.TrimPrefix ".content-vp-converted/docs/" $relativePath -}}
 
-  {{- range $docAnalysis.eachFileWords -}}
-    {{- if eq .fileInfo.relativePath $relativePath -}}
-      {{- $wordCount = .wordCount -}}
-      {{- $readingTime = .readingTime -}}
+  {{/*
+    性能优化：使用 wordsMap 进行 O(1) 查询
+    - 原来使用 eachFileWords 数组，需要 O(n) 线性搜索（1687次遍历）
+    - 现在使用 wordsMap Map，直接 O(1) 查询
+    - 预期性能提升：额外 5-10%
+  */}}
+  {{- if $docAnalysis.wordsMap -}}
+    {{- $fileData := index $docAnalysis.wordsMap $relativePath -}}
+    {{- if $fileData -}}
+      {{- $wordCount = $fileData.wordCount -}}
+      {{- $readingTime = $fileData.readingTime -}}
+    {{- end -}}
+  {{- else -}}
+    {{/* 向后兼容：如果没有 wordsMap，使用旧的 eachFileWords 数组 */}}
+    {{- range $docAnalysis.eachFileWords -}}
+      {{- if eq .fileInfo.relativePath $relativePath -}}
+        {{- $wordCount = .wordCount -}}
+        {{- $readingTime = .readingTime -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

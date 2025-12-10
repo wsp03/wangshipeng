@@ -1,0 +1,138 @@
+{{/*
+  性能优化的侧边栏（使用预生成的树形结构）
+
+  优化说明：
+  - 不再在模板中进行排序和权重查找
+  - 直接使用 Go 工具预生成的树形结构
+  - 模板逻辑从 O(n²) 降至 O(n)
+
+  性能影响：
+  - 预期构建性能提升：10-15%
+*/}}
+{{- $root := site.GetPage "/docs" -}}
+{{- $folderIcon := `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg>` -}}
+{{- $docIcon := `<svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M623.104 76.8v159.232c0 30.72 25.088 55.808 55.808 55.808h169.472l-225.28-215.04z"/><path fill="currentColor" d="M848.384 317.44h-189.952c-34.304 0-62.464-28.16-62.464-62.464V76.8h-358.4c-34.304 0-62.464 28.16-62.464 62.464v745.472c0 34.304 28.16 62.464 62.464 62.464h548.864c34.304 0 62.464-28.16 62.464-62.464L848.384 317.44z m-578.56 101.376h271.872c18.432 0 33.792 15.36 33.792 33.792s-15.36 33.792-33.792 33.792H269.824c-18.432 0-33.792-15.36-33.792-33.792s15.36-33.792 33.792-33.792z m422.4 382.464H269.824c-18.432 0-33.792-15.36-33.792-33.792 0-18.432 15.36-33.792 33.792-33.792h422.4c18.432 0 33.792 15.36 33.792 33.792 0 18.944-14.848 33.792-33.792 33.792z m16.384-157.184H269.824c-18.432 0-33.792-15.36-33.792-33.792s15.36-33.792 33.792-33.792h438.784c18.432 0 33.792 15.36 33.792 33.792s-14.848 33.792-33.792 33.792z"/></svg>` -}}
+
+{{/* 自动查找当前页面的顶级分类 Section */}}
+{{- $topSection := . -}}
+{{- if .IsDescendant $root -}}
+  {{/* 向上遍历，找到 /docs 下的直接子 Section */}}
+  {{- $temp := . -}}
+  {{- range seq 10 -}}{{/* 最多向上查找10层，避免无限循环 */}}
+    {{- if $temp.Parent -}}
+      {{- if eq $temp.Parent.RelPermalink "/docs/" -}}
+        {{- $topSection = $temp -}}
+        {{- break -}}
+      {{- end -}}
+      {{- $temp = $temp.Parent -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if not $root -}}
+  <p class="tk-text-muted">未找到文档内容。</p>
+{{- else if ne $topSection.RelPermalink "/docs/" -}}
+  {{/* 找到了顶级分类，渲染该分类的文档树 */}}
+  <div class="sidebar-header">
+    <button class="sidebar-toggle-btn" id="sidebar-toggle" title="折叠侧边栏" aria-label="折叠/展开侧边栏">
+      <svg class="icon-collapse" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <nav class="nav" id="VPSidebarNav" aria-labelledby="sidebar-aria-label">
+    <span class="visually-hidden" id="sidebar-aria-label">Sidebar Navigation</span>
+    <div class="sidebar-marker" aria-hidden="true"></div>
+    <div class="group no-transition">
+      {{/* 使用预生成的树形结构 */}}
+      {{- $sidebarOrder := site.Data.sidebarOrder -}}
+      {{- if $sidebarOrder.tree -}}
+        {{/* 使用文件路径而不是URL路径进行匹配（避免 section mapping 干扰） */}}
+        {{- $topSectionFilePath := "" -}}
+        {{- if $topSection.File -}}
+          {{/* 从 File.Path 提取目录名（去掉 content/docs/ 前缀和 _index.md） */}}
+          {{- $filePath := $topSection.File.Path -}}
+          {{- $filePath = strings.TrimPrefix "content/docs/" $filePath -}}
+          {{- $filePath = strings.TrimPrefix "docs/" $filePath -}}
+          {{- $filePath = strings.TrimPrefix ".content-vp-converted/docs/" $filePath -}}
+          {{- if strings.HasSuffix $filePath "_index.md" -}}
+            {{- $topSectionFilePath = strings.TrimSuffix "/_index.md" $filePath -}}
+          {{- else -}}
+            {{- $topSectionFilePath = $filePath -}}
+          {{- end -}}
+        {{- end -}}
+
+        {{- range $sidebarOrder.tree -}}
+          {{/* 匹配顶级 section 的文件路径 */}}
+          {{- $nodePath := strings.TrimSuffix "/_index.md" .path -}}
+          {{- if eq $nodePath $topSectionFilePath -}}
+            {{- template "teek-render-sidebar-node" (dict "node" . "level" 0 "folderIcon" $folderIcon "docIcon" $docIcon) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- else -}}
+        <p class="tk-text-muted" style="padding: 1rem;">侧边栏数据正在生成中...</p>
+      {{- end -}}
+    </div>
+  </nav>
+{{- else -}}
+  {{/* 无法识别分类或在文档根目录，显示提示信息 */}}
+  <div class="nav" id="VPSidebarNav">
+    <div class="sidebar-marker" aria-hidden="true"></div>
+    <div class="group no-transition">
+      <p class="tk-text-muted" style="padding: 1rem;">请从导航栏选择一个技术分类查看文档。</p>
+    </div>
+  </div>
+{{- end -}}
+
+{{/* 递归渲染树节点 */}}
+{{- define "teek-render-sidebar-node" -}}
+  {{- $node := .node -}}
+  {{- $level := .level -}}
+  {{- $folderIcon := .folderIcon -}}
+  {{- $docIcon := .docIcon -}}
+  {{- $hasChildren := gt (len $node.children) 0 -}}
+
+  <section class="VPSidebarItem level-{{ $level }} {{ if $hasChildren }}collapsible collapsed{{ else }}is-link{{ end }}" data-path="{{ $node.relPermalink }}" aria-label="{{ if $hasChildren }}文件夹{{ else }}文档{{ end }}: {{ $node.title }}">
+    <div class="item"{{ if $hasChildren }} role="button" tabindex="0" aria-expanded="false" aria-label="展开/折叠 {{ $node.title }}"{{ end }}>
+      <div class="indicator"></div>
+      {{- if $hasChildren -}}
+        {{- $icon := ($folderIcon | safeHTML) -}}
+        {{- if eq $level 0 -}}
+          <h2 class="text">
+            <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
+            {{ $node.title }}
+          </h2>
+        {{- else if eq $level 1 -}}
+          <h3 class="text">
+            <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
+            {{ $node.title }}
+          </h3>
+        {{- else -}}
+          <span class="text">
+            <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
+            {{ $node.title }}
+          </span>
+        {{- end -}}
+        <div class="caret" role="presentation">
+          <span class="vpi-chevron-right caret-icon"></span>
+        </div>
+      {{- else -}}
+        {{- $icon := ($docIcon | safeHTML) -}}
+        <a class="VPLink link" href="{{ $node.relPermalink }}" data-path="{{ $node.relPermalink }}">
+          <span class="sidebar-icon sidebar-icon--doc">{{ $icon }}</span>
+          <span class="text">{{ $node.title }}</span>
+        </a>
+      {{- end -}}
+    </div>
+    {{- if $hasChildren -}}
+      <div class="items">
+        {{/* 递归渲染子节点（已经排好序了，无需再排序） */}}
+        {{- range $node.children -}}
+          {{- template "teek-render-sidebar-node" (dict "node" . "level" (add $level 1) "folderIcon" $folderIcon "docIcon" $docIcon) -}}
+        {{- end -}}
+      </div>
+    {{- end -}}
+  </section>
+{{- end -}}
