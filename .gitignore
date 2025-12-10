@@ -55,3 +55,9 @@ hugo-teek-site/config/_default/menus.toml
 hugo-teek-site/config/_default/module.toml
 .config-server.log
 vditor.tar.gz
+# Admin 管理后台
+tools/admin-server/web/dist/
+.admin-server.pid
+.admin-server.log
+admin-frontend/
+!admin-frontend/dist

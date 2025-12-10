@@ -403,3 +403,79 @@ docker-push:
 docker-release: docker-build-ci docker-push
 	@echo "✅ Docker 镜像发布完成"
 
+
+# ============================================
+# Admin 管理后台
+# ============================================
+
+# 安装前端依赖
+admin-install:
+	@echo "📦 安装前端依赖..."
+	@if [ ! -d "admin-frontend/node_modules" ]; then \
+		cd admin-frontend && npm install; \
+	else \
+		echo "✅ 依赖已安装，跳过"; \
+	fi
+
+# 开发模式（前后端同时启动）
+dev-admin: admin-install
+	@echo "🚀 启动 Admin 管理后台..."
+	@echo ""
+	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+	@# 后台启动后端
+	@cd tools/admin-server && go run ./cmd/admin-server --port 8888 &
+	@echo $$! > .admin-server.pid
+	@sleep 2
+	@echo "✅ 后端服务: http://localhost:8888"
+	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+	@echo ""
+	@# 前端开发服务器（阻塞）
+	@cd admin-frontend && npm run dev || $(MAKE) stop-admin
+
+# 停止 Admin 服务
+stop-admin:
+	@echo "🛑 停止 Admin 服务..."
+	@if [ -f .admin-server.pid ]; then \
+		kill $$(cat .admin-server.pid) 2>/dev/null || true; \
+		rm .admin-server.pid; \
+		echo "✅ 服务已停止"; \
+	fi
+
+# 构建前端
+admin-build-frontend:
+	@echo "🏗️  构建前端..."
+	@cd admin-frontend && npm run build
+	@echo "✅ 前端构建完成: admin-frontend/dist"
+
+# 嵌入前端到后端
+admin-embed: admin-build-frontend
+	@echo "📦 嵌入前端资源..."
+	@rm -rf tools/admin-server/web/dist
+	@mkdir -p tools/admin-server/web
+	@cp -r admin-frontend/dist tools/admin-server/web/
+	@echo "✅ 前端资源已嵌入"
+
+# 编译后端（包含嵌入前端）
+admin-build-backend: admin-embed
+	@echo "🔨 编译后端..."
+	@cd tools/admin-server && go build -o ../../bin/linux/admin-server ./cmd/admin-server
+	@echo "✅ 后端编译完成: bin/linux/admin-server"
+
+# 完整发布构建
+admin-release: admin-build-backend
+	@echo ""
+	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+	@echo "✅ Admin 发布完成!"
+	@echo ""
+	@echo "运行: bin/linux/admin-server --port 8888"
+	@echo "访问: http://localhost:8888/admin/"
+	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+
+# 清理 Admin 构建产物
+clean-admin:
+	@echo "🧹 清理 Admin 构建产物..."
+	@rm -rf admin-frontend/dist
+	@rm -rf admin-frontend/node_modules
+	@rm -rf tools/admin-server/web/dist
+	@rm -f bin/linux/admin-server
+	@echo "✅ 清理完成"
