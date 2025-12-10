@@ -47,7 +47,9 @@
     <div class="sidebar-marker" aria-hidden="true"></div>
     <div class="group no-transition">
       {{/* 使用预生成的树形结构 */}}
-      {{- $sidebarOrder := site.Data.sidebarOrder -}}
+      {{/* Hugo 对连字符文件名的转换：sidebar-order.json → site.Data["sidebar-order"] */}}
+      {{- $sidebarOrder := index site.Data "sidebar-order" -}}
+
       {{- if $sidebarOrder.tree -}}
         {{/* 使用文件路径而不是URL路径进行匹配（避免 section mapping 干扰） */}}
         {{- $topSectionFilePath := "" -}}
@@ -86,7 +88,7 @@
   </div>
 {{- end -}}
 
-{{/* 递归渲染树节点 */}}
+{{/* 递归渲染树节点 - 使用 Hugo GetPage 获取正确的 URL */}}
 {{- define "teek-render-sidebar-node" -}}
   {{- $node := .node -}}
   {{- $level := .level -}}
@@ -94,7 +96,15 @@
   {{- $docIcon := .docIcon -}}
   {{- $hasChildren := gt (len $node.children) 0 -}}
 
-  <section class="VPSidebarItem level-{{ $level }} {{ if $hasChildren }}collapsible collapsed{{ else }}is-link{{ end }}" data-path="{{ $node.relPermalink }}" aria-label="{{ if $hasChildren }}文件夹{{ else }}文档{{ end }}: {{ $node.title }}">
+  {{/* 通过路径获取 Hugo Page 对象，以获得正确的 permalink（考虑 section mapping） */}}
+  {{- $pagePath := printf "/docs/%s" $node.path -}}
+  {{- $page := site.GetPage $pagePath -}}
+  {{- $permalink := $node.relPermalink -}}
+  {{- if $page -}}
+    {{- $permalink = $page.RelPermalink -}}
+  {{- end -}}
+
+  <section class="VPSidebarItem level-{{ $level }} {{ if $hasChildren }}collapsible collapsed{{ else }}is-link{{ end }}" data-path="{{ $permalink }}" aria-label="{{ if $hasChildren }}文件夹{{ else }}文档{{ end }}: {{ $node.title }}">
     <div class="item"{{ if $hasChildren }} role="button" tabindex="0" aria-expanded="false" aria-label="展开/折叠 {{ $node.title }}"{{ end }}>
       <div class="indicator"></div>
       {{- if $hasChildren -}}
@@ -120,7 +130,7 @@
         </div>
       {{- else -}}
         {{- $icon := ($docIcon | safeHTML) -}}
-        <a class="VPLink link" href="{{ $node.relPermalink }}" data-path="{{ $node.relPermalink }}">
+        <a class="VPLink link" href="{{ $permalink }}" data-path="{{ $permalink }}">
           <span class="sidebar-icon sidebar-icon--doc">{{ $icon }}</span>
           <span class="text">{{ $node.title }}</span>
         </a>
