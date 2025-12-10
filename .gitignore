@@ -5,6 +5,7 @@ hugo-teek-site/resources/
 .gocache/
 vitepress-theme-teek-1.5.1/
 hugo-teek-site/data/sidebarOrder.json
+hugo-teek-site/data/sidebar-order.json
 .content-vp-converted
 hugo-teek-site/.content-vp-converted/
 # 自动生成的索引文件（由 make gen-index 生成）
