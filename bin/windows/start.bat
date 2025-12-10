@@ -41,7 +41,8 @@ if not exist "hugo-teek-site\hugo.toml" (
     exit /b 1
 )
 
-echoREM ====================================================
+echo.
+echo ====================================================
 echo Clean Old Files
 echo ====================================================
 echo.
@@ -84,6 +85,48 @@ bin\windows\hugo-teek-tools.exe convert
 REM Document Analysis
 echo [6/6] Document Analysis...
 bin\windows\hugo-teek-tools.exe analysis
+
+echo.
+echo ====================================================
+echo Build Site for Search Index
+echo ====================================================
+echo.
+
+REM Build site to generate HTML files for Pagefind indexing
+echo Building site...
+bin\windows\hugo.exe --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+if errorlevel 1 (
+    echo.
+    echo [WARNING] Hugo build failed, search may not work properly
+    echo Continuing anyway...
+    echo.
+)
+
+echo.
+echo ====================================================
+echo Generate Pagefind Search Index
+echo ====================================================
+echo.
+
+REM Check if Pagefind exists
+if exist "bin\windows\pagefind.exe" (
+    echo Generating search index...
+    bin\windows\pagefind.exe --site hugo-teek-site\public --output-subdir _pagefind --glob "**/*.html"
+    if errorlevel 1 (
+        echo.
+        echo [WARNING] Pagefind indexing failed, search may not work
+        echo Continuing anyway...
+        echo.
+    ) else (
+        echo Search index generated successfully
+        echo.
+    )
+) else (
+    echo [WARNING] Pagefind not found at bin\windows\pagefind.exe
+    echo Search functionality will not be available
+    echo To fix: Run 'bin\windows\start.bat --force' to download tools
+    echo.
+)
 
 echo.
 echo ====================================================
