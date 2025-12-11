@@ -6,6 +6,10 @@ hugo-teek-site/resources/
 vitepress-theme-teek-1.5.1/
 hugo-teek-site/data/sidebarOrder.json
 hugo-teek-site/data/sidebar-order.json
+
+# 图库数据文件（不提交，可通过同步功能从文件系统重建）
+hugo-teek-site/data/gallery.json
+hugo-teek-site/data/albums.json
 .content-vp-converted
 hugo-teek-site/.content-vp-converted/
 # 自动生成的索引文件（由 make gen-index 生成）
