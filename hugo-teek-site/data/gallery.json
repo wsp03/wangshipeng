@@ -15,24 +15,5 @@
       "isAvailable": true,
       "statusCode": 200
     }
-  },
-  {
-    "id": "c040c9a4-b357-4bbf-9b4c-78616338ebc9",
-    "type": "local",
-    "albumId": "e241493f-e447-47fb-8ed0-c0ffaedcb8be",
-    "title": "阿达说的",
-    "description": "啊实打",
-    "tags": null,
-    "createdAt": "2025-12-11T18:33:26.179786877+08:00",
-    "updatedAt": "2025-12-11T18:33:26.179786877+08:00",
-    "localFile": {
-      "filename": "1765449204429251699.webp",
-      "originalName": "67EC3AE7-2EBD-4EBB-8D15-218AD6460543.jpg",
-      "size": 620092,
-      "mimeType": "image/webp",
-      "url": "/images/1765449204429251699.webp",
-      "width": 4074,
-      "height": 2880
-    }
   }
 ]
