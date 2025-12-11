@@ -422,11 +422,13 @@ dev-admin: admin-install
 	@echo "🚀 启动 Admin 管理后台..."
 	@echo ""
 	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-	@# 后台启动后端（在 tools 目录运行，但设置项目根目录）
-	@cd tools && HUGO_TEEK_BASE_DIR=$(shell pwd) go run ./admin-server/cmd/admin-server --port 8888 &
+	@# 初始化环境变量
+	@bash scripts/init-env.sh
+	@# 后台启动后端（从环境变量加载配置）
+	@bash -c 'source .env && cd tools && go run ./admin-server/cmd/admin-server --port $${HUGO_TEEK_PORT:-8888}' &
 	@echo $$! > .admin-server.pid
 	@sleep 2
-	@echo "✅ 后端服务: http://localhost:8888"
+	@echo "✅ 后端服务: http://localhost:$${HUGO_TEEK_PORT:-8888}"
 	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 	@echo ""
 	@# 前端开发服务器（阻塞）

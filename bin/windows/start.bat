@@ -32,6 +32,15 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM Initialize environment variables
+echo.
+echo Initializing environment variables...
+call "%SCRIPT_DIR%init-env.bat"
+if errorlevel 1 (
+    echo [WARNING] Environment initialization failed, continuing anyway...
+    echo.
+)
+
 REM Verify hugo.toml exists
 if not exist "hugo-teek-site\hugo.toml" (
     echo.
