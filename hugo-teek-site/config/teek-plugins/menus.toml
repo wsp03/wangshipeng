@@ -158,7 +158,7 @@
   name = "📃 分类页"
   parent = "index"
   url = "/categories/"
-  weight = 21.0
+  weight = 22.0
   [main.params]
     icon = "folder"
 
@@ -166,7 +166,7 @@
   name = "🔖 标签页"
   parent = "index"
   url = "/tags/"
-  weight = 22.0
+  weight = 21.0
   [main.params]
     icon = "tag"
 
@@ -196,7 +196,7 @@
   name = "👋 关于我"
   parent = "about"
   url = "/about/me/"
-  weight = 27.0
+  weight = 26.0
   [main.params]
     icon = "user"
 
@@ -204,7 +204,7 @@
   name = "🎉 关于本站"
   parent = "about"
   url = "/about/website/"
-  weight = 26.0
+  weight = 27.0
   [main.params]
     icon = "info"
 

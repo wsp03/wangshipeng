@@ -196,7 +196,7 @@
   name = "👋 关于我"
   parent = "about"
   url = "/about/me/"
-  weight = 27.0
+  weight = 26.0
   [main.params]
     icon = "user"
 
@@ -204,7 +204,7 @@
   name = "🎉 关于本站"
   parent = "about"
   url = "/about/website/"
-  weight = 26.0
+  weight = 27.0
   [main.params]
     icon = "info"
 
@@ -277,15 +277,4 @@
   weight = 35.0
   [main.params]
     icon = "heart"
-
-[[main]]
-  name = "测试111"
-  url = "#"
-  weight = 36.0
-  [main.params]
-    icon = ""
-    description = ""
-    external = false
-    hidden = false
-    target = "_blank"
 
