@@ -48,3 +48,39 @@
 .VPSidebar .sidebar-marker.visible {
   opacity: 1;
 }
+
+// ========================================
+// 性能优化 - 渐进式渲染和懒加载
+// ========================================
+
+// 使用 content-visibility 优化长列表渲染
+.VPSidebar .VPSidebarItem {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40px; // 预估项目高度
+}
+
+// 对于折叠的项目，跳过渲染子项
+.VPSidebar .VPSidebarItem.collapsed > .items {
+  content-visibility: hidden;
+}
+
+// 文档内容区域优化
+.tk-doc-content {
+  // 优化长文章渲染
+  > * {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 100px;
+  }
+
+  // 图片容器优化
+  img {
+    // 已在 render-image.html 中设置 loading="lazy"
+    // 这里添加额外的优化
+    will-change: auto; // 只在需要时启用硬件加速
+  }
+}
+
+// 减少重绘区域
+.VPSidebar .nav {
+  contain: layout style;
+}

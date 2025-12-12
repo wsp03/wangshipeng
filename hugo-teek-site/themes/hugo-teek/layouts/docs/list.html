@@ -7,32 +7,20 @@
 <div class="VPDoc has-sidebar tk-card">
   <div class="container">
     <aside class="VPSidebar" id="VPSidebarContainer" aria-label="文档导航">
-      <!-- <div class="curtain"></div> -->
-      <!-- DEBUG: 当前页面 RelPermalink = {{ .RelPermalink }} -->
       {{- $topSection := . -}}
       {{- $root := site.GetPage "/docs" -}}
-      <!-- DEBUG: $root 存在 = {{ if $root }}true{{ else }}false{{ end }} -->
-      {{- if $root -}}
-        <!-- DEBUG: $root.RelPermalink = {{ $root.RelPermalink }} -->
-      {{- end -}}
       {{- if .IsDescendant $root -}}
-        <!-- DEBUG: 当前页面是 $root 的子孙 -->
         {{- $temp := . -}}
         {{- range seq 10 -}}
           {{- if $temp.Parent -}}
-            <!-- DEBUG: Parent RelPermalink = {{ $temp.Parent.RelPermalink }} -->
             {{- if eq $temp.Parent.RelPermalink "/docs/" -}}
               {{- $topSection = $temp -}}
-              <!-- DEBUG: 找到 topSection = {{ $topSection.RelPermalink }} -->
               {{- break -}}
             {{- end -}}
             {{- $temp = $temp.Parent -}}
           {{- end -}}
         {{- end -}}
-      {{- else -}}
-        <!-- DEBUG: 当前页面不是 $root 的子孙，使用当前页面作为 topSection -->
       {{- end -}}
-      <!-- DEBUG: 最终 topSection.RelPermalink = {{ $topSection.RelPermalink }} -->
       {{ partialCached "docs-sidebar-tree.html" $topSection $topSection.RelPermalink }}
     </aside>
 
