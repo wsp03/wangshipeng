@@ -250,7 +250,7 @@ cleanup-dev:
 	@$(MAKE) stop-config
 
 # 本地生产构建(如果有hugo 和 pagefind 在当前代码目录下)
-build: merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
+build: clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
 	@echo "🏗️  构建生产版本..."
 	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
@@ -265,31 +265,34 @@ build-docker:
 	THEME=$${DETECTED_THEME:-hugo-teek}; \
 	echo "   🎨 检测到主题: $$THEME"; \
 	echo ""; \
-	echo "⚙️  [0/9] 合并配置文件..."; \
+	echo "🧹 [1/10] 清理旧文件..."; \
+	/usr/bin/hugo-teek-tools clean --base-dir /workspace
+	@echo ""
+	@echo "⚙️  [2/10] 合并配置文件..."; \
 	/usr/bin/hugo-teek-tools config merge --base-dir /workspace
 	@echo ""
-	@echo "🔧 [2/9] 修复 Front Matter..."
+	@echo "🔧 [3/10] 修复 Front Matter..."
 	@/usr/bin/hugo-teek-tools frontmatter --base-dir /workspace
 	@echo ""
-	@echo "🔗 [3/9] 生成 Permalink..."
+	@echo "🔗 [4/10] 生成 Permalink..."
 	@/usr/bin/hugo-teek-tools permalink --base-dir /workspace
 	@echo ""
-	@echo "📊 [4/9] 生成侧边栏排序..."
+	@echo "📊 [5/10] 生成侧边栏排序..."
 	@/usr/bin/hugo-teek-tools sidebar --base-dir /workspace
 	@echo ""
-	@echo "📄 [5/9] 生成索引页..."
+	@echo "📄 [6/10] 生成索引页..."
 	@/usr/bin/hugo-teek-tools index --base-dir /workspace
 	@echo ""
-	@echo "🔄 [6/9] VitePress 语法转换..."
+	@echo "🔄 [7/10] VitePress 语法转换..."
 	@/usr/bin/hugo-teek-tools convert --base-dir /workspace
 	@echo ""
-	@echo "📊 [7/9] 文档分析..."
+	@echo "📊 [8/10] 文档分析..."
 	@/usr/bin/hugo-teek-tools analysis --base-dir /workspace
 	@echo ""
-	@echo "🏗️  [8/9] 构建站点..."
+	@echo "🏗️  [9/10] 构建站点..."
 	@/usr/local/bin/hugo --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo ""
-	@echo "🔍 [9/9] 生成 Pagefind 搜索索引..."
+	@echo "🔍 [10/10] 生成 Pagefind 搜索索引..."
 	@/usr/local/bin/pagefind --site hugo-teek-site/public --output-subdir _pagefind
 	@echo ""
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"

@@ -47,6 +47,15 @@ echo Execute Build Process
 echo ====================================================
 echo.
 
+REM Clean old files first
+echo [*] Cleaning old files...
+bin\windows\hugo-teek-tools.exe clean
+if errorlevel 1 (
+    echo.
+    echo [WARNING] Clean failed, continuing anyway...
+    echo.
+)
+
 REM Execute full build process
 echo [*] Merging configurations...
 bin\windows\hugo-teek-tools.exe config merge

@@ -93,7 +93,37 @@ bin\windows\init-env.bat
 - 加载所有环境变量
 - 验证和创建必要的目录
 
-### 5. check-and-install.bat - 工具检查和安装
+### 5. force-clean.bat - 强制清理缓存 🆕
+
+强制清理所有缓存和构建文件（深度清理）。
+
+```batch
+bin\windows\force-clean.bat
+```
+
+**功能**：
+- 删除 `public/` 目录（构建输出）
+- 删除 `resources/` 目录（Hugo SCSS 缓存）⭐
+- 删除 `.content-vp-converted/` 目录
+- 删除 Hugo 构建锁文件
+- 删除动态生成的配置文件
+
+**使用场景**：
+- CSS 样式更新后不生效
+- TOC（目录）不显示
+- 主题更新后样式未更新
+- 出现奇怪的缓存问题
+
+**操作步骤**：
+```batch
+# 1. 强制清理
+bin\windows\force-clean.bat
+
+# 2. 重新启动开发服务器
+bin\windows\start.bat
+```
+
+### 6. check-and-install.bat - 工具检查和安装
 
 检查并下载必要的工具（内部使用）。
 
@@ -125,6 +155,45 @@ bin\windows\init-env.bat
 - `IMAGE_CONVERT_QUALITY` - WebP 质量（0-100）
 
 ## 故障排除
+
+### 问题：TOC（目录）不显示 🔥
+
+**症状**：
+- Linux 环境下可以看到右侧 TOC
+- Windows 环境下 TOC 不显示
+
+**原因**：
+- Hugo 的 `resources/` 目录缓存了旧版本的 CSS
+- 主题 CSS 文件已更新，但 Hugo 没有重新编译 SCSS
+
+**解决方案**：
+```batch
+# 方法 1：使用强制清理脚本（推荐）
+bin\windows\force-clean.bat
+bin\windows\start.bat
+
+# 方法 2：手动删除缓存
+rd /s /q hugo-teek-site\resources
+rd /s /q hugo-teek-site\public
+bin\windows\start.bat
+```
+
+### 问题：CSS 样式更新不生效
+
+**症状**：
+- 修改了主题 CSS 文件
+- 重新启动开发服务器后样式没有变化
+
+**原因**：
+- Hugo 缓存了编译后的 CSS
+- `resources/` 目录中保存了旧的编译结果
+
+**解决方案**：
+```batch
+# 使用强制清理
+bin\windows\force-clean.bat
+bin\windows\start.bat
+```
 
 ### 问题：工具无法下载
 
@@ -207,6 +276,11 @@ bin\windows\build.bat
 5. **自动清理**：`start-admin.bat` 会在退出时自动停止后端服务
 
 ## 更新日志
+
+### 2025-12-12
+- ✨ 新增 `force-clean.bat` - 强制清理缓存脚本
+- 🐛 修复 TOC（目录）不显示问题
+- 📝 更新故障排除文档
 
 ### 2025-12-11
 - ✨ 新增 `init-env.bat` - 环境变量自动配置
