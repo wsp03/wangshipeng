@@ -69,3 +69,6 @@ admin-frontend/
 
 # 环境变量配置（不提交）
 .env
+
+!hugo-teek-site/content/docs/
+!hugo-teek-site/content/docs/**/*.md
