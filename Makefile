@@ -280,6 +280,14 @@ build-docker:
 	@echo "📊 [5/10] 生成侧边栏排序..."
 	@/usr/bin/hugo-teek-tools sidebar --base-dir /workspace
 	@echo ""
+	@echo "📋 验证侧边栏数据..."
+	@if [ -f "hugo-teek-site/data/sidebarOrder.json" ]; then \
+		echo "   ✅ sidebarOrder.json 已生成"; \
+		echo "   📊 Tree 节点数: $$(cat hugo-teek-site/data/sidebarOrder.json | grep -o '"title"' | wc -l)"; \
+	else \
+		echo "   ❌ 警告: sidebarOrder.json 未生成！"; \
+	fi
+	@echo ""
 	@echo "📄 [6/10] 生成索引页..."
 	@/usr/bin/hugo-teek-tools index --base-dir /workspace
 	@echo ""
@@ -293,7 +301,7 @@ build-docker:
 	@/usr/local/bin/hugo --environment=$$THEME --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo ""
 	@echo "🔍 [10/10] 生成 Pagefind 搜索索引..."
-	@/usr/local/bin/pagefind --site hugo-teek-site/public --output-subdir _pagefind
+	@/usr/local/bin/pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "**/*.html"
 	@echo ""
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
