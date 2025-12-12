@@ -50,6 +50,18 @@
       {{/* Hugo 对连字符文件名的转换：sidebar-order.json → site.Data["sidebar-order"] */}}
       {{- $sidebarOrder := site.Data.sidebarOrder -}}
 
+      {{/* 调试信息 - 生产环境请删除 */}}
+      {{- if not $sidebarOrder -}}
+        <!-- DEBUG: sidebarOrder 数据不存在 -->
+        <p class="tk-text-muted" style="padding: 1rem;">❌ 错误: sidebarOrder 数据未加载</p>
+      {{- else if not $sidebarOrder.tree -}}
+        <!-- DEBUG: sidebarOrder.tree 不存在 -->
+        <p class="tk-text-muted" style="padding: 1rem;">❌ 错误: sidebarOrder.tree 不存在</p>
+        <pre style="font-size: 0.8em; padding: 0.5rem; overflow: auto;">{{ $sidebarOrder }}</pre>
+      {{- else -}}
+        <!-- DEBUG: 数据已加载，tree 节点数: {{ len $sidebarOrder.tree }} -->
+      {{- end -}}
+
       {{- if $sidebarOrder.tree -}}
         {{/* 使用文件路径而不是URL路径进行匹配（避免 section mapping 干扰） */}}
         {{- $topSectionFilePath := "" -}}

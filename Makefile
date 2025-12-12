@@ -281,11 +281,12 @@ build-docker:
 	@/usr/bin/hugo-teek-tools sidebar --base-dir /workspace
 	@echo ""
 	@echo "📋 验证侧边栏数据..."
-	@if [ -f "hugo-teek-site/data/sidebarOrder.json" ]; then \
+	@if [ -f "/workspace/hugo-teek-site/data/sidebarOrder.json" ]; then \
 		echo "   ✅ sidebarOrder.json 已生成"; \
-		echo "   📊 Tree 节点数: $$(cat hugo-teek-site/data/sidebarOrder.json | grep -o '"title"' | wc -l)"; \
+		echo "   📊 Tree 节点数: $$(cat /workspace/hugo-teek-site/data/sidebarOrder.json | grep -o '"title"' | wc -l)"; \
 	else \
 		echo "   ❌ 警告: sidebarOrder.json 未生成！"; \
+		ls -la /workspace/hugo-teek-site/data/ || echo "   data 目录不存在"; \
 	fi
 	@echo ""
 	@echo "📄 [6/10] 生成索引页..."
@@ -298,6 +299,20 @@ build-docker:
 	@/usr/bin/hugo-teek-tools analysis --base-dir /workspace
 	@echo ""
 	@echo "🏗️  [9/10] 构建站点..."
+	@echo "📋 构建前检查..."
+	@if [ -f "hugo-teek-site/data/sidebarOrder.json" ]; then \
+		TREE_COUNT=$$(cat hugo-teek-site/data/sidebarOrder.json | grep -o '"title"' | wc -l); \
+		FILE_SIZE=$$(ls -lh hugo-teek-site/data/sidebarOrder.json | awk '{print $$5}'); \
+		echo "   ✅ sidebarOrder.json 存在"; \
+		echo "   📊 标题数量: $$TREE_COUNT"; \
+		echo "   📂 文件大小: $$FILE_SIZE"; \
+		if [ "$$TREE_COUNT" -eq "0" ]; then \
+			echo "   ⚠️  警告: 数据文件为空！"; \
+		fi; \
+	else \
+		echo "   ❌ 错误: sidebarOrder.json 不存在！"; \
+		exit 1; \
+	fi
 	@/usr/local/bin/hugo --environment=$$THEME --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo ""
 	@echo "🔍 [10/10] 生成 Pagefind 搜索索引..."
