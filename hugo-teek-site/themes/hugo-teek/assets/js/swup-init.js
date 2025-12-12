@@ -91,7 +91,6 @@
         () => window.initTocTooltip && window.initTocTooltip(),
         () => window.initTocResize && window.initTocResize(),
         () => window.initAppreciation && window.initAppreciation(),
-        () => window.initTwikoo && window.initTwikoo(),
         () => window.initInlineToc && window.initInlineToc()
       ];
 
@@ -101,12 +100,21 @@
               const task = lowPriorityTasks.shift();
               task();
               // 再次调度下一个任务，留出时间给主线程处理 UI 响应
-              setTimeout(processTask, 10); 
+              setTimeout(processTask, 10);
           }
       };
-      
+
       // 启动低优先级任务队列
       setTimeout(processTask, 100);
+
+      // 评论系统单独处理 - 确保在 DOM 稳定后初始化
+      // 延迟稍长一点，让其他关键内容先加载
+      setTimeout(() => {
+        if (window.initTwikoo && document.getElementById('tcomment')) {
+          console.log('[Swup] 准备初始化评论系统');
+          window.initTwikoo();
+        }
+      }, 300);
 
       // ============================================================
       // 滚动处理（即时执行）

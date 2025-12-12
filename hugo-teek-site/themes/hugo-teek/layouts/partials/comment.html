@@ -5,28 +5,63 @@
 {{/* Twikoo library loaded directly in scripts.html for article pages */}}
 <script>
   (function() {
+    let twikooInstance = null; // 保存 Twikoo 实例，防止重复初始化
+
     function initTwikoo() {
-      if (typeof twikoo !== 'undefined') {
-        twikoo.init({
-          envId: '{{ .Site.Params.comment.envId }}',
-          el: '#tcomment',
-          lang: 'zh-CN',
-          path: window.location.pathname,
-        });
-      } else {
-        // Twikoo not ready yet, wait and retry
-        setTimeout(initTwikoo, 100);
+      // 检查容器是否存在
+      const container = document.getElementById('tcomment');
+      if (!container) {
+        console.warn('[Twikoo] 容器 #tcomment 不存在，延迟重试');
+        setTimeout(initTwikoo, 50);
+        return;
       }
+
+      // 检查 Twikoo 库是否加载
+      if (typeof twikoo === 'undefined') {
+        console.warn('[Twikoo] 库未加载，延迟重试');
+        setTimeout(initTwikoo, 100);
+        return;
+      }
+
+      // 如果已经有实例，先销毁
+      if (twikooInstance) {
+        console.log('[Twikoo] 销毁旧实例');
+        try {
+          // 清空容器
+          container.innerHTML = '';
+        } catch (e) {
+          console.warn('[Twikoo] 销毁旧实例失败:', e);
+        }
+      }
+
+      // 初始化新实例
+      console.log('[Twikoo] 初始化评论系统:', window.location.pathname);
+      twikoo.init({
+        envId: '{{ .Site.Params.comment.envId }}',
+        el: '#tcomment',
+        lang: 'zh-CN',
+        path: window.location.pathname,
+        onCommentLoaded: function() {
+          console.log('[Twikoo] 评论加载完成');
+        }
+      }).then(() => {
+        twikooInstance = true;
+        console.log('[Twikoo] 初始化成功');
+      }).catch((err) => {
+        console.error('[Twikoo] 初始化失败:', err);
+        twikooInstance = null;
+      });
     }
 
-    // 导出到全局，供Swup调用
+    // 导出到全局，供 Swup 调用
     window.initTwikoo = initTwikoo;
 
-    // Start initialization when DOM is ready
+    // 首次加载时初始化
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initTwikoo);
     } else {
-      initTwikoo();
+      // DOM 已就绪，延迟一点确保容器完全渲染
+      setTimeout(initTwikoo, 100);
     }
   })();
 </script>
