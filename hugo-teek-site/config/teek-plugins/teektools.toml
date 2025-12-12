@@ -15,7 +15,7 @@
   # 路径配置
   [teekTools.paths]
     # 额外的文档目录（相对于项目根目录）
-    contentDocsAdditional = ["docs"]
+    # contentDocsAdditional = []  # 仅在有外部文档目录时配置
 
   # Permalink 生成配置
   [teekTools.permalink]
