@@ -290,7 +290,7 @@ build-docker:
 	@/usr/bin/hugo-teek-tools analysis --base-dir /workspace
 	@echo ""
 	@echo "🏗️  [9/10] 构建站点..."
-	@/usr/local/bin/hugo --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+	@/usr/local/bin/hugo --environment=$$THEME --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo ""
 	@echo "🔍 [10/10] 生成 Pagefind 搜索索引..."
 	@/usr/local/bin/pagefind --site hugo-teek-site/public --output-subdir _pagefind
