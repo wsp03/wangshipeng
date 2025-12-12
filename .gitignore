@@ -12,8 +12,9 @@ hugo-teek-site/data/gallery.json
 hugo-teek-site/data/albums.json
 .content-vp-converted
 hugo-teek-site/.content-vp-converted/
-# 自动生成的索引文件（由 make gen-index 生成）
-hugo-teek-site/content/docs/**/_index.md
+# 注意：_index.md 文件对侧边栏树结构至关重要，需要提交到仓库
+# 如果是自动生成的，应该和其他生成文件（如 sidebarOrder.json）一样被提交
+# hugo-teek-site/content/docs/**/_index.md
 
 # 二进制文件
 hugo
