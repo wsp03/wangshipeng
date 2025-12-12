@@ -48,7 +48,7 @@
     <div class="group no-transition">
       {{/* 使用预生成的树形结构 */}}
       {{/* Hugo 对连字符文件名的转换：sidebar-order.json → site.Data["sidebar-order"] */}}
-      {{- $sidebarOrder := index site.Data "sidebar-order" -}}
+      {{- $sidebarOrder := site.Data.sidebarOrder -}}
 
       {{- if $sidebarOrder.tree -}}
         {{/* 使用文件路径而不是URL路径进行匹配（避免 section mapping 干扰） */}}

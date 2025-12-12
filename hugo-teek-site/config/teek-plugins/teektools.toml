@@ -47,7 +47,7 @@
   # 侧边栏配置
   [teekTools.sidebar]
     enabled = true
-    outputFile = "hugo-teek-site/data/sidebar-order.json"
+    outputFile = "hugo-teek-site/data/sidebarOrder.json"
     defaultWeight = 50
     extractFromPrefix = true
 
