@@ -813,7 +813,7 @@ body.sidebar-collapsed {
   }
 
   // 右侧TOC：固定宽度，不伸缩
-  .VPDoc.has-sidebar .container > .aside {
+  .VPDoc.has-sidebar .container .aside {
     display: block !important;  // 确保在大屏幕上显示 TOC
     flex: 0 0 var(--toc-width, 256px) !important;
     width: var(--toc-width, 256px) !important;

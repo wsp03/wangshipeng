@@ -162,7 +162,7 @@ gen-vp-convert: check-bins
 	@$(TOOLS_BIN) convert
 
 # 开发模式（统一流程，配置驱动）
-dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis start-config start-content-watcher
+dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
 	@echo "🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@echo "   💡 提示: 可通过 'make dev THEME=主题名' 手动覆盖"
 	@echo ""
@@ -173,7 +173,7 @@ dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink 
 		echo "🏗️  构建站点用于搜索索引..."; \
 		hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify; \
 		echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."; \
-		pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "$(PAGEFIND_GLOB)"; \
+		pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB); \
 		echo ""; \
 	else \
 		echo "💡 当前主题未启用搜索功能，跳过索引生成"; \
@@ -181,10 +181,9 @@ dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink 
 	fi
 	@echo "🚀 启动 Hugo 开发服务器..."
 	@echo "   📂 内容目录: .content-vp-converted（VitePress 语法已转换）"
-	@echo "   🔄 文件变化将自动触发 VitePress 语法转换"
-	@echo "   ⚙️  配置中心前端已集成: http://localhost:$(FRONTEND_PORT)/admin/"
-	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --buildDrafts || $(MAKE) cleanup-dev
-	@$(MAKE) cleanup-dev
+	@echo "   💡 如需管理后台，请运行: make dev-admin"
+	@echo ""
+	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --buildDrafts
 
 # 启动配置中心服务
 start-config:
@@ -256,7 +255,7 @@ build: merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index ge
 	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "$(PAGEFIND_GLOB)"
+	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB)
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
 # docker镜像生产构建(容器内置 hugo 和 pagefind)
@@ -348,7 +347,7 @@ build-new: check-bins
 	@echo "   🎨 当前主题: $(THEME)"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "$(PAGEFIND_GLOB)"
+	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB)
 	@echo "✅ 构建完成！"
 
 # ============================================

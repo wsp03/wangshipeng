@@ -143,6 +143,9 @@ echo Start Development Server
 echo ====================================================
 echo.
 echo Access URL: http://localhost:8080
+echo.
+echo 💡 如需管理后台，请运行: bin\windows\start-admin.bat
+echo.
 echo Press Ctrl+C to stop server
 echo.
 
