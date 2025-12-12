@@ -45,21 +45,39 @@
   <nav class="nav" id="VPSidebarNav" aria-labelledby="sidebar-aria-label">
     <span class="visually-hidden" id="sidebar-aria-label">Sidebar Navigation</span>
     <div class="sidebar-marker" aria-hidden="true"></div>
+
+    {{/* 🔍 调试面板 - 直接显示在页面上 */}}
+    <div style="background: #fff3cd; border: 2px solid #856404; padding: 1rem; margin: 1rem; border-radius: 4px; font-size: 0.85em; font-family: monospace;">
+      <strong style="color: #856404;">🔍 侧边栏调试信息</strong><br>
+      <div style="margin-top: 0.5rem; line-height: 1.6;">
+        <strong>当前页面:</strong> {{ .RelPermalink }}<br>
+        {{- if $topSection.File -}}
+          <strong>文件路径:</strong> {{ $topSection.File.Path }}<br>
+        {{- else -}}
+          <strong style="color: red;">⚠️ topSection.File 不存在</strong><br>
+        {{- end -}}
+      </div>
+    </div>
+
     <div class="group no-transition">
       {{/* 使用预生成的树形结构 */}}
       {{/* Hugo 对连字符文件名的转换：sidebar-order.json → site.Data["sidebar-order"] */}}
       {{- $sidebarOrder := site.Data.sidebarOrder -}}
 
-      {{/* 调试信息 - 生产环境请删除 */}}
+      {{/* 调试信息 */}}
       {{- if not $sidebarOrder -}}
-        <!-- DEBUG: sidebarOrder 数据不存在 -->
-        <p class="tk-text-muted" style="padding: 1rem;">❌ 错误: sidebarOrder 数据未加载</p>
+        <div style="background: #f8d7da; border: 2px solid #721c24; padding: 1rem; margin: 1rem; border-radius: 4px;">
+          <strong style="color: #721c24;">❌ 错误: sidebarOrder 数据未加载</strong>
+        </div>
       {{- else if not $sidebarOrder.tree -}}
-        <!-- DEBUG: sidebarOrder.tree 不存在 -->
-        <p class="tk-text-muted" style="padding: 1rem;">❌ 错误: sidebarOrder.tree 不存在</p>
-        <pre style="font-size: 0.8em; padding: 0.5rem; overflow: auto;">{{ $sidebarOrder }}</pre>
+        <div style="background: #f8d7da; border: 2px solid #721c24; padding: 1rem; margin: 1rem; border-radius: 4px;">
+          <strong style="color: #721c24;">❌ 错误: sidebarOrder.tree 不存在</strong>
+        </div>
       {{- else -}}
-        <!-- DEBUG: 数据已加载，tree 节点数: {{ len $sidebarOrder.tree }} -->
+        <div style="background: #d4edda; border: 2px solid #155724; padding: 1rem; margin: 1rem; border-radius: 4px; font-size: 0.85em; font-family: monospace;">
+          <strong style="color: #155724;">✅ 数据已加载</strong><br>
+          <strong>Tree 节点数:</strong> {{ len $sidebarOrder.tree }}
+        </div>
       {{- end -}}
 
       {{- if $sidebarOrder.tree -}}
@@ -78,12 +96,33 @@
           {{- end -}}
         {{- end -}}
 
+        <div style="background: #d1ecf1; border: 2px solid #0c5460; padding: 1rem; margin: 1rem; border-radius: 4px; font-size: 0.85em; font-family: monospace;">
+          <strong style="color: #0c5460;">🔎 路径匹配调试</strong><br>
+          <strong>topSectionFilePath:</strong> "{{ $topSectionFilePath }}"<br>
+          <strong>Tree 中的路径:</strong><br>
+          {{- range $sidebarOrder.tree -}}
+            {{- $nodePath := strings.TrimSuffix "/_index.md" .path -}}
+            • "{{ $nodePath }}" - {{ .title }}<br>
+          {{- end -}}
+        </div>
+
+        {{- $matched := false -}}
         {{- range $sidebarOrder.tree -}}
           {{/* 匹配顶级 section 的文件路径 */}}
           {{- $nodePath := strings.TrimSuffix "/_index.md" .path -}}
           {{- if eq $nodePath $topSectionFilePath -}}
+            <div style="background: #d4edda; border: 2px solid #155724; padding: 1rem; margin: 1rem; border-radius: 4px;">
+              <strong style="color: #155724;">✅ 匹配成功！正在渲染侧边栏...</strong>
+            </div>
+            {{- $matched = true -}}
             {{- template "teek-render-sidebar-node" (dict "node" . "level" 0 "folderIcon" $folderIcon "docIcon" $docIcon) -}}
           {{- end -}}
+        {{- end -}}
+        {{- if not $matched -}}
+          <div style="background: #f8d7da; border: 2px solid #721c24; padding: 1rem; margin: 1rem; border-radius: 4px;">
+            <strong style="color: #721c24;">❌ 没有匹配的节点</strong><br>
+            需要匹配: "{{ $topSectionFilePath }}"
+          </div>
         {{- end -}}
       {{- else -}}
         <p class="tk-text-muted" style="padding: 1rem;">侧边栏数据正在生成中...</p>
