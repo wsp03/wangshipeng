@@ -23,6 +23,22 @@ echo ====================================================
 echo Project directory: %ROOT_DIR%
 echo.
 
+REM ====================================================
+REM Detect Theme from hugo.toml
+REM ====================================================
+REM Auto-detect theme (similar to Makefile behavior)
+set THEME=
+for /f "tokens=2 delims== " %%a in ('findstr /r "^theme *= *" hugo-teek-site\config\_default\hugo.toml 2^>nul') do (
+    set THEME=%%a
+)
+REM Remove quotes from theme name
+set THEME=%THEME:"=%
+REM Fallback to default if not found
+if "%THEME%"=="" set THEME=hugo-teek
+
+echo Detected theme: %THEME%
+echo.
+
 REM Check and install tools (pass through any arguments like --force)
 call "%SCRIPT_DIR%check-and-install.bat" %*
 if errorlevel 1 (
@@ -103,7 +119,7 @@ echo.
 
 REM Build site to generate HTML files for Pagefind indexing
 echo Building site...
-bin\windows\hugo.exe --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+bin\windows\hugo.exe --environment=%THEME% --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 if errorlevel 1 (
     echo.
     echo [WARNING] Hugo build failed, search may not work properly
@@ -149,7 +165,7 @@ echo.
 echo Press Ctrl+C to stop server
 echo.
 
-bin\windows\hugo.exe server --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8080 --buildDrafts --logLevel info
+bin\windows\hugo.exe server --environment=%THEME% --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8080 --buildDrafts --logLevel info
 if errorlevel 1 (
     echo.
     echo [ERROR] Hugo server failed to start

@@ -15,6 +15,22 @@ echo Hugo Teek - Production Build
 echo ====================================================
 echo.
 
+REM ====================================================
+REM Detect Theme from hugo.toml
+REM ====================================================
+REM Auto-detect theme (similar to Makefile behavior)
+set THEME=
+for /f "tokens=2 delims== " %%a in ('findstr /r "^theme *= *" hugo-teek-site\config\_default\hugo.toml 2^>nul') do (
+    set THEME=%%a
+)
+REM Remove quotes from theme name
+set THEME=%THEME:"=%
+REM Fallback to default if not found
+if "%THEME%"=="" set THEME=hugo-teek
+
+echo Detected theme: %THEME%
+echo.
+
 REM Check and install tools
 call "%SCRIPT_DIR%check-and-install.bat"
 if errorlevel 1 (
@@ -81,7 +97,7 @@ echo Build Site
 echo ====================================================
 echo.
 
-bin\windows\hugo.exe --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+bin\windows\hugo.exe --environment=%THEME% --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 if errorlevel 1 (
     echo [ERROR] Site build failed
     pause
