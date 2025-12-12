@@ -99,10 +99,10 @@
         <div style="background: #d1ecf1; border: 2px solid #0c5460; padding: 1rem; margin: 1rem; border-radius: 4px; font-size: 0.85em; font-family: monospace;">
           <strong style="color: #0c5460;">🔎 路径匹配调试</strong><br>
           <strong>topSectionFilePath:</strong> "{{ $topSectionFilePath }}"<br>
-          <strong>Tree 中的路径:</strong><br>
+          <strong>Tree 顶级节点路径:</strong><br>
           {{- range $sidebarOrder.tree -}}
             {{- $nodePath := strings.TrimSuffix "/_index.md" .path -}}
-            • "{{ $nodePath }}" - {{ .title }}<br>
+            • "{{ $nodePath }}" - {{ .title }} ({{ len .children }} 个子项)<br>
           {{- end -}}
         </div>
 
