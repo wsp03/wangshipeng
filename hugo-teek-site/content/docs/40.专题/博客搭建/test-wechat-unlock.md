@@ -19,8 +19,8 @@ url: /topic/siuju
 
 **解锁方式：**
 1. 关注公众号
-2. 发送关键字：**博客解锁**
-3. 获得解锁码：**8888**
+2. 发送关键字：**HugoTeek**
+3. 获得解锁码：****
 4. 返回文章输入解锁码
 
 ---
@@ -47,7 +47,7 @@ url: /topic/siuju
 
 ---
 
-{{< wechat-unlock keyword="博客解锁" code="8888" >}}
+{{< wechat-unlock keyword="HugoTeek" code="9982" >}}
 
 ---
 

@@ -27,20 +27,27 @@
   // 公众号解锁状态检查：在页面渲染前检查，避免闪烁
   (function() {
     try {
-      var currentUrl = window.location.href;
+      // 规范化URL（去掉末尾斜杠，统一比对）
+      function normalizeUrl(url) {
+        return url.replace(/\/$/, '').toLowerCase();
+      }
+
+      var currentUrl = normalizeUrl(window.location.href);
       var unlockedArticles = JSON.parse(localStorage.getItem('unlockedArticles') || '[]');
 
       // 检查当前页面是否已解锁
       var isUnlocked = unlockedArticles.some(function(article) {
-        return article.permalink === currentUrl;
+        return normalizeUrl(article.permalink) === currentUrl;
       });
 
       // 如果已解锁，添加标记class到html元素
       if (isUnlocked) {
         document.documentElement.classList.add('wechat-unlocked');
+        console.log('[WechatUnlock] 页面已解锁（从缓存）');
       }
     } catch (err) {
       // localStorage访问失败时忽略（如Safari隐私模式）
+      console.error('[WechatUnlock] 检查失败:', err);
     }
 
     // 物理删除未解锁的内容（DOM级别保护）

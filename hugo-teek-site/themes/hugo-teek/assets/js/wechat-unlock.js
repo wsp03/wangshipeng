@@ -73,6 +73,15 @@
   // ============ 本地存储管理 ============
 
   /**
+   * 规范化URL（去掉末尾斜杠，统一比对）
+   * @param {string} url - 原始URL
+   * @returns {string} - 规范化后的URL
+   */
+  function normalizeUrl(url) {
+    return url.replace(/\/$/, '').toLowerCase();
+  }
+
+  /**
    * 获取已解锁文章列表
    * @returns {Array} - 已解锁文章列表
    */
@@ -94,7 +103,8 @@
    */
   async function isArticleUnlocked(permalink, codeHash = null) {
     const articles = getUnlockedArticles();
-    const record = articles.find(a => a.permalink === permalink);
+    const normalizedPermalink = normalizeUrl(permalink);
+    const record = articles.find(a => normalizeUrl(a.permalink) === normalizedPermalink);
 
     if (!record) return false;
 
@@ -116,14 +126,16 @@
   function markAsUnlocked(permalink, unlockCode) {
     try {
       const articles = getUnlockedArticles();
-      // 去重
-      const filtered = articles.filter(a => a.permalink !== permalink);
+      const normalizedPermalink = normalizeUrl(permalink);
+      // 去重（使用规范化URL比对）
+      const filtered = articles.filter(a => normalizeUrl(a.permalink) !== normalizedPermalink);
       filtered.push({
-        permalink,
+        permalink: normalizedPermalink, // 保存规范化的URL
         unlockCode,
         unlockedAt: new Date().toISOString()
       });
       localStorage.setItem('unlockedArticles', JSON.stringify(filtered));
+      console.log('[WechatUnlock] 已保存解锁状态:', normalizedPermalink);
     } catch (e) {
       console.error('[WechatUnlock] 保存失败:', e);
     }
@@ -136,7 +148,8 @@
   function removeUnlockedArticle(permalink) {
     try {
       const articles = getUnlockedArticles();
-      const filtered = articles.filter(a => a.permalink !== permalink);
+      const normalizedPermalink = normalizeUrl(permalink);
+      const filtered = articles.filter(a => normalizeUrl(a.permalink) !== normalizedPermalink);
       localStorage.setItem('unlockedArticles', JSON.stringify(filtered));
     } catch (e) {
       console.error('[WechatUnlock] 移除失败:', e);
