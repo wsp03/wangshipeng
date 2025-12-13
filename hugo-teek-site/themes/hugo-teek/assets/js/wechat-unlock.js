@@ -243,7 +243,7 @@
   // ============ UI 控制 ============
 
   /**
-   * 创建解锁弹窗
+   * 创建解锁弹窗（简洁版）
    * @param {HTMLElement} gateElement - 解锁门元素
    * @returns {HTMLElement} - 弹窗元素
    */
@@ -253,6 +253,9 @@
     const permalink = gateElement.dataset.permalink;
     const codeHash = gateElement.dataset.codeHash || null; // 获取手动指定解锁码的哈希值
 
+    // 获取公众号名称（从配置或默认值）
+    const accountName = window.siteConfig?.wechatUnlock?.accountName || '公众号';
+
     const modal = document.createElement('div');
     modal.className = 'wechat-unlock-modal';
     modal.innerHTML = `
@@ -260,48 +263,28 @@
       <div class="modal-content">
         <button class="modal-close" type="button" aria-label="关闭">×</button>
 
-        <h2 class="modal-title">关注公众号解锁全文</h2>
+        <h2 class="modal-title">扫码关注公众号：${accountName}</h2>
 
-        <div class="modal-steps">
-          <div class="step">
-            <div class="step-number">1</div>
-            <div class="step-content">
-              <h3>扫码关注公众号</h3>
-              <div class="qrcode-container">
-                <img src="${qrcode}" alt="公众号二维码" class="qrcode-image">
-              </div>
-              <p class="step-hint">长按识别二维码</p>
-            </div>
-          </div>
+        <p class="modal-subtitle">发送：<span class="keyword">${keyword}</span></p>
 
-          <div class="step">
-            <div class="step-number">2</div>
-            <div class="step-content">
-              <h3>发送关键字</h3>
-              <p>在公众号对话框输入：</p>
-              <div class="keyword-box">${keyword}</div>
-              <p class="step-hint">复制后发送给公众号</p>
-            </div>
-          </div>
+        <p class="modal-description">即可<strong>立即永久</strong>解锁本站全部文章</p>
 
-          <div class="step">
-            <div class="step-number">3</div>
-            <div class="step-content">
-              <h3>输入解锁码</h3>
-              <p>公众号会回复6位解锁码</p>
-              <div class="code-input-container">
-                <input type="text"
-                       class="unlock-code-input"
-                       placeholder="请输入解锁码"
-                       maxlength="6"
-                       autocomplete="off">
-              </div>
-              <div class="error-message"></div>
-              <div class="remaining-attempts"></div>
-              <button type="button" class="unlock-submit-btn">解锁</button>
-            </div>
-          </div>
+        <div class="qrcode-container">
+          <img src="${qrcode}" alt="公众号二维码" class="qrcode-image">
         </div>
+
+        <div class="code-input-container">
+          <input type="text"
+                 class="unlock-code-input"
+                 placeholder="请输入验证码"
+                 maxlength="6"
+                 autocomplete="off">
+        </div>
+
+        <div class="error-message"></div>
+        <div class="remaining-attempts"></div>
+
+        <button type="button" class="unlock-submit-btn">提交</button>
       </div>
     `;
 
@@ -480,7 +463,7 @@
 
     // 未解锁：绑定解锁按钮
     for (const gate of gates) {
-      const unlockBtn = gate.querySelector('.unlock-button');
+      const unlockBtn = gate.querySelector('.unlock-button-simple');
       if (unlockBtn) {
         unlockBtn.addEventListener('click', () => {
           const modal = createUnlockModal(gate);

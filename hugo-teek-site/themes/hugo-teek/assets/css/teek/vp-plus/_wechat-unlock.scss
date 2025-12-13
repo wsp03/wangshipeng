@@ -13,74 +13,58 @@ html.wechat-unlocked .wechat-unlock-gate {
   display: none;
 }
 
-// ============ 解锁门卡片 ============
+// ============ 解锁门 - 简洁按钮样式 ============
 .wechat-unlock-gate {
-  margin: 3rem 0;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--vp-c-bg-soft) 0%, var(--vp-c-bg) 100%);
-  border: 2px dashed var(--vp-c-divider);
-  padding: 2rem;
+  margin: 2rem 0;
   text-align: center;
 
-  .unlock-card {
-    max-width: 400px;
+  .unlock-card-simple {
+    max-width: 100%;
     margin: 0 auto;
+    padding: 1.5rem 1rem;
+    background: transparent;
+    border: none;
   }
 
-  .lock-icon {
-    margin-bottom: 1.5rem;
-    color: var(--vp-c-text-2);
-
-    svg {
-      display: inline-block;
-      opacity: 0.6;
-    }
-  }
-
-  .unlock-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--vp-c-text-1);
-    margin: 0 0 0.5rem 0;
-  }
-
-  .unlock-desc {
-    font-size: 0.95rem;
-    color: var(--vp-c-text-2);
-    margin: 0 0 1.5rem 0;
-  }
-
-  .unlock-button {
+  .unlock-button-simple {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 2rem;
-    font-size: 1rem;
+    gap: 0.4rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 0.9rem;
     font-weight: 500;
-    color: #fff;
-    background: var(--vp-c-brand-1);
-    border: none;
-    border-radius: 8px;
+    color: var(--vp-c-text-1);
+    background: var(--vp-c-bg-soft);
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 6px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
 
     &:hover {
-      background: var(--vp-c-brand-2);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(var(--vp-c-brand-1), 0.3);
+      background: var(--vp-c-bg-mute);
+      border-color: var(--vp-c-brand-1);
+      color: var(--vp-c-brand-1);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     &:active {
       transform: translateY(0);
     }
 
-    .button-icon {
-      transition: transform 0.3s ease;
+    .button-icon-lock {
+      flex-shrink: 0;
+      opacity: 0.7;
     }
 
-    &:hover .button-icon {
-      transform: translateX(3px);
+    .button-text {
+      font-weight: 500;
+      font-size: 0.9rem;
     }
+  }
+
+  .unlock-hint {
+    display: none; // 隐藏提示文字
   }
 
   // 加载和错误状态
@@ -108,7 +92,7 @@ html.wechat-unlocked .wechat-unlock-gate {
   }
 }
 
-// ============ 解锁弹窗 ============
+// ============ 解锁弹窗（简洁版）============
 .wechat-unlock-modal {
   position: fixed;
   top: 0;
@@ -134,14 +118,13 @@ html.wechat-unlocked .wechat-unlock-gate {
   .modal-content {
     position: relative;
     width: 90%;
-    max-width: 600px;
-    max-height: 90vh;
-    overflow-y: auto;
+    max-width: 420px;
     background: var(--vp-c-bg);
     border-radius: 16px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    padding: 2rem;
+    padding: 2.5rem 2rem;
     animation: modalSlideUp 0.3s ease;
+    text-align: center;
   }
 
   .modal-close {
@@ -151,87 +134,67 @@ html.wechat-unlocked .wechat-unlock-gate {
     width: 32px;
     height: 32px;
     border: none;
-    background: var(--vp-c-bg-soft);
-    color: var(--vp-c-text-2);
+    background: transparent;
+    color: var(--vp-c-text-3);
     font-size: 1.5rem;
     line-height: 1;
-    border-radius: 50%;
     cursor: pointer;
     transition: all 0.2s ease;
+    opacity: 0.6;
 
     &:hover {
-      background: var(--vp-c-bg-mute);
+      opacity: 1;
       color: var(--vp-c-text-1);
       transform: rotate(90deg);
     }
   }
 
   .modal-title {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 600;
     color: var(--vp-c-text-1);
-    margin: 0 0 2rem 0;
-    text-align: center;
-  }
+    margin: 0 0 0.5rem 0;
+    line-height: 1.4;
 
-  // ============ 步骤区域 ============
-  .modal-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .step {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-
-    .step-number {
-      flex-shrink: 0;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: var(--vp-c-brand-1);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .highlight {
+      color: var(--vp-c-brand-1);
       font-weight: 600;
-      font-size: 0.95rem;
     }
+  }
 
-    .step-content {
-      flex: 1;
+  .modal-subtitle {
+    font-size: 0.95rem;
+    color: var(--vp-c-text-2);
+    margin: 0 0 0.75rem 0;
+    line-height: 1.5;
 
-      h3 {
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: var(--vp-c-text-1);
-        margin: 0 0 0.75rem 0;
-      }
-
-      p {
-        font-size: 0.9rem;
-        color: var(--vp-c-text-2);
-        margin: 0 0 0.75rem 0;
-      }
-
-      .step-hint {
-        font-size: 0.85rem;
-        color: var(--vp-c-text-3);
-        font-style: italic;
-      }
+    .keyword {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: var(--vp-c-brand-soft);
+      color: var(--vp-c-brand-1);
+      border-radius: 4px;
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+      margin: 0 0.25rem;
     }
+  }
+
+  .modal-description {
+    font-size: 0.9rem;
+    color: var(--vp-c-brand-1);
+    margin: 0 0 1.5rem 0;
+    font-weight: 500;
   }
 
   // ============ 二维码 ============
   .qrcode-container {
     display: inline-block;
-    padding: 1rem;
+    padding: 1.25rem;
     background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    margin: 0.5rem 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    margin: 0 0 1.5rem 0;
 
     .qrcode-image {
       display: block;
@@ -241,44 +204,17 @@ html.wechat-unlocked .wechat-unlock-gate {
     }
   }
 
-  // ============ 关键字框 ============
-  .keyword-box {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background: var(--vp-c-bg-soft);
-    border: 2px solid var(--vp-c-brand-1);
-    border-radius: 8px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--vp-c-brand-1);
-    font-family: 'Courier New', monospace;
-    letter-spacing: 2px;
-    margin: 0.5rem 0;
-    user-select: all;
-    cursor: pointer;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background: var(--vp-c-brand-soft);
-      transform: scale(1.05);
-    }
-
-    &:active {
-      transform: scale(0.98);
-    }
-  }
-
-  // ============ 解锁码输入 ============
+  // ============ 验证码输入 ============
   .code-input-container {
-    margin: 1rem 0;
+    margin: 0 0 1rem 0;
   }
 
   .unlock-code-input {
     width: 100%;
     padding: 0.875rem 1rem;
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-family: 'Courier New', monospace;
-    letter-spacing: 4px;
+    letter-spacing: 3px;
     text-align: center;
     text-transform: uppercase;
     border: 2px solid var(--vp-c-divider);
@@ -296,6 +232,7 @@ html.wechat-unlocked .wechat-unlock-gate {
     &::placeholder {
       color: var(--vp-c-text-3);
       letter-spacing: normal;
+      font-size: 0.9rem;
     }
   }
 
@@ -324,17 +261,16 @@ html.wechat-unlocked .wechat-unlock-gate {
     font-size: 1rem;
     font-weight: 600;
     color: #fff;
-    background: var(--vp-c-brand-1);
+    background: linear-gradient(135deg, #07c160 0%, #06ae56 100%);
     border: none;
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
-    margin-top: 1rem;
+    margin-top: 0.5rem;
 
     &:hover:not(:disabled) {
-      background: var(--vp-c-brand-2);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(var(--vp-c-brand-1), 0.3);
+      box-shadow: 0 6px 16px rgba(7, 193, 96, 0.35);
     }
 
     &:active:not(:disabled) {
@@ -345,6 +281,14 @@ html.wechat-unlocked .wechat-unlock-gate {
       opacity: 0.6;
       cursor: not-allowed;
     }
+  }
+
+  .modal-footer {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--vp-c-divider);
+    font-size: 0.8rem;
+    color: var(--vp-c-text-3);
   }
 }
 
