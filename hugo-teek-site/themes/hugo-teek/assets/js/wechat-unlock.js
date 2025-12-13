@@ -34,19 +34,35 @@
   }
 
   /**
+   * 生成手动解锁码的哈希值（与Hugo模板保持一致）
+   * @param {string} code - 原始解锁码
+   * @returns {Promise<string>} - 6位哈希值
+   */
+  async function generateManualCodeHash(code) {
+    const text = code + CONFIG.SALT;
+    const encoder = new TextEncoder();
+    const data = encoder.encode(text);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    return hashHex.substring(0, 6).toUpperCase();
+  }
+
+  /**
    * 验证解锁码
    * @param {string} permalink - 文章URL
    * @param {string} inputCode - 用户输入的解锁码
-   * @param {string} manualCode - 手动指定的解锁码（可选）
+   * @param {string} codeHash - 手动指定解锁码的哈希值（可选）
    * @returns {Promise<boolean>} - 是否正确
    */
-  async function verifyUnlockCode(permalink, inputCode, manualCode = null) {
+  async function verifyUnlockCode(permalink, inputCode, codeHash = null) {
     // 添加延迟防止暴力破解
     await new Promise(resolve => setTimeout(resolve, CONFIG.VERIFY_DELAY));
 
-    // 如果指定了手动解锁码，直接比对
-    if (manualCode) {
-      return inputCode.toUpperCase() === manualCode.toUpperCase();
+    // 如果指定了手动解锁码的哈希值，对用户输入进行哈希后比对
+    if (codeHash) {
+      const inputHash = await generateManualCodeHash(inputCode);
+      return inputHash === codeHash;
     }
 
     // 否则使用自动生成的解锁码
@@ -73,17 +89,17 @@
   /**
    * 检查文章是否已解锁（带验证）
    * @param {string} permalink - 文章URL
-   * @param {string} manualCode - 手动指定的解锁码（可选）
+   * @param {string} codeHash - 手动指定解锁码的哈希值（可选）
    * @returns {Promise<boolean>} - 是否已解锁
    */
-  async function isArticleUnlocked(permalink, manualCode = null) {
+  async function isArticleUnlocked(permalink, codeHash = null) {
     const articles = getUnlockedArticles();
     const record = articles.find(a => a.permalink === permalink);
 
     if (!record) return false;
 
     // 验证存储的解锁码是否正确（防止篡改）
-    const isValid = await verifyUnlockCode(permalink, record.unlockCode, manualCode);
+    const isValid = await verifyUnlockCode(permalink, record.unlockCode, codeHash);
     if (!isValid) {
       removeUnlockedArticle(permalink);
       return false;
@@ -235,7 +251,7 @@
     const keyword = gateElement.dataset.keyword;
     const qrcode = gateElement.dataset.qrcode;
     const permalink = gateElement.dataset.permalink;
-    const manualCode = gateElement.dataset.unlockCode || null; // 获取手动指定的解锁码
+    const codeHash = gateElement.dataset.codeHash || null; // 获取手动指定解锁码的哈希值
 
     const modal = document.createElement('div');
     modal.className = 'wechat-unlock-modal';
@@ -343,7 +359,7 @@
       submitBtn.textContent = '验证中...';
 
       try {
-        const isValid = await verifyUnlockCode(permalink, code, manualCode);
+        const isValid = await verifyUnlockCode(permalink, code, codeHash);
 
         if (isValid) {
           // 验证成功

@@ -13,6 +13,14 @@
 {{- $code := .Get "code" -}}
 {{- $permalink := .Page.Permalink -}}
 
+{{- /* 如果指定了解锁码，对其进行SHA-256哈希加密（取前6位），防止明文暴露 */ -}}
+{{- $codeHash := "" -}}
+{{- if $code -}}
+  {{- $salt := $.Site.Params.wechatUnlock.salt | default "default-salt-2025" -}}
+  {{- $hashInput := printf "%s%s" $code $salt -}}
+  {{- $codeHash = crypto.SHA256 $hashInput | upper | truncate 6 "" -}}
+{{- end -}}
+
 {{- /* content.json文件在同一目录下 */ -}}
 {{- $contentUrl := printf "%scontent.json" .Page.RelPermalink -}}
 
@@ -21,8 +29,8 @@
      data-content-url="{{ $contentUrl }}"
      data-keyword="{{ $keyword }}"
      data-qrcode="{{ $qrcode }}"
-     {{- if $code }}
-     data-unlock-code="{{ $code }}"
+     {{- if $codeHash }}
+     data-code-hash="{{ $codeHash }}"
      {{- end }}>
 
   <div class="unlock-card">
