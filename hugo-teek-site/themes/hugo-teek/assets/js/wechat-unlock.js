@@ -403,18 +403,63 @@
   }
 
   /**
-   * 解锁内容（添加class，让CSS处理显示）
+   * 解锁内容（从服务器异步加载）
    * @param {HTMLElement} gateElement - 解锁门元素
    * @param {string} contentUrl - 内容URL
    */
   async function unlockContent(gateElement, contentUrl) {
     try {
-      // 添加已解锁class到html元素
+      console.log('[WechatUnlock] 开始加载完整内容...');
+
+      // 从服务器加载完整内容JSON
+      const data = await loadFullContent(contentUrl);
+
+      if (!data || !data.content) {
+        throw new Error('加载的内容为空');
+      }
+
+      // 创建临时容器解析HTML
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = data.content;
+
+      // 找到解锁门元素
+      const tempGate = tempDiv.querySelector('.wechat-unlock-gate');
+      if (!tempGate) {
+        console.warn('[WechatUnlock] 未找到解锁门标记，加载全部内容');
+        // 如果没有找到解锁门，说明内容格式异常，直接插入所有内容
+        const fragment = document.createDocumentFragment();
+        while (tempDiv.firstChild) {
+          fragment.appendChild(tempDiv.firstChild);
+        }
+        gateElement.parentNode.insertBefore(fragment, gateElement.nextSibling);
+      } else {
+        // 获取解锁门之后的所有内容
+        const fragment = document.createDocumentFragment();
+        let next = tempGate.nextElementSibling;
+        while (next) {
+          const node = next;
+          next = next.nextElementSibling;
+          fragment.appendChild(node);
+        }
+
+        // 插入到实际页面的解锁门后面
+        gateElement.parentNode.insertBefore(fragment, gateElement.nextSibling);
+      }
+
+      // 添加已解锁标记（隐藏解锁门）
       document.documentElement.classList.add('wechat-unlocked');
 
-      console.log('[WechatUnlock] 内容已解锁');
+      console.log('[WechatUnlock] 内容加载完成');
     } catch (e) {
       console.error('[WechatUnlock] 解锁失败:', e);
+      // 显示错误提示
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'unlock-error';
+      errorDiv.innerHTML = `
+        <p>内容加载失败，请刷新页面重试</p>
+        <button onclick="location.reload()">刷新页面</button>
+      `;
+      gateElement.parentNode.insertBefore(errorDiv, gateElement.nextSibling);
     }
   }
 

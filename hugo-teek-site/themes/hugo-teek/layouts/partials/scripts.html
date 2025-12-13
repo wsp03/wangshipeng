@@ -371,7 +371,7 @@
       // Expose wechatUnlock config to JavaScript
       window.siteConfig = window.siteConfig || {};
       window.siteConfig.wechatUnlock = {
-        salt: {{ .Site.Params.wechatUnlock.salt | default "default-salt-2025" | jsonify }},
+        salt: "{{ .Site.Params.wechatUnlock.salt | default "default-salt-2025" }}",
         maxAttempts: {{ .Site.Params.wechatUnlock.maxAttempts | default 5 }},
         lockTime: {{ .Site.Params.wechatUnlock.lockTime | default 3600 }},
         verifyDelay: {{ .Site.Params.wechatUnlock.verifyDelay | default 500 }}
