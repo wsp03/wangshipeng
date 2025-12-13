@@ -387,57 +387,18 @@
   }
 
   /**
-   * 隐藏解锁门之后的所有内容
-   * @param {HTMLElement} gateElement - 解锁门元素
-   */
-  function hideContentAfterGate(gateElement) {
-    let sibling = gateElement.nextElementSibling;
-    while (sibling) {
-      sibling.style.display = 'none';
-      sibling.classList.add('wechat-locked-content'); // 添加标记
-      sibling = sibling.nextElementSibling;
-    }
-  }
-
-  /**
-   * 显示解锁门之后的所有内容
-   * @param {HTMLElement} gateElement - 解锁门元素
-   */
-  function showContentAfterGate(gateElement) {
-    let sibling = gateElement.nextElementSibling;
-    while (sibling) {
-      if (sibling.classList.contains('wechat-locked-content')) {
-        sibling.style.display = '';
-        sibling.classList.remove('wechat-locked-content');
-      }
-      sibling = sibling.nextElementSibling;
-    }
-  }
-
-  /**
-   * 解锁内容（加载并显示）
+   * 解锁内容（添加class，让CSS处理显示）
    * @param {HTMLElement} gateElement - 解锁门元素
    * @param {string} contentUrl - 内容URL
    */
   async function unlockContent(gateElement, contentUrl) {
     try {
-      // 显示加载状态
-      gateElement.innerHTML = '<div class="unlock-loading">加载中...</div>';
-
-      // 显示gate之后被隐藏的内容
-      showContentAfterGate(gateElement);
-
-      // 隐藏解锁门本身
-      gateElement.style.display = 'none';
+      // 添加已解锁class到html元素
+      document.documentElement.classList.add('wechat-unlocked');
 
       console.log('[WechatUnlock] 内容已解锁');
     } catch (e) {
-      gateElement.innerHTML = `
-        <div class="unlock-error">
-          <p>解锁失败: ${e.message}</p>
-          <button onclick="location.reload()">刷新页面</button>
-        </div>
-      `;
+      console.error('[WechatUnlock] 解锁失败:', e);
     }
   }
 
@@ -450,23 +411,14 @@
     const gates = document.querySelectorAll('.wechat-unlock-gate');
     if (gates.length === 0) return;
 
+    // 如果页面已解锁（head中的script已添加class），直接返回
+    if (document.documentElement.classList.contains('wechat-unlocked')) {
+      console.log('[WechatUnlock] 页面已解锁，跳过初始化');
+      return;
+    }
+
+    // 未解锁：绑定解锁按钮
     for (const gate of gates) {
-      const permalink = gate.dataset.permalink;
-      const contentUrl = gate.dataset.contentUrl;
-      const manualCode = gate.dataset.unlockCode || null; // 获取手动指定的解锁码
-
-      // 检查是否已解锁
-      const isUnlocked = await isArticleUnlocked(permalink, manualCode);
-      if (isUnlocked) {
-        // 自动解锁
-        await unlockContent(gate, contentUrl);
-        continue;
-      }
-
-      // 未解锁：隐藏gate之后的所有内容
-      hideContentAfterGate(gate);
-
-      // 绑定解锁按钮
       const unlockBtn = gate.querySelector('.unlock-button');
       if (unlockBtn) {
         unlockBtn.addEventListener('click', () => {

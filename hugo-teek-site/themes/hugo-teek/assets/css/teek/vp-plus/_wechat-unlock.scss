@@ -2,6 +2,17 @@
 // 公众号解锁功能样式 (WeChat Unlock Styles)
 // ========================================
 
+// ============ 默认隐藏解锁门后的内容（防止闪烁）============
+// 只有在未解锁状态下才隐藏内容
+html:not(.wechat-unlocked) .wechat-unlock-gate ~ * {
+  display: none;
+}
+
+// ============ 已解锁状态：隐藏解锁门 ============
+html.wechat-unlocked .wechat-unlock-gate {
+  display: none;
+}
+
 // ============ 解锁门卡片 ============
 .wechat-unlock-gate {
   margin: 3rem 0;

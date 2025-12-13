@@ -23,6 +23,26 @@
       window.__INITIAL_THEME__ = 'light';
     }
   })();
+
+  // 公众号解锁状态检查：在页面渲染前检查，避免闪烁
+  (function() {
+    try {
+      var currentUrl = window.location.href;
+      var unlockedArticles = JSON.parse(localStorage.getItem('unlockedArticles') || '[]');
+
+      // 检查当前页面是否已解锁
+      var isUnlocked = unlockedArticles.some(function(article) {
+        return article.permalink === currentUrl;
+      });
+
+      // 如果已解锁，添加标记class到html元素
+      if (isUnlocked) {
+        document.documentElement.classList.add('wechat-unlocked');
+      }
+    } catch (err) {
+      // localStorage访问失败时忽略（如Safari隐私模式）
+    }
+  })();
 </script>
 
 <title>{{ if .IsHome }}{{ .Site.Title }} | {{ .Site.Params.blogger.slogan }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
