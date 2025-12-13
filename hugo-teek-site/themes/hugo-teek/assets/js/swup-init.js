@@ -91,7 +91,8 @@
         () => window.initTocTooltip && window.initTocTooltip(),
         () => window.initTocResize && window.initTocResize(),
         () => window.initAppreciation && window.initAppreciation(),
-        () => window.initInlineToc && window.initInlineToc()
+        () => window.initInlineToc && window.initInlineToc(),
+        () => window.initWechatUnlock && window.initWechatUnlock()
       ];
 
       // 使用简单的任务队列分批执行

@@ -1,0 +1,452 @@
+// ========================================
+// 公众号解锁功能样式 (WeChat Unlock Styles)
+// ========================================
+
+// ============ 解锁门卡片 ============
+.wechat-unlock-gate {
+  margin: 3rem 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--vp-c-bg-soft) 0%, var(--vp-c-bg) 100%);
+  border: 2px dashed var(--vp-c-divider);
+  padding: 2rem;
+  text-align: center;
+
+  .unlock-card {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .lock-icon {
+    margin-bottom: 1.5rem;
+    color: var(--vp-c-text-2);
+
+    svg {
+      display: inline-block;
+      opacity: 0.6;
+    }
+  }
+
+  .unlock-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--vp-c-text-1);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .unlock-desc {
+    font-size: 0.95rem;
+    color: var(--vp-c-text-2);
+    margin: 0 0 1.5rem 0;
+  }
+
+  .unlock-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+    background: var(--vp-c-brand-1);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: var(--vp-c-brand-2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(var(--vp-c-brand-1), 0.3);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    .button-icon {
+      transition: transform 0.3s ease;
+    }
+
+    &:hover .button-icon {
+      transform: translateX(3px);
+    }
+  }
+
+  // 加载和错误状态
+  .unlock-loading,
+  .unlock-error {
+    padding: 2rem;
+    text-align: center;
+    color: var(--vp-c-text-2);
+  }
+
+  .unlock-error {
+    button {
+      margin-top: 1rem;
+      padding: 0.5rem 1.5rem;
+      background: var(--vp-c-brand-1);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+// ============ 解锁弹窗 ============
+.wechat-unlock-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: modalFadeIn 0.3s ease;
+
+  .modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--vp-c-bg);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 2rem;
+    animation: modalSlideUp 0.3s ease;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--vp-c-bg-soft);
+    color: var(--vp-c-text-2);
+    font-size: 1.5rem;
+    line-height: 1;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--vp-c-bg-mute);
+      color: var(--vp-c-text-1);
+      transform: rotate(90deg);
+    }
+  }
+
+  .modal-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--vp-c-text-1);
+    margin: 0 0 2rem 0;
+    text-align: center;
+  }
+
+  // ============ 步骤区域 ============
+  .modal-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+
+    .step-number {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--vp-c-brand-1);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .step-content {
+      flex: 1;
+
+      h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--vp-c-text-1);
+        margin: 0 0 0.75rem 0;
+      }
+
+      p {
+        font-size: 0.9rem;
+        color: var(--vp-c-text-2);
+        margin: 0 0 0.75rem 0;
+      }
+
+      .step-hint {
+        font-size: 0.85rem;
+        color: var(--vp-c-text-3);
+        font-style: italic;
+      }
+    }
+  }
+
+  // ============ 二维码 ============
+  .qrcode-container {
+    display: inline-block;
+    padding: 1rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 0.5rem 0;
+
+    .qrcode-image {
+      display: block;
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+    }
+  }
+
+  // ============ 关键字框 ============
+  .keyword-box {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: var(--vp-c-bg-soft);
+    border: 2px solid var(--vp-c-brand-1);
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--vp-c-brand-1);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    margin: 0.5rem 0;
+    user-select: all;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: var(--vp-c-brand-soft);
+      transform: scale(1.05);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  // ============ 解锁码输入 ============
+  .code-input-container {
+    margin: 1rem 0;
+  }
+
+  .unlock-code-input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    font-size: 1.1rem;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 4px;
+    text-align: center;
+    text-transform: uppercase;
+    border: 2px solid var(--vp-c-divider);
+    border-radius: 8px;
+    background: var(--vp-c-bg-soft);
+    color: var(--vp-c-text-1);
+    outline: none;
+    transition: all 0.2s ease;
+
+    &:focus {
+      border-color: var(--vp-c-brand-1);
+      box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
+    }
+
+    &::placeholder {
+      color: var(--vp-c-text-3);
+      letter-spacing: normal;
+    }
+  }
+
+  .error-message {
+    display: none;
+    margin: 0.75rem 0;
+    padding: 0.75rem;
+    background: var(--vp-c-danger-soft);
+    border-left: 3px solid var(--vp-c-danger-1);
+    border-radius: 4px;
+    color: var(--vp-c-danger-1);
+    font-size: 0.9rem;
+  }
+
+  .remaining-attempts {
+    display: none;
+    margin: 0.5rem 0;
+    font-size: 0.85rem;
+    color: var(--vp-c-warning-1);
+    text-align: center;
+  }
+
+  .unlock-submit-btn {
+    width: 100%;
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--vp-c-brand-1);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+
+    &:hover:not(:disabled) {
+      background: var(--vp-c-brand-2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(var(--vp-c-brand-1), 0.3);
+    }
+
+    &:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// ============ 动画 ============
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ============ 响应式设计 ============
+@media (max-width: 768px) {
+  .wechat-unlock-gate {
+    padding: 1.5rem;
+    margin: 2rem 0;
+
+    .unlock-title {
+      font-size: 1.25rem;
+    }
+
+    .unlock-desc {
+      font-size: 0.9rem;
+    }
+
+    .unlock-button {
+      padding: 0.625rem 1.5rem;
+      font-size: 0.95rem;
+    }
+  }
+
+  .wechat-unlock-modal {
+    .modal-content {
+      width: 95%;
+      padding: 1.5rem;
+      max-height: 95vh;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-steps {
+      gap: 1.5rem;
+    }
+
+    .step {
+      flex-direction: column;
+      gap: 0.75rem;
+
+      .step-number {
+        margin: 0 auto;
+      }
+
+      .step-content {
+        text-align: center;
+
+        h3 {
+          font-size: 1rem;
+        }
+
+        p {
+          font-size: 0.85rem;
+        }
+      }
+    }
+
+    .qrcode-container {
+      .qrcode-image {
+        width: 160px;
+        height: 160px;
+      }
+    }
+
+    .keyword-box {
+      font-size: 1rem;
+      padding: 0.625rem 1.25rem;
+    }
+
+    .unlock-code-input {
+      font-size: 1rem;
+      letter-spacing: 3px;
+    }
+  }
+}
+
+// ============ 深色模式适配 ============
+html.dark {
+  .wechat-unlock-gate {
+    background: linear-gradient(135deg, var(--vp-c-bg-soft) 0%, var(--vp-c-bg-mute) 100%);
+  }
+
+  .wechat-unlock-modal {
+    .modal-overlay {
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .qrcode-container {
+      background: #fff; // 二维码背景保持白色
+    }
+  }
+}

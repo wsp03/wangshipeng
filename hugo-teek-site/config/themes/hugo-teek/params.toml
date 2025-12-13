@@ -44,6 +44,18 @@ defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.avif"
     qrcodeUrl = "https://img.xxdevops.cn/blog/wechatOfficial/hugo-teek.avif"  # 点击"扫码关注"按钮跳转的URL
 
 # ========================================
+# 公众号解锁功能 (WeChat Unlock)
+# ========================================
+[wechatUnlock]
+    enabled = true                      # 全局开关
+    salt = "hugo-teek-unlock-2025"     # 解锁码生成盐值（请修改为自己的）
+    defaultQRCode = "https://img.xxdevops.cn/blog/wechatOfficial/hugo-teek.avif"  # 默认二维码
+    defaultKeyword = "解锁"              # 默认关键字提示
+    maxAttempts = 5                     # 最大验证尝试次数
+    lockTime = 3600                     # 锁定时间（秒），3600 = 1小时
+    verifyDelay = 500                   # 验证延迟（毫秒），防止暴力破解
+
+# ========================================
 # 作者信息 (Author Information)
 # ========================================
 [author]

@@ -364,6 +364,25 @@
     <script defer src="{{ $contentFadeInJs.RelPermalink }}"></script>
   {{ end }}
   */}}
+
+  <!-- WeChat Unlock Feature (公众号解锁功能) -->
+  {{ if .Site.Params.wechatUnlock.enabled }}
+    <script>
+      // Expose wechatUnlock config to JavaScript
+      window.siteConfig = window.siteConfig || {};
+      window.siteConfig.wechatUnlock = {
+        salt: {{ .Site.Params.wechatUnlock.salt | default "default-salt-2025" | jsonify }},
+        maxAttempts: {{ .Site.Params.wechatUnlock.maxAttempts | default 5 }},
+        lockTime: {{ .Site.Params.wechatUnlock.lockTime | default 3600 }},
+        verifyDelay: {{ .Site.Params.wechatUnlock.verifyDelay | default 500 }}
+      };
+    </script>
+    {{ $wechatUnlockJs := resources.Get "js/wechat-unlock.js" }}
+    {{ if $wechatUnlockJs }}
+      {{ $wechatUnlockJs = $wechatUnlockJs | resources.Minify | resources.Fingerprint }}
+      <script defer src="{{ $wechatUnlockJs.RelPermalink }}"></script>
+    {{ end }}
+  {{ end }}
 {{ end }}
 
 {{ if or (.HasShortcode "confetti") (.Params.confetti) }}

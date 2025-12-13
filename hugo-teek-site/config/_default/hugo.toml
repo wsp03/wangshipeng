@@ -114,9 +114,17 @@ ignoreFiles = [
     baseName = "feed"
     mediatype = "application/rss+xml"
 
+  # 公众号解锁功能 - 生成完整内容JSON文件
+  [outputFormats.UNLOCKJSON]
+    name = "unlockjson"
+    baseName = "content"
+    mediaType = "application/json"
+    isPlainText = true
+    notAlternative = true
+
 [outputs]
   home = ["HTML", "RSS", "JSON"]
-  page = ["HTML"]
+  page = ["HTML", "UNLOCKJSON"]  # 每个页面生成HTML和解锁内容JSON
   section = ["HTML", "RSS"]
 
 [pagination]
