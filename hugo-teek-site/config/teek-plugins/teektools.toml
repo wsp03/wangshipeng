@@ -67,7 +67,7 @@
 
   # 构建流程配置
   [teekTools.build]
-    steps = ["frontmatter", "permalink", "sidebar", "index", "wechat", "convert", "analysis"]
+    steps = ["frontmatter", "permalink", "sidebar", "index", "convert", "analysis"]
     parallel = false
     continueOnError = false
 
