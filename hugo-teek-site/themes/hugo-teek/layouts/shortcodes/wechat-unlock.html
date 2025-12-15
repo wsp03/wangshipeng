@@ -21,14 +21,9 @@
   {{- $codeHash = crypto.SHA256 $hashInput | upper | truncate 6 "" -}}
 {{- end -}}
 
-{{- /* content.json文件在源文件的同一目录下（使用文件路径而不是permalink） */ -}}
-{{- $contentUrl := "" -}}
-{{- if .Page.File -}}
-  {{- $fileDir := .Page.File.Dir | strings.TrimSuffix "/" -}}
-  {{- $contentUrl = printf "/%s/content.json" $fileDir -}}
-{{- else -}}
-  {{- $contentUrl = printf "%scontent.json" .Page.RelPermalink -}}
-{{- end -}}
+{{- /* 使用permalink的哈希作为JSON文件名（避免中文路径问题） */ -}}
+{{- $permalinkHash := crypto.MD5 .Page.RelPermalink -}}
+{{- $contentUrl := printf "/unlocked/%s.json" $permalinkHash -}}
 
 <div class="wechat-unlock-gate"
      data-permalink="{{ $permalink }}"
