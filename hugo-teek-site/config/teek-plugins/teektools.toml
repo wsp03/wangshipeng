@@ -57,9 +57,17 @@
     outputDir = "hugo-teek-site/.content-vp-converted"
     smartMode = true
 
+  # 微信公众号解锁内容分离配置
+  [teekTools.wechatUnlock]
+    enabled = true
+    # content.json 输出文件名（与Markdown同目录）
+    outputFilename = "content.json"
+    # 是否完全移除锁定内容（true）还是保留注释标记（false）
+    removeLockedContent = true
+
   # 构建流程配置
   [teekTools.build]
-    steps = ["frontmatter", "permalink", "sidebar", "index", "convert", "analysis"]
+    steps = ["frontmatter", "permalink", "sidebar", "index", "wechat", "convert", "analysis"]
     parallel = false
     continueOnError = false
 

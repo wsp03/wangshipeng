@@ -300,3 +300,11 @@ defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.avif"
 [pageLoading]
     enabled = false
     text = "hugo-teek is loading..."
+
+# ========================================
+# 微信公众号解锁内容分离 (WeChat Unlock)
+# ========================================
+[teekTools.wechatUnlock]
+  enabled = true
+  outputFilename = "content.json"
+  removeLockedContent = true
