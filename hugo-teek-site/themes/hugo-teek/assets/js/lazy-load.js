@@ -60,7 +60,18 @@
    * @param {boolean} withAnimation - 是否显示动画
    */
   function loadImage(img, withAnimation) {
-    if (!img.dataset.src) return;
+    // 如果图片已经有 src 属性，跳过（使用浏览器原生懒加载）
+    if (!img.dataset.src) {
+      // 如果有 src 但没有 data-src，直接标记为已加载
+      if (img.src) {
+        if (withAnimation) {
+          requestAnimationFrame(function() {
+            img.classList.add('lazy-loaded');
+          });
+        }
+      }
+      return;
+    }
 
     img.src = img.dataset.src;
     img.removeAttribute('data-src');
@@ -98,6 +109,7 @@
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
           const img = entry.target;
+          // 只处理有 data-src 的图片，已经有 src 的使用浏览器原生懒加载
           if (img.dataset.src) {
             loadImage(img, true);
           }
@@ -111,8 +123,11 @@
 
     const lazyImages = document.querySelectorAll('img[loading="lazy"]');
     lazyImages.forEach(function(img) {
-      img.classList.add('lazy-image');
-      imageObserver.observe(img);
+      // 只观察需要手动懒加载的图片（有 data-src 的）
+      if (img.dataset.src) {
+        img.classList.add('lazy-image');
+        imageObserver.observe(img);
+      }
     });
   }
 })();
