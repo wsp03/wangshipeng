@@ -21,8 +21,14 @@
   {{- $codeHash = crypto.SHA256 $hashInput | upper | truncate 6 "" -}}
 {{- end -}}
 
-{{- /* content.json文件在同一目录下 */ -}}
-{{- $contentUrl := printf "%scontent.json" .Page.RelPermalink -}}
+{{- /* content.json文件在源文件的同一目录下（使用文件路径而不是permalink） */ -}}
+{{- $contentUrl := "" -}}
+{{- if .Page.File -}}
+  {{- $fileDir := .Page.File.Dir | strings.TrimSuffix "/" -}}
+  {{- $contentUrl = printf "/%s/content.json" $fileDir -}}
+{{- else -}}
+  {{- $contentUrl = printf "%scontent.json" .Page.RelPermalink -}}
+{{- end -}}
 
 <div class="wechat-unlock-gate"
      data-permalink="{{ $permalink }}"

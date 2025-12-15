@@ -124,7 +124,7 @@ ignoreFiles = [
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
-  page = ["HTML", "UNLOCKJSON"]  # 每个页面生成HTML和解锁内容JSON
+  page = ["HTML"]  # 只生成HTML,content.json由wechat命令生成
   section = ["HTML", "RSS"]
 
 [pagination]
