@@ -2,7 +2,7 @@
 // 公众号引流解锁功能 (WeChat Unlock Feature)
 // ======================================================
 // 功能: 文章内容解锁，引流微信公众号
-// 安全措施: 限制验证次数、验证延迟、本地存储防篡改
+// 安全措施: 限制验证次数、验证延迟、本地存储防篡改、AES-256-GCM加密
 // ======================================================
 
 (function() {
@@ -15,6 +15,68 @@
     LOCK_TIME: (window.siteConfig?.wechatUnlock?.lockTime || 3600) * 1000, // 转为毫秒
     VERIFY_DELAY: window.siteConfig?.wechatUnlock?.verifyDelay || 500
   };
+
+  // ============ 加密/解密功能 ============
+
+  /**
+   * 使用Web Crypto API解密内容
+   * @param {string} encryptedBase64 - Base64编码的加密数据
+   * @param {string} unlockCode - 解锁码
+   * @param {string} salt - 盐值
+   * @returns {Promise<string>} - 解密后的HTML
+   */
+  async function decryptContent(encryptedBase64, unlockCode, salt) {
+    try {
+      // 1. 导入密钥材料
+      const encoder = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        encoder.encode(unlockCode),
+        'PBKDF2',
+        false,
+        ['deriveBits', 'deriveKey']
+      );
+
+      // 2. 派生AES密钥 (与Go代码保持一致: PBKDF2-SHA256, 10000轮)
+      const key = await crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: encoder.encode(salt),
+          iterations: 10000,
+          hash: 'SHA-256'
+        },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['decrypt']
+      );
+
+      // 3. Base64解码
+      const encryptedData = atob(encryptedBase64);
+      const encryptedBytes = new Uint8Array(encryptedData.length);
+      for (let i = 0; i < encryptedData.length; i++) {
+        encryptedBytes[i] = encryptedData.charCodeAt(i);
+      }
+
+      // 4. 提取nonce(前12字节)和ciphertext
+      const nonce = encryptedBytes.slice(0, 12);
+      const ciphertext = encryptedBytes.slice(12);
+
+      // 5. 解密
+      const decrypted = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: nonce },
+        key,
+        ciphertext
+      );
+
+      // 6. 转换为字符串
+      const decoder = new TextDecoder();
+      return decoder.decode(decrypted);
+    } catch (e) {
+      console.error('[WechatUnlock] 解密失败:', e);
+      throw new Error('解密失败，解锁码可能不正确');
+    }
+  }
 
   // ============ 解锁码生成与验证 ============
 
@@ -399,7 +461,7 @@
   }
 
   /**
-   * 解锁内容（从服务器异步加载）
+   * 解锁内容（从服务器异步加载并解密）
    * @param {HTMLElement} gateElement - 解锁门元素
    * @param {string} contentUrl - 内容URL
    */
@@ -407,56 +469,87 @@
     try {
       console.log('[WechatUnlock] 开始加载完整内容...');
 
-      // 从服务器加载完整内容JSON
+      // 从服务器加载加密JSON
       const data = await loadFullContent(contentUrl);
 
-      if (!data || !data.content) {
-        throw new Error('加载的内容为空');
+      if (!data || !data.encrypted) {
+        // 兼容旧版本明文格式
+        if (data && data.content) {
+          console.warn('[WechatUnlock] 检测到明文格式内容，直接渲染');
+          renderUnlockedContent(gateElement, data.content);
+          return;
+        }
+        throw new Error('加载的内容为空或格式错误');
       }
 
-      // 创建临时容器解析HTML
-      const tempDiv = document.createElement('div');
-      tempDiv.innerHTML = data.content;
+      // 获取当前文章的解锁码(从localStorage)
+      const permalink = gateElement.dataset.permalink;
+      const articles = getUnlockedArticles();
+      const record = articles.find(a => normalizeUrl(a.permalink) === normalizeUrl(permalink));
 
-      // 找到解锁门元素
-      const tempGate = tempDiv.querySelector('.wechat-unlock-gate');
-      if (!tempGate) {
-        console.warn('[WechatUnlock] 未找到解锁门标记，加载全部内容');
-        // 如果没有找到解锁门，说明内容格式异常，直接插入所有内容
-        const fragment = document.createDocumentFragment();
-        while (tempDiv.firstChild) {
-          fragment.appendChild(tempDiv.firstChild);
-        }
-        gateElement.parentNode.insertBefore(fragment, gateElement.nextSibling);
-      } else {
-        // 获取解锁门之后的所有内容
-        const fragment = document.createDocumentFragment();
-        let next = tempGate.nextElementSibling;
-        while (next) {
-          const node = next;
-          next = next.nextElementSibling;
-          fragment.appendChild(node);
-        }
-
-        // 插入到实际页面的解锁门后面
-        gateElement.parentNode.insertBefore(fragment, gateElement.nextSibling);
+      if (!record) {
+        throw new Error('未找到解锁记录');
       }
 
-      // 添加已解锁标记（隐藏解锁门）
-      document.documentElement.classList.add('wechat-unlocked');
+      const unlockCode = record.unlockCode;
 
-      console.log('[WechatUnlock] 内容加载完成');
+      // 解密内容
+      console.log('[WechatUnlock] 开始解密内容...');
+      const htmlContent = await decryptContent(data.encrypted, unlockCode, CONFIG.SALT);
+
+      // 渲染解密后的内容
+      renderUnlockedContent(gateElement, htmlContent);
+
+      console.log('[WechatUnlock] 内容解密并加载完成');
     } catch (e) {
       console.error('[WechatUnlock] 解锁失败:', e);
       // 显示错误提示
       const errorDiv = document.createElement('div');
       errorDiv.className = 'unlock-error';
       errorDiv.innerHTML = `
-        <p>内容加载失败，请刷新页面重试</p>
+        <p>内容加载失败: ${e.message}</p>
         <button onclick="location.reload()">刷新页面</button>
       `;
       gateElement.parentNode.insertBefore(errorDiv, gateElement.nextSibling);
     }
+  }
+
+  /**
+   * 渲染解锁后的HTML内容
+   * @param {HTMLElement} gateElement - 解锁门元素
+   * @param {string} htmlContent - HTML内容
+   */
+  function renderUnlockedContent(gateElement, htmlContent) {
+    // 创建临时容器解析HTML
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = htmlContent;
+
+    // 找到解锁门元素
+    const tempGate = tempDiv.querySelector('.wechat-unlock-gate');
+    if (!tempGate) {
+      console.warn('[WechatUnlock] 未找到解锁门标记，加载全部内容');
+      // 如果没有找到解锁门，说明内容格式异常，直接插入所有内容
+      const fragment = document.createDocumentFragment();
+      while (tempDiv.firstChild) {
+        fragment.appendChild(tempDiv.firstChild);
+      }
+      gateElement.parentNode.insertBefore(fragment, gateElement.nextSibling);
+    } else {
+      // 获取解锁门之后的所有内容
+      const fragment = document.createDocumentFragment();
+      let next = tempGate.nextElementSibling;
+      while (next) {
+        const node = next;
+        next = next.nextElementSibling;
+        fragment.appendChild(node);
+      }
+
+      // 插入到实际页面的解锁门后面
+      gateElement.parentNode.insertBefore(fragment, gateElement.nextSibling);
+    }
+
+    // 添加已解锁标记（隐藏解锁门）
+    document.documentElement.classList.add('wechat-unlocked');
   }
 
   // ============ 初始化 ============
@@ -468,9 +561,25 @@
     const gates = document.querySelectorAll('.wechat-unlock-gate');
     if (gates.length === 0) return;
 
-    // 如果页面已解锁（head中的script已添加class），直接返回
+    // 如果页面已解锁（从localStorage恢复），自动加载内容
     if (document.documentElement.classList.contains('wechat-unlocked')) {
-      console.log('[WechatUnlock] 页面已解锁，跳过初始化');
+      console.log('[WechatUnlock] 页面已解锁，自动加载内容...');
+
+      // 为每个解锁门加载内容
+      for (const gate of gates) {
+        const contentUrl = gate.dataset.contentUrl;
+        if (contentUrl) {
+          try {
+            await unlockContent(gate, contentUrl);
+          } catch (e) {
+            console.error('[WechatUnlock] 自动加载失败:', e);
+            // 如果自动加载失败，移除解锁标记，让用户重新解锁
+            document.documentElement.classList.remove('wechat-unlocked');
+            const permalink = gate.dataset.permalink;
+            removeUnlockedArticle(permalink);
+          }
+        }
+      }
       return;
     }
 

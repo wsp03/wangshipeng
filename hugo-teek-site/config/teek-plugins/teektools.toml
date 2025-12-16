@@ -64,6 +64,8 @@
     outputFilename = "content.json"
     # 是否完全移除锁定内容（true）还是保留注释标记（false）
     removeLockedContent = true
+    # 加密盐值（必须与params.toml中的wechatUnlock.salt保持一致）
+    salt = "hugo-teek-unlock-2025"
 
   # 构建流程配置
   [teekTools.build]
