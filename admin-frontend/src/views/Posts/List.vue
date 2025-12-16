@@ -1,0 +1,632 @@
+<template>
+  <div class="posts-list">
+    <!-- 移动端目录抽屉 -->
+    <el-drawer
+      v-model="showDirectoryDrawer"
+      :size="'80%'"
+      :direction="'ltr'"
+      title="目录结构"
+      class="mobile-directory-drawer"
+    >
+      <DirectoryTree
+        :data="directoryTree"
+        :current-path="currentDirectory"
+        @select="selectDirectory"
+      />
+    </el-drawer>
+
+    <div class="posts-layout">
+      <!-- 左侧目录树（桌面端） -->
+      <div class="directory-sidebar desktop-only">
+        <div class="sidebar-header">
+          <h3>目录结构</h3>
+        </div>
+        <DirectoryTree
+          :data="directoryTree"
+          :current-path="currentDirectory"
+          @select="selectDirectory"
+        />
+      </div>
+
+      <!-- 右侧内容区域 -->
+      <div class="content-area">
+        <el-card shadow="never">
+          <template #header>
+            <div class="list-header">
+              <div class="header-left">
+                <el-button
+                  class="mobile-only mobile-directory-btn"
+                  @click="showDirectoryDrawer = true"
+                >
+                  <el-icon><FolderOpened /></el-icon>
+                </el-button>
+                <span>文章列表</span>
+              </div>
+              <el-button type="primary" @click="createPost">
+                <el-icon><Plus /></el-icon>
+                <span class="btn-text">新建文章</span>
+              </el-button>
+            </div>
+          </template>
+
+          <!-- 面包屑导航 -->
+          <div v-if="currentDirectory" class="breadcrumb-bar">
+            <DirectoryBreadcrumb
+              :path="currentDirectory"
+              @navigate="navigateToDirectory"
+            />
+            <el-button
+              text
+              type="primary"
+              size="small"
+              @click="clearDirectoryFilter"
+              class="clear-filter-btn"
+            >
+              <el-icon><Close /></el-icon>
+              清除过滤
+            </el-button>
+          </div>
+
+          <div class="filter-bar">
+            <el-input
+              v-model="searchQuery"
+              placeholder="搜索文章标题"
+              clearable
+              style="width: 300px"
+              @change="loadPosts"
+            >
+              <template #prefix>
+                <el-icon><Search /></el-icon>
+              </template>
+            </el-input>
+
+            <el-select
+              v-model="selectedCategory"
+              placeholder="筛选分类"
+              clearable
+              style="width: 200px"
+              @change="loadPosts"
+            >
+              <el-option
+                v-for="cat in categories"
+                :key="cat"
+                :label="cat"
+                :value="cat"
+              />
+            </el-select>
+          </div>
+
+      <!-- 桌面端：表格视图 -->
+      <el-table
+        :data="posts"
+        style="width: 100%"
+        v-loading="loading"
+        class="desktop-table"
+      >
+        <el-table-column prop="title" label="标题" min-width="300">
+          <template #default="{ row }">
+            <a class="post-title-link" @click="editPost(row)">
+              {{ row.title }}
+            </a>
+          </template>
+        </el-table-column>
+        <el-table-column prop="categories" label="分类" width="150">
+          <template #default="{ row }">
+            <el-tag v-if="row.categories && row.categories[0]" size="small">
+              {{ row.categories[0] }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column prop="weight" label="权重" width="120" align="center">
+          <template #default="{ row }">
+            <WeightEditor
+              v-model="row.weight"
+              type="weight"
+              mode="inline"
+              @save="(value) => updateWeight(row, value)"
+              v-if="typeof row.weight === 'number'"
+            />
+            <span v-else class="no-weight" @click="row.weight = 0">-</span>
+          </template>
+        </el-table-column>
+        <el-table-column prop="tags" label="标签" width="200">
+          <template #default="{ row }">
+            <el-tag
+              v-for="tag in (row.tags || []).slice(0, 3)"
+              :key="tag"
+              size="small"
+              type="info"
+              style="margin-right: 4px"
+            >
+              {{ tag }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column prop="date" label="日期" width="180" />
+        <el-table-column label="操作" width="180" fixed="right">
+          <template #default="{ row }">
+            <el-button text type="primary" @click="editPost(row)">
+              编辑
+            </el-button>
+            <el-button text type="danger" @click="deletePost(row)">
+              删除
+            </el-button>
+          </template>
+        </el-table-column>
+      </el-table>
+
+      <!-- 移动端：卡片视图 -->
+      <div class="mobile-card-list" v-loading="loading">
+        <div
+          v-for="post in posts"
+          :key="post.path"
+          class="post-card"
+          @click="editPost(post)"
+        >
+          <div class="post-card-header">
+            <h3 class="post-card-title">{{ post.title }}</h3>
+            <el-icon class="post-card-arrow"><ArrowRight /></el-icon>
+          </div>
+          <div class="post-card-meta">
+            <el-tag
+              v-if="post.categories && post.categories[0]"
+              size="small"
+              class="meta-tag"
+            >
+              {{ post.categories[0] }}
+            </el-tag>
+            <span class="post-card-date">{{ formatDate(post.date) }}</span>
+          </div>
+          <div v-if="post.tags && post.tags.length" class="post-card-tags">
+            <el-tag
+              v-for="tag in post.tags.slice(0, 3)"
+              :key="tag"
+              size="small"
+              type="info"
+              class="tag-item"
+            >
+              {{ tag }}
+            </el-tag>
+          </div>
+          <div class="post-card-actions" @click.stop>
+            <el-button text type="danger" size="small" @click="deletePost(post)">
+              删除
+            </el-button>
+          </div>
+        </div>
+      </div>
+
+      <el-pagination
+        v-model:current-page="pagination.page"
+        v-model:page-size="pagination.size"
+        :total="pagination.total"
+        :page-sizes="[10, 20, 50, 100]"
+        layout="total, sizes, prev, pager, next, jumper"
+        @current-change="loadPosts"
+        @size-change="loadPosts"
+        style="margin-top: 16px; justify-content: flex-end"
+      />
+        </el-card>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { FolderOpened, Close } from '@element-plus/icons-vue'
+import { getPostsList, deletePostApi, updatePostWeight } from '@/api/posts'
+import { getDirectories } from '@/api/directory'
+import DirectoryTree from '@/components/DirectoryTree.vue'
+import DirectoryBreadcrumb from '@/components/DirectoryBreadcrumb.vue'
+import WeightEditor from '@/components/WeightEditor.vue'
+
+const router = useRouter()
+const loading = ref(false)
+const searchQuery = ref('')
+const selectedCategory = ref('')
+const categories = ref([])
+
+// 目录相关状态
+const showDirectoryDrawer = ref(false)
+const directoryTree = ref([])
+const currentDirectory = ref('')
+
+const posts = ref([])
+const pagination = ref({
+  page: 1,
+  size: 20,
+  total: 0
+})
+
+const loadPosts = async () => {
+  loading.value = true
+  try {
+    const params = {
+      page: pagination.value.page,
+      size: pagination.value.size,
+      search: searchQuery.value,
+      category: selectedCategory.value,
+      directory: currentDirectory.value // 新增：传递当前目录
+    }
+    console.log('📄 加载文章列表，参数:', params)
+
+    const data = await getPostsList(params)
+
+    posts.value = data.data.items || []
+    pagination.value.total = data.data.total || 0
+
+    console.log(`✅ 已加载 ${posts.value.length} 篇文章（共 ${pagination.value.total} 篇）`)
+
+    // 提取分类
+    const cats = new Set()
+    posts.value.forEach(post => {
+      if (post.categories && post.categories.length > 0) {
+        post.categories.forEach(cat => cats.add(cat))
+      }
+    })
+    categories.value = Array.from(cats)
+  } catch (error) {
+    ElMessage.error('加载文章列表失败')
+    console.error(error)
+  } finally {
+    loading.value = false
+  }
+}
+
+const createPost = () => {
+  router.push({ name: 'PostCreate' })
+}
+
+const editPost = (post) => {
+  router.push({
+    name: 'PostEdit',
+    query: { path: post.path }
+  })
+}
+
+const deletePost = async (post) => {
+  try {
+    await ElMessageBox.confirm(
+      `确定要删除文章"${post.title}"吗？`,
+      '确认删除',
+      {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }
+    )
+
+    await deletePostApi(post.path)
+    ElMessage.success('删除成功')
+    loadPosts()
+  } catch (error) {
+    if (error !== 'cancel') {
+      ElMessage.error('删除失败')
+      console.error(error)
+    }
+  }
+}
+
+// 格式化日期（移动端）
+const formatDate = (dateStr) => {
+  if (!dateStr) return ''
+  const date = new Date(dateStr)
+  const month = (date.getMonth() + 1).toString().padStart(2, '0')
+  const day = date.getDate().toString().padStart(2, '0')
+  return `${month}-${day}`
+}
+
+// 加载目录树
+const loadDirectories = async () => {
+  try {
+    const response = await getDirectories()
+    console.log('📁 目录树 API 响应:', response)
+    if (response.success && response.data?.tree) {
+      directoryTree.value = response.data.tree
+      console.log('✅ 目录树数据已加载，节点数:', response.data.tree.length)
+    } else {
+      console.warn('⚠️ 目录树数据格式错误或为空')
+    }
+  } catch (error) {
+    console.error('❌ 加载目录树失败:', error)
+  }
+}
+
+// 选择目录
+const selectDirectory = (node) => {
+  console.log('🎯 点击目录节点:', node)
+  console.log('   - 目录路径:', node.path)
+  console.log('   - 目录标题:', node.title)
+  currentDirectory.value = node.path
+  showDirectoryDrawer.value = false // 关闭移动端抽屉
+  loadPosts() // 重新加载文章列表
+}
+
+// 面包屑导航
+const navigateToDirectory = (path) => {
+  currentDirectory.value = path
+  loadPosts()
+}
+
+// 清除目录过滤
+const clearDirectoryFilter = () => {
+  currentDirectory.value = ''
+  loadPosts()
+}
+
+// 更新文章权重
+const updateWeight = async (post, weight) => {
+  try {
+    await updatePostWeight(post.path, weight)
+    ElMessage.success('权重更新成功')
+    post.weight = weight // 更新本地数据
+  } catch (error) {
+    ElMessage.error('权重更新失败')
+    console.error(error)
+  }
+}
+
+onMounted(() => {
+  loadDirectories()
+  loadPosts()
+})
+</script>
+
+<style scoped>
+.posts-list {
+  height: 100%;
+  overflow: hidden;
+}
+
+.posts-layout {
+  display: flex;
+  height: 100%;
+  gap: 16px;
+}
+
+/* 左侧目录树 */
+.directory-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background: white;
+  border-radius: 4px;
+  border: 1px solid #e4e7ed;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  padding: 16px;
+  border-bottom: 1px solid #e4e7ed;
+  background: #fafafa;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #303133;
+}
+
+.directory-sidebar :deep(.directory-tree) {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+/* 右侧内容区域 */
+.content-area {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-directory-btn {
+  display: none;
+}
+
+.breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e4e7ed;
+}
+
+.clear-filter-btn {
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.no-weight {
+  color: #8c8c8c;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.no-weight:hover {
+  color: #1890ff;
+}
+
+.post-title-link {
+  color: #1890ff;
+  cursor: pointer;
+}
+
+.post-title-link:hover {
+  text-decoration: underline;
+}
+
+/* 默认隐藏移动端视图 */
+.mobile-card-list {
+  display: none;
+}
+
+/* 移动端卡片列表 */
+.post-card {
+  background: white;
+  border: 1px solid #e4e7ed;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.post-card:active {
+  background: #f5f7fa;
+  transform: scale(0.98);
+}
+
+.post-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.post-card-title {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #303133;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.post-card-arrow {
+  flex-shrink: 0;
+  margin-left: 8px;
+  color: #909399;
+  font-size: 16px;
+}
+
+.post-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.meta-tag {
+  flex-shrink: 0;
+}
+
+.post-card-date {
+  font-size: 13px;
+  color: #909399;
+}
+
+.post-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.tag-item {
+  font-size: 12px;
+}
+
+.post-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* 响应式设计 */
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .posts-layout {
+    flex-direction: column;
+  }
+
+  /* 隐藏桌面目录树 */
+  .desktop-only {
+    display: none;
+  }
+
+  /* 显示移动端元素 */
+  .mobile-only {
+    display: block;
+  }
+
+  .mobile-directory-btn {
+    display: inline-flex;
+  }
+
+  /* 隐藏桌面表格 */
+  .desktop-table {
+    display: none;
+  }
+
+  /* 显示移动端卡片 */
+  .mobile-card-list {
+    display: block;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .filter-bar .el-input,
+  .filter-bar .el-select {
+    width: 100% !important;
+  }
+
+  .btn-text {
+    display: none;
+  }
+
+  .list-header span {
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .post-card {
+    padding: 14px;
+    border-radius: 6px;
+  }
+
+  .post-card-title {
+    font-size: 15px;
+  }
+
+  .post-card-date {
+    font-size: 12px;
+  }
+}
+</style>

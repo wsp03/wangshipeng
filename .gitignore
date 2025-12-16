@@ -64,9 +64,8 @@ vditor.tar.gz
 tools/admin-server/web/dist/
 .admin-server.pid
 .admin-server.log
-admin-frontend/
 !admin-frontend/dist
-admin-dist/
+
 
 # 环境变量配置（不提交）
 .env
