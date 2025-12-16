@@ -1,0 +1,1 @@
+import{C as o}from"./ComingSoon-D6WTozdE.js";import{a as t,o as e}from"./element-plus-D7UzcTIr.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const p={__name:"Comments",setup(r){return(a,s)=>(e(),t(o,{title:"评论管理",description:"管理和审核文章评论",features:["评论审核和批准","垃圾评论过滤","评论者IP和邮箱管理","评论统计和分析","批量操作（删除、标记）"]}))}};export{p as default};

@@ -66,9 +66,11 @@ tools/admin-server/web/dist/
 .admin-server.log
 admin-frontend/
 !admin-frontend/dist
+admin-dist/
 
 # 环境变量配置（不提交）
 .env
 
 !hugo-teek-site/content/docs/
 !hugo-teek-site/content/docs/**/*.md
+!admin-dist

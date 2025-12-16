@@ -103,7 +103,7 @@ echo.
 
 REM Start backend in a new window (non-blocking)
 echo Starting backend on port %HUGO_TEEK_PORT%...
-start "Hugo Teek Backend" /min cmd /c "cd /d "%ROOT_DIR%\tools" && go run ./admin-server/cmd/admin-server --port %HUGO_TEEK_PORT% --mode %HUGO_TEEK_MODE%"
+start "Hugo Teek Backend" /min cmd /c "cd /d "%ROOT_DIR%\tools" && go run ./cmd/hugo-teek-tools server --port %HUGO_TEEK_PORT% --mode %HUGO_TEEK_MODE%"
 
 REM Wait for backend to start
 echo Waiting for backend to start...
