@@ -3,7 +3,7 @@ master:
     "volume-cache":
       name: 云原生构建
       runner:
-        cpus: 8
+        cpus: 64
       imports:	
         - https://cnb.cool/yuwen-gueen/secrets/-/blob/main/wiki.yml        
       docker:
