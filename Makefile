@@ -288,6 +288,9 @@ build-docker:
 	@echo ""
 	@echo "📊 [5/10] 生成侧边栏排序..."
 	@/usr/bin/hugo-teek-tools sidebar --base-dir /workspace
+	@echo "📋 复制侧边栏数据到 static 目录..."
+	@mkdir -p /workspace/hugo-teek-site/static/data
+	@cp /workspace/hugo-teek-site/data/sidebarOrder.json /workspace/hugo-teek-site/static/data/sidebarOrder.json
 	@echo ""
 	@echo "📋 验证侧边栏数据..."
 	@if [ -f "/workspace/hugo-teek-site/data/sidebarOrder.json" ]; then \
