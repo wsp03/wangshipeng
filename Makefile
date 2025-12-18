@@ -312,9 +312,9 @@ build-docker:
 	@echo ""
 	@echo "🏗️  [9/10] 构建站点..."
 	@echo "📋 构建前检查..."
-	@if [ -f "hugo-teek-site/data/sidebarOrder.json" ]; then \
-		TREE_COUNT=$$(cat hugo-teek-site/data/sidebarOrder.json | grep -o '"title"' | wc -l); \
-		FILE_SIZE=$$(ls -lh hugo-teek-site/data/sidebarOrder.json | awk '{print $$5}'); \
+	@if [ -f "/workspace/hugo-teek-site/data/sidebarOrder.json" ]; then \
+		TREE_COUNT=$$(cat /workspace/hugo-teek-site/data/sidebarOrder.json | grep -o '"title"' | wc -l); \
+		FILE_SIZE=$$(ls -lh /workspace/hugo-teek-site/data/sidebarOrder.json | awk '{print $$5}'); \
 		echo "   ✅ sidebarOrder.json 存在"; \
 		echo "   📊 标题数量: $$TREE_COUNT"; \
 		echo "   📂 文件大小: $$FILE_SIZE"; \
