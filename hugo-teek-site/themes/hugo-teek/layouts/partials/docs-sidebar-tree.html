@@ -121,24 +121,27 @@
   {{- $docIcon := .docIcon -}}
   {{- $currentPath := .currentPath -}}
   {{- $ancestorPaths := .ancestorPaths -}}
+  {{- $forceRender := .forceRender | default false -}}
   {{- $hasChildren := gt (len $node.children) 0 -}}
 
   {{/* 判断是否应该渲染此节点（智能过滤） */}}
   {{- $nodePath := strings.TrimSuffix "/_index.md" $node.path -}}
-  {{- $shouldRender := false -}}
+  {{- $shouldRender := $forceRender -}}
 
-  {{/* 1. 总是渲染前2层（提供基础导航） */}}
-  {{- if le $level 1 -}}
-    {{- $shouldRender = true -}}
-  {{/* 2. 当前页 */}}
-  {{- else if or (eq $node.path $currentPath) (eq $nodePath $currentPath) -}}
-    {{- $shouldRender = true -}}
-  {{/* 3. 祖先节点 */}}
-  {{- else if in $ancestorPaths $nodePath -}}
-    {{- $shouldRender = true -}}
-  {{/* 4. 当前页的兄弟和子节点（通过路径前缀判断） */}}
-  {{- else if and (ne $currentPath "") (or (strings.HasPrefix $nodePath (printf "%s/" (strings.TrimSuffix "/" $currentPath))) (strings.HasPrefix $currentPath (printf "%s/" (strings.TrimSuffix "/" $nodePath)))) -}}
-    {{- $shouldRender = true -}}
+  {{- if not $shouldRender -}}
+    {{/* 1. 总是渲染前2层（提供基础导航） */}}
+    {{- if le $level 1 -}}
+      {{- $shouldRender = true -}}
+    {{/* 2. 当前页 */}}
+    {{- else if or (eq $node.path $currentPath) (eq $nodePath $currentPath) -}}
+      {{- $shouldRender = true -}}
+    {{/* 3. 祖先节点 */}}
+    {{- else if in $ancestorPaths $nodePath -}}
+      {{- $shouldRender = true -}}
+    {{/* 4. 当前页的兄弟和子节点（通过路径前缀判断） */}}
+    {{- else if and (ne $currentPath "") (or (strings.HasPrefix $nodePath (printf "%s/" (strings.TrimSuffix "/" $currentPath))) (strings.HasPrefix $currentPath (printf "%s/" (strings.TrimSuffix "/" $nodePath)))) -}}
+      {{- $shouldRender = true -}}
+    {{- end -}}
   {{- end -}}
 
   {{- if $shouldRender -}}
@@ -187,7 +190,7 @@
       </div>
       {{- if $hasChildren -}}
         <div class="items">
-          {{/* 递归渲染子节点（传递上下文参数） */}}
+          {{/* 递归渲染子节点（传递上下文参数，强制渲染所有直接子节点） */}}
           {{- range $node.children -}}
             {{- template "teek-render-sidebar-node" (dict
                 "node" .
@@ -195,7 +198,8 @@
                 "folderIcon" $folderIcon
                 "docIcon" $docIcon
                 "currentPath" $currentPath
-                "ancestorPaths" $ancestorPaths) -}}
+                "ancestorPaths" $ancestorPaths
+                "forceRender" true) -}}
           {{- end -}}
         </div>
       {{- end -}}

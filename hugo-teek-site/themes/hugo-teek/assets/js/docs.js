@@ -103,6 +103,9 @@
       // 重新绑定新节点的事件（如果有懒加载子节点）
       attachLazyLoadHandlers();
 
+      // 为新创建的collapsible items绑定toggle事件
+      initSidebarToggle();
+
       // 展开
       setTimeout(() => {
         itemElement.classList.add('expanded');
@@ -223,7 +226,12 @@
   // ========================================
 
   function initSidebarToggle() {
-    const items = document.querySelectorAll('.VPSidebarItem.collapsible > .item');
+    // 排除懒加载占位符，只处理已完整渲染的collapsible items
+    const allItems = document.querySelectorAll('.VPSidebarItem.collapsible > .item');
+    const items = Array.from(allItems).filter(item => {
+      const parent = item.parentElement;
+      return !parent.classList.contains('js-lazy-load');
+    });
     if (!items.length) return;
 
     // 防抖函数
