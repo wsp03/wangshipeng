@@ -3,12 +3,16 @@
   <div class="container">
     <aside class="VPSidebar" id="VPSidebarContainer" aria-label="文档导航">
       {{- $topSection := . -}}
-      {{- $root := site.GetPage "/docs" -}}
+      {{- /* 动态获取当前section的根路径 */}}
+      {{- $currentSection := .Section | default "docs" -}}
+      {{- $rootPath := printf "/%s" $currentSection -}}
+      {{- $rootPathWithSlash := printf "%s/" $rootPath -}}
+      {{- $root := site.GetPage $rootPath -}}
       {{- if .IsDescendant $root -}}
         {{- $temp := . -}}
         {{- range seq 10 -}}
           {{- if $temp.Parent -}}
-            {{- if eq $temp.Parent.RelPermalink "/docs/" -}}
+            {{- if eq $temp.Parent.RelPermalink $rootPathWithSlash -}}
               {{- $topSection = $temp -}}
               {{- break -}}
             {{- end -}}

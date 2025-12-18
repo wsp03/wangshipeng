@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 {{ $layoutMode := .Site.Params.layoutMode | default "original" }}
-{{ $isDocs := or (eq .Type "docs") (eq .Section "docs") }}
+{{ $docsSections := slice "docs" "linux" "frontend" "code" "hacker" "topic" "tools" "life" "love" "entertainment" "teek" }}
+{{ $isDocs := or (eq .Type "docs") (in $docsSections .Section) }}
 {{ $layoutWidths := .Site.Params.layoutWidths | default dict }}
 {{ $htmlStyles := slice }}
 {{ with $layoutWidths.full }}
