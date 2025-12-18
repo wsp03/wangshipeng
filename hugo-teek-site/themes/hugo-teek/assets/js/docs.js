@@ -22,19 +22,47 @@
 
   // 初始化懒加载
   function initLazySidebar() {
-    // 加载完整侧边栏数据
-    fetch('/data/sidebarOrder.json')
-      .then(res => res.json())
-      .then(data => {
-        window.sidebarData = data;
-        console.log('[Sidebar Lazy] Loaded sidebar data:', data.tree?.length || 0, 'top-level sections');
+    // 检查是否已经加载过数据
+    if (window.sidebarData) {
+      console.log('[Sidebar Lazy] Data already loaded, binding handlers');
+      attachLazyLoadHandlers();
+      return;
+    }
 
-        // 为所有懒加载占位符绑定事件
-        attachLazyLoadHandlers();
-      })
-      .catch(err => {
-        console.error('[Sidebar Lazy] Failed to load sidebar data:', err);
-      });
+    // 加载完整侧边栏数据，增加重试机制
+    const maxRetries = 3;
+    let retryCount = 0;
+
+    function loadData() {
+      fetch('/data/sidebarOrder.json')
+        .then(res => {
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+          }
+          return res.json();
+        })
+        .then(data => {
+          window.sidebarData = data;
+          console.log('[Sidebar Lazy] Loaded sidebar data:', data.tree?.length || 0, 'top-level sections');
+
+          // 为所有懒加载占位符绑定事件
+          attachLazyLoadHandlers();
+        })
+        .catch(err => {
+          console.error('[Sidebar Lazy] Failed to load sidebar data:', err);
+
+          // 重试逻辑
+          if (retryCount < maxRetries) {
+            retryCount++;
+            console.log(`[Sidebar Lazy] Retrying (${retryCount}/${maxRetries})...`);
+            setTimeout(loadData, 1000 * retryCount); // 递增延迟
+          } else {
+            console.error('[Sidebar Lazy] Max retries reached, giving up');
+          }
+        });
+    }
+
+    loadData();
   }
 
   // 绑定懒加载事件处理器
@@ -75,6 +103,8 @@
     const nodePath = itemElement.dataset.nodePath;
     if (!nodePath) return;
 
+    // 添加加载状态
+    itemElement.classList.add('js-loading');
     console.log('[Sidebar Lazy] Loading children for:', nodePath);
 
     // 在树中查找节点
@@ -85,6 +115,7 @@
       const itemsContainer = document.createElement('div');
       itemsContainer.className = 'items';
       itemsContainer.style.maxHeight = '0';
+      itemsContainer.style.overflow = 'hidden';
 
       // 渲染所有子节点
       const level = parseInt(itemElement.className.match(/level-(\d+)/)?.[1] || '0') + 1;
@@ -96,8 +127,8 @@
       // 插入DOM
       itemElement.appendChild(itemsContainer);
 
-      // 标记已加载
-      itemElement.classList.remove('js-lazy-load');
+      // 移除加载状态，标记已加载
+      itemElement.classList.remove('js-lazy-load', 'js-loading');
       itemElement.classList.add('js-loaded');
 
       // 重新绑定新节点的事件（如果有懒加载子节点）
@@ -106,13 +137,28 @@
       // 为新创建的collapsible items绑定toggle事件
       initSidebarToggle();
 
-      // 展开
-      setTimeout(() => {
+      // 立即展开（使用 requestAnimationFrame 确保DOM更新后再展开）
+      requestAnimationFrame(() => {
         itemElement.classList.add('expanded');
-        itemsContainer.style.maxHeight = '9999px';
-      }, 50);
+        itemElement.classList.remove('collapsed');
+        // 使用实际高度而不是固定值
+        const actualHeight = itemsContainer.scrollHeight;
+        itemsContainer.style.maxHeight = actualHeight + 'px';
+
+        // 动画结束后移除固定高度，允许内容自适应
+        itemsContainer.addEventListener('transitionend', function onTransitionEnd() {
+          if (itemElement.classList.contains('expanded')) {
+            itemsContainer.style.maxHeight = 'none';
+          }
+          itemsContainer.removeEventListener('transitionend', onTransitionEnd);
+        }, { once: true });
+      });
 
       console.log('[Sidebar Lazy] Loaded', node.children.length, 'children for:', nodePath);
+    } else {
+      // 没有子节点，移除加载状态
+      itemElement.classList.remove('js-loading');
+      console.warn('[Sidebar Lazy] No children found for:', nodePath);
     }
   }
 
@@ -562,7 +608,10 @@
                   behavior: 'smooth'
                 });
 
-                setTimeout(() => updateMarker(link), 250);
+                // 使用 requestAnimationFrame 来同步更新 marker，而不是延迟
+                requestAnimationFrame(() => {
+                  requestAnimationFrame(() => updateMarker(link));
+                });
                 return;
               }
             }
@@ -606,8 +655,8 @@
         }
       }
     }, {
-      rootMargin: '-80px 0px -66% 0px',
-      threshold: [0, 0.5, 1]
+      rootMargin: '-80px 0px -60% 0px',
+      threshold: [0, 0.25, 0.5, 0.75, 1]
     });
 
     linkMap.forEach((_, heading) => tocObserver.observe(heading));
@@ -642,7 +691,7 @@
             setActive(link);
           }
         }
-      }, 50);
+      }, 30);
     };
 
     window.addEventListener('scroll', updateActiveOnScroll, { passive: true });

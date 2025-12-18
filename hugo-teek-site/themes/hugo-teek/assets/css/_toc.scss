@@ -71,10 +71,10 @@
   background-color: var(--vp-c-brand-1, var(--primary-color));
   opacity: 0;
   transition:
-    top 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 0.5s ease,
-    opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-    height 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    top 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.2s ease,
+    opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: top, opacity;
   pointer-events: none;
 }
@@ -105,43 +105,40 @@
 .tk-aside-outline .vp-outline-item,
 .VPDocAsideOutline .vp-outline-item {
   position: relative;
-  /* opacity: 0; -- 移除此行，防止 Swup 禁用动画时导致内容不可见 */
-  transform: translateX(-10px);
-  animation: tocItemFadeIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  transform: translateX(-5px);
+  animation: tocItemFadeIn 0.3s ease-out forwards;
 }
 
-/* 层叠延迟动画 - 瀑布流效果 */
+/* 层叠延迟动画 - 更快的瀑布流效果 */
 .tk-aside-outline .vp-outline-item:nth-child(1),
 .VPDocAsideOutline .vp-outline-item:nth-child(1) { animation-delay: 0ms; }
 .tk-aside-outline .vp-outline-item:nth-child(2),
-.VPDocAsideOutline .vp-outline-item:nth-child(2) { animation-delay: 60ms; }
+.VPDocAsideOutline .vp-outline-item:nth-child(2) { animation-delay: 30ms; }
 .tk-aside-outline .vp-outline-item:nth-child(3),
-.VPDocAsideOutline .vp-outline-item:nth-child(3) { animation-delay: 120ms; }
+.VPDocAsideOutline .vp-outline-item:nth-child(3) { animation-delay: 60ms; }
 .tk-aside-outline .vp-outline-item:nth-child(4),
-.VPDocAsideOutline .vp-outline-item:nth-child(4) { animation-delay: 180ms; }
+.VPDocAsideOutline .vp-outline-item:nth-child(4) { animation-delay: 90ms; }
 .tk-aside-outline .vp-outline-item:nth-child(5),
-.VPDocAsideOutline .vp-outline-item:nth-child(5) { animation-delay: 240ms; }
+.VPDocAsideOutline .vp-outline-item:nth-child(5) { animation-delay: 120ms; }
 .tk-aside-outline .vp-outline-item:nth-child(n+6),
-.VPDocAsideOutline .vp-outline-item:nth-child(n+6) { animation-delay: 300ms; }
+.VPDocAsideOutline .vp-outline-item:nth-child(n+6) { animation-delay: 150ms; }
 
 @keyframes tocItemFadeIn {
   0% {
     opacity: 0;
-    transform: translateX(-10px) translateY(-5px);
-  }
-  60% {
-    transform: translateX(2px) translateY(0);
+    transform: translateX(-5px);
   }
   100% {
     opacity: 1;
-    transform: translateX(0) translateY(0);
+    transform: translateX(0);
   }
 }
 
 .tk-aside-outline .outline-link,
 .VPDocAsideOutline .outline-link {
   display: block;
-  padding: 4px 8px 4px 0; // 增加上下padding，扩大点击区域
+  padding: 4px 8px 4px 0; // 增加上下padding,扩大点击区域
   color: var(--vp-c-text-2, var(--text-secondary));
   text-decoration: none;
   white-space: nowrap;
@@ -153,9 +150,9 @@
   cursor: pointer; // 确保鼠标指针正确显示
   user-select: none; // 防止双击选中文本
   transition:
-    color 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    font-weight 0.2s ease;
+    color 0.2s ease,
+    transform 0.2s ease,
+    font-weight 0.15s ease;
   will-change: transform, color;
 }
 
@@ -163,7 +160,7 @@
 .VPDocAsideOutline .outline-link:hover {
   color: var(--vp-c-text-1, var(--text-color));
   font-weight: 700;
-  transform: translateX(6px) scale(1.02);
+  transform: translateX(4px) scale(1.01);
 }
 
 .tk-aside-outline .outline-link.active,
@@ -172,9 +169,9 @@
   font-weight: 600;
   transform: translateX(2px);
   transition:
-    color 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-    font-weight 0.2s ease;
+    color 0.2s ease,
+    transform 0.2s ease,
+    font-weight 0.15s ease;
 }
 
 .tk-aside-outline .vp-outline-list .vp-outline-list,
