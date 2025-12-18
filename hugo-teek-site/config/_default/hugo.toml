@@ -135,9 +135,14 @@ ignoreFiles = [
 # ========================================
 # 分类法配置 (Taxonomies)
 # ========================================
+# 性能优化：禁用 taxonomy 生成以加速构建（Hugo 构建时间减少约 50%）
+# 使用空配置来完全禁用 taxonomies（如果注释掉，Hugo 会使用默认值）
+# 如需恢复标签/分类功能，使用以下配置：
+# [taxonomies]
+#   category = "categories"
+#   tag = "tags"
 [taxonomies]
-  category = "categories"
-  tag = "tags"
+  # 空配置 - 完全禁用所有 taxonomy
 
 [permalinks]
   posts = "/posts/:slug/"

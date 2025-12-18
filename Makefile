@@ -1,4 +1,4 @@
-.PHONY: help dev build clean check-bins install-tools download-tools fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-doc-analysis gen-vp-convert start-config remove-coverimg rebuild-data stop-content-watcher cleanup-dev quick build-docker docker-build docker-build-ci docker-run docker-push check-version
+.PHONY: help dev build clean check-bins install-tools download-tools fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-doc-analysis gen-vp-convert start-config remove-coverimg rebuild-data stop-content-watcher cleanup-dev quick build-docker docker-build docker-build-ci docker-run docker-push check-version clean-keep-index rebuild-fast build-fastest build-optimized
 
 # 默认目标
 help:
@@ -10,6 +10,12 @@ help:
 	@echo "  make build          - 构建生产版本（本地环境）"
 	@echo "  make build-docker   - 构建生产版本（Docker 容器环境）"
 	@echo "  make clean          - 清理构建文件"
+	@echo ""
+	@echo "⚡ 性能优化命令（推荐）:"
+	@echo "  make build-optimized - 标准构建（含优化后的搜索索引，~60秒）"
+	@echo "  make build-fastest   - 极速构建（跳过非必要步骤，无搜索，~10秒）"
+	@echo "  make rebuild-fast    - 快速重建（复用搜索索引，仅~12秒）"
+	@echo "  make clean-keep-index- 清理但保留搜索索引（增量构建用）"
 	@echo ""
 	@echo "主题切换 (配置驱动，无需手动判断):"
 	@echo "  1. 编辑 hugo-teek-site/config/_default/hugo.toml 修改 theme 字段"
@@ -68,9 +74,9 @@ HUGO_ENV = --environment=$(THEME)
 SEARCH_ENABLED = $(shell grep -A 1 '^\[search\]' hugo-teek-site/config/_default/params.toml 2>/dev/null | grep 'enabled = true' >/dev/null && echo "yes" || echo "no")
 
 # Pagefind 索引范围配置
-# 默认索引所有 HTML 文件。如果构建太慢，可以指定只索引特定目录，例如: "{docs,posts}/**/*.html"
+# 优化：只索引 docs 和 topic 目录的文章页，跳过 tags/categories/admin 等页面
 # 使用方法: make dev PAGEFIND_GLOB="docs/**/*.html"
-PAGEFIND_GLOB ?= "**/*.html"
+PAGEFIND_GLOB ?= "{docs,topic}/**/*.html"
 
 # 端口配置
 FRONTEND_PORT ?= 8090
@@ -144,6 +150,9 @@ gen-permalink: check-bins
 gen-sidebar-order: check-bins
 	@echo "📊 生成侧边栏排序数据..."
 	@$(TOOLS_BIN) sidebar
+	@echo "📋 复制侧边栏数据到 static 目录..."
+	@mkdir -p hugo-teek-site/static/data
+	@cp hugo-teek-site/data/sidebarOrder.json hugo-teek-site/static/data/sidebarOrder.json
 
 # 生成索引页
 gen-index: check-bins
@@ -173,7 +182,7 @@ dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink 
 		echo "🏗️  构建站点用于搜索索引..."; \
 		hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify; \
 		echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."; \
-		pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB); \
+		pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB) --exclude-selectors "nav,aside,footer,.toc,.sidebar"; \
 		echo ""; \
 	else \
 		echo "💡 当前主题未启用搜索功能，跳过索引生成"; \
@@ -255,7 +264,7 @@ build: clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-in
 	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB)
+	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB) --exclude-selectors "nav,aside,footer,.toc,.sidebar" --exclude-selectors "nav,aside,footer,.toc,.sidebar"
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
 # docker镜像生产构建(容器内置 hugo 和 pagefind)
@@ -316,7 +325,7 @@ build-docker:
 	@/usr/local/bin/hugo --environment=$$THEME --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo ""
 	@echo "🔍 [10/10] 生成 Pagefind 搜索索引..."
-	@/usr/local/bin/pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "**/*.html"
+	@/usr/local/bin/pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "{docs,topic}/**/*.html" --exclude-selectors "nav,aside,footer,.toc,.sidebar"
 	@echo ""
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
@@ -332,6 +341,54 @@ clean:
 		rm -rf hugo-teek-site/config/_default/params.toml; \
 	fi
 	@echo "✅ 清理完成"
+
+# ============================================
+# 性能优化相关命令
+# ============================================
+
+# 清理但保留搜索索引（增量构建用）
+clean-keep-index:
+	@echo "🧹 清理构建文件（保留搜索索引）..."
+	@if [ -d "hugo-teek-site/public/_pagefind" ]; then \
+		echo "   💾 备份搜索索引..."; \
+		cp -r hugo-teek-site/public/_pagefind /tmp/_pagefind_backup; \
+	fi
+	@rm -rf hugo-teek-site/public
+	@rm -rf hugo-teek-site/resources
+	@rm -rf hugo-teek-site/.content-vp-converted
+	@if [ -d "/tmp/_pagefind_backup" ]; then \
+		mkdir -p hugo-teek-site/public; \
+		echo "   ♻️  恢复搜索索引..."; \
+		mv /tmp/_pagefind_backup hugo-teek-site/public/_pagefind; \
+	fi
+	@echo "✅ 清理完成（搜索索引已保留）"
+
+# 快速重建（开发模式，复用搜索索引）
+rebuild-fast: clean-keep-index merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
+	@echo "⚡ 快速重建（复用搜索索引）..."
+	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+	@echo "✅ 快速重建完成！耗时仅需 Hugo 构建时间（约12秒）"
+
+# 极速构建（跳过所有非必要步骤，无搜索索引）
+build-fastest: clean merge-config gen-vp-convert
+	@echo "🚀 极速构建模式（最小步骤）..."
+	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted
+	@echo "⚡ 完成！输出目录: hugo-teek-site/public（无搜索索引）"
+
+# 标准构建（含优化后的搜索索引）
+build-optimized: clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
+	@echo "🏗️  标准构建（含搜索优化）..."
+	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+	@echo "🔍 生成优化后的搜索索引..."
+	@pagefind --site hugo-teek-site/public \
+	  --output-subdir _pagefind \
+	  --glob "{docs,topic}/**/*.html" \
+	  --exclude-selectors "nav,aside,footer,.toc,.sidebar"
+	@echo "✅ 构建完成！预计耗时 ~60秒"
+
+# ============================================
+# 原有命令
+# ============================================
 
 # 快速预览（跳过数据生成和搜索索引）
 quick:
@@ -373,7 +430,7 @@ build-new: check-bins
 	@echo "   🎨 当前主题: $(THEME)"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB)
+	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB) --exclude-selectors "nav,aside,footer,.toc,.sidebar"
 	@echo "✅ 构建完成！"
 
 # ============================================

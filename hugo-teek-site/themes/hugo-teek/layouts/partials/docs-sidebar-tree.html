@@ -190,7 +190,7 @@
       </div>
       {{- if $hasChildren -}}
         <div class="items">
-          {{/* 递归渲染子节点（传递上下文参数，强制渲染所有直接子节点） */}}
+          {{/* 递归渲染子节点（不强制渲染，让智能过滤逻辑决定） */}}
           {{- range $node.children -}}
             {{- template "teek-render-sidebar-node" (dict
                 "node" .
@@ -198,8 +198,7 @@
                 "folderIcon" $folderIcon
                 "docIcon" $docIcon
                 "currentPath" $currentPath
-                "ancestorPaths" $ancestorPaths
-                "forceRender" true) -}}
+                "ancestorPaths" $ancestorPaths) -}}
           {{- end -}}
         </div>
       {{- end -}}
