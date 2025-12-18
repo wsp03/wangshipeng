@@ -1,27 +1,27 @@
 {
   "weights": [
     {
-      "path": "40.专题/30.专题/15.博客/01.为什么要创建个人博客.md",
+      "path": "11.运维/1.云原生/_index.md",
       "weight": 0
     },
     {
-      "path": "40.专题/博客搭建/1.告警容器风格.md",
+      "path": "40.专题/10.运维/120.docker/01.docker简介/_index.md",
       "weight": 1
     },
     {
-      "path": "11.运维/1.云原生/_index.md",
+      "path": "40.专题/10.运维/25.devops/01.DevOps理论与基础/_index.md",
       "weight": 2
     },
     {
-      "path": "40.专题/10.运维/01.运维.md",
+      "path": "40.专题/30.专题/15.博客/01.为什么要创建个人博客.md",
       "weight": 3
     },
     {
-      "path": "40.专题/10.运维/120.docker/01.docker简介/_index.md",
+      "path": "40.专题/博客搭建/1.告警容器风格.md",
       "weight": 4
     },
     {
-      "path": "40.专题/10.运维/25.devops/01.DevOps理论与基础/_index.md",
+      "path": "40.专题/10.运维/01.运维.md",
       "weight": 5
     },
     {
@@ -113,23 +113,23 @@
       "weight": 27
     },
     {
-      "path": "40.专题/30.专题/15.博客/02.博客分类.md",
+      "path": "40.专题/10.运维/120.docker/02.docker安装/_index.md",
       "weight": 28
     },
     {
-      "path": "40.专题/博客搭建/2.基于hugo移植teek.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/_index.md",
       "weight": 29
     },
     {
-      "path": "40.专题/10.运维/120.docker/02.docker安装/_index.md",
+      "path": "40.专题/35.工具/02.AI/_index.md",
       "weight": 30
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/_index.md",
+      "path": "40.专题/30.专题/15.博客/02.博客分类.md",
       "weight": 31
     },
     {
-      "path": "40.专题/35.工具/02.AI/_index.md",
+      "path": "40.专题/博客搭建/2.基于hugo移植teek.md",
       "weight": 32
     },
     {
@@ -153,55 +153,55 @@
       "weight": 37
     },
     {
-      "path": "40.专题/55.兴趣/中医/05.中医链接.md",
+      "path": "40.专题/10.运维/10.linux/05.linux命令/_index.md",
       "weight": 38
     },
     {
-      "path": "40.专题/30.专题/20.相册/05.更换背景.md",
+      "path": "40.专题/10.运维/120.docker/05.docker网络/_index.md",
       "weight": 39
     },
     {
-      "path": "40.专题/30.专题/15.博客/05.理想博客.md",
+      "path": "40.专题/10.运维/25.devops/05.项目工程构建工具/_index.md",
       "weight": 40
     },
     {
-      "path": "40.专题/10.运维/10.linux/05.linux命令/_index.md",
+      "path": "40.专题/55.兴趣/中医/05.中医链接.md",
       "weight": 41
     },
     {
-      "path": "40.专题/10.运维/10.linux/15.linux软件安装/05.rpm.md",
+      "path": "40.专题/30.专题/20.相册/05.更换背景.md",
       "weight": 42
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/05.关于文件下载-传输-同步的方法.md",
+      "path": "40.专题/30.专题/15.博客/05.理想博客.md",
       "weight": 43
     },
     {
-      "path": "40.专题/10.运维/120.docker/04.docker仓库/05.docker仓库.md",
+      "path": "40.专题/10.运维/10.linux/15.linux软件安装/05.rpm.md",
       "weight": 44
     },
     {
-      "path": "40.专题/10.运维/120.docker/05.docker网络/_index.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/05.关于文件下载-传输-同步的方法.md",
       "weight": 45
     },
     {
-      "path": "40.专题/10.运维/130.k8s/05.k8s.md",
+      "path": "40.专题/10.运维/120.docker/04.docker仓库/05.docker仓库.md",
       "weight": 46
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/05.istio训练营大纲(第一期).md",
+      "path": "40.专题/10.运维/130.k8s/05.k8s.md",
       "weight": 47
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/05.kubeadm.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/05.istio训练营大纲(第一期).md",
       "weight": 48
     },
     {
-      "path": "40.专题/10.运维/135.虚拟化软件/05.虚拟机软件.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/05.kubeadm.md",
       "weight": 49
     },
     {
-      "path": "40.专题/10.运维/25.devops/05.项目工程构建工具/_index.md",
+      "path": "40.专题/10.运维/135.虚拟化软件/05.虚拟机软件.md",
       "weight": 50
     },
     {
@@ -253,15 +253,15 @@
       "weight": 62
     },
     {
-      "path": "40.专题/30.专题/15.博客/06.博客元素.md",
+      "path": "40.专题/10.运维/120.docker/06.docker存储/_index.md",
       "weight": 63
     },
     {
-      "path": "40.专题/10.运维/120.docker/06.docker存储/_index.md",
+      "path": "40.专题/10.运维/25.devops/06.SonarQube代码质量平台实践/_index.md",
       "weight": 64
     },
     {
-      "path": "40.专题/10.运维/25.devops/06.SonarQube代码质量平台实践/_index.md",
+      "path": "40.专题/30.专题/15.博客/06.博客元素.md",
       "weight": 65
     },
     {
@@ -273,15 +273,15 @@
       "weight": 67
     },
     {
-      "path": "40.专题/30.专题/15.博客/07.更换云服务器要做的事儿.md",
+      "path": "40.专题/10.运维/120.docker/07.docker安全/_index.md",
       "weight": 68
     },
     {
-      "path": "40.专题/10.运维/120.docker/07.docker安全/_index.md",
+      "path": "40.专题/10.运维/25.devops/07.Nexus制品库平台实践/_index.md",
       "weight": 69
     },
     {
-      "path": "40.专题/10.运维/25.devops/07.Nexus制品库平台实践/_index.md",
+      "path": "40.专题/30.专题/15.博客/07.更换云服务器要做的事儿.md",
       "weight": 70
     },
     {
@@ -313,787 +313,787 @@
       "weight": 77
     },
     {
-      "path": "40.专题/30.专题/15.博客/100.Discuz/10.Discuz.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/10.rsync/_index.md",
       "weight": 78
     },
     {
-      "path": "40.专题/55.兴趣/中医/10.如何保持口气清新.md",
+      "path": "40.专题/10.运维/10.linux/_index.md",
       "weight": 79
     },
     {
-      "path": "40.专题/30.专题/20.相册/15.Immich/10.简介.md",
+      "path": "40.专题/10.运维/120.docker/10.other/_index.md",
       "weight": 80
     },
     {
-      "path": "40.专题/30.专题/20.相册/10.相册选型.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/10.容器运行时/_index.md",
       "weight": 81
     },
     {
-      "path": "40.专题/10.运维/10.linux/05.linux命令/10.文件管理.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/_index.md",
       "weight": 82
     },
     {
-      "path": "40.专题/10.运维/10.linux/15.linux软件安装/10.yum.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/10.服务网格基础/_index.md",
       "weight": 83
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/10.rsync/10.rsync-win-to-liunx.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/_index.md",
       "weight": 84
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/10.rsync/_index.md",
+      "path": "40.专题/10.运维/130.k8s/60.k8s存储/10.NFS存储/_index.md",
       "weight": 85
     },
     {
-      "path": "40.专题/10.运维/10.linux/40.LVM/10.Linux磁盘阵列-RAID.md",
+      "path": "40.专题/10.运维/140.shell语法/10.shell语法/_index.md",
       "weight": 86
     },
     {
-      "path": "40.专题/10.运维/10.linux/_index.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/10.二进制/_index.md",
       "weight": 87
     },
     {
-      "path": "40.专题/10.运维/120.docker/01.docker简介/10.docker简介.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/_index.md",
       "weight": 88
     },
     {
-      "path": "40.专题/10.运维/120.docker/02.docker安装/10.实战-centos在线安装docker-成功测试-20220804.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/_index.md",
       "weight": 89
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/10.docker镜像.md",
+      "path": "40.专题/10.运维/25.devops/10.Jira自动化实践/_index.md",
       "weight": 90
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/20.镜像构建/10.Dockerfile.md",
+      "path": "40.专题/10.运维/40.nginx/10.简介/_index.md",
       "weight": 91
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/10.ucloud镜像加速.md",
+      "path": "40.专题/10.运维/60.压测/10.filo/_index.md",
       "weight": 92
     },
     {
-      "path": "40.专题/10.运维/120.docker/04.docker仓库/10.dockerhub仓库.md",
+      "path": "40.专题/10.运维/70.发布测试/10.postman/_index.md",
       "weight": 93
     },
     {
-      "path": "40.专题/10.运维/120.docker/05.docker网络/10.docker网络.md",
+      "path": "40.专题/10.运维/_index.md",
       "weight": 94
     },
     {
-      "path": "40.专题/10.运维/120.docker/06.docker存储/10.docker存储.md",
+      "path": "40.专题/20.编程/10.python/_index.md",
       "weight": 95
     },
     {
-      "path": "40.专题/10.运维/120.docker/07.docker安全/10.docker安全.md",
+      "path": "40.专题/30.专题/10.hugo-teek/_index.md",
       "weight": 96
     },
     {
-      "path": "40.专题/10.运维/120.docker/09.docker-compose/10.docker-compose部署.md",
+      "path": "40.专题/30.专题/15.个人主页/10.Homepage-Creators-one/_index.md",
       "weight": 97
     },
     {
-      "path": "40.专题/10.运维/120.docker/10.other/10.Portainer-一个开源的容器管理工具.md",
+      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/10.阿里云cdn/_index.md",
       "weight": 98
     },
     {
-      "path": "40.专题/10.运维/120.docker/10.other/_index.md",
+      "path": "40.专题/30.专题/15.博客/10.购买云服务器/_index.md",
       "weight": 99
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/10.容器运行时/10.容器运行时.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/10.hexo/_index.md",
       "weight": 100
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/10.容器运行时/_index.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/_index.md",
       "weight": 101
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/10.Containerd容器运行时.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/_index.md",
       "weight": 102
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/_index.md",
+      "path": "40.专题/30.专题/70.git/10.git简介/_index.md",
       "weight": 103
     },
     {
-      "path": "40.专题/10.运维/130.k8s/100.配置管理/10.ConfigMap.md",
+      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/_index.md",
       "weight": 104
     },
     {
-      "path": "40.专题/10.运维/130.k8s/110.Helm/10.实战-Helm安装-20220117(测试成功).md",
+      "path": "40.专题/35.工具/02.AI/10.gtpt/_index.md",
       "weight": 105
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/10.服务网格基础/10.服务网格基础.md",
+      "path": "40.专题/35.工具/100.其它版本管理/10.如何维护一个属于自己的开源项目/_index.md",
       "weight": 106
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/10.服务网格基础/_index.md",
+      "path": "40.专题/35.工具/40.图床软件/10.picgo/_index.md",
       "weight": 107
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/20.Envoy/10.Envoy基础及静态配置.md",
+      "path": "40.专题/40.生活/精致生活/10.香水/_index.md",
       "weight": 108
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/10.Istio安装配置.md",
+      "path": "40.专题/50.娱乐/10.相册/_index.md",
       "weight": 109
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/40.Istio扩展/10.Istio Wasm插件.md",
+      "path": "40.专题/55.兴趣/10.旅行/_index.md",
       "weight": 110
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/50.金丝雀发布/10.Istio中使用Flagger实现金丝雀发布.md",
+      "path": "40.专题/30.专题/15.博客/100.Discuz/10.Discuz.md",
       "weight": 111
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/70.项目实战/10.项目实战.md",
+      "path": "40.专题/55.兴趣/中医/10.如何保持口气清新.md",
       "weight": 112
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/80.istio版本迭代/10.20230709-从Istio在CNCF毕业看服务网格的架构变迁.md",
+      "path": "40.专题/30.专题/20.相册/15.Immich/10.简介.md",
       "weight": 113
     },
     {
-      "path": "40.专题/10.运维/130.k8s/130.k8s命令/10.k8s命令.md",
+      "path": "40.专题/30.专题/20.相册/10.相册选型.md",
       "weight": 114
     },
     {
-      "path": "40.专题/10.运维/130.k8s/130.k8s命令/20.kubectl/10.kubectl安装.md",
+      "path": "40.专题/10.运维/10.linux/05.linux命令/10.文件管理.md",
       "weight": 115
     },
     {
-      "path": "40.专题/10.运维/130.k8s/140.k8s排错/10.k8s排错.md",
+      "path": "40.专题/10.运维/10.linux/15.linux软件安装/10.yum.md",
       "weight": 116
     },
     {
-      "path": "40.专题/10.运维/130.k8s/150.k8s版本迭代/10.2022-5-3-Kubernetes-v1-24.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/10.rsync/10.rsync-win-to-liunx.md",
       "weight": 117
     },
     {
-      "path": "40.专题/10.运维/130.k8s/160.k8s测试/10.k8s测试.md",
+      "path": "40.专题/10.运维/10.linux/40.LVM/10.Linux磁盘阵列-RAID.md",
       "weight": 118
     },
     {
-      "path": "40.专题/10.运维/130.k8s/170.k8s里证书问题/10.k8s里证书问题.md",
+      "path": "40.专题/10.运维/120.docker/01.docker简介/10.docker简介.md",
       "weight": 119
     },
     {
-      "path": "40.专题/10.运维/130.k8s/180.k8s性能测试/10.k8s性能测试.md",
+      "path": "40.专题/10.运维/120.docker/02.docker安装/10.实战-centos在线安装docker-成功测试-20220804.md",
       "weight": 120
     },
     {
-      "path": "40.专题/10.运维/130.k8s/190.综合案例/10.k8s应用综合实例.md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/10.docker镜像.md",
       "weight": 121
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/10.实战-kubeadm方式搭建k8s集群-v1-18-20210111-测试成功-尚硅谷(CRI-Docker).md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/20.镜像构建/10.Dockerfile.md",
       "weight": 122
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/_index.md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/10.ucloud镜像加速.md",
       "weight": 123
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/20.二进制/10.二进制.md",
+      "path": "40.专题/10.运维/120.docker/04.docker仓库/10.dockerhub仓库.md",
       "weight": 124
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/30.kind/10.实战-安装kind-20221206(测试成功).md",
+      "path": "40.专题/10.运维/120.docker/05.docker网络/10.docker网络.md",
       "weight": 125
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/40.Sealos/10.实战-Sealos一键部署k8s集群-20240307(测试成功).md",
+      "path": "40.专题/10.运维/120.docker/06.docker存储/10.docker存储.md",
       "weight": 126
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/50.k8s集群安装工具/10.k8s集群安装工具.md",
+      "path": "40.专题/10.运维/120.docker/07.docker安全/10.docker安全.md",
       "weight": 127
     },
     {
-      "path": "40.专题/10.运维/130.k8s/40.pod/10.Pod基础原理.md",
+      "path": "40.专题/10.运维/120.docker/09.docker-compose/10.docker-compose部署.md",
       "weight": 128
     },
     {
-      "path": "40.专题/10.运维/130.k8s/50.k8s网络/10.Ingress.md",
+      "path": "40.专题/10.运维/120.docker/10.other/10.Portainer-一个开源的容器管理工具.md",
       "weight": 129
     },
     {
-      "path": "40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/10.Ingress-nginx.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/10.容器运行时/10.容器运行时.md",
       "weight": 130
     },
     {
-      "path": "40.专题/10.运维/130.k8s/60.k8s存储/10.NFS存储/10.实战-nfs动态供给安装(helm方式)(测试成功)-20220813-荐.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/10.Containerd容器运行时.md",
       "weight": 131
     },
     {
-      "path": "40.专题/10.运维/130.k8s/60.k8s存储/10.NFS存储/_index.md",
+      "path": "40.专题/10.运维/130.k8s/100.配置管理/10.ConfigMap.md",
       "weight": 132
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/10.ReplicaSet.md",
+      "path": "40.专题/10.运维/130.k8s/110.Helm/10.实战-Helm安装-20220117(测试成功).md",
       "weight": 133
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/90.OpenKruise/10.OpenKruise部署与CloneSet.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/10.服务网格基础/10.服务网格基础.md",
       "weight": 134
     },
     {
-      "path": "40.专题/10.运维/130.k8s/80.k8s安全/10.k8s安全概述.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/20.Envoy/10.Envoy基础及静态配置.md",
       "weight": 135
     },
     {
-      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/10.Prometheus.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/10.Istio安装配置.md",
       "weight": 136
     },
     {
-      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/60.PrometheusOperator/10.PrometheusOperator安装.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/40.Istio扩展/10.Istio Wasm插件.md",
       "weight": 137
     },
     {
-      "path": "40.专题/10.运维/135.虚拟化软件/10.vmwareworkstation.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/50.金丝雀发布/10.Istio中使用Flagger实现金丝雀发布.md",
       "weight": 138
     },
     {
-      "path": "40.专题/10.运维/135.虚拟化软件/30.pve/10.pve.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/70.项目实战/10.项目实战.md",
       "weight": 139
     },
     {
-      "path": "40.专题/10.运维/140.shell语法/10.shell语法/10.shell语法.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/80.istio版本迭代/10.20230709-从Istio在CNCF毕业看服务网格的架构变迁.md",
       "weight": 140
     },
     {
-      "path": "40.专题/10.运维/140.shell语法/10.shell语法/_index.md",
+      "path": "40.专题/10.运维/130.k8s/130.k8s命令/10.k8s命令.md",
       "weight": 141
     },
     {
-      "path": "40.专题/10.运维/140.shell语法/15.shell三剑客/10.awk.md",
+      "path": "40.专题/10.运维/130.k8s/130.k8s命令/20.kubectl/10.kubectl安装.md",
       "weight": 142
     },
     {
-      "path": "40.专题/10.运维/145.Linux基线加固/10.Linux基线加固.md",
+      "path": "40.专题/10.运维/130.k8s/140.k8s排错/10.k8s排错.md",
       "weight": 143
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/10.二进制/10.通用二进制格式安装mysql-5-6-47.md",
+      "path": "40.专题/10.运维/130.k8s/150.k8s版本迭代/10.2022-5-3-Kubernetes-v1-24.md",
       "weight": 144
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/10.二进制/_index.md",
+      "path": "40.专题/10.运维/130.k8s/160.k8s测试/10.k8s测试.md",
       "weight": 145
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/_index.md",
+      "path": "40.专题/10.运维/130.k8s/170.k8s里证书问题/10.k8s里证书问题.md",
       "weight": 146
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/20.使用/10.mysql.md",
+      "path": "40.专题/10.运维/130.k8s/180.k8s性能测试/10.k8s性能测试.md",
       "weight": 147
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/30.排错/10.排错.md",
+      "path": "40.专题/10.运维/130.k8s/190.综合案例/10.k8s应用综合实例.md",
       "weight": 148
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/40.sql脚本/10.范例-生成数据库表大文件脚本.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/10.实战-kubeadm方式搭建k8s集群-v1-18-20210111-测试成功-尚硅谷(CRI-Docker).md",
       "weight": 149
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/_index.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/20.二进制/10.二进制.md",
       "weight": 150
     },
     {
-      "path": "40.专题/10.运维/15.数据库/15.Oracle/10.Oracle.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/30.kind/10.实战-安装kind-20221206(测试成功).md",
       "weight": 151
     },
     {
-      "path": "40.专题/10.运维/15.数据库/20.Etcd/10.etcd.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/40.Sealos/10.实战-Sealos一键部署k8s集群-20240307(测试成功).md",
       "weight": 152
     },
     {
-      "path": "40.专题/10.运维/15.数据库/25.MariaDB/10.MariaDB部署-yum方式.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/50.k8s集群安装工具/10.k8s集群安装工具.md",
       "weight": 153
     },
     {
-      "path": "40.专题/10.运维/15.数据库/30.SQLite/10.SQlite.md",
+      "path": "40.专题/10.运维/130.k8s/40.pod/10.Pod基础原理.md",
       "weight": 154
     },
     {
-      "path": "40.专题/10.运维/15.数据库/35.PostgreSQL/10.PostgreSQL.md",
+      "path": "40.专题/10.运维/130.k8s/50.k8s网络/10.Ingress.md",
       "weight": 155
     },
     {
-      "path": "40.专题/10.运维/15.数据库/40.Redis/10.Redis.md",
+      "path": "40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/10.Ingress-nginx.md",
       "weight": 156
     },
     {
-      "path": "40.专题/10.运维/150.正则表达式/10.正则表达式.md",
+      "path": "40.专题/10.运维/130.k8s/60.k8s存储/10.NFS存储/10.实战-nfs动态供给安装(helm方式)(测试成功)-20220813-荐.md",
       "weight": 157
     },
     {
-      "path": "40.专题/10.运维/155.CNB/10.cnb.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/10.ReplicaSet.md",
       "weight": 158
     },
     {
-      "path": "40.专题/10.运维/25.devops/01.DevOps理论与基础/10.DevOps理论与基础.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/90.OpenKruise/10.OpenKruise部署与CloneSet.md",
       "weight": 159
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/10.实战-Docker方式安装Jenkins-20220417-测试成功.md",
+      "path": "40.专题/10.运维/130.k8s/80.k8s安全/10.k8s安全概述.md",
       "weight": 160
     },
     {
-      "path": "40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/10.实战-docker方式安装gitlab-测试成功.md",
+      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/10.Prometheus.md",
       "weight": 161
     },
     {
-      "path": "40.专题/10.运维/25.devops/04.GitLab CI-CD语法实践/10.GitLabRunner安装部署.md",
+      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/60.PrometheusOperator/10.PrometheusOperator安装.md",
       "weight": 162
     },
     {
-      "path": "40.专题/10.运维/25.devops/05.项目工程构建工具/10.Maven构建工具实践.md",
+      "path": "40.专题/10.运维/135.虚拟化软件/10.vmwareworkstation.md",
       "weight": 163
     },
     {
-      "path": "40.专题/10.运维/25.devops/06.SonarQube代码质量平台实践/10.实战-SonarQube平台安装配置-20230624-测试成功.md",
+      "path": "40.专题/10.运维/135.虚拟化软件/30.pve/10.pve.md",
       "weight": 164
     },
     {
-      "path": "40.专题/10.运维/25.devops/07.Nexus制品库平台实践/10.实战-docker方式安装nexus3-20230626-测试成功.md",
+      "path": "40.专题/10.运维/140.shell语法/10.shell语法/10.shell语法.md",
       "weight": 165
     },
     {
-      "path": "40.专题/10.运维/25.devops/08.云主机模式持续CI-CD实践/10.云主机模式持续部署.md",
+      "path": "40.专题/10.运维/140.shell语法/15.shell三剑客/10.awk.md",
       "weight": 166
     },
     {
-      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/10.K8s环境持续部署.md",
+      "path": "40.专题/10.运维/145.Linux基线加固/10.Linux基线加固.md",
       "weight": 167
     },
     {
-      "path": "40.专题/10.运维/25.devops/10.Jira自动化实践/10.实战-Jira安装-v9-4-8-20230712-测试成功.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/10.二进制/10.通用二进制格式安装mysql-5-6-47.md",
       "weight": 168
     },
     {
-      "path": "40.专题/10.运维/25.devops/10.Jira自动化实践/_index.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/20.使用/10.mysql.md",
       "weight": 169
     },
     {
-      "path": "40.专题/10.运维/25.devops/20.devops8训练营/10.devops8基础环境配置(重要)（部署成功）.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/30.排错/10.排错.md",
       "weight": 170
     },
     {
-      "path": "40.专题/10.运维/25.devops/25.cnb-cool/10.cnb-cool.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/40.sql脚本/10.范例-生成数据库表大文件脚本.md",
       "weight": 171
     },
     {
-      "path": "40.专题/10.运维/40.nginx/10.简介/10.简介.md",
+      "path": "40.专题/10.运维/15.数据库/15.Oracle/10.Oracle.md",
       "weight": 172
     },
     {
-      "path": "40.专题/10.运维/40.nginx/10.简介/_index.md",
+      "path": "40.专题/10.运维/15.数据库/20.Etcd/10.etcd.md",
       "weight": 173
     },
     {
-      "path": "40.专题/10.运维/40.nginx/20.部署/10.yum方式部署nginx.md",
+      "path": "40.专题/10.运维/15.数据库/25.MariaDB/10.MariaDB部署-yum方式.md",
       "weight": 174
     },
     {
-      "path": "40.专题/10.运维/40.nginx/35.实战/10.重载配置文件.md",
+      "path": "40.专题/10.运维/15.数据库/30.SQLite/10.SQlite.md",
       "weight": 175
     },
     {
-      "path": "40.专题/10.运维/40.nginx/40.排错/10.nginx排错.md",
+      "path": "40.专题/10.运维/15.数据库/35.PostgreSQL/10.PostgreSQL.md",
       "weight": 176
     },
     {
-      "path": "40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/10.极客时间-Nginx 核心知识 150 讲-大纲.md",
+      "path": "40.专题/10.运维/15.数据库/40.Redis/10.Redis.md",
       "weight": 177
     },
     {
-      "path": "40.专题/10.运维/50.Haproxy/10.HAProxy学习.md",
+      "path": "40.专题/10.运维/150.正则表达式/10.正则表达式.md",
       "weight": 178
     },
     {
-      "path": "40.专题/10.运维/60.压测/10.filo/10.filo硬盘压测.md",
+      "path": "40.专题/10.运维/155.CNB/10.cnb.md",
       "weight": 179
     },
     {
-      "path": "40.专题/10.运维/60.压测/10.filo/_index.md",
+      "path": "40.专题/10.运维/25.devops/01.DevOps理论与基础/10.DevOps理论与基础.md",
       "weight": 180
     },
     {
-      "path": "40.专题/10.运维/60.压测/20.Fortio/10.Fortio.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/10.实战-Docker方式安装Jenkins-20220417-测试成功.md",
       "weight": 181
     },
     {
-      "path": "40.专题/10.运维/65.性能问题/10.如何查看一个linux 机器上发的负载情况.md",
+      "path": "40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/10.实战-docker方式安装gitlab-测试成功.md",
       "weight": 182
     },
     {
-      "path": "40.专题/10.运维/70.发布测试/10.postman/10.实践-安装postman-(测试成功).md",
+      "path": "40.专题/10.运维/25.devops/04.GitLab CI-CD语法实践/10.GitLabRunner安装部署.md",
       "weight": 183
     },
     {
-      "path": "40.专题/10.运维/70.发布测试/10.postman/_index.md",
+      "path": "40.专题/10.运维/25.devops/05.项目工程构建工具/10.Maven构建工具实践.md",
       "weight": 184
     },
     {
-      "path": "40.专题/10.运维/_index.md",
+      "path": "40.专题/10.运维/25.devops/06.SonarQube代码质量平台实践/10.实战-SonarQube平台安装配置-20230624-测试成功.md",
       "weight": 185
     },
     {
-      "path": "40.专题/20.编程/10.python/10.python.md",
+      "path": "40.专题/10.运维/25.devops/07.Nexus制品库平台实践/10.实战-docker方式安装nexus3-20230626-测试成功.md",
       "weight": 186
     },
     {
-      "path": "40.专题/20.编程/10.python/_index.md",
+      "path": "40.专题/10.运维/25.devops/08.云主机模式持续CI-CD实践/10.云主机模式持续部署.md",
       "weight": 187
     },
     {
-      "path": "40.专题/20.编程/20.go/10.go.md",
+      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/10.K8s环境持续部署.md",
       "weight": 188
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/_index.md",
+      "path": "40.专题/10.运维/25.devops/10.Jira自动化实践/10.实战-Jira安装-v9-4-8-20230712-测试成功.md",
       "weight": 189
     },
     {
-      "path": "40.专题/30.专题/100.vscode/10.插件.md",
+      "path": "40.专题/10.运维/25.devops/20.devops8训练营/10.devops8基础环境配置(重要)（部署成功）.md",
       "weight": 190
     },
     {
-      "path": "40.专题/30.专题/15.个人主页/10.Homepage-Creators-one/10.Homepage-Creators-one.md",
+      "path": "40.专题/10.运维/25.devops/25.cnb-cool/10.cnb-cool.md",
       "weight": 191
     },
     {
-      "path": "40.专题/30.专题/15.个人主页/10.Homepage-Creators-one/_index.md",
+      "path": "40.专题/10.运维/40.nginx/10.简介/10.简介.md",
       "weight": 192
     },
     {
-      "path": "40.专题/30.专题/15.博客/10.购买云服务器/10.购买云服务器和域名.md",
+      "path": "40.专题/10.运维/40.nginx/20.部署/10.yum方式部署nginx.md",
       "weight": 193
     },
     {
-      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/10.阿里云cdn/10.实战-利用阿里云cdn命令行工具来刷新某个域名-20250316(亲测有效).md",
+      "path": "40.专题/10.运维/40.nginx/35.实战/10.重载配置文件.md",
       "weight": 194
     },
     {
-      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/10.阿里云cdn/_index.md",
+      "path": "40.专题/10.运维/40.nginx/40.排错/10.nginx排错.md",
       "weight": 195
     },
     {
-      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/20.多吉云cdn/10.多吉云cdn.md",
+      "path": "40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/10.极客时间-Nginx 核心知识 150 讲-大纲.md",
       "weight": 196
     },
     {
-      "path": "40.专题/30.专题/15.博客/10.购买云服务器/_index.md",
+      "path": "40.专题/10.运维/50.Haproxy/10.HAProxy学习.md",
       "weight": 197
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/10.hexo/_index.md",
+      "path": "40.专题/10.运维/60.压测/10.filo/10.filo硬盘压测.md",
       "weight": 198
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/10.hugo部署.md",
+      "path": "40.专题/10.运维/60.压测/20.Fortio/10.Fortio.md",
       "weight": 199
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/10.简介.md",
+      "path": "40.专题/10.运维/65.性能问题/10.如何查看一个linux 机器上发的负载情况.md",
       "weight": 200
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/25.zola/10.zola博客.md",
+      "path": "40.专题/10.运维/70.发布测试/10.postman/10.实践-安装postman-(测试成功).md",
       "weight": 201
     },
     {
-      "path": "40.专题/30.专题/15.博客/14.静态网页托管服务/10.静态网页托管服务.md",
+      "path": "40.专题/20.编程/10.python/10.python.md",
       "weight": 202
     },
     {
-      "path": "40.专题/30.专题/15.博客/17.https/10.http和https.md",
+      "path": "40.专题/20.编程/20.go/10.go.md",
       "weight": 203
     },
     {
-      "path": "40.专题/30.专题/15.博客/17.https/100.自签证书/10.openssl.md",
+      "path": "40.专题/30.专题/100.vscode/10.插件.md",
       "weight": 204
     },
     {
-      "path": "40.专题/30.专题/15.博客/20.markdown/10.md文章模板.md",
+      "path": "40.专题/30.专题/15.个人主页/10.Homepage-Creators-one/10.Homepage-Creators-one.md",
       "weight": 205
     },
     {
-      "path": "40.专题/30.专题/15.博客/25.图床/10.nginx图床.md",
+      "path": "40.专题/30.专题/15.博客/10.购买云服务器/10.购买云服务器和域名.md",
       "weight": 206
     },
     {
-      "path": "40.专题/30.专题/15.博客/30.图片/10.图片.md",
+      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/10.阿里云cdn/10.实战-利用阿里云cdn命令行工具来刷新某个域名-20250316(亲测有效).md",
       "weight": 207
     },
     {
-      "path": "40.专题/30.专题/15.博客/35.seo/10.seo.md",
+      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/20.多吉云cdn/10.多吉云cdn.md",
       "weight": 208
     },
     {
-      "path": "40.专题/30.专题/15.博客/40.性能优化/10.网站性能优化.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/10.hugo部署.md",
       "weight": 209
     },
     {
-      "path": "40.专题/30.专题/15.博客/55.DNS/10.DNS.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/10.简介.md",
       "weight": 210
     },
     {
-      "path": "40.专题/30.专题/15.博客/65.Twikoo/10.Twikoo部署.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/25.zola/10.zola博客.md",
       "weight": 211
     },
     {
-      "path": "40.专题/30.专题/15.博客/80.宝塔/10.宝塔.md",
+      "path": "40.专题/30.专题/15.博客/14.静态网页托管服务/10.静态网页托管服务.md",
       "weight": 212
     },
     {
-      "path": "40.专题/30.专题/15.博客/90.1panel/10.1panel.md",
+      "path": "40.专题/30.专题/15.博客/17.https/10.http和https.md",
       "weight": 213
     },
     {
-      "path": "40.专题/30.专题/20.相册/20.machete/10.介绍.md",
+      "path": "40.专题/30.专题/15.博客/17.https/100.自签证书/10.openssl.md",
       "weight": 214
     },
     {
-      "path": "40.专题/30.专题/40.前端demo/10.前端demo.md",
+      "path": "40.专题/30.专题/15.博客/20.markdown/10.md文章模板.md",
       "weight": 215
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/10.产品介绍.md",
+      "path": "40.专题/30.专题/15.博客/25.图床/10.nginx图床.md",
       "weight": 216
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/25.网络方案/10.网络方案.md",
+      "path": "40.专题/30.专题/15.博客/30.图片/10.图片.md",
       "weight": 217
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/25.网络方案/20.frp/10.frp部署.md",
+      "path": "40.专题/30.专题/15.博客/35.seo/10.seo.md",
       "weight": 218
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/_index.md",
+      "path": "40.专题/30.专题/15.博客/40.性能优化/10.网站性能优化.md",
       "weight": 219
     },
     {
-      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/10.简介.md",
+      "path": "40.专题/30.专题/15.博客/55.DNS/10.DNS.md",
       "weight": 220
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/10.kind创建的k8s集群安装argocd脚本.md",
+      "path": "40.专题/30.专题/15.博客/65.Twikoo/10.Twikoo部署.md",
       "weight": 221
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/_index.md",
+      "path": "40.专题/30.专题/15.博客/80.宝塔/10.宝塔.md",
       "weight": 222
     },
     {
-      "path": "40.专题/30.专题/60.脚本/20.python脚本/10.批量执行linux命令.md",
+      "path": "40.专题/30.专题/15.博客/90.1panel/10.1panel.md",
       "weight": 223
     },
     {
-      "path": "40.专题/30.专题/70.git/10.git简介/10.git简介.md",
+      "path": "40.专题/30.专题/20.相册/20.machete/10.介绍.md",
       "weight": 224
     },
     {
-      "path": "40.专题/30.专题/70.git/10.git简介/_index.md",
+      "path": "40.专题/30.专题/40.前端demo/10.前端demo.md",
       "weight": 225
     },
     {
-      "path": "40.专题/30.专题/70.git/20.git命令/10.git命令.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/10.产品介绍.md",
       "weight": 226
     },
     {
-      "path": "40.专题/30.专题/70.git/30.git排错/10.git排错.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/25.网络方案/10.网络方案.md",
       "weight": 227
     },
     {
-      "path": "40.专题/30.专题/70.git/40.git场景/10.删除远程分支.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/25.网络方案/20.frp/10.frp部署.md",
       "weight": 228
     },
     {
-      "path": "40.专题/30.专题/80.面试题/10.docker面试题.md",
+      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/10.简介.md",
       "weight": 229
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/10.全网最美typora主题-One.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/10.kind创建的k8s集群安装argocd脚本.md",
       "weight": 230
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/_index.md",
+      "path": "40.专题/30.专题/60.脚本/20.python脚本/10.批量执行linux命令.md",
       "weight": 231
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/10.网站部署.md",
+      "path": "40.专题/30.专题/70.git/10.git简介/10.git简介.md",
       "weight": 232
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/10.vdoing简介.md",
+      "path": "40.专题/30.专题/70.git/20.git命令/10.git命令.md",
       "weight": 233
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/10.vdoing部署-官方.md",
+      "path": "40.专题/30.专题/70.git/30.git排错/10.git排错.md",
       "weight": 234
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/30.vdoing指南/10.目录结构.md",
+      "path": "40.专题/30.专题/70.git/40.git场景/10.删除远程分支.md",
       "weight": 235
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/10.配置twikoo评论系统.md",
+      "path": "40.专题/30.专题/80.面试题/10.docker面试题.md",
       "weight": 236
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/10.情侣相册LikeGirl.md",
+      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/10.全网最美typora主题-One.md",
       "weight": 237
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/70.go壁纸api/10.go壁纸api.md",
+      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/10.网站部署.md",
       "weight": 238
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/75.zdir/10.zdir.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/10.vdoing简介.md",
       "weight": 239
     },
     {
-      "path": "40.专题/35.工具/02.AI/10.gtpt/10.gpt.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/10.vdoing部署-官方.md",
       "weight": 240
     },
     {
-      "path": "40.专题/35.工具/02.AI/10.gtpt/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/30.vdoing指南/10.目录结构.md",
       "weight": 241
     },
     {
-      "path": "40.专题/35.工具/02.AI/20.DeepSeek/10.DeepSeek.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/10.配置twikoo评论系统.md",
       "weight": 242
     },
     {
-      "path": "40.专题/35.工具/02.AI/30.Cursor/10.Cursor.md",
+      "path": "40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/10.情侣相册LikeGirl.md",
       "weight": 243
     },
     {
-      "path": "40.专题/35.工具/02.AI/35.Trae/10.Trae.md",
+      "path": "40.专题/30.专题/90.开源项目/70.go壁纸api/10.go壁纸api.md",
       "weight": 244
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/10.如何维护一个属于自己的开源项目/10.如何维护一个属于自己的开源项目.md",
+      "path": "40.专题/30.专题/90.开源项目/75.zdir/10.zdir.md",
       "weight": 245
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/10.如何维护一个属于自己的开源项目/_index.md",
+      "path": "40.专题/35.工具/02.AI/10.gtpt/10.gpt.md",
       "weight": 246
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/20.github/10.github.md",
+      "path": "40.专题/35.工具/02.AI/20.DeepSeek/10.DeepSeek.md",
       "weight": 247
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/30.gitee/10.gitee.md",
+      "path": "40.专题/35.工具/02.AI/30.Cursor/10.Cursor.md",
       "weight": 248
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/40.coding/10.coding.md",
+      "path": "40.专题/35.工具/02.AI/35.Trae/10.Trae.md",
       "weight": 249
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/50.svn/10.svn.md",
+      "path": "40.专题/35.工具/100.其它版本管理/10.如何维护一个属于自己的开源项目/10.如何维护一个属于自己的开源项目.md",
       "weight": 250
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/60.gitea/10.gitea.md",
+      "path": "40.专题/35.工具/100.其它版本管理/20.github/10.github.md",
       "weight": 251
     },
     {
-      "path": "40.专题/35.工具/15.资源下载/10.如何下载微信公众号里的视频.md",
+      "path": "40.专题/35.工具/100.其它版本管理/30.gitee/10.gitee.md",
       "weight": 252
     },
     {
-      "path": "40.专题/35.工具/20.字体/10.好看的中文字体.md",
+      "path": "40.专题/35.工具/100.其它版本管理/40.coding/10.coding.md",
       "weight": 253
     },
     {
-      "path": "40.专题/35.工具/40.图床软件/10.picgo/10.picgo.md",
+      "path": "40.专题/35.工具/100.其它版本管理/50.svn/10.svn.md",
       "weight": 254
     },
     {
-      "path": "40.专题/35.工具/40.图床软件/10.picgo/_index.md",
+      "path": "40.专题/35.工具/100.其它版本管理/60.gitea/10.gitea.md",
       "weight": 255
     },
     {
-      "path": "40.专题/35.工具/45.截图软件/10.截图软件.md",
+      "path": "40.专题/35.工具/15.资源下载/10.如何下载微信公众号里的视频.md",
       "weight": 256
     },
     {
-      "path": "40.专题/35.工具/50.宽带/10.宽带.md",
+      "path": "40.专题/35.工具/20.字体/10.好看的中文字体.md",
       "weight": 257
     },
     {
-      "path": "40.专题/35.工具/55.文件同步工具/10.常见的文件同步工具.md",
+      "path": "40.专题/35.工具/40.图床软件/10.picgo/10.picgo.md",
       "weight": 258
     },
     {
-      "path": "40.专题/35.工具/70.剪藏工具/10.剪藏工具.md",
+      "path": "40.专题/35.工具/45.截图软件/10.截图软件.md",
       "weight": 259
     },
     {
-      "path": "40.专题/35.工具/75.openlist/10.openlist.md",
+      "path": "40.专题/35.工具/50.宽带/10.宽带.md",
       "weight": 260
     },
     {
-      "path": "40.专题/40.生活/年度总结/10.2024年度总结.md",
+      "path": "40.专题/35.工具/55.文件同步工具/10.常见的文件同步工具.md",
       "weight": 261
     },
     {
-      "path": "40.专题/40.生活/床上四件套/10.床上四件套.md",
+      "path": "40.专题/35.工具/70.剪藏工具/10.剪藏工具.md",
       "weight": 262
     },
     {
-      "path": "40.专题/40.生活/穿搭/10.精致男士穿搭.md",
+      "path": "40.专题/35.工具/75.openlist/10.openlist.md",
       "weight": 263
     },
     {
-      "path": "40.专题/40.生活/精致生活/10.香水/10.香水.md",
+      "path": "40.专题/40.生活/年度总结/10.2024年度总结.md",
       "weight": 264
     },
     {
-      "path": "40.专题/40.生活/精致生活/10.香水/_index.md",
+      "path": "40.专题/40.生活/床上四件套/10.床上四件套.md",
       "weight": 265
     },
     {
-      "path": "40.专题/40.生活/视频剪辑/10.背景音乐.md",
+      "path": "40.专题/40.生活/穿搭/10.精致男士穿搭.md",
       "weight": 266
     },
     {
-      "path": "40.专题/45.精神小屋/10.精神小屋.md",
+      "path": "40.专题/40.生活/精致生活/10.香水/10.香水.md",
       "weight": 267
     },
     {
-      "path": "40.专题/50.娱乐/10.相册/10.相册.md",
+      "path": "40.专题/40.生活/视频剪辑/10.背景音乐.md",
       "weight": 268
     },
     {
-      "path": "40.专题/50.娱乐/10.相册/_index.md",
+      "path": "40.专题/45.精神小屋/10.精神小屋.md",
       "weight": 269
     },
     {
-      "path": "40.专题/50.娱乐/20.音乐/10.音乐.md",
+      "path": "40.专题/50.娱乐/10.相册/10.相册.md",
       "weight": 270
     },
     {
-      "path": "40.专题/50.娱乐/30.电影/10.科幻.md",
+      "path": "40.专题/50.娱乐/20.音乐/10.音乐.md",
       "weight": 271
     },
     {
-      "path": "40.专题/55.兴趣/10.旅行/10.旅行.md",
+      "path": "40.专题/50.娱乐/30.电影/10.科幻.md",
       "weight": 272
     },
     {
-      "path": "40.专题/55.兴趣/10.旅行/_index.md",
+      "path": "40.专题/55.兴趣/10.旅行/10.旅行.md",
       "weight": 273
     },
     {
@@ -1117,11 +1117,11 @@
       "weight": 278
     },
     {
-      "path": "40.专题/30.专题/20.相册/15.Immich/13.特色.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/_index.md",
       "weight": 279
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/_index.md",
+      "path": "40.专题/30.专题/20.相册/15.Immich/13.特色.md",
       "weight": 280
     },
     {
@@ -1137,155 +1137,155 @@
       "weight": 283
     },
     {
-      "path": "40.专题/30.专题/20.相册/15.Immich/15.部署.md",
+      "path": "40.专题/10.运维/10.linux/15.linux软件安装/_index.md",
       "weight": 284
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/15.快速开始.md",
+      "path": "40.专题/10.运维/140.shell语法/15.shell三剑客/_index.md",
       "weight": 285
     },
     {
-      "path": "40.专题/10.运维/10.linux/15.linux软件安装/15.源码编译安装.md",
+      "path": "40.专题/10.运维/15.数据库/15.Oracle/_index.md",
       "weight": 286
     },
     {
-      "path": "40.专题/10.运维/10.linux/15.linux软件安装/_index.md",
+      "path": "40.专题/10.运维/15.数据库/_index.md",
       "weight": 287
     },
     {
-      "path": "40.专题/10.运维/10.linux/40.LVM/15.删除数据盘上的lvm.md",
+      "path": "40.专题/15.前端/_index.md",
       "weight": 288
     },
     {
-      "path": "40.专题/10.运维/140.shell语法/15.shell三剑客/_index.md",
+      "path": "40.专题/30.专题/15.个人主页/_index.md",
       "weight": 289
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/10.二进制/15.通用二进制格式安装mysql-5-7-29.md",
+      "path": "40.专题/30.专题/15.博客/_index.md",
       "weight": 290
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/20.使用/15.mysql命令.md",
+      "path": "40.专题/30.专题/20.相册/15.Immich/_index.md",
       "weight": 291
     },
     {
-      "path": "40.专题/10.运维/15.数据库/15.Oracle/15.multipath-多路径软件.md",
+      "path": "40.专题/35.工具/15.资源下载/_index.md",
       "weight": 292
     },
     {
-      "path": "40.专题/10.运维/15.数据库/15.Oracle/_index.md",
+      "path": "40.专题/30.专题/20.相册/15.Immich/15.部署.md",
       "weight": 293
     },
     {
-      "path": "40.专题/10.运维/15.数据库/25.MariaDB/15.MariaDB部署-源码编译方式.md",
+      "path": "40.专题/30.专题/10.hugo-teek/15.快速开始.md",
       "weight": 294
     },
     {
-      "path": "40.专题/10.运维/15.数据库/_index.md",
+      "path": "40.专题/10.运维/10.linux/15.linux软件安装/15.源码编译安装.md",
       "weight": 295
     },
     {
-      "path": "40.专题/10.运维/155.CNB/15.CNB云端构建静态博客.md",
+      "path": "40.专题/10.运维/10.linux/40.LVM/15.删除数据盘上的lvm.md",
       "weight": 296
     },
     {
-      "path": "40.专题/10.运维/25.devops/25.cnb-cool/15.测试失败-自动构建完成后发送构建结果到微信.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/10.二进制/15.通用二进制格式安装mysql-5-7-29.md",
       "weight": 297
     },
     {
-      "path": "40.专题/10.运维/40.nginx/35.实战/15.实战-nginx热部署-20250224(测试成功).md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/20.使用/15.mysql命令.md",
       "weight": 298
     },
     {
-      "path": "40.专题/15.前端/_index.md",
+      "path": "40.专题/10.运维/15.数据库/15.Oracle/15.multipath-多路径软件.md",
       "weight": 299
     },
     {
-      "path": "40.专题/30.专题/100.vscode/15.主题.md",
+      "path": "40.专题/10.运维/15.数据库/25.MariaDB/15.MariaDB部署-源码编译方式.md",
       "weight": 300
     },
     {
-      "path": "40.专题/30.专题/15.个人主页/_index.md",
+      "path": "40.专题/10.运维/155.CNB/15.CNB云端构建静态博客.md",
       "weight": 301
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/15.hugo安装.md",
+      "path": "40.专题/10.运维/25.devops/25.cnb-cool/15.测试失败-自动构建完成后发送构建结果到微信.md",
       "weight": 302
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/25.zola/15.部署Umami展示API.md",
+      "path": "40.专题/10.运维/40.nginx/35.实战/15.实战-nginx热部署-20250224(测试成功).md",
       "weight": 303
     },
     {
-      "path": "40.专题/30.专题/15.博客/17.https/15.Cerbot.md",
+      "path": "40.专题/30.专题/100.vscode/15.主题.md",
       "weight": 304
     },
     {
-      "path": "40.专题/30.专题/15.博客/20.markdown/15.teek-模板.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/15.hugo安装.md",
       "weight": 305
     },
     {
-      "path": "40.专题/30.专题/15.博客/40.性能优化/15.压测网站.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/25.zola/15.部署Umami展示API.md",
       "weight": 306
     },
     {
-      "path": "40.专题/30.专题/15.博客/65.Twikoo/15.Twikoo使用.md",
+      "path": "40.专题/30.专题/15.博客/17.https/15.Cerbot.md",
       "weight": 307
     },
     {
-      "path": "40.专题/30.专题/15.博客/_index.md",
+      "path": "40.专题/30.专题/15.博客/20.markdown/15.teek-模板.md",
       "weight": 308
     },
     {
-      "path": "40.专题/30.专题/20.相册/15.Immich/_index.md",
+      "path": "40.专题/30.专题/15.博客/40.性能优化/15.压测网站.md",
       "weight": 309
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/15.品牌选购.md",
+      "path": "40.专题/30.专题/15.博客/65.Twikoo/15.Twikoo使用.md",
       "weight": 310
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/15.cat结合EOF.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/15.品牌选购.md",
       "weight": 311
     },
     {
-      "path": "40.专题/30.专题/60.脚本/20.python脚本/15.网络批量执行命令脚本.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/15.cat结合EOF.md",
       "weight": 312
     },
     {
-      "path": "40.专题/30.专题/70.git/40.git场景/15.查看和修改远程库url.md",
+      "path": "40.专题/30.专题/60.脚本/20.python脚本/15.网络批量执行命令脚本.md",
       "weight": 313
     },
     {
-      "path": "40.专题/30.专题/80.面试题/15.k8s面试题.md",
+      "path": "40.专题/30.专题/70.git/40.git场景/15.查看和修改远程库url.md",
       "weight": 314
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/30.vdoing指南/15.在线编辑和新增文章的方法.md",
+      "path": "40.专题/30.专题/80.面试题/15.k8s面试题.md",
       "weight": 315
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/15.使用Gitalk实现静态博客无后台评论系统.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/30.vdoing指南/15.在线编辑和新增文章的方法.md",
       "weight": 316
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/15.使目录栏支持h2~h6标题.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/15.使用Gitalk实现静态博客无后台评论系统.md",
       "weight": 317
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/15.导出mysql数据.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/15.使目录栏支持h2~h6标题.md",
       "weight": 318
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/70.go壁纸api/15.go壁纸api开机自启.md",
+      "path": "40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/15.导出mysql数据.md",
       "weight": 319
     },
     {
-      "path": "40.专题/35.工具/15.资源下载/15.如何免费下载音乐.md",
+      "path": "40.专题/30.专题/90.开源项目/70.go壁纸api/15.go壁纸api开机自启.md",
       "weight": 320
     },
     {
-      "path": "40.专题/35.工具/15.资源下载/_index.md",
+      "path": "40.专题/35.工具/15.资源下载/15.如何免费下载音乐.md",
       "weight": 321
     },
     {
@@ -1317,15 +1317,15 @@
       "weight": 328
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/17.快速部署.md",
+      "path": "40.专题/30.专题/15.博客/17.https/_index.md",
       "weight": 329
     },
     {
-      "path": "40.专题/30.专题/15.博客/17.https/_index.md",
+      "path": "40.专题/30.专题/20.相册/17.PhotoPrism/_index.md",
       "weight": 330
     },
     {
-      "path": "40.专题/30.专题/20.相册/17.PhotoPrism/_index.md",
+      "path": "40.专题/30.专题/10.hugo-teek/17.快速部署.md",
       "weight": 331
     },
     {
@@ -1345,479 +1345,479 @@
       "weight": 335
     },
     {
-      "path": "40.专题/30.专题/20.相册/15.Immich/20.使用.md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/20.镜像构建/_index.md",
       "weight": 336
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/20.构建与部署.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/_index.md",
       "weight": 337
     },
     {
-      "path": "40.专题/10.运维/10.linux/05.linux命令/20.系统管理.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/20.Envoy/_index.md",
       "weight": 338
     },
     {
-      "path": "40.专题/10.运维/10.linux/15.linux软件安装/20.二进制安装.md",
+      "path": "40.专题/10.运维/130.k8s/130.k8s命令/20.kubectl/_index.md",
       "weight": 339
     },
     {
-      "path": "40.专题/10.运维/10.linux/20.开源许可证.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/20.二进制/_index.md",
       "weight": 340
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/10.rsync/20.rsync-linux-to-win.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/20.使用/_index.md",
       "weight": 341
     },
     {
-      "path": "40.专题/10.运维/120.docker/02.docker安装/20.实战-ubuntu在线安装docker-成功测试-20220804.md",
+      "path": "40.专题/10.运维/15.数据库/20.Etcd/_index.md",
       "weight": 342
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/20.镜像构建/20.commit.md",
+      "path": "40.专题/10.运维/25.devops/20.devops8训练营/_index.md",
       "weight": 343
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/20.镜像构建/_index.md",
+      "path": "40.专题/10.运维/40.nginx/20.部署/_index.md",
       "weight": 344
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/20.文章-无法拉取 gcrio 镜像 用魔法来打败魔法-20220216.md",
+      "path": "40.专题/10.运维/60.压测/20.Fortio/_index.md",
       "weight": 345
     },
     {
-      "path": "40.专题/10.运维/120.docker/04.docker仓库/20.实战-创建docker私有化仓库(已成功测试-已博客输出-mk老师)20210529.md",
+      "path": "40.专题/20.编程/20.go/_index.md",
       "weight": 346
     },
     {
-      "path": "40.专题/10.运维/120.docker/09.docker-compose/20.docker-compose使用.md",
+      "path": "40.专题/20.编程/_index.md",
       "weight": 347
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/10.容器运行时/20.Cgroup和NameSpace.md",
+      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/20.多吉云cdn/_index.md",
       "weight": 348
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/20.实战-centos7上containerd的安装-v1-5-5-20211023-测试成功.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/_index.md",
       "weight": 349
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/_index.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/_index.md",
       "weight": 350
     },
     {
-      "path": "40.专题/10.运维/130.k8s/100.配置管理/20.Secret.md",
+      "path": "40.专题/30.专题/15.博客/20.markdown/_index.md",
       "weight": 351
     },
     {
-      "path": "40.专题/10.运维/130.k8s/110.Helm/20.Helm包管理.md",
+      "path": "40.专题/30.专题/20.相册/20.machete/_index.md",
       "weight": 352
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/20.Envoy/20.Envoy动态配置.md",
+      "path": "40.专题/30.专题/20.相册/_index.md",
       "weight": 353
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/20.Envoy/_index.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/25.网络方案/20.frp/_index.md",
       "weight": 354
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/20.Gateway和VirtualService原理分析.md",
+      "path": "40.专题/30.专题/50.NAS/20.群辉/_index.md",
       "weight": 355
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/40.Istio扩展/20.EnvoyFilter API.md",
+      "path": "40.专题/30.专题/60.脚本/20.python脚本/_index.md",
       "weight": 356
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/80.istio版本迭代/20.20230713-Istio正式成为CNCF毕业项目.md",
+      "path": "40.专题/30.专题/70.git/20.git命令/_index.md",
       "weight": 357
     },
     {
-      "path": "40.专题/10.运维/130.k8s/130.k8s命令/20.kubectl/20.kubectl使用.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/_index.md",
       "weight": 358
     },
     {
-      "path": "40.专题/10.运维/130.k8s/130.k8s命令/20.kubectl/_index.md",
+      "path": "40.专题/35.工具/02.AI/20.DeepSeek/_index.md",
       "weight": 359
     },
     {
-      "path": "40.专题/10.运维/130.k8s/150.k8s版本迭代/20.2023-8-27-Kubernetes-v1-28.md",
+      "path": "40.专题/35.工具/100.其它版本管理/20.github/_index.md",
       "weight": 360
     },
     {
-      "path": "40.专题/10.运维/130.k8s/20.k8s简介.md",
+      "path": "40.专题/35.工具/20.字体/_index.md",
       "weight": 361
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/20.实战-kubeadm方式搭建k8s集群-v1-20-0-20210530-测试成功-良哥-荐(CRI-Docker).md",
+      "path": "40.专题/50.娱乐/20.音乐/_index.md",
       "weight": 362
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/20.二进制/_index.md",
+      "path": "40.专题/55.兴趣/20.摄影/_index.md",
       "weight": 363
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/30.kind/20.kind使用.md",
+      "path": "40.专题/30.专题/20.相册/15.Immich/20.使用.md",
       "weight": 364
     },
     {
-      "path": "40.专题/10.运维/130.k8s/40.pod/20.Pod生命周期.md",
+      "path": "40.专题/30.专题/10.hugo-teek/20.构建与部署.md",
       "weight": 365
     },
     {
-      "path": "40.专题/10.运维/130.k8s/50.k8s网络/20.Service.md",
+      "path": "40.专题/10.运维/10.linux/05.linux命令/20.系统管理.md",
       "weight": 366
     },
     {
-      "path": "40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/20.实战-Helm方式安装ingress-nginx(测试成功)v1-20220424.md",
+      "path": "40.专题/10.运维/10.linux/15.linux软件安装/20.二进制安装.md",
       "weight": 367
     },
     {
-      "path": "40.专题/10.运维/130.k8s/60.k8s存储/10.NFS存储/20.实战-nfs动态供给安装(yaml方式)(测试成功)-20220813.md",
+      "path": "40.专题/10.运维/10.linux/20.开源许可证.md",
       "weight": 368
     },
     {
-      "path": "40.专题/10.运维/130.k8s/60.k8s存储/20.Longhorn存储.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/10.rsync/20.rsync-linux-to-win.md",
       "weight": 369
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/20.Deployment.md",
+      "path": "40.专题/10.运维/120.docker/02.docker安装/20.实战-ubuntu在线安装docker-成功测试-20220804.md",
       "weight": 370
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/90.OpenKruise/20.OpenKruise通用控制器.md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/20.镜像构建/20.commit.md",
       "weight": 371
     },
     {
-      "path": "40.专题/10.运维/130.k8s/80.k8s安全/20.K8s容器运行环境安全加固.md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/20.文章-无法拉取 gcrio 镜像 用魔法来打败魔法-20220216.md",
       "weight": 372
     },
     {
-      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/20.PromQL.md",
+      "path": "40.专题/10.运维/120.docker/04.docker仓库/20.实战-创建docker私有化仓库(已成功测试-已博客输出-mk老师)20210529.md",
       "weight": 373
     },
     {
-      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/60.PrometheusOperator/20.自定义监控报警.md",
+      "path": "40.专题/10.运维/120.docker/09.docker-compose/20.docker-compose使用.md",
       "weight": 374
     },
     {
-      "path": "40.专题/10.运维/135.虚拟化软件/20.VirtualBox.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/10.容器运行时/20.Cgroup和NameSpace.md",
       "weight": 375
     },
     {
-      "path": "40.专题/10.运维/135.虚拟化软件/30.pve/20.pve安装.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/20.实战-centos7上containerd的安装-v1-5-5-20211023-测试成功.md",
       "weight": 376
     },
     {
-      "path": "40.专题/10.运维/140.shell语法/10.shell语法/20.shell排错.md",
+      "path": "40.专题/10.运维/130.k8s/100.配置管理/20.Secret.md",
       "weight": 377
     },
     {
-      "path": "40.专题/10.运维/140.shell语法/15.shell三剑客/20.sed.md",
+      "path": "40.专题/10.运维/130.k8s/110.Helm/20.Helm包管理.md",
       "weight": 378
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/10.二进制/20.Centos7配置mysql多实例-mysql-5-7-42.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/20.Envoy/20.Envoy动态配置.md",
       "weight": 379
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/20.mysql安装注意事项.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/20.Gateway和VirtualService原理分析.md",
       "weight": 380
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/20.使用/20.mysql faq.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/40.Istio扩展/20.EnvoyFilter API.md",
       "weight": 381
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/20.使用/_index.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/80.istio版本迭代/20.20230713-Istio正式成为CNCF毕业项目.md",
       "weight": 382
     },
     {
-      "path": "40.专题/10.运维/15.数据库/20.Etcd/_index.md",
+      "path": "40.专题/10.运维/130.k8s/130.k8s命令/20.kubectl/20.kubectl使用.md",
       "weight": 383
     },
     {
-      "path": "40.专题/10.运维/15.数据库/25.MariaDB/20.MariaDB安装-faq.md",
+      "path": "40.专题/10.运维/130.k8s/150.k8s版本迭代/20.2023-8-27-Kubernetes-v1-28.md",
       "weight": 384
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/20.实战-Docker方式安装Jenkins-20230319-测试成功-荐.md",
+      "path": "40.专题/10.运维/130.k8s/20.k8s简介.md",
       "weight": 385
     },
     {
-      "path": "40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/20.实战-GitLab13-7安装部署文档-泽阳-先收藏-待测试.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/20.实战-kubeadm方式搭建k8s集群-v1-20-0-20210530-测试成功-良哥-荐(CRI-Docker).md",
       "weight": 386
     },
     {
-      "path": "40.专题/10.运维/25.devops/04.GitLab CI-CD语法实践/20.GitLAB-CI-CD.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/30.kind/20.kind使用.md",
       "weight": 387
     },
     {
-      "path": "40.专题/10.运维/25.devops/05.项目工程构建工具/20.Gradle构建工具实践.md",
+      "path": "40.专题/10.运维/130.k8s/40.pod/20.Pod生命周期.md",
       "weight": 388
     },
     {
-      "path": "40.专题/10.运维/25.devops/06.SonarQube代码质量平台实践/20.实战-SonarQube平台安装配置-sonarQube8-9-8-20220524.md",
+      "path": "40.专题/10.运维/130.k8s/50.k8s网络/20.Service.md",
       "weight": 389
     },
     {
-      "path": "40.专题/10.运维/25.devops/07.Nexus制品库平台实践/20.制品库平台实践-nexus.md",
+      "path": "40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/20.实战-Helm方式安装ingress-nginx(测试成功)v1-20220424.md",
       "weight": 390
     },
     {
-      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/20.实战-安装arogocd-20230717-测试成功.md",
+      "path": "40.专题/10.运维/130.k8s/60.k8s存储/10.NFS存储/20.实战-nfs动态供给安装(yaml方式)(测试成功)-20220813.md",
       "weight": 391
     },
     {
-      "path": "40.专题/10.运维/25.devops/10.Jira自动化实践/20.Jira自动化实践.md",
+      "path": "40.专题/10.运维/130.k8s/60.k8s存储/20.Longhorn存储.md",
       "weight": 392
     },
     {
-      "path": "40.专题/10.运维/25.devops/20.devops8训练营/20.微服务项目-Pig-分析.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/20.Deployment.md",
       "weight": 393
     },
     {
-      "path": "40.专题/10.运维/25.devops/20.devops8训练营/_index.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/90.OpenKruise/20.OpenKruise通用控制器.md",
       "weight": 394
     },
     {
-      "path": "40.专题/10.运维/40.nginx/20.部署/20.源码编译安装nginx.md",
+      "path": "40.专题/10.运维/130.k8s/80.k8s安全/20.K8s容器运行环境安全加固.md",
       "weight": 395
     },
     {
-      "path": "40.专题/10.运维/40.nginx/20.部署/_index.md",
+      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/20.PromQL.md",
       "weight": 396
     },
     {
-      "path": "40.专题/10.运维/40.nginx/35.实战/20.切割日志文件.md",
+      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/60.PrometheusOperator/20.自定义监控报警.md",
       "weight": 397
     },
     {
-      "path": "40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/20.第一章：初识Nginx.md",
+      "path": "40.专题/10.运维/135.虚拟化软件/20.VirtualBox.md",
       "weight": 398
     },
     {
-      "path": "40.专题/10.运维/60.压测/20.Fortio/_index.md",
+      "path": "40.专题/10.运维/135.虚拟化软件/30.pve/20.pve安装.md",
       "weight": 399
     },
     {
-      "path": "40.专题/10.运维/70.发布测试/10.postman/20.postman使用.md",
+      "path": "40.专题/10.运维/140.shell语法/10.shell语法/20.shell排错.md",
       "weight": 400
     },
     {
-      "path": "40.专题/10.运维/70.发布测试/20.Apache Bench.md",
+      "path": "40.专题/10.运维/140.shell语法/15.shell三剑客/20.sed.md",
       "weight": 401
     },
     {
-      "path": "40.专题/20.编程/20.go/_index.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/10.二进制/20.Centos7配置mysql多实例-mysql-5-7-42.md",
       "weight": 402
     },
     {
-      "path": "40.专题/20.编程/_index.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/20.mysql安装注意事项.md",
       "weight": 403
     },
     {
-      "path": "40.专题/30.专题/100.vscode/20.快捷键.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/20.使用/20.mysql faq.md",
       "weight": 404
     },
     {
-      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/20.多吉云cdn/_index.md",
+      "path": "40.专题/10.运维/15.数据库/25.MariaDB/20.MariaDB安装-faq.md",
       "weight": 405
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/20.hugo主题.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/20.实战-Docker方式安装Jenkins-20230319-测试成功-荐.md",
       "weight": 406
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/20.部署.md",
+      "path": "40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/20.实战-GitLab13-7安装部署文档-泽阳-先收藏-待测试.md",
       "weight": 407
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/_index.md",
+      "path": "40.专题/10.运维/25.devops/04.GitLab CI-CD语法实践/20.GitLAB-CI-CD.md",
       "weight": 408
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/_index.md",
+      "path": "40.专题/10.运维/25.devops/05.项目工程构建工具/20.Gradle构建工具实践.md",
       "weight": 409
     },
     {
-      "path": "40.专题/30.专题/15.博客/14.静态网页托管服务/20.Netlify.md",
+      "path": "40.专题/10.运维/25.devops/06.SonarQube代码质量平台实践/20.实战-SonarQube平台安装配置-sonarQube8-9-8-20220524.md",
       "weight": 410
     },
     {
-      "path": "40.专题/30.专题/15.博客/17.https/100.自签证书/20.cfgssl.md",
+      "path": "40.专题/10.运维/25.devops/07.Nexus制品库平台实践/20.制品库平台实践-nexus.md",
       "weight": 411
     },
     {
-      "path": "40.专题/30.专题/15.博客/17.https/20.httpsok.md",
+      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/20.实战-安装arogocd-20230717-测试成功.md",
       "weight": 412
     },
     {
-      "path": "40.专题/30.专题/15.博客/20.markdown/20.markdown语法.md",
+      "path": "40.专题/10.运维/25.devops/10.Jira自动化实践/20.Jira自动化实践.md",
       "weight": 413
     },
     {
-      "path": "40.专题/30.专题/15.博客/20.markdown/_index.md",
+      "path": "40.专题/10.运维/25.devops/20.devops8训练营/20.微服务项目-Pig-分析.md",
       "weight": 414
     },
     {
-      "path": "40.专题/30.专题/15.博客/25.图床/20.阿里云oss图床.md",
+      "path": "40.专题/10.运维/40.nginx/20.部署/20.源码编译安装nginx.md",
       "weight": 415
     },
     {
-      "path": "40.专题/30.专题/15.博客/30.图片/20.svg.md",
+      "path": "40.专题/10.运维/40.nginx/35.实战/20.切割日志文件.md",
       "weight": 416
     },
     {
-      "path": "40.专题/30.专题/20.相册/20.machete/20.部署.md",
+      "path": "40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/20.第一章：初识Nginx.md",
       "weight": 417
     },
     {
-      "path": "40.专题/30.专题/20.相册/20.machete/_index.md",
+      "path": "40.专题/10.运维/70.发布测试/10.postman/20.postman使用.md",
       "weight": 418
     },
     {
-      "path": "40.专题/30.专题/20.相册/_index.md",
+      "path": "40.专题/10.运维/70.发布测试/20.Apache Bench.md",
       "weight": 419
     },
     {
-      "path": "40.专题/30.专题/40.前端demo/20.过新年.md",
+      "path": "40.专题/30.专题/100.vscode/20.快捷键.md",
       "weight": 420
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/20.硬盘选购.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/20.hugo主题.md",
       "weight": 421
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/25.网络方案/20.frp/20.frp使用.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/20.部署.md",
       "weight": 422
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/25.网络方案/20.frp/_index.md",
+      "path": "40.专题/30.专题/15.博客/14.静态网页托管服务/20.Netlify.md",
       "weight": 423
     },
     {
-      "path": "40.专题/30.专题/50.NAS/20.群辉/_index.md",
+      "path": "40.专题/30.专题/15.博客/17.https/100.自签证书/20.cfgssl.md",
       "weight": 424
     },
     {
-      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/20.部署.md",
+      "path": "40.专题/30.专题/15.博客/17.https/20.httpsok.md",
       "weight": 425
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/20.磁盘划分.md",
+      "path": "40.专题/30.专题/15.博客/20.markdown/20.markdown语法.md",
       "weight": 426
     },
     {
-      "path": "40.专题/30.专题/60.脚本/20.python脚本/20.批量上传与下载脚本.md",
+      "path": "40.专题/30.专题/15.博客/25.图床/20.阿里云oss图床.md",
       "weight": 427
     },
     {
-      "path": "40.专题/30.专题/60.脚本/20.python脚本/_index.md",
+      "path": "40.专题/30.专题/15.博客/30.图片/20.svg.md",
       "weight": 428
     },
     {
-      "path": "40.专题/30.专题/70.git/20.git命令/20.git命令-清理中.md",
+      "path": "40.专题/30.专题/20.相册/20.machete/20.部署.md",
       "weight": 429
     },
     {
-      "path": "40.专题/30.专题/70.git/20.git命令/_index.md",
+      "path": "40.专题/30.专题/40.前端demo/20.过新年.md",
       "weight": 430
     },
     {
-      "path": "40.专题/30.专题/70.git/40.git场景/20.git回退.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/20.硬盘选购.md",
       "weight": 431
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/20.个人文档库最佳实践.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/25.网络方案/20.frp/20.frp使用.md",
       "weight": 432
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/20.vdoing部署-个人开源版.md",
+      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/20.部署.md",
       "weight": 433
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/_index.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/20.磁盘划分.md",
       "weight": 434
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/20.配置站点信息.md",
+      "path": "40.专题/30.专题/60.脚本/20.python脚本/20.批量上传与下载脚本.md",
       "weight": 435
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/20.备份mysql数据.md",
+      "path": "40.专题/30.专题/70.git/20.git命令/20.git命令-清理中.md",
       "weight": 436
     },
     {
-      "path": "40.专题/35.工具/02.AI/10.gtpt/20.阿水AI.md",
+      "path": "40.专题/30.专题/70.git/40.git场景/20.git回退.md",
       "weight": 437
     },
     {
-      "path": "40.专题/35.工具/02.AI/20.DeepSeek/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/20.个人文档库最佳实践.md",
       "weight": 438
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/10.如何维护一个属于自己的开源项目/20.开源项目-代码贡献.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/20.vdoing部署-个人开源版.md",
       "weight": 439
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/20.github/20.Github-2fa.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/20.配置站点信息.md",
       "weight": 440
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/20.github/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/20.备份mysql数据.md",
       "weight": 441
     },
     {
-      "path": "40.专题/35.工具/20.字体/20.好看的编程字体.md",
+      "path": "40.专题/35.工具/02.AI/10.gtpt/20.阿水AI.md",
       "weight": 442
     },
     {
-      "path": "40.专题/35.工具/20.字体/_index.md",
+      "path": "40.专题/35.工具/100.其它版本管理/10.如何维护一个属于自己的开源项目/20.开源项目-代码贡献.md",
       "weight": 443
     },
     {
-      "path": "40.专题/35.工具/25.文本编辑软件/20.SublimeText3使用.md",
+      "path": "40.专题/35.工具/100.其它版本管理/20.github/20.Github-2fa.md",
       "weight": 444
     },
     {
-      "path": "40.专题/35.工具/40.图床软件/10.picgo/20.picgo无法安装sftp插件.md",
+      "path": "40.专题/35.工具/20.字体/20.好看的编程字体.md",
       "weight": 445
     },
     {
-      "path": "40.专题/35.工具/45.截图软件/20.FastStone Capture.md",
+      "path": "40.专题/35.工具/25.文本编辑软件/20.SublimeText3使用.md",
       "weight": 446
     },
     {
-      "path": "40.专题/35.工具/55.文件同步工具/20.Syncthing.md",
+      "path": "40.专题/35.工具/40.图床软件/10.picgo/20.picgo无法安装sftp插件.md",
       "weight": 447
     },
     {
-      "path": "40.专题/40.生活/床上四件套/20.被子选购.md",
+      "path": "40.专题/35.工具/45.截图软件/20.FastStone Capture.md",
       "weight": 448
     },
     {
-      "path": "40.专题/40.生活/性教育/20.性教育.md",
+      "path": "40.专题/35.工具/55.文件同步工具/20.Syncthing.md",
       "weight": 449
     },
     {
-      "path": "40.专题/45.精神小屋/20.我意难平.md",
+      "path": "40.专题/40.生活/床上四件套/20.被子选购.md",
       "weight": 450
     },
     {
-      "path": "40.专题/50.娱乐/20.音乐/_index.md",
+      "path": "40.专题/40.生活/性教育/20.性教育.md",
       "weight": 451
     },
     {
-      "path": "40.专题/50.娱乐/30.电影/20.动漫.md",
+      "path": "40.专题/45.精神小屋/20.我意难平.md",
       "weight": 452
     },
     {
-      "path": "40.专题/55.兴趣/10.旅行/100.西安/20.西安周边.md",
+      "path": "40.专题/50.娱乐/30.电影/20.动漫.md",
       "weight": 453
     },
     {
-      "path": "40.专题/55.兴趣/20.摄影/_index.md",
+      "path": "40.专题/55.兴趣/10.旅行/100.西安/20.西安周边.md",
       "weight": 454
     },
     {
@@ -1829,115 +1829,115 @@
       "weight": 456
     },
     {
-      "path": "40.专题/30.专题/20.相册/15.Immich/25.问题.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/_index.md",
       "weight": 457
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/25.配置说明.md",
+      "path": "40.专题/10.运维/15.数据库/25.MariaDB/_index.md",
       "weight": 458
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/_index.md",
+      "path": "40.专题/10.运维/25.devops/25.cnb-cool/_index.md",
       "weight": 459
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/25.实战-centos7上containerd的安装-v1-6-10-20221205-测试成功-荐.md",
+      "path": "40.专题/10.运维/25.devops/_index.md",
       "weight": 460
     },
     {
-      "path": "40.专题/10.运维/15.数据库/25.MariaDB/25.MariaDB.md",
+      "path": "40.专题/25.黑客/_index.md",
       "weight": 461
     },
     {
-      "path": "40.专题/10.运维/15.数据库/25.MariaDB/_index.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/25.zola/_index.md",
       "weight": 462
     },
     {
-      "path": "40.专题/10.运维/155.CNB/25.CNB配置企业微信机器人.md",
+      "path": "40.专题/30.专题/15.博客/25.图床/_index.md",
       "weight": 463
     },
     {
-      "path": "40.专题/10.运维/25.devops/25.cnb-cool/_index.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/25.网络方案/_index.md",
       "weight": 464
     },
     {
-      "path": "40.专题/10.运维/25.devops/_index.md",
+      "path": "40.专题/35.工具/25.文本编辑软件/_index.md",
       "weight": 465
     },
     {
-      "path": "40.专题/10.运维/40.nginx/35.实战/25.用Nginx搭建一个可用的静态资源Web服务器.md",
+      "path": "40.专题/30.专题/20.相册/15.Immich/25.问题.md",
       "weight": 466
     },
     {
-      "path": "40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/25.第二章：Nginx的请求处理流程.md",
+      "path": "40.专题/30.专题/10.hugo-teek/25.配置说明.md",
       "weight": 467
     },
     {
-      "path": "40.专题/25.黑客/_index.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/25.实战-centos7上containerd的安装-v1-6-10-20221205-测试成功-荐.md",
       "weight": 468
     },
     {
-      "path": "40.专题/30.专题/100.vscode/25.排错.md",
+      "path": "40.专题/10.运维/15.数据库/25.MariaDB/25.MariaDB.md",
       "weight": 469
     },
     {
-      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/25.EdgeOne.md",
+      "path": "40.专题/10.运维/155.CNB/25.CNB配置企业微信机器人.md",
       "weight": 470
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/25.hugo-theme-diaspora-master.md",
+      "path": "40.专题/10.运维/40.nginx/35.实战/25.用Nginx搭建一个可用的静态资源Web服务器.md",
       "weight": 471
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/25.zola/_index.md",
+      "path": "40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/25.第二章：Nginx的请求处理流程.md",
       "weight": 472
     },
     {
-      "path": "40.专题/30.专题/15.博客/17.https/25.Certimate.md",
+      "path": "40.专题/30.专题/100.vscode/25.排错.md",
       "weight": 473
     },
     {
-      "path": "40.专题/30.专题/15.博客/25.图床/25.github图床.md",
+      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/25.EdgeOne.md",
       "weight": 474
     },
     {
-      "path": "40.专题/30.专题/15.博客/25.图床/50.其它/25.同步盘问题.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/25.hugo-theme-diaspora-master.md",
       "weight": 475
     },
     {
-      "path": "40.专题/30.专题/15.博客/25.图床/_index.md",
+      "path": "40.专题/30.专题/15.博客/17.https/25.Certimate.md",
       "weight": 476
     },
     {
-      "path": "40.专题/30.专题/40.前端demo/25.时间轴.md",
+      "path": "40.专题/30.专题/15.博客/25.图床/25.github图床.md",
       "weight": 477
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/25.网络方案/_index.md",
+      "path": "40.专题/30.专题/15.博客/25.图床/50.其它/25.同步盘问题.md",
       "weight": 478
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/25.使用kvm批量创建虚拟机脚本.md",
+      "path": "40.专题/30.专题/40.前端demo/25.时间轴.md",
       "weight": 479
     },
     {
-      "path": "40.专题/30.专题/60.脚本/20.python脚本/25.搜集物理服务器光衰.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/25.使用kvm批量创建虚拟机脚本.md",
       "weight": 480
     },
     {
-      "path": "40.专题/30.专题/70.git/40.git场景/25.强制推送git仓库后2台pc同步数据方法.md",
+      "path": "40.专题/30.专题/60.脚本/20.python脚本/25.搜集物理服务器光衰.md",
       "weight": 481
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/25.部署过程问题记录.md",
+      "path": "40.专题/30.专题/70.git/40.git场景/25.强制推送git仓库后2台pc同步数据方法.md",
       "weight": 482
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/25.使用过程.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/25.部署过程问题记录.md",
       "weight": 483
     },
     {
-      "path": "40.专题/35.工具/25.文本编辑软件/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/25.使用过程.md",
       "weight": 484
     },
     {
@@ -1953,11 +1953,11 @@
       "weight": 487
     },
     {
-      "path": "40.专题/35.工具/26.好看的配色/26.好看的配色.md",
+      "path": "40.专题/35.工具/26.好看的配色/_index.md",
       "weight": 488
     },
     {
-      "path": "40.专题/35.工具/26.好看的配色/_index.md",
+      "path": "40.专题/35.工具/26.好看的配色/26.好看的配色.md",
       "weight": 489
     },
     {
@@ -1993,419 +1993,419 @@
       "weight": 497
     },
     {
-      "path": "40.专题/30.专题/20.相册/15.Immich/30.最佳实践.md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/_index.md",
       "weight": 498
     },
     {
-      "path": "40.专题/10.运维/10.linux/05.linux命令/30.网络管理.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/_index.md",
       "weight": 499
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/10.rsync/30.rsync-faq.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/30.kind/_index.md",
       "weight": 500
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/30.wget.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/_index.md",
       "weight": 501
     },
     {
-      "path": "40.专题/10.运维/10.linux/30.vim.md",
+      "path": "40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/_index.md",
       "weight": 502
     },
     {
-      "path": "40.专题/10.运维/120.docker/02.docker安装/30.实战-centos上二进制离线安装docker-成功测试-20220804.md",
+      "path": "40.专题/10.运维/135.虚拟化软件/30.pve/_index.md",
       "weight": 503
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/20.镜像构建/30.一键构建并推送镜像.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/30.排错/_index.md",
       "weight": 504
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/30.Docker镜像库国内加速的几种方法.md",
+      "path": "40.专题/10.运维/15.数据库/30.SQLite/_index.md",
       "weight": 505
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/_index.md",
+      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/_index.md",
       "weight": 506
     },
     {
-      "path": "40.专题/10.运维/120.docker/04.docker仓库/30.实战-使用阿里云私有仓库存储自己的docker镜像-20240612(测试成功).md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/_index.md",
       "weight": 507
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/30.containerd的本地CLI工具ctr使用.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/30.mkdocs/_index.md",
       "weight": 508
     },
     {
-      "path": "40.专题/10.运维/130.k8s/100.配置管理/30.RBAC.md",
+      "path": "40.专题/30.专题/15.博客/30.图片/_index.md",
       "weight": 509
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/20.Envoy/30.Envoy使用案例.md",
+      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/_index.md",
       "weight": 510
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/30.Istio流量管理.md",
+      "path": "40.专题/30.专题/70.git/30.git排错/_index.md",
       "weight": 511
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/30.vdoing指南/_index.md",
       "weight": 512
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/40.Istio扩展/30.Gateway API.md",
+      "path": "40.专题/30.专题/_index.md",
       "weight": 513
     },
     {
-      "path": "40.专题/10.运维/130.k8s/130.k8s命令/30.kubecolor.md",
+      "path": "40.专题/35.工具/02.AI/30.Cursor/_index.md",
       "weight": 514
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/30.实战-kubeadm方式搭建k8s集群-v1-20-0-20210605-测试成功-mk.md",
+      "path": "40.专题/35.工具/100.其它版本管理/30.gitee/_index.md",
       "weight": 515
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/30.kind/_index.md",
+      "path": "40.专题/35.工具/30.记账软件/_index.md",
       "weight": 516
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/_index.md",
+      "path": "40.专题/50.娱乐/30.电影/_index.md",
       "weight": 517
     },
     {
-      "path": "40.专题/10.运维/130.k8s/40.pod/30.Pod使用进阶.md",
+      "path": "40.专题/55.兴趣/30.读书/_index.md",
       "weight": 518
     },
     {
-      "path": "40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/30.实战-yaml方式安装ingress-nginx(测试成功)(Deployment方式)【荐】v2-20230302.md",
+      "path": "40.专题/30.专题/20.相册/15.Immich/30.最佳实践.md",
       "weight": 519
     },
     {
-      "path": "40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/_index.md",
+      "path": "40.专题/10.运维/10.linux/05.linux命令/30.网络管理.md",
       "weight": 520
     },
     {
-      "path": "40.专题/10.运维/130.k8s/60.k8s存储/10.NFS存储/30.NFS存储.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/10.rsync/30.rsync-faq.md",
       "weight": 521
     },
     {
-      "path": "40.专题/10.运维/130.k8s/60.k8s存储/30.CSI卷管理.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/30.wget.md",
       "weight": 522
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/30.DaemonSet.md",
+      "path": "40.专题/10.运维/10.linux/30.vim.md",
       "weight": 523
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/90.OpenKruise/30.OpenKruise运维增强控制器.md",
+      "path": "40.专题/10.运维/120.docker/02.docker安装/30.实战-centos上二进制离线安装docker-成功测试-20220804.md",
       "weight": 524
     },
     {
-      "path": "40.专题/10.运维/130.k8s/80.k8s安全/30.kube-benech.md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/20.镜像构建/30.一键构建并推送镜像.md",
       "weight": 525
     },
     {
-      "path": "40.专题/10.运维/135.虚拟化软件/30.pve/30.安装失败.md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/30.Docker镜像库国内加速的几种方法.md",
       "weight": 526
     },
     {
-      "path": "40.专题/10.运维/135.虚拟化软件/30.pve/_index.md",
+      "path": "40.专题/10.运维/120.docker/04.docker仓库/30.实战-使用阿里云私有仓库存储自己的docker镜像-20240612(测试成功).md",
       "weight": 527
     },
     {
-      "path": "40.专题/10.运维/140.shell语法/15.shell三剑客/30.grep.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/30.containerd的本地CLI工具ctr使用.md",
       "weight": 528
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/30.mysql部署-gpt.md",
+      "path": "40.专题/10.运维/130.k8s/100.配置管理/30.RBAC.md",
       "weight": 529
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/30.排错/_index.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/20.Envoy/30.Envoy使用案例.md",
       "weight": 530
     },
     {
-      "path": "40.专题/10.运维/15.数据库/30.SQLite/_index.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/30.Istio流量管理.md",
       "weight": 531
     },
     {
-      "path": "40.专题/10.运维/155.CNB/30.CNB配置知识库.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/40.Istio扩展/30.Gateway API.md",
       "weight": 532
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/30.实战-rpm包方式安装jenkins-mk-20220416.md",
+      "path": "40.专题/10.运维/130.k8s/130.k8s命令/30.kubecolor.md",
       "weight": 533
     },
     {
-      "path": "40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/30.实战-Terraform部署GitLab-成功测试.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/30.实战-kubeadm方式搭建k8s集群-v1-20-0-20210605-测试成功-mk.md",
       "weight": 534
     },
     {
-      "path": "40.专题/10.运维/25.devops/04.GitLab CI-CD语法实践/30.GitLAB\u0026Jenkins.md",
+      "path": "40.专题/10.运维/130.k8s/40.pod/30.Pod使用进阶.md",
       "weight": 535
     },
     {
-      "path": "40.专题/10.运维/25.devops/05.项目工程构建工具/30.NPM-YARN构建工具实践.md",
+      "path": "40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/30.实战-yaml方式安装ingress-nginx(测试成功)(Deployment方式)【荐】v2-20230302.md",
       "weight": 536
     },
     {
-      "path": "40.专题/10.运维/25.devops/08.云主机模式持续CI-CD实践/30.发布策略（扩展）（仅收藏）.md",
+      "path": "40.专题/10.运维/130.k8s/60.k8s存储/10.NFS存储/30.NFS存储.md",
       "weight": 537
     },
     {
-      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/30.实战-k8s里部署argocd-20240601(测试成功).md",
+      "path": "40.专题/10.运维/130.k8s/60.k8s存储/30.CSI卷管理.md",
       "weight": 538
     },
     {
-      "path": "40.专题/10.运维/25.devops/20.devops8训练营/30.实战-共享库配置-20240619(测试成功).md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/30.DaemonSet.md",
       "weight": 539
     },
     {
-      "path": "40.专题/10.运维/40.nginx/35.实战/30.用Nginx搭建一个具备缓存功能的反向代理服务.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/90.OpenKruise/30.OpenKruise运维增强控制器.md",
       "weight": 540
     },
     {
-      "path": "40.专题/30.专题/100.vscode/30.自己vscode最新配置.md",
+      "path": "40.专题/10.运维/130.k8s/80.k8s安全/30.kube-benech.md",
       "weight": 541
     },
     {
-      "path": "40.专题/30.专题/15.博客/08.博客种类选型/30.理想博客-解决方案.md",
+      "path": "40.专题/10.运维/135.虚拟化软件/30.pve/30.安装失败.md",
       "weight": 542
     },
     {
-      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/30.如何查看某个域名使用的是哪个cdn.md",
+      "path": "40.专题/10.运维/140.shell语法/15.shell三剑客/30.grep.md",
       "weight": 543
     },
     {
-      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/_index.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/10.安装/30.mysql部署-gpt.md",
       "weight": 544
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/30.文件组织.md",
+      "path": "40.专题/10.运维/155.CNB/30.CNB配置知识库.md",
       "weight": 545
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/_index.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/30.实战-rpm包方式安装jenkins-mk-20220416.md",
       "weight": 546
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/30.hugo性能.md",
+      "path": "40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/30.实战-Terraform部署GitLab-成功测试.md",
       "weight": 547
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/30.mkdocs/_index.md",
+      "path": "40.专题/10.运维/25.devops/04.GitLab CI-CD语法实践/30.GitLAB\u0026Jenkins.md",
       "weight": 548
     },
     {
-      "path": "40.专题/30.专题/15.博客/14.静态网页托管服务/30.Vercel.md",
+      "path": "40.专题/10.运维/25.devops/05.项目工程构建工具/30.NPM-YARN构建工具实践.md",
       "weight": 549
     },
     {
-      "path": "40.专题/30.专题/15.博客/17.https/30.ALLinSSL.md",
+      "path": "40.专题/10.运维/25.devops/08.云主机模式持续CI-CD实践/30.发布策略（扩展）（仅收藏）.md",
       "weight": 550
     },
     {
-      "path": "40.专题/30.专题/15.博客/20.markdown/30.markdown软件.md",
+      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/30.实战-k8s里部署argocd-20240601(测试成功).md",
       "weight": 551
     },
     {
-      "path": "40.专题/30.专题/15.博客/25.图床/50.其它/30.如何防护nginx图床.md",
+      "path": "40.专题/10.运维/25.devops/20.devops8训练营/30.实战-共享库配置-20240619(测试成功).md",
       "weight": 552
     },
     {
-      "path": "40.专题/30.专题/15.博客/30.图片/30.icon.md",
+      "path": "40.专题/10.运维/40.nginx/35.实战/30.用Nginx搭建一个具备缓存功能的反向代理服务.md",
       "weight": 553
     },
     {
-      "path": "40.专题/30.专题/15.博客/30.图片/_index.md",
+      "path": "40.专题/30.专题/100.vscode/30.自己vscode最新配置.md",
       "weight": 554
     },
     {
-      "path": "40.专题/30.专题/20.相册/20.machete/30.使用.md",
+      "path": "40.专题/30.专题/15.博客/08.博客种类选型/30.理想博客-解决方案.md",
       "weight": 555
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/30.自组NAS.md",
+      "path": "40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/30.如何查看某个域名使用的是哪个cdn.md",
       "weight": 556
     },
     {
-      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/30.存储空间配置.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/30.文件组织.md",
       "weight": 557
     },
     {
-      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/_index.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/30.hugo性能.md",
       "weight": 558
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/30.删库跑路之命令RmToMv的安全实现.md",
+      "path": "40.专题/30.专题/15.博客/14.静态网页托管服务/30.Vercel.md",
       "weight": 559
     },
     {
-      "path": "40.专题/30.专题/60.脚本/20.python脚本/30.ipmi批量操作服务器.md",
+      "path": "40.专题/30.专题/15.博客/17.https/30.ALLinSSL.md",
       "weight": 560
     },
     {
-      "path": "40.专题/30.专题/70.git/30.git排错/_index.md",
+      "path": "40.专题/30.专题/15.博客/20.markdown/30.markdown软件.md",
       "weight": 561
     },
     {
-      "path": "40.专题/30.专题/70.git/40.git场景/30.清空提交历史.md",
+      "path": "40.专题/30.专题/15.博客/25.图床/50.其它/30.如何防护nginx图床.md",
       "weight": 562
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/30.Typora主题测试文件.md",
+      "path": "40.专题/30.专题/15.博客/30.图片/30.icon.md",
       "weight": 563
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/30.更换云服务器后需要做的事儿.md",
+      "path": "40.专题/30.专题/20.相册/20.machete/30.使用.md",
       "weight": 564
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/30.个人文档库最佳实践.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/30.自组NAS.md",
       "weight": 565
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/30.vdoing指南/_index.md",
+      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/30.存储空间配置.md",
       "weight": 566
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/30.全局时间提示模块.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/30.删库跑路之命令RmToMv的安全实现.md",
       "weight": 567
     },
     {
-      "path": "40.专题/30.专题/_index.md",
+      "path": "40.专题/30.专题/60.脚本/20.python脚本/30.ipmi批量操作服务器.md",
       "weight": 568
     },
     {
-      "path": "40.专题/35.工具/02.AI/30.Cursor/_index.md",
+      "path": "40.专题/30.专题/70.git/40.git场景/30.清空提交历史.md",
       "weight": 569
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/20.github/30.github加速.md",
+      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/30.Typora主题测试文件.md",
       "weight": 570
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/30.gitee/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/30.更换云服务器后需要做的事儿.md",
       "weight": 571
     },
     {
-      "path": "40.专题/35.工具/30.记账软件/30.记账软件.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/30.个人文档库最佳实践.md",
       "weight": 572
     },
     {
-      "path": "40.专题/35.工具/30.记账软件/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/30.全局时间提示模块.md",
       "weight": 573
     },
     {
-      "path": "40.专题/40.生活/数据管理/30.数据管理.md",
+      "path": "40.专题/35.工具/100.其它版本管理/20.github/30.github加速.md",
       "weight": 574
     },
     {
-      "path": "40.专题/45.精神小屋/30.生活感悟.md",
+      "path": "40.专题/35.工具/30.记账软件/30.记账软件.md",
       "weight": 575
     },
     {
-      "path": "40.专题/50.娱乐/30.电影/30.电影.md",
+      "path": "40.专题/40.生活/数据管理/30.数据管理.md",
       "weight": 576
     },
     {
-      "path": "40.专题/50.娱乐/30.电影/_index.md",
+      "path": "40.专题/45.精神小屋/30.生活感悟.md",
       "weight": 577
     },
     {
-      "path": "40.专题/55.兴趣/30.读书/_index.md",
+      "path": "40.专题/50.娱乐/30.电影/30.电影.md",
       "weight": 578
     },
     {
-      "path": "40.专题/35.工具/31.时间管理软件/31.时间管理软件.md",
+      "path": "40.专题/35.工具/31.时间管理软件/_index.md",
       "weight": 579
     },
     {
-      "path": "40.专题/35.工具/31.时间管理软件/_index.md",
+      "path": "40.专题/35.工具/31.时间管理软件/31.时间管理软件.md",
       "weight": 580
     },
     {
-      "path": "40.专题/30.专题/20.相册/15.Immich/35.放弃原因.md",
+      "path": "40.专题/10.运维/15.数据库/35.PostgreSQL/_index.md",
       "weight": 581
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/35.已完成.md",
+      "path": "40.专题/10.运维/40.nginx/35.实战/_index.md",
       "weight": 582
     },
     {
-      "path": "40.专题/10.运维/10.linux/35.centos7重置root密码.md",
+      "path": "40.专题/30.专题/15.博客/35.seo/_index.md",
       "weight": 583
     },
     {
-      "path": "40.专题/10.运维/15.数据库/35.PostgreSQL/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/_index.md",
       "weight": 584
     },
     {
-      "path": "40.专题/10.运维/155.CNB/35.CNB配合Pages另一种部署方法.md",
+      "path": "40.专题/35.工具/02.AI/35.Trae/_index.md",
       "weight": 585
     },
     {
-      "path": "40.专题/10.运维/40.nginx/35.实战/35.用GoAccess实现可视化并实时监控access日志.md",
+      "path": "40.专题/35.工具/35.画图软件/_index.md",
       "weight": 586
     },
     {
-      "path": "40.专题/10.运维/40.nginx/35.实战/_index.md",
+      "path": "40.专题/35.工具/_index.md",
       "weight": 587
     },
     {
-      "path": "40.专题/30.专题/100.vscode/35.代办.md",
+      "path": "40.专题/30.专题/20.相册/15.Immich/35.放弃原因.md",
       "weight": 588
     },
     {
-      "path": "40.专题/30.专题/15.博客/25.图床/35.PicList.md",
+      "path": "40.专题/30.专题/10.hugo-teek/35.已完成.md",
       "weight": 589
     },
     {
-      "path": "40.专题/30.专题/15.博客/35.seo/_index.md",
+      "path": "40.专题/10.运维/10.linux/35.centos7重置root密码.md",
       "weight": 590
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/35.家庭影院.md",
+      "path": "40.专题/10.运维/155.CNB/35.CNB配合Pages另一种部署方法.md",
       "weight": 591
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/35.centos7源码编译安装python3.md",
+      "path": "40.专题/10.运维/40.nginx/35.实战/35.用GoAccess实现可视化并实时监控access日志.md",
       "weight": 592
     },
     {
-      "path": "40.专题/30.专题/60.脚本/20.python脚本/35.集成工程线缆检查脚本.md",
+      "path": "40.专题/30.专题/100.vscode/35.代办.md",
       "weight": 593
     },
     {
-      "path": "40.专题/30.专题/70.git/40.git场景/35.如何提pr-豆包.md",
+      "path": "40.专题/30.专题/15.博客/25.图床/35.PicList.md",
       "weight": 594
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/35.部署.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/35.家庭影院.md",
       "weight": 595
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/_index.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/35.centos7源码编译安装python3.md",
       "weight": 596
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/35.资源.md",
+      "path": "40.专题/30.专题/60.脚本/20.python脚本/35.集成工程线缆检查脚本.md",
       "weight": 597
     },
     {
-      "path": "40.专题/35.工具/02.AI/35.Trae/_index.md",
+      "path": "40.专题/30.专题/70.git/40.git场景/35.如何提pr-豆包.md",
       "weight": 598
     },
     {
-      "path": "40.专题/35.工具/35.画图软件/35.画图软件.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/35.部署.md",
       "weight": 599
     },
     {
-      "path": "40.专题/35.工具/35.画图软件/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/35.资源.md",
       "weight": 600
     },
     {
-      "path": "40.专题/35.工具/_index.md",
+      "path": "40.专题/35.工具/35.画图软件/35.画图软件.md",
       "weight": 601
     },
     {
@@ -2413,243 +2413,243 @@
       "weight": 602
     },
     {
-      "path": "40.专题/30.专题/70.git/40.git场景/36.如何提pr-亲测.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/_index.md",
       "weight": 603
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/_index.md",
+      "path": "40.专题/30.专题/70.git/40.git场景/36.如何提pr-亲测.md",
       "weight": 604
     },
     {
-      "path": "40.专题/10.运维/10.linux/05.linux命令/40.磁盘管理.md",
+      "path": "40.专题/10.运维/10.linux/40.LVM/_index.md",
       "weight": 605
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/40.curl.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/40.Istio扩展/_index.md",
       "weight": 606
     },
     {
-      "path": "40.专题/10.运维/10.linux/40.LVM/_index.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/40.Sealos/_index.md",
       "weight": 607
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/40.如何下载国外镜像.md",
+      "path": "40.专题/10.运维/130.k8s/40.pod/_index.md",
       "weight": 608
     },
     {
-      "path": "40.专题/10.运维/120.docker/03.docker镜像/40.dockerhub封禁后可用加速地址.md",
+      "path": "40.专题/10.运维/15.数据库/10.Mysql/40.sql脚本/_index.md",
       "weight": 609
     },
     {
-      "path": "40.专题/10.运维/120.docker/04.docker仓库/40.实战-使用harbor搭建Docker私有仓库-v1-5-0-20220624.md",
+      "path": "40.专题/10.运维/15.数据库/40.Redis/_index.md",
       "weight": 610
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/40.命令行工具Nerdctl.md",
+      "path": "40.专题/10.运维/40.nginx/40.排错/_index.md",
       "weight": 611
     },
     {
-      "path": "40.专题/10.运维/130.k8s/100.配置管理/40.安全上下文.md",
+      "path": "40.专题/10.运维/40.nginx/_index.md",
       "weight": 612
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/40.Istio入口流量.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/40.docusaurus/_index.md",
       "weight": 613
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/40.Istio扩展/_index.md",
+      "path": "40.专题/30.专题/15.博客/40.性能优化/_index.md",
       "weight": 614
     },
     {
-      "path": "40.专题/10.运维/130.k8s/130.k8s命令/40.kubectl插件管理器Krew安装与使用.md",
+      "path": "40.专题/30.专题/40.前端demo/_index.md",
       "weight": 615
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/40.实战-kubeadm方式搭建k8s集群-v1-22-1-20211102-测试成功-阳明(CRI-Containerd).md",
+      "path": "40.专题/30.专题/70.git/40.git场景/_index.md",
       "weight": 616
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/40.Sealos/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/_index.md",
       "weight": 617
     },
     {
-      "path": "40.专题/10.运维/130.k8s/40.pod/40.k8s资源清单文件(yaml和json).md",
+      "path": "40.专题/35.工具/100.其它版本管理/40.coding/_index.md",
       "weight": 618
     },
     {
-      "path": "40.专题/10.运维/130.k8s/40.pod/_index.md",
+      "path": "40.专题/35.工具/40.图床软件/_index.md",
       "weight": 619
     },
     {
-      "path": "40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/40.实战-yaml方式安装ingress-nginx(测试成功)(DaemonSet方式)v3-20230311.md",
+      "path": "40.专题/40.生活/_index.md",
       "weight": 620
     },
     {
-      "path": "40.专题/10.运维/130.k8s/50.k8s网络/40.KubeSkoop.md",
+      "path": "40.专题/55.兴趣/40.做饭/_index.md",
       "weight": 621
     },
     {
-      "path": "40.专题/10.运维/130.k8s/60.k8s存储/40.存储插件.md",
+      "path": "40.专题/_index.md",
       "weight": 622
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/40.StatefulSet.md",
+      "path": "40.专题/10.运维/10.linux/05.linux命令/40.磁盘管理.md",
       "weight": 623
     },
     {
-      "path": "40.专题/10.运维/130.k8s/80.k8s安全/40.供应链安全.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/40.curl.md",
       "weight": 624
     },
     {
-      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/40.Grafana.md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/40.如何下载国外镜像.md",
       "weight": 625
     },
     {
-      "path": "40.专题/10.运维/135.虚拟化软件/40.Hyper-v.md",
+      "path": "40.专题/10.运维/120.docker/03.docker镜像/40.dockerhub封禁后可用加速地址.md",
       "weight": 626
     },
     {
-      "path": "40.专题/10.运维/15.数据库/10.Mysql/40.sql脚本/_index.md",
+      "path": "40.专题/10.运维/120.docker/04.docker仓库/40.实战-使用harbor搭建Docker私有仓库-v1-5-0-20220624.md",
       "weight": 627
     },
     {
-      "path": "40.专题/10.运维/15.数据库/40.Redis/_index.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/40.命令行工具Nerdctl.md",
       "weight": 628
     },
     {
-      "path": "40.专题/10.运维/155.CNB/40.cnb制作docker镜像制品.md",
+      "path": "40.专题/10.运维/130.k8s/100.配置管理/40.安全上下文.md",
       "weight": 629
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/40.实战-terrrform方式安装jenkins-20220417-测试成功.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/40.Istio入口流量.md",
       "weight": 630
     },
     {
-      "path": "40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/40.GitLAB.md",
+      "path": "40.专题/10.运维/130.k8s/130.k8s命令/40.kubectl插件管理器Krew安装与使用.md",
       "weight": 631
     },
     {
-      "path": "40.专题/10.运维/25.devops/05.项目工程构建工具/40.实践-研发自定义构建参数版-荐(构建工具-共享库配置实践).md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/40.实战-kubeadm方式搭建k8s集群-v1-22-1-20211102-测试成功-阳明(CRI-Containerd).md",
       "weight": 632
     },
     {
-      "path": "40.专题/10.运维/25.devops/06.SonarQube代码质量平台实践/40.20230709-如何使用SonatypeNexus管理HelmCharts-仅收藏.md",
+      "path": "40.专题/10.运维/130.k8s/40.pod/40.k8s资源清单文件(yaml和json).md",
       "weight": 633
     },
     {
-      "path": "40.专题/10.运维/25.devops/08.云主机模式持续CI-CD实践/40.实践-CI-CD-GitLab流水线（扩展）.md",
+      "path": "40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/40.实战-yaml方式安装ingress-nginx(测试成功)(DaemonSet方式)v3-20230311.md",
       "weight": 634
     },
     {
-      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/40.ArgoCD.md",
+      "path": "40.专题/10.运维/130.k8s/50.k8s网络/40.KubeSkoop.md",
       "weight": 635
     },
     {
-      "path": "40.专题/10.运维/25.devops/20.devops8训练营/40.Jenkins部署（部署成功）.md",
+      "path": "40.专题/10.运维/130.k8s/60.k8s存储/40.存储插件.md",
       "weight": 636
     },
     {
-      "path": "40.专题/10.运维/40.nginx/35.实战/40.实战-OpenResty安装实践-20250118(测试成功).md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/40.StatefulSet.md",
       "weight": 637
     },
     {
-      "path": "40.专题/10.运维/40.nginx/40.排错/_index.md",
+      "path": "40.专题/10.运维/130.k8s/80.k8s安全/40.供应链安全.md",
       "weight": 638
     },
     {
-      "path": "40.专题/10.运维/40.nginx/_index.md",
+      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/40.Grafana.md",
       "weight": 639
     },
     {
-      "path": "40.专题/30.专题/100.vscode/40.vscode里如何用图形化查看分支.md",
+      "path": "40.专题/10.运维/135.虚拟化软件/40.Hyper-v.md",
       "weight": 640
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/40.配置.md",
+      "path": "40.专题/10.运维/155.CNB/40.cnb制作docker镜像制品.md",
       "weight": 641
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/40.docusaurus/_index.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/40.实战-terrrform方式安装jenkins-20220417-测试成功.md",
       "weight": 642
     },
     {
-      "path": "40.专题/30.专题/15.博客/30.图片/40.网站小图标.md",
+      "path": "40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/40.GitLAB.md",
       "weight": 643
     },
     {
-      "path": "40.专题/30.专题/15.博客/40.性能优化/_index.md",
+      "path": "40.专题/10.运维/25.devops/05.项目工程构建工具/40.实践-研发自定义构建参数版-荐(构建工具-共享库配置实践).md",
       "weight": 644
     },
     {
-      "path": "40.专题/30.专题/20.相册/20.machete/40.待办.md",
+      "path": "40.专题/10.运维/25.devops/06.SonarQube代码质量平台实践/40.20230709-如何使用SonatypeNexus管理HelmCharts-仅收藏.md",
       "weight": 645
     },
     {
-      "path": "40.专题/30.专题/40.前端demo/_index.md",
+      "path": "40.专题/10.运维/25.devops/08.云主机模式持续CI-CD实践/40.实践-CI-CD-GitLab流水线（扩展）.md",
       "weight": 646
     },
     {
-      "path": "40.专题/30.专题/50.NAS/20.群辉/40.群晖.md",
+      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/40.ArgoCD.md",
       "weight": 647
     },
     {
-      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/40.相册配置.md",
+      "path": "40.专题/10.运维/25.devops/20.devops8训练营/40.Jenkins部署（部署成功）.md",
       "weight": 648
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/40.history.md",
+      "path": "40.专题/10.运维/40.nginx/35.实战/40.实战-OpenResty安装实践-20250118(测试成功).md",
       "weight": 649
     },
     {
-      "path": "40.专题/30.专题/60.脚本/20.python脚本/40.批量重命名脚本.md",
+      "path": "40.专题/30.专题/100.vscode/40.vscode里如何用图形化查看分支.md",
       "weight": 650
     },
     {
-      "path": "40.专题/30.专题/70.git/40.git场景/40.修改已经提交的 Git 提交信息.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/40.配置.md",
       "weight": 651
     },
     {
-      "path": "40.专题/30.专题/70.git/40.git场景/_index.md",
+      "path": "40.专题/30.专题/15.博客/30.图片/40.网站小图标.md",
       "weight": 652
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/40.css定制.md",
+      "path": "40.专题/30.专题/20.相册/20.machete/40.待办.md",
       "weight": 653
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/40.网站待办.md",
+      "path": "40.专题/30.专题/50.NAS/20.群辉/40.群晖.md",
       "weight": 654
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/_index.md",
+      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/40.相册配置.md",
       "weight": 655
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/40.代码块隐藏模块.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/40.history.md",
       "weight": 656
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/40.coding/_index.md",
+      "path": "40.专题/30.专题/60.脚本/20.python脚本/40.批量重命名脚本.md",
       "weight": 657
     },
     {
-      "path": "40.专题/35.工具/40.图床软件/_index.md",
+      "path": "40.专题/30.专题/70.git/40.git场景/40.修改已经提交的 Git 提交信息.md",
       "weight": 658
     },
     {
-      "path": "40.专题/40.生活/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/40.css定制.md",
       "weight": 659
     },
     {
-      "path": "40.专题/40.生活/it学习方法/40.it学习方法.md",
+      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/40.网站待办.md",
       "weight": 660
     },
     {
-      "path": "40.专题/55.兴趣/40.做饭/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/40.代码块隐藏模块.md",
       "weight": 661
     },
     {
-      "path": "40.专题/_index.md",
+      "path": "40.专题/40.生活/it学习方法/40.it学习方法.md",
       "weight": 662
     },
     {
@@ -2661,291 +2661,291 @@
       "weight": 664
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/45.开发指南.md",
+      "path": "40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/_index.md",
       "weight": 665
     },
     {
-      "path": "40.专题/10.运维/130.k8s/45.k8s调度器.md",
+      "path": "40.专题/35.工具/45.截图软件/_index.md",
       "weight": 666
     },
     {
-      "path": "40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/_index.md",
+      "path": "40.专题/45.精神小屋/_index.md",
       "weight": 667
     },
     {
-      "path": "40.专题/30.专题/15.博客/30.图片/45.徽标使用.md",
+      "path": "40.专题/30.专题/10.hugo-teek/45.开发指南.md",
       "weight": 668
     },
     {
-      "path": "40.专题/30.专题/50.NAS/10.NAS/45.NAS会不定期扫盘.md",
+      "path": "40.专题/10.运维/130.k8s/45.k8s调度器.md",
       "weight": 669
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/45.查看系统下cpu或内存使用率最高的前10个进程.md",
+      "path": "40.专题/30.专题/15.博客/30.图片/45.徽标使用.md",
       "weight": 670
     },
     {
-      "path": "40.专题/30.专题/60.脚本/20.python脚本/45.批量重命名脚本 - v2.md",
+      "path": "40.专题/30.专题/50.NAS/10.NAS/45.NAS会不定期扫盘.md",
       "weight": 671
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/45.vdoing已解决.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/45.查看系统下cpu或内存使用率最高的前10个进程.md",
       "weight": 672
     },
     {
-      "path": "40.专题/35.工具/45.截图软件/_index.md",
+      "path": "40.专题/30.专题/60.脚本/20.python脚本/45.批量重命名脚本 - v2.md",
       "weight": 673
     },
     {
-      "path": "40.专题/45.精神小屋/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/45.vdoing已解决.md",
       "weight": 674
     },
     {
-      "path": "40.专题/30.专题/15.博客/30.图片/50.avif图片格式.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/50.金丝雀发布/_index.md",
       "weight": 675
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/50.运行报错.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/50.k8s集群安装工具/_index.md",
       "weight": 676
     },
     {
-      "path": "40.专题/10.运维/10.linux/05.linux命令/50.其它命令.md",
+      "path": "40.专题/10.运维/130.k8s/50.k8s网络/_index.md",
       "weight": 677
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/50.scp.md",
+      "path": "40.专题/10.运维/50.Haproxy/_index.md",
       "weight": 678
     },
     {
-      "path": "40.专题/10.运维/120.docker/04.docker仓库/50.实战-使用harbor搭建Docker私有仓库-v2-6-2-20230703-测试成功.md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/50.VuePress/_index.md",
       "weight": 679
     },
     {
-      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/50.实战-k8s中将容器引擎由docker切换为Containerd-测试成功-20210815.md",
+      "path": "40.专题/30.专题/15.博客/25.图床/50.其它/_index.md",
       "weight": 680
     },
     {
-      "path": "40.专题/10.运维/130.k8s/110.Helm/50.Helm命令.md",
+      "path": "40.专题/30.专题/50.NAS/_index.md",
       "weight": 681
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/50.Istio出口流量.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/_index.md",
       "weight": 682
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/50.金丝雀发布/_index.md",
+      "path": "40.专题/35.工具/100.其它版本管理/50.svn/_index.md",
       "weight": 683
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/50.实战-kubeadm方式搭建k8s集群-v1-22-2-20220222-测试成功-阳明(CRI-Containerd).md",
+      "path": "40.专题/35.工具/50.宽带/_index.md",
       "weight": 684
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/50.k8s集群安装工具/_index.md",
+      "path": "40.专题/50.娱乐/_index.md",
       "weight": 685
     },
     {
-      "path": "40.专题/10.运维/130.k8s/50.k8s网络/_index.md",
+      "path": "40.专题/30.专题/15.博客/30.图片/50.avif图片格式.md",
       "weight": 686
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/50.Job与CronJob.md",
+      "path": "40.专题/30.专题/10.hugo-teek/50.运行报错.md",
       "weight": 687
     },
     {
-      "path": "40.专题/10.运维/130.k8s/80.k8s安全/50.监控、审计和运行时安全.md",
+      "path": "40.专题/10.运维/10.linux/05.linux命令/50.其它命令.md",
       "weight": 688
     },
     {
-      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/50.Victormetrics.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/50.scp.md",
       "weight": 689
     },
     {
-      "path": "40.专题/10.运维/155.CNB/50.eo 和 eopages.md",
+      "path": "40.专题/10.运维/120.docker/04.docker仓库/50.实战-使用harbor搭建Docker私有仓库-v2-6-2-20230703-测试成功.md",
       "weight": 690
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/50.JenkinsJavaWeb启动的代理程序的Linux开机自启服务的设置方法.md",
+      "path": "40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/50.实战-k8s中将容器引擎由docker切换为Containerd-测试成功-20210815.md",
       "weight": 691
     },
     {
-      "path": "40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/50.Gitlab排错.md",
+      "path": "40.专题/10.运维/130.k8s/110.Helm/50.Helm命令.md",
       "weight": 692
     },
     {
-      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/50.harbor ci-cd.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/50.Istio出口流量.md",
       "weight": 693
     },
     {
-      "path": "40.专题/10.运维/25.devops/20.devops8训练营/50.实战-Pig微服务项目下载代码流水线配置-20240622.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/50.实战-kubeadm方式搭建k8s集群-v1-22-2-20220222-测试成功-阳明(CRI-Containerd).md",
       "weight": 694
     },
     {
-      "path": "40.专题/10.运维/50.Haproxy/_index.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/50.Job与CronJob.md",
       "weight": 695
     },
     {
-      "path": "40.专题/30.专题/15.博客/08.博客种类选型/50.halo.md",
+      "path": "40.专题/10.运维/130.k8s/80.k8s安全/50.监控、审计和运行时安全.md",
       "weight": 696
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/50.VuePress/_index.md",
+      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/50.Victormetrics.md",
       "weight": 697
     },
     {
-      "path": "40.专题/30.专题/15.博客/25.图床/50.其它/_index.md",
+      "path": "40.专题/10.运维/155.CNB/50.eo 和 eopages.md",
       "weight": 698
     },
     {
-      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/50.如何远程访问到飞牛 NAS.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/50.JenkinsJavaWeb启动的代理程序的Linux开机自启服务的设置方法.md",
       "weight": 699
     },
     {
-      "path": "40.专题/30.专题/50.NAS/_index.md",
+      "path": "40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/50.Gitlab排错.md",
       "weight": 700
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/50.cat-eof脚本.md",
+      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/50.harbor ci-cd.md",
       "weight": 701
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/50.更换为好看的中文字体.md",
+      "path": "40.专题/10.运维/25.devops/20.devops8训练营/50.实战-Pig微服务项目下载代码流水线配置-20240622.md",
       "weight": 702
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/50.vdoing网站动态.md",
+      "path": "40.专题/30.专题/15.博客/08.博客种类选型/50.halo.md",
       "weight": 703
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/_index.md",
+      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/50.如何远程访问到飞牛 NAS.md",
       "weight": 704
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/50.svn/_index.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/50.cat-eof脚本.md",
       "weight": 705
     },
     {
-      "path": "40.专题/35.工具/50.宽带/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/50.更换为好看的中文字体.md",
       "weight": 706
     },
     {
-      "path": "40.专题/50.娱乐/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/50.vdoing网站动态.md",
       "weight": 707
     },
     {
-      "path": "40.专题/30.专题/15.博客/30.图片/55.有什么截图工具可以把图片保存为avif格式的吗.md",
+      "path": "40.专题/30.专题/15.博客/55.DNS/_index.md",
       "weight": 708
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/55.先移植再创新.md",
+      "path": "40.专题/35.工具/55.文件同步工具/_index.md",
       "weight": 709
     },
     {
-      "path": "40.专题/30.专题/15.博客/08.博客种类选型/55.张洪Heo博客.md",
+      "path": "40.专题/55.兴趣/_index.md",
       "weight": 710
     },
     {
-      "path": "40.专题/30.专题/15.博客/55.DNS/_index.md",
+      "path": "40.专题/30.专题/15.博客/30.图片/55.有什么截图工具可以把图片保存为avif格式的吗.md",
       "weight": 711
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/55.内核升级.md",
+      "path": "40.专题/30.专题/10.hugo-teek/55.先移植再创新.md",
       "weight": 712
     },
     {
-      "path": "40.专题/35.工具/55.文件同步工具/_index.md",
+      "path": "40.专题/30.专题/15.博客/08.博客种类选型/55.张洪Heo博客.md",
       "weight": 713
     },
     {
-      "path": "40.专题/55.兴趣/_index.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/55.内核升级.md",
       "weight": 714
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/60.升级.md",
+      "path": "40.专题/10.运维/130.k8s/60.k8s存储/_index.md",
       "weight": 715
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/60.ftp.md",
+      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/60.PrometheusOperator/_index.md",
       "weight": 716
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/60.Istio安全.md",
+      "path": "40.专题/10.运维/60.压测/_index.md",
       "weight": 717
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/60.实战-kubeadm方式搭建k8s集群-v1-25-4-2023-10-28-测试成功-阳明-荐(CRI-Containerd).md",
+      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/60.VitePress/_index.md",
       "weight": 718
     },
     {
-      "path": "40.专题/10.运维/130.k8s/60.k8s存储/_index.md",
+      "path": "40.专题/30.专题/60.脚本/_index.md",
       "weight": 719
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/60.HPA与VPA.md",
+      "path": "40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/_index.md",
       "weight": 720
     },
     {
-      "path": "40.专题/10.运维/130.k8s/80.k8s安全/60.网络策略.md",
+      "path": "40.专题/35.工具/100.其它版本管理/60.gitea/_index.md",
       "weight": 721
     },
     {
-      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/60.PrometheusOperator/_index.md",
+      "path": "40.专题/30.专题/10.hugo-teek/60.升级.md",
       "weight": 722
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/60.Jenkins.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/60.ftp.md",
       "weight": 723
     },
     {
-      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/60.Terraform使用.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/60.Istio安全.md",
       "weight": 724
     },
     {
-      "path": "40.专题/10.运维/25.devops/20.devops8训练营/60.gitlab部署（部署成功）.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/60.实战-kubeadm方式搭建k8s集群-v1-25-4-2023-10-28-测试成功-阳明-荐(CRI-Containerd).md",
       "weight": 725
     },
     {
-      "path": "40.专题/10.运维/60.压测/_index.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/60.HPA与VPA.md",
       "weight": 726
     },
     {
-      "path": "40.专题/30.专题/15.博客/08.博客种类选型/60.简约唯美风格博客.md",
+      "path": "40.专题/10.运维/130.k8s/80.k8s安全/60.网络策略.md",
       "weight": 727
     },
     {
-      "path": "40.专题/30.专题/15.博客/13.静态站点构建器/60.VitePress/_index.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/60.Jenkins.md",
       "weight": 728
     },
     {
-      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/60.需求.md",
+      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/60.Terraform使用.md",
       "weight": 729
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/60.网卡bond配置.md",
+      "path": "40.专题/10.运维/25.devops/20.devops8训练营/60.gitlab部署（部署成功）.md",
       "weight": 730
     },
     {
-      "path": "40.专题/30.专题/60.脚本/_index.md",
+      "path": "40.专题/30.专题/15.博客/08.博客种类选型/60.简约唯美风格博客.md",
       "weight": 731
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/60.使用.md",
+      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/60.需求.md",
       "weight": 732
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/60.配置百度统计功能.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/60.网卡bond配置.md",
       "weight": 733
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/60.vdoing FAQ.md",
+      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/60.使用.md",
       "weight": 734
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/60.配置百度统计功能.md",
       "weight": 735
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/60.gitea/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/60.vdoing FAQ.md",
       "weight": 736
     },
     {
@@ -2957,35 +2957,35 @@
       "weight": 738
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/65.eop部署加速.md",
+      "path": "40.专题/10.运维/65.性能问题/_index.md",
       "weight": 739
     },
     {
-      "path": "40.专题/10.运维/65.性能问题/_index.md",
+      "path": "40.专题/30.专题/15.博客/65.Twikoo/_index.md",
       "weight": 740
     },
     {
-      "path": "40.专题/30.专题/15.博客/65.Twikoo/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/65.漂亮的起始页/_index.md",
       "weight": 741
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/65.linux批量ping.md",
+      "path": "40.专题/30.专题/10.hugo-teek/65.eop部署加速.md",
       "weight": 742
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/65.配置自定义样式功能.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/65.linux批量ping.md",
       "weight": 743
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/65.vdoing最佳实践.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/65.配置自定义样式功能.md",
       "weight": 744
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/65.漂亮的起始页/65.漂亮的起始页.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/65.vdoing最佳实践.md",
       "weight": 745
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/65.漂亮的起始页/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/65.漂亮的起始页/65.漂亮的起始页.md",
       "weight": 746
     },
     {
@@ -3001,91 +3001,91 @@
       "weight": 749
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/70.permalink配置.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/70.项目实战/_index.md",
       "weight": 750
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/70.samba.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/_index.md",
       "weight": 751
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/70.Istio可观测性.md",
+      "path": "40.专题/10.运维/70.发布测试/_index.md",
       "weight": 752
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/70.项目实战/_index.md",
+      "path": "40.专题/30.专题/70.git/_index.md",
       "weight": 753
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/70.实战-kubeadm方式搭建k8s集群-v1-27-6-20231107-测试成功-阳明-荐(CRI-Containerd).md",
+      "path": "40.专题/30.专题/90.开源项目/70.go壁纸api/_index.md",
       "weight": 754
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/70.crd.md",
+      "path": "40.专题/35.工具/70.utools/_index.md",
       "weight": 755
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/_index.md",
+      "path": "40.专题/35.工具/70.剪藏工具/_index.md",
       "weight": 756
     },
     {
-      "path": "40.专题/10.运维/130.k8s/80.k8s安全/70.最小化微服务漏洞.md",
+      "path": "40.专题/30.专题/10.hugo-teek/70.permalink配置.md",
       "weight": 757
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/70.JenkinsPipelineAsCode.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/70.samba.md",
       "weight": 758
     },
     {
-      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/70.实战-terraform方式安装jenkins-20220625(测试成功).md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/70.Istio可观测性.md",
       "weight": 759
     },
     {
-      "path": "40.专题/10.运维/70.发布测试/_index.md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/70.实战-kubeadm方式搭建k8s集群-v1-27-6-20231107-测试成功-阳明-荐(CRI-Containerd).md",
       "weight": 760
     },
     {
-      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/70.存在问题.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/70.crd.md",
       "weight": 761
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/70.一键安装mysql-5.6二进制包脚本.md",
+      "path": "40.专题/10.运维/130.k8s/80.k8s安全/70.最小化微服务漏洞.md",
       "weight": 762
     },
     {
-      "path": "40.专题/30.专题/70.git/_index.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/70.JenkinsPipelineAsCode.md",
       "weight": 763
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/70.其它主题.md",
+      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/70.实战-terraform方式安装jenkins-20220625(测试成功).md",
       "weight": 764
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/70.开源次项目.md",
+      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/70.存在问题.md",
       "weight": 765
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/70.部署vdoing网站到nginx.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/70.一键安装mysql-5.6二进制包脚本.md",
       "weight": 766
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/70.其它vuepress主题.md",
+      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/70.其它主题.md",
       "weight": 767
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/70.go壁纸api/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/70.开源次项目.md",
       "weight": 768
     },
     {
-      "path": "40.专题/35.工具/70.utools/70.utools.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/70.部署vdoing网站到nginx.md",
       "weight": 769
     },
     {
-      "path": "40.专题/35.工具/70.utools/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/70.其它vuepress主题.md",
       "weight": 770
     },
     {
-      "path": "40.专题/35.工具/70.剪藏工具/_index.md",
+      "path": "40.专题/35.工具/70.utools/70.utools.md",
       "weight": 771
     },
     {
@@ -3093,79 +3093,79 @@
       "weight": 772
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/75.迁移主库时报错.md",
+      "path": "40.专题/30.专题/90.开源项目/75.zdir/_index.md",
       "weight": 773
     },
     {
-      "path": "40.专题/30.专题/60.脚本/10.shell脚本/75.一键安装mysql-5.7二进制包脚本.md",
+      "path": "40.专题/35.工具/75.openlist/_index.md",
       "weight": 774
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/75.vdoing-seo问题.md",
+      "path": "40.专题/30.专题/10.hugo-teek/75.迁移主库时报错.md",
       "weight": 775
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/75.zdir/_index.md",
+      "path": "40.专题/30.专题/60.脚本/10.shell脚本/75.一键安装mysql-5.7二进制包脚本.md",
       "weight": 776
     },
     {
-      "path": "40.专题/35.工具/75.openlist/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/75.vdoing-seo问题.md",
       "weight": 777
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/80.ip-天气-欢迎语模块.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/80.istio版本迭代/_index.md",
       "weight": 778
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/80.FreeFileSync.md",
+      "path": "40.专题/10.运维/130.k8s/80.k8s安全/_index.md",
       "weight": 779
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/80.istio工作负载.md",
+      "path": "40.专题/30.专题/15.博客/80.宝塔/_index.md",
       "weight": 780
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/80.istio版本迭代/_index.md",
+      "path": "40.专题/30.专题/80.面试题/_index.md",
       "weight": 781
     },
     {
-      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/80.实战-部署一套完整的企业级高可用K8s集群-成功测试-阿良-20211020.md",
+      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/_index.md",
       "weight": 782
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/80.控制器.md",
+      "path": "40.专题/30.专题/10.hugo-teek/80.ip-天气-欢迎语模块.md",
       "weight": 783
     },
     {
-      "path": "40.专题/10.运维/130.k8s/80.k8s安全/_index.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/80.FreeFileSync.md",
       "weight": 784
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/80.共享库.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/80.istio工作负载.md",
       "weight": 785
     },
     {
-      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/80.实战-terraform方式部署k8s集群-20240531(测试成功).md",
+      "path": "40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/80.实战-部署一套完整的企业级高可用K8s集群-成功测试-阿良-20211020.md",
       "weight": 786
     },
     {
-      "path": "40.专题/30.专题/15.博客/80.宝塔/_index.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/80.控制器.md",
       "weight": 787
     },
     {
-      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/80.日常使用.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/80.共享库.md",
       "weight": 788
     },
     {
-      "path": "40.专题/30.专题/80.面试题/_index.md",
+      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/80.实战-terraform方式部署k8s集群-20240531(测试成功).md",
       "weight": 789
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/80.配置鼠标样式.md",
+      "path": "40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/80.日常使用.md",
       "weight": 790
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/80.配置鼠标样式.md",
       "weight": 791
     },
     {
@@ -3177,47 +3177,47 @@
       "weight": 793
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/90.批量替换文章封面.md",
+      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/90.OpenKruise/_index.md",
       "weight": 794
     },
     {
-      "path": "40.专题/10.运维/10.linux/25.文件同步工具/90.坚果云.md",
+      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/_index.md",
       "weight": 795
     },
     {
-      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/90.SiderCar-API.md",
+      "path": "40.专题/30.专题/15.博客/90.1panel/_index.md",
       "weight": 796
     },
     {
-      "path": "40.专题/10.运维/130.k8s/70.k8s控制器/90.OpenKruise/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/_index.md",
       "weight": 797
     },
     {
-      "path": "40.专题/10.运维/130.k8s/90.k8s监控报警/_index.md",
+      "path": "40.专题/30.专题/10.hugo-teek/90.批量替换文章封面.md",
       "weight": 798
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/90.jenkins-faq.md",
+      "path": "40.专题/10.运维/10.linux/25.文件同步工具/90.坚果云.md",
       "weight": 799
     },
     {
-      "path": "40.专题/30.专题/15.博客/90.1panel/_index.md",
+      "path": "40.专题/10.运维/130.k8s/120.istio/30.Istio基础/90.SiderCar-API.md",
       "weight": 800
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/90.Typora插件.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/90.jenkins-faq.md",
       "weight": 801
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/90.配置公众号功能.md",
+      "path": "40.专题/30.专题/90.开源项目/10.typora-theme-one/90.Typora插件.md",
       "weight": 802
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/90.网站性能优化.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/90.配置公众号功能.md",
       "weight": 803
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/90.网站性能优化.md",
       "weight": 804
     },
     {
@@ -3237,75 +3237,75 @@
       "weight": 808
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/100.开发hugo主题.md",
+      "path": "40.专题/10.运维/130.k8s/100.配置管理/_index.md",
       "weight": 809
     },
     {
-      "path": "40.专题/10.运维/130.k8s/100.配置管理/_index.md",
+      "path": "40.专题/30.专题/100.vscode/_index.md",
       "weight": 810
     },
     {
-      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/100.Jenkins排错.md",
+      "path": "40.专题/30.专题/15.博客/100.Discuz/_index.md",
       "weight": 811
     },
     {
-      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/100.实战-二进制方式安装Terraform-20230716(测试成功).md",
+      "path": "40.专题/30.专题/15.博客/17.https/100.自签证书/_index.md",
       "weight": 812
     },
     {
-      "path": "40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/100.Nginx150讲-faq.md",
+      "path": "40.专题/30.专题/90.开源项目/100.todo/_index.md",
       "weight": 813
     },
     {
-      "path": "40.专题/30.专题/100.vscode/_index.md",
+      "path": "40.专题/35.工具/100.其它版本管理/_index.md",
       "weight": 814
     },
     {
-      "path": "40.专题/30.专题/15.博客/100.Discuz/_index.md",
+      "path": "40.专题/55.兴趣/10.旅行/100.西安/_index.md",
       "weight": 815
     },
     {
-      "path": "40.专题/30.专题/15.博客/17.https/100.自签证书/_index.md",
+      "path": "40.专题/30.专题/10.hugo-teek/100.开发hugo主题.md",
       "weight": 816
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/100.todo/100.todo.md",
+      "path": "40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/100.Jenkins排错.md",
       "weight": 817
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/100.todo/_index.md",
+      "path": "40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/100.实战-二进制方式安装Terraform-20230716(测试成功).md",
       "weight": 818
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/100.使用小细节.md",
+      "path": "40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/100.Nginx150讲-faq.md",
       "weight": 819
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/100.修改首页3张图片修改为圆形.md",
+      "path": "40.专题/30.专题/90.开源项目/100.todo/100.todo.md",
       "weight": 820
     },
     {
-      "path": "40.专题/35.工具/100.其它版本管理/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/40.OneDocusaurus/100.使用小细节.md",
       "weight": 821
     },
     {
-      "path": "40.专题/50.娱乐/30.电影/100.艺术.md",
+      "path": "40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/100.修改首页3张图片修改为圆形.md",
       "weight": 822
     },
     {
-      "path": "40.专题/55.兴趣/10.旅行/100.西安/_index.md",
+      "path": "40.专题/50.娱乐/30.电影/100.艺术.md",
       "weight": 823
     },
     {
-      "path": "40.专题/30.专题/10.hugo-teek/105.网站性能.md",
+      "path": "40.专题/30.专题/90.开源项目/105.关于赞赏/_index.md",
       "weight": 824
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/105.关于赞赏/105.关于赞赏.md",
+      "path": "40.专题/30.专题/10.hugo-teek/105.网站性能.md",
       "weight": 825
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/105.关于赞赏/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/105.关于赞赏/105.关于赞赏.md",
       "weight": 826
     },
     {
@@ -3489,195 +3489,195 @@
       "weight": 871
     },
     {
-      "path": "gallery-sync.md",
+      "path": "11.运维/CI-CD/_index.md",
       "weight": 872
     },
     {
-      "path": "40.专题/15.前端/前端.md",
+      "path": "11.运维/DevOps/_index.md",
       "weight": 873
     },
     {
-      "path": "40.专题/30.专题/20.相册/17.PhotoPrism/使用.md",
+      "path": "40.专题/40.生活/it学习方法/_index.md",
       "weight": 874
     },
     {
-      "path": "40.专题/30.专题/20.相册/17.PhotoPrism/部署.md",
+      "path": "40.专题/40.生活/买车/_index.md",
       "weight": 875
     },
     {
-      "path": "THEME_CONFIG_MERGE.md",
+      "path": "40.专题/40.生活/五险一金/_index.md",
       "weight": 876
     },
     {
-      "path": "CONFIG_SPLIT_PLAN.md",
+      "path": "40.专题/40.生活/保险/_index.md",
       "weight": 877
     },
     {
-      "path": "11.运维/HUGO_TEEK_OPENSOURCE_PLAN.md",
+      "path": "40.专题/40.生活/养生/_index.md",
       "weight": 878
     },
     {
-      "path": "40.专题/博客搭建/hugo-teek待办清单.md",
+      "path": "40.专题/40.生活/古都/_index.md",
       "weight": 879
     },
     {
-      "path": "40.专题/博客搭建/Hugo静态博客快速搭建.md",
+      "path": "40.专题/40.生活/年度总结/_index.md",
       "weight": 880
     },
     {
-      "path": "40.专题/博客搭建/test-post.md",
+      "path": "40.专题/40.生活/床上四件套/_index.md",
       "weight": 881
     },
     {
-      "path": "40.专题/博客搭建/second-post.md",
+      "path": "40.专题/40.生活/性教育/_index.md",
       "weight": 882
     },
     {
-      "path": "40.专题/10.运维/10.linux/first-post.md",
+      "path": "40.专题/40.生活/房贷/_index.md",
       "weight": 883
     },
     {
-      "path": "40.专题/博客搭建/first-post.md",
+      "path": "40.专题/40.生活/数据管理/_index.md",
       "weight": 884
     },
     {
-      "path": "11.运维/DevOps/devops-ci-cd-pipeline.md",
+      "path": "40.专题/40.生活/男士加油站/_index.md",
       "weight": 885
     },
     {
-      "path": "11.运维/CI-CD/cicd-github-actions.md",
+      "path": "40.专题/40.生活/穿搭/_index.md",
       "weight": 886
     },
     {
-      "path": "11.运维/CI-CD/_index.md",
+      "path": "40.专题/40.生活/精致生活/_index.md",
       "weight": 887
     },
     {
-      "path": "11.运维/DevOps/_index.md",
+      "path": "40.专题/40.生活/经济/_index.md",
       "weight": 888
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v1-html初始版.md",
+      "path": "40.专题/40.生活/视频剪辑/_index.md",
       "weight": 889
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v2-新增情侣头像-html版.md",
+      "path": "40.专题/55.兴趣/中医/_index.md",
       "weight": 890
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v3-vue3版-放到teek里.md",
+      "path": "40.专题/博客搭建/_index.md",
       "weight": 891
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v4-解决大屏幕显示器两边空白问题.md",
+      "path": "gallery-sync.md",
       "weight": 892
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v5-给情侣头像下加个昵称.md",
+      "path": "40.专题/15.前端/前端.md",
       "weight": 893
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v6-解决情侣头像上下跳动问题.md",
+      "path": "40.专题/30.专题/20.相册/17.PhotoPrism/使用.md",
       "weight": 894
     },
     {
-      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v7-解决情侣头像中间红心旁边有红圈显示问题.md",
+      "path": "40.专题/30.专题/20.相册/17.PhotoPrism/部署.md",
       "weight": 895
     },
     {
-      "path": "40.专题/35.工具/Emoji表情库.md",
+      "path": "THEME_CONFIG_MERGE.md",
       "weight": 896
     },
     {
-      "path": "40.专题/40.生活/it学习方法/_index.md",
+      "path": "CONFIG_SPLIT_PLAN.md",
       "weight": 897
     },
     {
-      "path": "40.专题/40.生活/买车/_index.md",
+      "path": "11.运维/HUGO_TEEK_OPENSOURCE_PLAN.md",
       "weight": 898
     },
     {
-      "path": "40.专题/40.生活/买车/买车.md",
+      "path": "40.专题/博客搭建/hugo-teek待办清单.md",
       "weight": 899
     },
     {
-      "path": "40.专题/40.生活/五险一金/_index.md",
+      "path": "40.专题/博客搭建/Hugo静态博客快速搭建.md",
       "weight": 900
     },
     {
-      "path": "40.专题/40.生活/保险/_index.md",
+      "path": "40.专题/博客搭建/test-post.md",
       "weight": 901
     },
     {
-      "path": "40.专题/40.生活/养生/_index.md",
+      "path": "40.专题/博客搭建/second-post.md",
       "weight": 902
     },
     {
-      "path": "40.专题/40.生活/古都/_index.md",
+      "path": "40.专题/10.运维/10.linux/first-post.md",
       "weight": 903
     },
     {
-      "path": "40.专题/40.生活/古都/中国十大古都.md",
+      "path": "40.专题/博客搭建/first-post.md",
       "weight": 904
     },
     {
-      "path": "40.专题/40.生活/年度总结/_index.md",
+      "path": "11.运维/DevOps/devops-ci-cd-pipeline.md",
       "weight": 905
     },
     {
-      "path": "40.专题/40.生活/床上四件套/_index.md",
+      "path": "11.运维/CI-CD/cicd-github-actions.md",
       "weight": 906
     },
     {
-      "path": "40.专题/40.生活/性教育/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v1-html初始版.md",
       "weight": 907
     },
     {
-      "path": "40.专题/40.生活/房贷/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v2-新增情侣头像-html版.md",
       "weight": 908
     },
     {
-      "path": "40.专题/40.生活/数据管理/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v3-vue3版-放到teek里.md",
       "weight": 909
     },
     {
-      "path": "40.专题/40.生活/男士加油站/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v4-解决大屏幕显示器两边空白问题.md",
       "weight": 910
     },
     {
-      "path": "40.专题/40.生活/男士加油站/男士的加油站.md",
+      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v5-给情侣头像下加个昵称.md",
       "weight": 911
     },
     {
-      "path": "40.专题/40.生活/穿搭/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v6-解决情侣头像上下跳动问题.md",
       "weight": 912
     },
     {
-      "path": "40.专题/40.生活/精致生活/_index.md",
+      "path": "40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/v7-解决情侣头像中间红心旁边有红圈显示问题.md",
       "weight": 913
     },
     {
-      "path": "40.专题/40.生活/经济/_index.md",
+      "path": "40.专题/35.工具/Emoji表情库.md",
       "weight": 914
     },
     {
-      "path": "40.专题/40.生活/经济/经济.md",
+      "path": "40.专题/40.生活/买车/买车.md",
       "weight": 915
     },
     {
-      "path": "40.专题/40.生活/视频剪辑/_index.md",
+      "path": "40.专题/40.生活/古都/中国十大古都.md",
       "weight": 916
     },
     {
-      "path": "40.专题/55.兴趣/30.读书/读书.md",
+      "path": "40.专题/40.生活/男士加油站/男士的加油站.md",
       "weight": 917
     },
     {
-      "path": "40.专题/55.兴趣/中医/_index.md",
+      "path": "40.专题/40.生活/经济/经济.md",
       "weight": 918
     },
     {
-      "path": "40.专题/博客搭建/_index.md",
+      "path": "40.专题/55.兴趣/30.读书/读书.md",
       "weight": 919
     },
     {
@@ -3708,14 +3708,7 @@
               "relPermalink": "/linux/pegse"
             }
           ],
-          "relPermalink": "/11.运维/1.云原生/"
-        },
-        {
-          "title": "HUGO TEEK OPENSOURCE PLAN",
-          "path": "11.运维/HUGO_TEEK_OPENSOURCE_PLAN.md",
-          "isFolder": false,
-          "children": [],
-          "relPermalink": "/linux/jhkcr"
+          "relPermalink": "/linux/"
         },
         {
           "title": "CI-CD",
@@ -3730,7 +3723,7 @@
               "relPermalink": "/linux/rfukl"
             }
           ],
-          "relPermalink": "/11.运维/CI-CD/"
+          "relPermalink": "/linux/"
         },
         {
           "title": "DevOps",
@@ -3752,7 +3745,14 @@
               "relPermalink": "/linux/tpulu"
             }
           ],
-          "relPermalink": "/11.运维/DevOps/"
+          "relPermalink": "/linux/"
+        },
+        {
+          "title": "HUGO TEEK OPENSOURCE PLAN",
+          "path": "11.运维/HUGO_TEEK_OPENSOURCE_PLAN.md",
+          "isFolder": false,
+          "children": [],
+          "relPermalink": "/linux/jhkcr"
         }
       ],
       "relPermalink": "/linux/"
@@ -3820,7 +3820,7 @@
                       "relPermalink": "/topic/3g7ll"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/10.linux/05.linux命令/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "linux软件安装",
@@ -3856,7 +3856,7 @@
                       "relPermalink": "/topic/tpbso"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/10.linux/15.linux软件安装/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "开源许可证",
@@ -3904,7 +3904,7 @@
                           "relPermalink": "/topic/7l3a1"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/10.linux/25.文件同步工具/10.rsync/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "wget",
@@ -3970,7 +3970,7 @@
                       "relPermalink": "/topic/jsvfs"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/10.linux/25.文件同步工具/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "vim",
@@ -4006,7 +4006,7 @@
                       "relPermalink": "/topic/c7dfq"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/10.linux/40.LVM/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "欢迎来到 Hugo Teek 主题",
@@ -4016,7 +4016,7 @@
                   "relPermalink": "/topic/qfljr"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/10.linux/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "数据库",
@@ -4060,7 +4060,7 @@
                               "relPermalink": "/topic/rcbxc"
                             }
                           ],
-                          "relPermalink": "/40.专题/10.运维/15.数据库/10.Mysql/10.安装/10.二进制/"
+                          "relPermalink": "/topic/"
                         },
                         {
                           "title": "mysql安装注意事项",
@@ -4077,7 +4077,7 @@
                           "relPermalink": "/topic/4czgo"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/15.数据库/10.Mysql/10.安装/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "使用",
@@ -4106,7 +4106,7 @@
                           "relPermalink": "/topic/0x8k4"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/15.数据库/10.Mysql/20.使用/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "排错",
@@ -4121,7 +4121,7 @@
                           "relPermalink": "/topic/asut4"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/15.数据库/10.Mysql/30.排错/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "sql脚本",
@@ -4136,10 +4136,10 @@
                           "relPermalink": "/topic/yc88b"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/15.数据库/10.Mysql/40.sql脚本/"
+                      "relPermalink": "/topic/"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/15.数据库/10.Mysql/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Oracle",
@@ -4161,7 +4161,7 @@
                       "relPermalink": "/topic/wf209"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/15.数据库/15.Oracle/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Etcd",
@@ -4176,7 +4176,7 @@
                       "relPermalink": "/topic/im6e8"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/15.数据库/20.Etcd/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "MariaDB",
@@ -4212,7 +4212,7 @@
                       "relPermalink": "/topic/3w54d"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/15.数据库/25.MariaDB/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "SQLite",
@@ -4227,7 +4227,7 @@
                       "relPermalink": "/topic/zgu0v"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/15.数据库/30.SQLite/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "PostgreSQL",
@@ -4242,7 +4242,7 @@
                       "relPermalink": "/topic/1zw1h"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/15.数据库/35.PostgreSQL/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Redis",
@@ -4257,10 +4257,10 @@
                       "relPermalink": "/topic/qi5s3"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/15.数据库/40.Redis/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/15.数据库/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "devops",
@@ -4280,7 +4280,7 @@
                       "relPermalink": "/topic/2j1ff"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/01.DevOps理论与基础/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Jenkins Pipeline As Code实践",
@@ -4358,7 +4358,7 @@
                       "relPermalink": "/topic/t83pl"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/02.Jenkins Pipeline As Code实践/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "GitLab版本控制系统实践",
@@ -4401,7 +4401,7 @@
                       "relPermalink": "/topic/0f4ih"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/03.GitLab版本控制系统实践/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "GitLab CI-CD语法实践",
@@ -4430,7 +4430,7 @@
                       "relPermalink": "/topic/dtfk6"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/04.GitLab CI-CD语法实践/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "项目工程构建工具",
@@ -4466,7 +4466,7 @@
                       "relPermalink": "/topic/rrng7"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/05.项目工程构建工具/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "SonarQube代码质量平台实践",
@@ -4502,7 +4502,7 @@
                       "relPermalink": "/topic/b9wku"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/06.SonarQube代码质量平台实践/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Nexus制品库平台实践",
@@ -4524,7 +4524,7 @@
                       "relPermalink": "/topic/texic"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/07.Nexus制品库平台实践/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "云主机模式持续CI-CD实践",
@@ -4553,7 +4553,7 @@
                       "relPermalink": "/topic/ntf65"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/08.云主机模式持续CI-CD实践/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "基于K8S环境的CI-CD实践",
@@ -4631,7 +4631,7 @@
                       "relPermalink": "/topic/8fakp"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/09.基于K8S环境的CI-CD实践/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Jira自动化实践",
@@ -4653,7 +4653,7 @@
                       "relPermalink": "/topic/511kh"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/10.Jira自动化实践/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "devops8训练营",
@@ -4703,7 +4703,7 @@
                       "relPermalink": "/topic/52fxu"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/20.devops8训练营/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "cnb-cool",
@@ -4725,10 +4725,10 @@
                       "relPermalink": "/topic/pfjg6"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/25.devops/25.cnb-cool/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/25.devops/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "nginx",
@@ -4748,7 +4748,7 @@
                       "relPermalink": "/topic/pr7o4"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/40.nginx/10.简介/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "部署",
@@ -4770,7 +4770,7 @@
                       "relPermalink": "/topic/yvyhh"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/40.nginx/20.部署/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "实战",
@@ -4827,7 +4827,7 @@
                       "relPermalink": "/topic/9nevf"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/40.nginx/35.实战/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "排错",
@@ -4842,7 +4842,7 @@
                       "relPermalink": "/topic/1f709"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/40.nginx/40.排错/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "极客时间-Nginx 核心知识 150 讲-Nginx架构基础",
@@ -4878,10 +4878,10 @@
                       "relPermalink": "/topic/vllja"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/40.nginx/45.极客时间-Nginx 核心知识 150 讲-Nginx架构基础/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/40.nginx/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "Haproxy",
@@ -4896,7 +4896,7 @@
                   "relPermalink": "/topic/g185x"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/50.Haproxy/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "压测",
@@ -4916,7 +4916,7 @@
                       "relPermalink": "/topic/6e1yn"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/60.压测/10.filo/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Fortio",
@@ -4931,10 +4931,10 @@
                       "relPermalink": "/topic/n6lr1"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/60.压测/20.Fortio/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/60.压测/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "性能问题",
@@ -4949,7 +4949,7 @@
                   "relPermalink": "/topic/p6jc6"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/65.性能问题/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "发布测试",
@@ -4983,7 +4983,7 @@
                       "relPermalink": "/topic/akyj7"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/70.发布测试/10.postman/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Apache Bench",
@@ -4993,7 +4993,7 @@
                   "relPermalink": "/topic/6xx3v"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/70.发布测试/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "docker",
@@ -5013,7 +5013,7 @@
                       "relPermalink": "/topic/8yfle"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/120.docker/01.docker简介/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "docker安装",
@@ -5042,7 +5042,7 @@
                       "relPermalink": "/topic/pf5wn"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/120.docker/02.docker安装/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "docker镜像",
@@ -5083,7 +5083,7 @@
                           "relPermalink": "/topic/d0dpb"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/120.docker/03.docker镜像/20.镜像构建/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "如何下载国外镜像",
@@ -5119,7 +5119,7 @@
                           "relPermalink": "/topic/t0xzp"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/120.docker/03.docker镜像/30.如何下载国外镜像/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "dockerhub封禁后可用加速地址",
@@ -5129,7 +5129,7 @@
                       "relPermalink": "/topic/jm9sy"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/120.docker/03.docker镜像/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "docker仓库",
@@ -5179,7 +5179,7 @@
                       "relPermalink": "/topic/oqpsi"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/120.docker/04.docker仓库/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "docker网络",
@@ -5194,7 +5194,7 @@
                       "relPermalink": "/topic/chngk"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/120.docker/05.docker网络/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "docker存储",
@@ -5209,7 +5209,7 @@
                       "relPermalink": "/topic/6v9ko"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/120.docker/06.docker存储/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "docker安全",
@@ -5224,7 +5224,7 @@
                       "relPermalink": "/topic/lpev1"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/120.docker/07.docker安全/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "docker-compose",
@@ -5246,7 +5246,7 @@
                       "relPermalink": "/topic/o2129"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/120.docker/09.docker-compose/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "other",
@@ -5261,10 +5261,10 @@
                       "relPermalink": "/topic/9myyr"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/120.docker/10.other/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/120.docker/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "k8s",
@@ -5303,7 +5303,7 @@
                           "relPermalink": "/topic/q5fs3"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/10.容器运行时/10.容器运行时/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "Containerd",
@@ -5353,10 +5353,10 @@
                           "relPermalink": "/topic/5o75x"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/10.容器运行时/20.Containerd/"
+                      "relPermalink": "/topic/"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/10.容器运行时/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "2、k8s简介",
@@ -5439,7 +5439,7 @@
                           "relPermalink": "/topic/0lgbc"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/30.k8s部署/10.kubeadmin/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "二进制",
@@ -5454,7 +5454,7 @@
                           "relPermalink": "/topic/ffiv9"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/30.k8s部署/20.二进制/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "kind",
@@ -5476,7 +5476,7 @@
                           "relPermalink": "/topic/m6snk"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/30.k8s部署/30.kind/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "Sealos",
@@ -5491,7 +5491,7 @@
                           "relPermalink": "/topic/3c4rn"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/30.k8s部署/40.Sealos/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "k8s集群安装工具",
@@ -5506,10 +5506,10 @@
                           "relPermalink": "/topic/wu1ky"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/30.k8s部署/50.k8s集群安装工具/"
+                      "relPermalink": "/topic/"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/30.k8s部署/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "pod",
@@ -5545,7 +5545,7 @@
                       "relPermalink": "/topic/5mv5o"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/40.pod/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s调度器",
@@ -5607,7 +5607,7 @@
                           "relPermalink": "/topic/ic2ed"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/50.k8s网络/30.ingress-nginx/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "KubeSkoop",
@@ -5617,7 +5617,7 @@
                       "relPermalink": "/topic/u4iwd"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/50.k8s网络/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s存储",
@@ -5651,7 +5651,7 @@
                           "relPermalink": "/topic/fdodc"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/60.k8s存储/10.NFS存储/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "Longhorn存储",
@@ -5675,7 +5675,7 @@
                       "relPermalink": "/topic/7peke"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/60.k8s存储/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s控制器",
@@ -5765,10 +5765,10 @@
                           "relPermalink": "/topic/skd2r"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/70.k8s控制器/90.OpenKruise/"
+                      "relPermalink": "/topic/"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/70.k8s控制器/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s安全",
@@ -5825,7 +5825,7 @@
                       "relPermalink": "/topic/lij9q"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/80.k8s安全/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s监控报警",
@@ -5880,10 +5880,10 @@
                           "relPermalink": "/topic/wovqm"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/90.k8s监控报警/60.PrometheusOperator/"
+                      "relPermalink": "/topic/"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/90.k8s监控报警/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "配置管理",
@@ -5919,7 +5919,7 @@
                       "relPermalink": "/topic/v49g6"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/100.配置管理/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Helm",
@@ -5948,7 +5948,7 @@
                       "relPermalink": "/topic/sd5a6"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/110.Helm/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "istio",
@@ -5975,7 +5975,7 @@
                           "relPermalink": "/topic/tuet7"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/120.istio/10.服务网格基础/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "Envoy",
@@ -6004,7 +6004,7 @@
                           "relPermalink": "/topic/bgv9c"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/120.istio/20.Envoy/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "Istio基础",
@@ -6075,7 +6075,7 @@
                           "relPermalink": "/topic/cjxnp"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/120.istio/30.Istio基础/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "Istio扩展",
@@ -6104,7 +6104,7 @@
                           "relPermalink": "/topic/2hap1"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/120.istio/40.Istio扩展/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "金丝雀发布",
@@ -6119,7 +6119,7 @@
                           "relPermalink": "/topic/va3im"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/120.istio/50.金丝雀发布/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "项目实战",
@@ -6134,7 +6134,7 @@
                           "relPermalink": "/topic/n6mfx"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/120.istio/70.项目实战/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "istio版本迭代",
@@ -6156,10 +6156,10 @@
                           "relPermalink": "/topic/6ftdj"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/120.istio/80.istio版本迭代/"
+                      "relPermalink": "/topic/"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/120.istio/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s命令",
@@ -6193,7 +6193,7 @@
                           "relPermalink": "/topic/luxp9"
                         }
                       ],
-                      "relPermalink": "/40.专题/10.运维/130.k8s/130.k8s命令/20.kubectl/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "3、kubecolor",
@@ -6210,7 +6210,7 @@
                       "relPermalink": "/topic/c8onn"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/130.k8s命令/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s排错",
@@ -6225,7 +6225,7 @@
                       "relPermalink": "/topic/cra26"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/140.k8s排错/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s版本迭代",
@@ -6247,7 +6247,7 @@
                       "relPermalink": "/topic/obxy8"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/150.k8s版本迭代/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s测试",
@@ -6262,7 +6262,7 @@
                       "relPermalink": "/topic/pwdig"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/160.k8s测试/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s里证书问题",
@@ -6277,7 +6277,7 @@
                       "relPermalink": "/topic/6mmla"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/170.k8s里证书问题/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "k8s性能测试",
@@ -6292,7 +6292,7 @@
                       "relPermalink": "/topic/hzros"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/180.k8s性能测试/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "综合案例",
@@ -6307,7 +6307,7 @@
                       "relPermalink": "/topic/ma99d"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/130.k8s/190.综合案例/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "CKA",
@@ -6345,7 +6345,7 @@
                   "relPermalink": "/topic/mxu1m"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/130.k8s/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "虚拟化软件",
@@ -6400,7 +6400,7 @@
                       "relPermalink": "/topic/uze9o"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/135.虚拟化软件/30.pve/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Hyper-v",
@@ -6410,7 +6410,7 @@
                   "relPermalink": "/topic/rr2n3"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/135.虚拟化软件/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "shell语法",
@@ -6437,7 +6437,7 @@
                       "relPermalink": "/topic/wdj9b"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/140.shell语法/10.shell语法/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "shell三剑客",
@@ -6466,10 +6466,10 @@
                       "relPermalink": "/topic/zdilh"
                     }
                   ],
-                  "relPermalink": "/40.专题/10.运维/140.shell语法/15.shell三剑客/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/140.shell语法/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "Linux基线加固",
@@ -6484,7 +6484,7 @@
                   "relPermalink": "/topic/y7d1k"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/145.Linux基线加固/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "正则表达式",
@@ -6499,7 +6499,7 @@
                   "relPermalink": "/topic/vg15p"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/150.正则表达式/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "CNB",
@@ -6570,10 +6570,10 @@
                   "relPermalink": "/topic/uwghq"
                 }
               ],
-              "relPermalink": "/40.专题/10.运维/155.CNB/"
+              "relPermalink": "/topic/"
             }
           ],
-          "relPermalink": "/40.专题/10.运维/"
+          "relPermalink": "/topic/"
         },
         {
           "title": "前端",
@@ -6588,7 +6588,7 @@
               "relPermalink": "/topic/hqjjl"
             }
           ],
-          "relPermalink": "/40.专题/15.前端/"
+          "relPermalink": "/topic/"
         },
         {
           "title": "编程",
@@ -6615,7 +6615,7 @@
                   "relPermalink": "/topic/uaawo"
                 }
               ],
-              "relPermalink": "/40.专题/20.编程/10.python/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "go",
@@ -6630,10 +6630,10 @@
                   "relPermalink": "/topic/9gdca"
                 }
               ],
-              "relPermalink": "/40.专题/20.编程/20.go/"
+              "relPermalink": "/topic/"
             }
           ],
-          "relPermalink": "/40.专题/20.编程/"
+          "relPermalink": "/topic/"
         },
         {
           "title": "黑客",
@@ -6648,7 +6648,7 @@
               "relPermalink": "/topic/hacker-index"
             }
           ],
-          "relPermalink": "/40.专题/25.黑客/"
+          "relPermalink": "/topic/"
         },
         {
           "title": "专题",
@@ -6843,7 +6843,7 @@
                   "relPermalink": "/topic/stsft"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/10.hugo-teek/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "个人主页",
@@ -6863,10 +6863,10 @@
                       "relPermalink": "/topic/Homepage-Creators-one"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.个人主页/10.Homepage-Creators-one/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/15.个人主页/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "博客",
@@ -6942,7 +6942,7 @@
                       "relPermalink": "/topic/beauty-blog"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/08.博客种类选型/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "购买云服务器",
@@ -6974,7 +6974,7 @@
                               "relPermalink": "/topic/4uzbz"
                             }
                           ],
-                          "relPermalink": "/40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/10.阿里云cdn/"
+                          "relPermalink": "/topic/"
                         },
                         {
                           "title": "多吉云cdn",
@@ -6989,7 +6989,7 @@
                               "relPermalink": "/topic/crufv"
                             }
                           ],
-                          "relPermalink": "/40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/20.多吉云cdn/"
+                          "relPermalink": "/topic/"
                         },
                         {
                           "title": "EdgeOne",
@@ -7006,10 +7006,10 @@
                           "relPermalink": "/topic/nddg6"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/15.博客/10.购买云服务器/30.cdn/"
+                      "relPermalink": "/topic/"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/10.购买云服务器/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "静态站点构建器",
@@ -7057,7 +7057,7 @@
                           "relPermalink": "/topic/ccxzi"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/15.博客/13.静态站点构建器/10.hexo/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "hugo",
@@ -7152,10 +7152,10 @@
                                   "relPermalink": "/topic/3lofn"
                                 }
                               ],
-                              "relPermalink": "/40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/30.hextra/"
+                              "relPermalink": "/topic/"
                             }
                           ],
-                          "relPermalink": "/40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/20.hugo主题/"
+                          "relPermalink": "/topic/"
                         },
                         {
                           "title": "hugo性能",
@@ -7165,7 +7165,7 @@
                           "relPermalink": "/topic/ughpx"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/15.博客/13.静态站点构建器/20.hugo/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "zola",
@@ -7187,7 +7187,7 @@
                           "relPermalink": "/topic/fr7u2"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/15.博客/13.静态站点构建器/25.zola/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "mkdocs",
@@ -7202,7 +7202,7 @@
                           "relPermalink": "/topic/3azif"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/15.博客/13.静态站点构建器/30.mkdocs/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "docusaurus",
@@ -7217,7 +7217,7 @@
                           "relPermalink": "/topic/tuk01"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/15.博客/13.静态站点构建器/40.docusaurus/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "VuePress",
@@ -7232,7 +7232,7 @@
                           "relPermalink": "/topic/x83s3"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/15.博客/13.静态站点构建器/50.VuePress/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "VitePress",
@@ -7247,10 +7247,10 @@
                           "relPermalink": "/topic/uzl88"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/15.博客/13.静态站点构建器/60.VitePress/"
+                      "relPermalink": "/topic/"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/13.静态站点构建器/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "静态网页托管服务",
@@ -7279,7 +7279,7 @@
                       "relPermalink": "/topic/d0qd9"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/14.静态网页托管服务/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "https",
@@ -7341,10 +7341,10 @@
                           "relPermalink": "/topic/8j3n8"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/15.博客/17.https/100.自签证书/"
+                      "relPermalink": "/topic/"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/17.https/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "markdown",
@@ -7380,7 +7380,7 @@
                       "relPermalink": "/topic/t8goe"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/20.markdown/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "图床",
@@ -7449,10 +7449,10 @@
                           "relPermalink": "/topic/w9ire"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/15.博客/25.图床/50.其它/"
+                      "relPermalink": "/topic/"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/25.图床/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "图片",
@@ -7509,7 +7509,7 @@
                       "relPermalink": "/topic/rhccf"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/30.图片/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "seo",
@@ -7524,7 +7524,7 @@
                       "relPermalink": "/topic/1boew"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/35.seo/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "性能优化",
@@ -7546,7 +7546,7 @@
                       "relPermalink": "/topic/ykk9m"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/40.性能优化/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "DNS",
@@ -7561,7 +7561,7 @@
                       "relPermalink": "/topic/jjuqc"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/55.DNS/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Twikoo",
@@ -7583,7 +7583,7 @@
                       "relPermalink": "/topic/n8lr2"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/65.Twikoo/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "宝塔",
@@ -7598,7 +7598,7 @@
                       "relPermalink": "/topic/cgmmq"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/80.宝塔/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "1panel",
@@ -7613,7 +7613,7 @@
                       "relPermalink": "/topic/nn6kf"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/90.1panel/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Discuz",
@@ -7628,10 +7628,10 @@
                       "relPermalink": "/topic/ijqjh"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/15.博客/100.Discuz/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/15.博客/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "相册",
@@ -7707,7 +7707,7 @@
                       "relPermalink": "/topic/tgjjj"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/20.相册/15.Immich/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "PhotoPrism",
@@ -7729,7 +7729,7 @@
                       "relPermalink": "/topic/esruq"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/20.相册/17.PhotoPrism/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "machete",
@@ -7765,10 +7765,10 @@
                       "relPermalink": "/topic/9whbg"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/20.相册/20.machete/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/20.相册/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "前端demo",
@@ -7797,7 +7797,7 @@
                   "relPermalink": "/topic/eeqg3"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/40.前端demo/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "NAS",
@@ -7876,10 +7876,10 @@
                               "relPermalink": "/topic/vbjrx"
                             }
                           ],
-                          "relPermalink": "/40.专题/30.专题/50.NAS/10.NAS/25.网络方案/20.frp/"
+                          "relPermalink": "/topic/"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/50.NAS/10.NAS/25.网络方案/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "自组NAS",
@@ -7903,7 +7903,7 @@
                       "relPermalink": "/topic/upfxo"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/50.NAS/10.NAS/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "群辉",
@@ -7918,7 +7918,7 @@
                       "relPermalink": "/topic/9ivzw"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/50.NAS/20.群辉/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "飞牛私有云fnOS",
@@ -7982,10 +7982,10 @@
                       "relPermalink": "/topic/0ioy9"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/50.NAS/30.飞牛私有云fnOS/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/50.NAS/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "脚本",
@@ -8117,7 +8117,7 @@
                       "relPermalink": "/topic/j5c7x"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/60.脚本/10.shell脚本/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "python脚本",
@@ -8181,10 +8181,10 @@
                       "relPermalink": "/topic/gbug8"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/60.脚本/20.python脚本/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/60.脚本/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "git",
@@ -8211,7 +8211,7 @@
                       "relPermalink": "/topic/invi7"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/70.git/10.git简介/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "git命令",
@@ -8233,7 +8233,7 @@
                       "relPermalink": "/topic/79luq"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/70.git/20.git命令/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "git排错",
@@ -8248,7 +8248,7 @@
                       "relPermalink": "/topic/38eet"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/70.git/30.git排错/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "git场景",
@@ -8312,10 +8312,10 @@
                       "relPermalink": "/topic/ptu1n"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/70.git/40.git场景/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/70.git/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "面试题",
@@ -8351,7 +8351,7 @@
                   "relPermalink": "/topic/f66sw"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/80.面试题/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "开源项目",
@@ -8420,7 +8420,7 @@
                       "relPermalink": "/topic/qs20j"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/90.开源项目/10.typora-theme-one/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "OneDocusaurus",
@@ -8477,7 +8477,7 @@
                       "relPermalink": "/topic/bfas3"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/90.开源项目/40.OneDocusaurus/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "vdoing",
@@ -8553,7 +8553,7 @@
                           "relPermalink": "/topic/aol77"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/90.开源项目/50.vdoing/20.vdoing部署/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "vdoing指南",
@@ -8631,7 +8631,7 @@
                           "relPermalink": "/topic/km9ce"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/90.开源项目/50.vdoing/30.vdoing指南/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "vdoing折腾",
@@ -8884,7 +8884,7 @@
                           "relPermalink": "/topic/yrlk1"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/90.开源项目/50.vdoing/35.vdoing折腾/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "vdoing文章",
@@ -8934,7 +8934,7 @@
                           "relPermalink": "/topic/owsic"
                         }
                       ],
-                      "relPermalink": "/40.专题/30.专题/90.开源项目/50.vdoing/36.vdoing文章/"
+                      "relPermalink": "/topic/"
                     },
                     {
                       "title": "vdoing-bug",
@@ -8986,7 +8986,7 @@
                       "relPermalink": "/topic/6qsqh"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/90.开源项目/50.vdoing/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "情侣相册LikeGirl",
@@ -9022,7 +9022,7 @@
                       "relPermalink": "/topic/1do3b"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/90.开源项目/60.情侣相册LikeGirl/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "漂亮的起始页",
@@ -9037,7 +9037,7 @@
                       "relPermalink": "/topic/8jrf8"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/90.开源项目/65.漂亮的起始页/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "go壁纸api",
@@ -9059,7 +9059,7 @@
                       "relPermalink": "/topic/8ne1m"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/90.开源项目/70.go壁纸api/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "zdir",
@@ -9074,7 +9074,7 @@
                       "relPermalink": "/topic/zdir"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/90.开源项目/75.zdir/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "情侣恋爱计时器",
@@ -9131,7 +9131,7 @@
                       "relPermalink": "/topic/5fqfu"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/90.开源项目/80.情侣恋爱计时器/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "todo",
@@ -9146,7 +9146,7 @@
                       "relPermalink": "/topic/r8z8u"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/90.开源项目/100.todo/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "关于赞赏",
@@ -9161,10 +9161,10 @@
                       "relPermalink": "/topic/3hze5"
                     }
                   ],
-                  "relPermalink": "/40.专题/30.专题/90.开源项目/105.关于赞赏/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/90.开源项目/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "vscode",
@@ -9235,10 +9235,10 @@
                   "relPermalink": "/topic/6ye6r"
                 }
               ],
-              "relPermalink": "/40.专题/30.专题/100.vscode/"
+              "relPermalink": "/topic/"
             }
           ],
-          "relPermalink": "/40.专题/30.专题/"
+          "relPermalink": "/topic/"
         },
         {
           "title": "工具",
@@ -9277,7 +9277,7 @@
                       "relPermalink": "/topic/q2svk"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/02.AI/10.gtpt/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "DeepSeek",
@@ -9292,7 +9292,7 @@
                       "relPermalink": "/topic/avplp"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/02.AI/20.DeepSeek/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Cursor",
@@ -9307,7 +9307,7 @@
                       "relPermalink": "/topic/8wd21"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/02.AI/30.Cursor/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "Trae",
@@ -9322,10 +9322,10 @@
                       "relPermalink": "/topic/48kgq"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/02.AI/35.Trae/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/02.AI/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "资源下载",
@@ -9347,7 +9347,7 @@
                   "relPermalink": "/topic/22f2o"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/15.资源下载/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "字体",
@@ -9369,7 +9369,7 @@
                   "relPermalink": "/topic/lh51b"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/20.字体/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "文本编辑软件",
@@ -9384,7 +9384,7 @@
                   "relPermalink": "/topic/j2te0"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/25.文本编辑软件/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "好看的配色",
@@ -9399,7 +9399,7 @@
                   "relPermalink": "/topic/196k7"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/26.好看的配色/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "记账软件",
@@ -9414,7 +9414,7 @@
                   "relPermalink": "/topic/jizhang"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/30.记账软件/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "时间管理软件",
@@ -9429,7 +9429,7 @@
                   "relPermalink": "/topic/ghm4d"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/31.时间管理软件/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "画图软件",
@@ -9444,7 +9444,7 @@
                   "relPermalink": "/topic/qol3u"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/35.画图软件/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "图床软件",
@@ -9471,10 +9471,10 @@
                       "relPermalink": "/topic/6y3k7"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/40.图床软件/10.picgo/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/40.图床软件/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "截图软件",
@@ -9510,7 +9510,7 @@
                   "relPermalink": "/topic/qx11h"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/45.截图软件/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "宽带",
@@ -9525,7 +9525,7 @@
                   "relPermalink": "/topic/qvmfz"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/50.宽带/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "文件同步工具",
@@ -9554,7 +9554,7 @@
                   "relPermalink": "/topic/aiafo"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/55.文件同步工具/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "utools",
@@ -9569,7 +9569,7 @@
                   "relPermalink": "/topic/jjoq9"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/70.utools/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "剪藏工具",
@@ -9584,7 +9584,7 @@
                   "relPermalink": "/topic/nmk5d"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/70.剪藏工具/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "openlist",
@@ -9599,7 +9599,7 @@
                   "relPermalink": "/topic/mgl92"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/75.openlist/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "其它版本管理",
@@ -9626,7 +9626,7 @@
                       "relPermalink": "/topic/qqf6u"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/100.其它版本管理/10.如何维护一个属于自己的开源项目/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "github",
@@ -9655,7 +9655,7 @@
                       "relPermalink": "/topic/pg5xj"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/100.其它版本管理/20.github/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "gitee",
@@ -9670,7 +9670,7 @@
                       "relPermalink": "/topic/3yb3q"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/100.其它版本管理/30.gitee/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "coding",
@@ -9685,7 +9685,7 @@
                       "relPermalink": "/topic/a2g85"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/100.其它版本管理/40.coding/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "svn",
@@ -9700,7 +9700,7 @@
                       "relPermalink": "/topic/jylnu"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/100.其它版本管理/50.svn/"
+                  "relPermalink": "/topic/"
                 },
                 {
                   "title": "gitea",
@@ -9715,10 +9715,10 @@
                       "relPermalink": "/topic/20ha7"
                     }
                   ],
-                  "relPermalink": "/40.专题/35.工具/100.其它版本管理/60.gitea/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/35.工具/100.其它版本管理/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "Emoji 表情库",
@@ -9728,7 +9728,7 @@
               "relPermalink": "/topic/emoji"
             }
           ],
-          "relPermalink": "/40.专题/35.工具/"
+          "relPermalink": "/topic/"
         },
         {
           "title": "生活",
@@ -9755,7 +9755,7 @@
                   "relPermalink": "/topic/kroo7"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/it学习方法/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "买车",
@@ -9770,7 +9770,7 @@
                   "relPermalink": "/topic/wq87x"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/买车/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "五险一金",
@@ -9785,7 +9785,7 @@
                   "relPermalink": "/topic/tn57m"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/五险一金/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "保险",
@@ -9800,7 +9800,7 @@
                   "relPermalink": "/topic/3jos1"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/保险/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "养生",
@@ -9815,7 +9815,7 @@
                   "relPermalink": "/topic/mhfo9"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/养生/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "古都",
@@ -9830,7 +9830,7 @@
                   "relPermalink": "/topic/hguvq"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/古都/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "年度总结",
@@ -9845,7 +9845,7 @@
                   "relPermalink": "/topic/fldrc"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/年度总结/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "床上四件套",
@@ -9867,7 +9867,7 @@
                   "relPermalink": "/topic/ry3bo"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/床上四件套/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "性教育",
@@ -9882,7 +9882,7 @@
                   "relPermalink": "/topic/t4yz2"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/性教育/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "房贷",
@@ -9897,7 +9897,7 @@
                   "relPermalink": "/topic/exwcc"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/房贷/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "数据管理",
@@ -9912,7 +9912,7 @@
                   "relPermalink": "/topic/dlfei"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/数据管理/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "男士加油站",
@@ -9927,7 +9927,7 @@
                   "relPermalink": "/topic/0zy1f"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/男士加油站/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "穿搭",
@@ -9949,7 +9949,7 @@
                   "relPermalink": "/topic/juhk2"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/穿搭/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "精致生活",
@@ -9969,10 +9969,10 @@
                       "relPermalink": "/topic/8e3rr"
                     }
                   ],
-                  "relPermalink": "/40.专题/40.生活/精致生活/10.香水/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/精致生活/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "经济",
@@ -9987,7 +9987,7 @@
                   "relPermalink": "/topic/pllt3"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/经济/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "视频剪辑",
@@ -10016,10 +10016,10 @@
                   "relPermalink": "/topic/4uurc"
                 }
               ],
-              "relPermalink": "/40.专题/40.生活/视频剪辑/"
+              "relPermalink": "/topic/"
             }
           ],
-          "relPermalink": "/40.专题/40.生活/"
+          "relPermalink": "/topic/"
         },
         {
           "title": "精神小屋",
@@ -10062,7 +10062,7 @@
               "relPermalink": "/topic/time-plan"
             }
           ],
-          "relPermalink": "/40.专题/45.精神小屋/"
+          "relPermalink": "/topic/"
         },
         {
           "title": "娱乐",
@@ -10089,7 +10089,7 @@
                   "relPermalink": "/topic/photo"
                 }
               ],
-              "relPermalink": "/40.专题/50.娱乐/10.相册/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "音乐",
@@ -10111,7 +10111,7 @@
                   "relPermalink": "/topic/tqwgk"
                 }
               ],
-              "relPermalink": "/40.专题/50.娱乐/20.音乐/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "电影",
@@ -10154,10 +10154,10 @@
                   "relPermalink": "/topic/5twdd"
                 }
               ],
-              "relPermalink": "/40.专题/50.娱乐/30.电影/"
+              "relPermalink": "/topic/"
             }
           ],
-          "relPermalink": "/40.专题/50.娱乐/"
+          "relPermalink": "/topic/"
         },
         {
           "title": "兴趣",
@@ -10210,10 +10210,10 @@
                       "relPermalink": "/topic/f2j69"
                     }
                   ],
-                  "relPermalink": "/40.专题/55.兴趣/10.旅行/100.西安/"
+                  "relPermalink": "/topic/"
                 }
               ],
-              "relPermalink": "/40.专题/55.兴趣/10.旅行/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "摄影",
@@ -10228,7 +10228,7 @@
                   "relPermalink": "/topic/myxxd"
                 }
               ],
-              "relPermalink": "/40.专题/55.兴趣/20.摄影/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "读书",
@@ -10243,7 +10243,7 @@
                   "relPermalink": "/topic/reading"
                 }
               ],
-              "relPermalink": "/40.专题/55.兴趣/30.读书/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "做饭",
@@ -10258,7 +10258,7 @@
                   "relPermalink": "/topic/zs7j0"
                 }
               ],
-              "relPermalink": "/40.专题/55.兴趣/40.做饭/"
+              "relPermalink": "/topic/"
             },
             {
               "title": "中医",
@@ -10280,10 +10280,10 @@
                   "relPermalink": "/topic/kkfjr"
                 }
               ],
-              "relPermalink": "/40.专题/55.兴趣/中医/"
+              "relPermalink": "/topic/"
             }
           ],
-          "relPermalink": "/40.专题/55.兴趣/"
+          "relPermalink": "/topic/"
         },
         {
           "title": "博客搭建",
@@ -10354,7 +10354,7 @@
               "relPermalink": "/topic/siuju"
             }
           ],
-          "relPermalink": "/40.专题/博客搭建/"
+          "relPermalink": "/topic/"
         }
       ],
       "relPermalink": "/topic/"

@@ -137,21 +137,13 @@
       // 为新创建的collapsible items绑定toggle事件
       initSidebarToggle();
 
-      // 立即展开（使用 requestAnimationFrame 确保DOM更新后再展开）
+      // 立即展开（使用统一的方式）
       requestAnimationFrame(() => {
         itemElement.classList.add('expanded');
         itemElement.classList.remove('collapsed');
-        // 使用实际高度而不是固定值
-        const actualHeight = itemsContainer.scrollHeight;
-        itemsContainer.style.maxHeight = actualHeight + 'px';
 
-        // 动画结束后移除固定高度，允许内容自适应
-        itemsContainer.addEventListener('transitionend', function onTransitionEnd() {
-          if (itemElement.classList.contains('expanded')) {
-            itemsContainer.style.maxHeight = 'none';
-          }
-          itemsContainer.removeEventListener('transitionend', onTransitionEnd);
-        }, { once: true });
+        // 使用固定的大值，与 toggleSection 保持一致
+        itemsContainer.style.maxHeight = '9999px';
       });
 
       console.log('[Sidebar Lazy] Loaded', node.children.length, 'children for:', nodePath);

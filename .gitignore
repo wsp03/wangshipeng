@@ -70,3 +70,4 @@ tools/admin-server/web/dist/
 # 环境变量配置（不提交）
 .env
 !admin-dist
+./hugo-teek-site/static/data/sidebarOrder.json
