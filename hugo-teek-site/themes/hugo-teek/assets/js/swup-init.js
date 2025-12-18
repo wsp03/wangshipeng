@@ -41,7 +41,18 @@
       if (window.initSidebarToggle) {
         window.initSidebarToggle();
       }
-      
+
+      // 侧边栏懒加载：重新绑定事件（不重复加载JSON数据）
+      if (window.sidebarData && window.attachLazyLoadHandlers) {
+        // 数据已加载，只需重新绑定事件处理器
+        window.attachLazyLoadHandlers();
+        console.log('[Swup] 重新绑定侧边栏懒加载事件');
+      } else if (window.initLazySidebar) {
+        // 首次加载或数据未加载，完整初始化
+        window.initLazySidebar();
+        console.log('[Swup] 初始化侧边栏懒加载');
+      }
+
       // 分享按钮初始化：必须尽快绑定，否则点击无反应
       if (window.initShareButton) {
         window.initShareButton();

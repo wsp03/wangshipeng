@@ -1,14 +1,226 @@
 (function () {
+  // 全局变量存储侧边栏数据
+  window.sidebarData = null;
+
   document.addEventListener('DOMContentLoaded', function () {
     initSidebarToggle();
     initSidebarGlobalToggle();
     initTocHighlight();
+    initLazySidebar(); // 新增：初始化侧边栏懒加载
     // initSidebarMarker();  // 暂时禁用，调试中
   });
 
   window.initSidebarToggle = initSidebarToggle;
   window.initSidebarGlobalToggle = initSidebarGlobalToggle;
   window.initTocHighlight = initTocHighlight;
+  window.initLazySidebar = initLazySidebar; // 导出到全局
+  window.attachLazyLoadHandlers = attachLazyLoadHandlers; // 导出到全局（供Swup调用）
+
+  // ========================================
+  // 侧边栏懒加载相关函数
+  // ========================================
+
+  // 初始化懒加载
+  function initLazySidebar() {
+    // 加载完整侧边栏数据
+    fetch('/data/sidebarOrder.json')
+      .then(res => res.json())
+      .then(data => {
+        window.sidebarData = data;
+        console.log('[Sidebar Lazy] Loaded sidebar data:', data.tree?.length || 0, 'top-level sections');
+
+        // 为所有懒加载占位符绑定事件
+        attachLazyLoadHandlers();
+      })
+      .catch(err => {
+        console.error('[Sidebar Lazy] Failed to load sidebar data:', err);
+      });
+  }
+
+  // 绑定懒加载事件处理器
+  function attachLazyLoadHandlers() {
+    const lazyItems = document.querySelectorAll('.VPSidebarItem.js-lazy-load');
+    console.log('[Sidebar Lazy] Found', lazyItems.length, 'lazy-load items');
+
+    lazyItems.forEach(item => {
+      const trigger = item.querySelector('.item');
+      if (!trigger) return;
+
+      // 标记是否已绑定
+      if (trigger.dataset.lazyBound) return;
+      trigger.dataset.lazyBound = 'true';
+
+      trigger.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (item.classList.contains('js-loaded')) {
+          // 已加载，执行正常展开/折叠
+          toggleSection(item);
+        } else {
+          // 首次点击，加载子节点
+          loadChildren(item);
+        }
+      }, { once: false });
+    });
+  }
+
+  // 加载子节点
+  function loadChildren(itemElement) {
+    if (!window.sidebarData) {
+      console.warn('[Sidebar Lazy] Sidebar data not loaded yet');
+      return;
+    }
+
+    const nodePath = itemElement.dataset.nodePath;
+    if (!nodePath) return;
+
+    console.log('[Sidebar Lazy] Loading children for:', nodePath);
+
+    // 在树中查找节点
+    const node = findNodeByPath(window.sidebarData.tree, nodePath);
+
+    if (node && node.children && node.children.length > 0) {
+      // 创建items容器
+      const itemsContainer = document.createElement('div');
+      itemsContainer.className = 'items';
+      itemsContainer.style.maxHeight = '0';
+
+      // 渲染所有子节点
+      const level = parseInt(itemElement.className.match(/level-(\d+)/)?.[1] || '0') + 1;
+      node.children.forEach(child => {
+        const childElement = renderSidebarNode(child, level);
+        itemsContainer.appendChild(childElement);
+      });
+
+      // 插入DOM
+      itemElement.appendChild(itemsContainer);
+
+      // 标记已加载
+      itemElement.classList.remove('js-lazy-load');
+      itemElement.classList.add('js-loaded');
+
+      // 重新绑定新节点的事件（如果有懒加载子节点）
+      attachLazyLoadHandlers();
+
+      // 展开
+      setTimeout(() => {
+        itemElement.classList.add('expanded');
+        itemsContainer.style.maxHeight = '9999px';
+      }, 50);
+
+      console.log('[Sidebar Lazy] Loaded', node.children.length, 'children for:', nodePath);
+    }
+  }
+
+  // 在树中查找节点（递归）
+  function findNodeByPath(tree, path) {
+    for (const node of tree) {
+      const nodePath = node.path.replace(/\/_index\.md$/, '');
+      if (nodePath === path) {
+        return node;
+      }
+      if (node.children) {
+        const found = findNodeByPath(node.children, path);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+
+  // 渲染侧边栏节点（从JSON生成HTML）
+  function renderSidebarNode(node, level) {
+    const hasChildren = node.children && node.children.length > 0;
+    const section = document.createElement('section');
+
+    const classes = ['VPSidebarItem', `level-${level}`];
+    if (hasChildren) {
+      classes.push('collapsible', 'collapsed', 'js-lazy-load');
+    } else {
+      classes.push('is-link');
+    }
+    section.className = classes.join(' ');
+    section.dataset.path = node.relPermalink;
+    section.dataset.nodePath = node.path.replace(/\/_index\.md$/, '');
+    if (hasChildren) {
+      section.dataset.childrenCount = node.children.length;
+    }
+    section.setAttribute('aria-label', `${hasChildren ? '文件夹' : '文档'}: ${node.title}`);
+
+    // 创建item容器
+    const itemDiv = document.createElement('div');
+    itemDiv.className = 'item';
+    if (hasChildren) {
+      itemDiv.setAttribute('role', 'button');
+      itemDiv.setAttribute('tabindex', '0');
+      itemDiv.setAttribute('aria-expanded', 'false');
+      itemDiv.setAttribute('aria-label', `展开/折叠 ${node.title}`);
+    }
+
+    // 指示器
+    const indicator = document.createElement('div');
+    indicator.className = 'indicator';
+    itemDiv.appendChild(indicator);
+
+    // 图标和文字
+    if (hasChildren) {
+      // 文件夹
+      const textSpan = document.createElement('span');
+      textSpan.className = 'text';
+
+      const iconSpan = document.createElement('span');
+      iconSpan.className = 'sidebar-icon sidebar-icon--folder';
+      iconSpan.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg>';
+      textSpan.appendChild(iconSpan);
+      textSpan.appendChild(document.createTextNode(node.title));
+      itemDiv.appendChild(textSpan);
+
+      const caret = document.createElement('div');
+      caret.className = 'caret';
+      caret.setAttribute('role', 'presentation');
+      caret.innerHTML = '<span class="vpi-chevron-right caret-icon"></span>';
+      itemDiv.appendChild(caret);
+    } else {
+      // 文档链接
+      const link = document.createElement('a');
+      link.className = 'VPLink link';
+      link.href = node.relPermalink;
+      link.dataset.path = node.relPermalink;
+
+      const iconSpan = document.createElement('span');
+      iconSpan.className = 'sidebar-icon sidebar-icon--doc';
+      iconSpan.innerHTML = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M623.104 76.8v159.232c0 30.72 25.088 55.808 55.808 55.808h169.472l-225.28-215.04z"/><path fill="currentColor" d="M848.384 317.44h-189.952c-34.304 0-62.464-28.16-62.464-62.464V76.8h-358.4c-34.304 0-62.464 28.16-62.464 62.464v745.472c0 34.304 28.16 62.464 62.464 62.464h548.864c34.304 0 62.464-28.16 62.464-62.464L848.384 317.44z m-578.56 101.376h271.872c18.432 0 33.792 15.36 33.792 33.792s-15.36 33.792-33.792 33.792H269.824c-18.432 0-33.792-15.36-33.792-33.792s15.36-33.792 33.792-33.792z m422.4 382.464H269.824c-18.432 0-33.792-15.36-33.792-33.792 0-18.432 15.36-33.792 33.792-33.792h422.4c18.432 0 33.792 15.36 33.792 33.792 0 18.944-14.848 33.792-33.792 33.792z m16.384-157.184H269.824c-18.432 0-33.792-15.36-33.792-33.792s15.36-33.792 33.792-33.792h438.784c18.432 0 33.792 15.36 33.792 33.792s-14.848 33.792-33.792 33.792z"/></svg>';
+      link.appendChild(iconSpan);
+
+      const textSpan = document.createElement('span');
+      textSpan.className = 'text';
+      textSpan.textContent = node.title;
+      link.appendChild(textSpan);
+
+      itemDiv.appendChild(link);
+    }
+
+    section.appendChild(itemDiv);
+    return section;
+  }
+
+  // 切换展开/折叠
+  function toggleSection(section) {
+    const items = section.querySelector('.items');
+    if (!items) return;
+
+    if (section.classList.contains('expanded')) {
+      section.classList.remove('expanded');
+      items.style.maxHeight = '0';
+    } else {
+      section.classList.add('expanded');
+      items.style.maxHeight = '9999px';
+    }
+  }
+
+  // ========================================
+  // 原有的侧边栏折叠/展开功能
+  // ========================================
 
   function initSidebarToggle() {
     const items = document.querySelectorAll('.VPSidebarItem.collapsible > .item');

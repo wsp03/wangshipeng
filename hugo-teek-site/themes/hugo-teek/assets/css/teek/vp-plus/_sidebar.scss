@@ -84,3 +84,48 @@
 .VPSidebar .nav {
   contain: layout style;
 }
+
+// ========================================
+// 侧边栏懒加载状态样式
+// ========================================
+
+// 懒加载占位符样式
+.VPSidebarItem.js-lazy-load {
+  .item {
+    cursor: pointer;
+
+    // 可选：添加加载指示器
+    &::after {
+      content: '...';
+      opacity: 0.4;
+      font-size: 12px;
+      margin-left: 4px;
+      transition: opacity 0.2s;
+    }
+
+    &:hover::after {
+      opacity: 0.7;
+    }
+  }
+}
+
+// 已加载状态
+.VPSidebarItem.js-loaded {
+  .item::after {
+    content: none;
+  }
+}
+
+// 加载动画（可选）
+.VPSidebarItem.js-loading {
+  .item::after {
+    content: '⏳';
+    animation: sidebar-pulse 1s ease-in-out infinite;
+  }
+}
+
+@keyframes sidebar-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+

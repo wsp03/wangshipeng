@@ -42,6 +42,32 @@
       </svg>
     </button>
   </div>
+  {{/* 计算当前页面路径和祖先路径（用于智能过滤） */}}
+  {{- $currentPage := . -}}
+  {{- $currentPath := "" -}}
+  {{- $ancestorPaths := slice -}}
+
+  {{- if $currentPage.File -}}
+    {{- $currentPath = strings.TrimPrefix "content/docs/" $currentPage.File.Path -}}
+    {{- $currentPath = strings.TrimPrefix "docs/" $currentPath -}}
+    {{- $currentPath = strings.TrimPrefix ".content-vp-converted/docs/" $currentPath -}}
+
+    {{/* 构建祖先路径列表 */}}
+    {{- $temp := $currentPage.Parent -}}
+    {{- range seq 10 -}}
+      {{- if $temp -}}
+        {{- if $temp.File -}}
+          {{- $ancestorPath := strings.TrimPrefix "content/docs/" $temp.File.Path -}}
+          {{- $ancestorPath = strings.TrimPrefix "docs/" $ancestorPath -}}
+          {{- $ancestorPath = strings.TrimPrefix ".content-vp-converted/docs/" $ancestorPath -}}
+          {{- $ancestorPath = strings.TrimSuffix "/_index.md" $ancestorPath -}}
+          {{- $ancestorPaths = $ancestorPaths | append $ancestorPath -}}
+        {{- end -}}
+        {{- $temp = $temp.Parent -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
   <nav class="nav" id="VPSidebarNav" aria-labelledby="sidebar-aria-label">
     <span class="visually-hidden" id="sidebar-aria-label">Sidebar Navigation</span>
     <div class="sidebar-marker" aria-hidden="true"></div>
@@ -69,7 +95,7 @@
           {{/* 匹配顶级 section 的文件路径 */}}
           {{- $nodePath := strings.TrimSuffix "/_index.md" .path -}}
           {{- if eq $nodePath $topSectionFilePath -}}
-            {{- template "teek-render-sidebar-node" (dict "node" . "level" 0 "folderIcon" $folderIcon "docIcon" $docIcon) -}}
+            {{- template "teek-render-sidebar-node" (dict "node" . "level" 0 "folderIcon" $folderIcon "docIcon" $docIcon "currentPath" $currentPath "ancestorPaths" $ancestorPaths) -}}
           {{- end -}}
         {{- end -}}
       {{- else -}}
@@ -87,61 +113,113 @@
   </div>
 {{- end -}}
 
-{{/* 递归渲染树节点 - 使用 Hugo GetPage 获取正确的 URL */}}
+{{/* 递归渲染树节点 - 使用 Hugo GetPage 获取正确的 URL + 智能过滤 */}}
 {{- define "teek-render-sidebar-node" -}}
   {{- $node := .node -}}
   {{- $level := .level -}}
   {{- $folderIcon := .folderIcon -}}
   {{- $docIcon := .docIcon -}}
+  {{- $currentPath := .currentPath -}}
+  {{- $ancestorPaths := .ancestorPaths -}}
   {{- $hasChildren := gt (len $node.children) 0 -}}
 
-  {{/* 通过路径获取 Hugo Page 对象，以获得正确的 permalink（考虑 section mapping） */}}
-  {{- $pagePath := printf "/docs/%s" $node.path -}}
-  {{- $page := site.GetPage $pagePath -}}
-  {{- $permalink := $node.relPermalink -}}
-  {{- if $page -}}
-    {{- $permalink = $page.RelPermalink -}}
+  {{/* 判断是否应该渲染此节点（智能过滤） */}}
+  {{- $nodePath := strings.TrimSuffix "/_index.md" $node.path -}}
+  {{- $shouldRender := false -}}
+
+  {{/* 1. 总是渲染前2层（提供基础导航） */}}
+  {{- if le $level 1 -}}
+    {{- $shouldRender = true -}}
+  {{/* 2. 当前页 */}}
+  {{- else if or (eq $node.path $currentPath) (eq $nodePath $currentPath) -}}
+    {{- $shouldRender = true -}}
+  {{/* 3. 祖先节点 */}}
+  {{- else if in $ancestorPaths $nodePath -}}
+    {{- $shouldRender = true -}}
+  {{/* 4. 当前页的兄弟和子节点（通过路径前缀判断） */}}
+  {{- else if and (ne $currentPath "") (or (strings.HasPrefix $nodePath (printf "%s/" (strings.TrimSuffix "/" $currentPath))) (strings.HasPrefix $currentPath (printf "%s/" (strings.TrimSuffix "/" $nodePath)))) -}}
+    {{- $shouldRender = true -}}
   {{- end -}}
 
-  <section class="VPSidebarItem level-{{ $level }} {{ if $hasChildren }}collapsible collapsed{{ else }}is-link{{ end }}" data-path="{{ $permalink }}" aria-label="{{ if $hasChildren }}文件夹{{ else }}文档{{ end }}: {{ $node.title }}">
-    <div class="item"{{ if $hasChildren }} role="button" tabindex="0" aria-expanded="false" aria-label="展开/折叠 {{ $node.title }}"{{ end }}>
-      <div class="indicator"></div>
-      {{- if $hasChildren -}}
-        {{- $icon := ($folderIcon | safeHTML) -}}
-        {{- if eq $level 0 -}}
-          <h2 class="text">
-            <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
-            {{ $node.title }}
-          </h2>
-        {{- else if eq $level 1 -}}
-          <h3 class="text">
-            <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
-            {{ $node.title }}
-          </h3>
+  {{- if $shouldRender -}}
+    {{/* 通过路径获取 Hugo Page 对象，以获得正确的 permalink（考虑 section mapping） */}}
+    {{- $pagePath := printf "/docs/%s" $node.path -}}
+    {{- $page := site.GetPage $pagePath -}}
+    {{- $permalink := $node.relPermalink -}}
+    {{- if $page -}}
+      {{- $permalink = $page.RelPermalink -}}
+    {{- end -}}
+
+    <section class="VPSidebarItem level-{{ $level }} {{ if $hasChildren }}collapsible collapsed{{ else }}is-link{{ end }}"
+             data-path="{{ $permalink }}"
+             data-node-path="{{ $nodePath }}"
+             aria-label="{{ if $hasChildren }}文件夹{{ else }}文档{{ end }}: {{ $node.title }}">
+      <div class="item"{{ if $hasChildren }} role="button" tabindex="0" aria-expanded="false" aria-label="展开/折叠 {{ $node.title }}"{{ end }}>
+        <div class="indicator"></div>
+        {{- if $hasChildren -}}
+          {{- $icon := ($folderIcon | safeHTML) -}}
+          {{- if eq $level 0 -}}
+            <h2 class="text">
+              <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
+              {{ $node.title }}
+            </h2>
+          {{- else if eq $level 1 -}}
+            <h3 class="text">
+              <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
+              {{ $node.title }}
+            </h3>
+          {{- else -}}
+            <span class="text">
+              <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
+              {{ $node.title }}
+            </span>
+          {{- end -}}
+          <div class="caret" role="presentation">
+            <span class="vpi-chevron-right caret-icon"></span>
+          </div>
         {{- else -}}
-          <span class="text">
-            <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
-            {{ $node.title }}
-          </span>
-        {{- end -}}
-        <div class="caret" role="presentation">
-          <span class="vpi-chevron-right caret-icon"></span>
-        </div>
-      {{- else -}}
-        {{- $icon := ($docIcon | safeHTML) -}}
-        <a class="VPLink link" href="{{ $permalink }}" data-path="{{ $permalink }}">
-          <span class="sidebar-icon sidebar-icon--doc">{{ $icon }}</span>
-          <span class="text">{{ $node.title }}</span>
-        </a>
-      {{- end -}}
-    </div>
-    {{- if $hasChildren -}}
-      <div class="items">
-        {{/* 递归渲染子节点（已经排好序了，无需再排序） */}}
-        {{- range $node.children -}}
-          {{- template "teek-render-sidebar-node" (dict "node" . "level" (add $level 1) "folderIcon" $folderIcon "docIcon" $docIcon) -}}
+          {{- $icon := ($docIcon | safeHTML) -}}
+          <a class="VPLink link" href="{{ $permalink }}" data-path="{{ $permalink }}">
+            <span class="sidebar-icon sidebar-icon--doc">{{ $icon }}</span>
+            <span class="text">{{ $node.title }}</span>
+          </a>
         {{- end -}}
       </div>
+      {{- if $hasChildren -}}
+        <div class="items">
+          {{/* 递归渲染子节点（传递上下文参数） */}}
+          {{- range $node.children -}}
+            {{- template "teek-render-sidebar-node" (dict
+                "node" .
+                "level" (add $level 1)
+                "folderIcon" $folderIcon
+                "docIcon" $docIcon
+                "currentPath" $currentPath
+                "ancestorPaths" $ancestorPaths) -}}
+          {{- end -}}
+        </div>
+      {{- end -}}
+    </section>
+  {{- else -}}
+    {{/* 未渲染的节点：添加懒加载占位符 */}}
+    {{- if $hasChildren -}}
+      <section class="VPSidebarItem level-{{ $level }} collapsible collapsed js-lazy-load"
+               data-path="{{ $node.relPermalink }}"
+               data-node-path="{{ $nodePath }}"
+               data-children-count="{{ len $node.children }}"
+               aria-label="文件夹: {{ $node.title }}">
+        <div class="item" role="button" tabindex="0" aria-expanded="false" aria-label="展开/折叠 {{ $node.title }}">
+          <div class="indicator"></div>
+          <span class="text">
+            <span class="sidebar-icon sidebar-icon--folder">{{ $folderIcon | safeHTML }}</span>
+            {{ $node.title }}
+          </span>
+          <div class="caret" role="presentation">
+            <span class="vpi-chevron-right caret-icon"></span>
+          </div>
+        </div>
+        {{/* 子节点容器将由JS动态创建 */}}
+      </section>
     {{- end -}}
-  </section>
+  {{- end -}}
 {{- end -}}
