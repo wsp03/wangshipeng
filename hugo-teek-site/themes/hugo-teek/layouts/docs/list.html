@@ -8,20 +8,24 @@
   <div class="container">
     <aside class="VPSidebar" id="VPSidebarContainer" aria-label="文档导航">
       {{- $topSection := . -}}
-      {{- /* 动态获取当前section的根路径 */}}
-      {{- $currentSection := .Section | default "docs" -}}
-      {{- $rootPath := printf "/%s" $currentSection -}}
-      {{- $rootPathWithSlash := printf "%s/" $rootPath -}}
+      {{- /* 使用实际 URL 路径（兼容自定义 url front matter） */}}
+      {{- $relPermalink := .RelPermalink -}}
+      {{- /* 从 URL 中提取第一级路径，例如 /topic/ -> topic, /linux/docker/ -> linux */}}
+      {{- $pathParts := split (trim $relPermalink "/") "/" -}}
+      {{- $firstLevel := index $pathParts 0 -}}
+      {{- $rootPath := printf "/%s/" $firstLevel -}}
       {{- $root := site.GetPage $rootPath -}}
-      {{- if .IsDescendant $root -}}
+      {{- if and $root (or (eq . $root) (.IsDescendant $root)) -}}
         {{- $temp := . -}}
         {{- range seq 10 -}}
           {{- if $temp.Parent -}}
-            {{- if eq $temp.Parent.RelPermalink $rootPathWithSlash -}}
+            {{- if eq $temp.Parent.RelPermalink $rootPath -}}
               {{- $topSection = $temp -}}
               {{- break -}}
             {{- end -}}
             {{- $temp = $temp.Parent -}}
+          {{- else -}}
+            {{- break -}}
           {{- end -}}
         {{- end -}}
       {{- end -}}
@@ -34,8 +38,10 @@
         {{/* 统一使用文章模板样式的布局 */}}
         <header class="tk-doc-header">
           <div class="tk-doc-header__info" aria-label="文章信息">
-            {{ partialCached "docs-breadcrumbs-fast.html" . .File.Path }}
-            {{ partialCached "docs-meta.html" . .File.Path }}
+            {{ $cacheKey := .RelPermalink }}
+            {{ with .File }}{{ $cacheKey = .Path }}{{ end }}
+            {{ partialCached "docs-breadcrumbs-fast.html" . $cacheKey }}
+            {{ partialCached "docs-meta.html" . $cacheKey }}
           </div>
           <h1 class="tk-doc-header__title">{{ .Title }}</h1>
         </header>
@@ -49,7 +55,9 @@
         {{ partialCached "doc-copyright.html" . .Section }}
         {{ partialCached "appreciation.html" . .Section }}
         {{/* 极速版：O(1) 查表，零计算开销 */}}
-        {{ partialCached "docs-prev-next-fast.html" . .File.Path }}
+        {{ $cacheKey := .RelPermalink }}
+        {{ with .File }}{{ $cacheKey = .Path }}{{ end }}
+        {{ partialCached "docs-prev-next-fast.html" . $cacheKey }}
         {{ partialCached "docs-update.html" . .Section }}
 
         {{/* 评论区 */}}
@@ -67,7 +75,9 @@
           <div class="aside-content">
             <div class="content tk-toc-wrapper">
               {{/* 始终显示分享按钮 + TOC */}}
-              {{ partialCached "docs-toc.html" (dict "page" . "variant" "docs") .File.Path }}
+              {{ $cacheKey := .RelPermalink }}
+              {{ with .File }}{{ $cacheKey = .Path }}{{ end }}
+              {{ partialCached "docs-toc.html" (dict "page" . "variant" "docs") $cacheKey }}
             </div>
           </div>
         </div>

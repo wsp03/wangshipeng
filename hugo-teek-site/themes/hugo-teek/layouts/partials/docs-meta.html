@@ -11,13 +11,14 @@
   - 预期性能提升：5-10%
 */}}
 {{- $docAnalysis := partialCached "docs-meta-data-loader.html" . "global" -}}
-{{- if and $docAnalysis .File -}}
-  {{/* 处理路径：去掉 content/docs/ 或 docs/ 前缀 */}}
-  {{- $relativePath := .File.Path -}}
-  {{- $relativePath = strings.TrimPrefix "content/docs/" $relativePath -}}
-  {{- $relativePath = strings.TrimPrefix "docs/" $relativePath -}}
-  {{- $relativePath = strings.TrimPrefix "content/" $relativePath -}}
-  {{- $relativePath = strings.TrimPrefix ".content-vp-converted/docs/" $relativePath -}}
+{{- if $docAnalysis -}}
+  {{- with .File -}}
+    {{/* 处理路径：去掉 content/docs/ 或 docs/ 前缀 */}}
+    {{- $relativePath := .Path -}}
+    {{- $relativePath = strings.TrimPrefix "content/docs/" $relativePath -}}
+    {{- $relativePath = strings.TrimPrefix "docs/" $relativePath -}}
+    {{- $relativePath = strings.TrimPrefix "content/" $relativePath -}}
+    {{- $relativePath = strings.TrimPrefix ".content-vp-converted/docs/" $relativePath -}}
 
   {{/*
     性能优化：使用 wordsMap 进行 O(1) 查询
@@ -39,6 +40,7 @@
         {{- $readingTime = .readingTime -}}
       {{- end -}}
     {{- end -}}
+  {{- end -}}
   {{- end -}}
 {{- end -}}
 

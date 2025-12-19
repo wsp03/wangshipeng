@@ -12,11 +12,14 @@
 {{- $current := . -}}
 
 {{/* 标准化文件路径 */}}
-{{- $relPath := $current.File.Path -}}
-{{- $relPath = strings.TrimPrefix "/" $relPath -}}
-{{- $relPath = strings.TrimPrefix ".content-vp-converted/docs/" $relPath -}}
-{{- $relPath = strings.TrimPrefix "content/docs/" $relPath -}}
-{{- $relPath = strings.TrimPrefix "docs/" $relPath -}}
+{{- $relPath := "" -}}
+{{- with $current.File -}}
+  {{- $relPath = .Path -}}
+  {{- $relPath = strings.TrimPrefix "/" $relPath -}}
+  {{- $relPath = strings.TrimPrefix ".content-vp-converted/docs/" $relPath -}}
+  {{- $relPath = strings.TrimPrefix "content/docs/" $relPath -}}
+  {{- $relPath = strings.TrimPrefix "docs/" $relPath -}}
+{{- end -}}
 
 {{/* 从预生成的 breadcrumbsMap 中查表（支持拆分和传统模式） */}}
 {{- $breadcrumbsMap := site.Data.sidebar.breadcrumbs | default site.Data.sidebarOrder.breadcrumbsMap -}}

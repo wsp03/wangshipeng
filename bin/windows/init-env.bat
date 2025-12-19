@@ -53,41 +53,33 @@ REM Load environment variables from .env
 echo Loading environment variables...
 echo.
 
+REM 第一次遍历：读取所有变量的原始值（不展开）
 for /f "usebackq tokens=1,* delims==" %%a in ("%ENV_FILE%") do (
     set "line=%%a"
-    REM Skip comments and empty lines
+    REM 跳过注释和空行
     if not "!line:~0,1!"=="#" if not "!line!"=="" (
-        set "var=%%a"
-        set "val=%%b"
-
-        REM Expand variables (e.g., ${HUGO_TEEK_BASE_DIR})
-        REM Replace ${HUGO_TEEK_BASE_DIR} with actual value
-        if defined HUGO_TEEK_BASE_DIR (
-            set "val=!val:${HUGO_TEEK_BASE_DIR}=%HUGO_TEEK_BASE_DIR%!"
-        )
-
-        REM Set the variable
-        set "!var!=!val!"
-
-        REM Export to parent process using endlocal
-        endlocal
-        set "!var!=!val!"
-        setlocal enabledelayedexpansion
+        set "%%a=%%b"
     )
 )
 
-REM Re-read to properly expand all variables
+REM 第二次遍历：展开所有变量引用（${VAR} -> %VAR%）
 for /f "usebackq tokens=1,* delims==" %%a in ("%ENV_FILE%") do (
     set "line=%%a"
     if not "!line:~0,1!"=="#" if not "!line!"=="" (
         set "var=%%a"
         set "val=%%b"
 
-        REM Expand all variable references
-        set "val=!val:${HUGO_TEEK_BASE_DIR}=%HUGO_TEEK_BASE_DIR%!"
-        set "val=!val:${HUGO_TEEK_DATA_DIR}=%HUGO_TEEK_DATA_DIR%!"
-        set "val=!val:${HUGO_TEEK_STATIC_DIR}=%HUGO_TEEK_STATIC_DIR%!"
+        REM 替换路径分隔符（/ -> \）
+        set "val=!val:/=\!"
 
+        REM 展开 ${HUGO_TEEK_BASE_DIR}
+        call set "val=%%val:${HUGO_TEEK_BASE_DIR}=%HUGO_TEEK_BASE_DIR%%%"
+        call set "val=%%val:${HUGO_TEEK_SITE_DIR}=%HUGO_TEEK_SITE_DIR%%%"
+        call set "val=%%val:${HUGO_TEEK_DATA_DIR}=%HUGO_TEEK_DATA_DIR%%%"
+        call set "val=%%val:${HUGO_TEEK_STATIC_DIR}=%HUGO_TEEK_STATIC_DIR%%%"
+        call set "val=%%val:${HUGO_TEEK_CONTENT_DIR}=%HUGO_TEEK_CONTENT_DIR%%%"
+
+        REM 更新变量
         set "!var!=!val!"
     )
 )
@@ -119,6 +111,7 @@ echo.
 
 endlocal & (
     set "HUGO_TEEK_BASE_DIR=%HUGO_TEEK_BASE_DIR%"
+    set "HUGO_TEEK_SITE_DIR=%HUGO_TEEK_SITE_DIR%"
     set "HUGO_TEEK_DATA_DIR=%HUGO_TEEK_DATA_DIR%"
     set "HUGO_TEEK_STATIC_DIR=%HUGO_TEEK_STATIC_DIR%"
     set "HUGO_TEEK_CONTENT_DIR=%HUGO_TEEK_CONTENT_DIR%"
