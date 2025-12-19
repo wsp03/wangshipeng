@@ -151,20 +151,10 @@ gen-sidebar-order: check-bins
 	@echo "📊 生成侧边栏排序数据..."
 	@$(TOOLS_BIN) sidebar
 	@echo "📋 复制侧边栏数据到 static 目录..."
-	@mkdir -p hugo-teek-site/static/data
-	@# 复制拆分模式的 sidebar 目录
+	@mkdir -p hugo-teek-site/static/data/sidebar
 	@if [ -d "hugo-teek-site/data/sidebar" ]; then \
-		mkdir -p hugo-teek-site/static/data/sidebar; \
 		cp -r hugo-teek-site/data/sidebar/* hugo-teek-site/static/data/sidebar/; \
 		echo "   ✅ 已复制拆分侧边栏数据 (data/sidebar/ → static/data/sidebar/)"; \
-		echo "   🔄 合并拆分文件以生成 sidebarOrder.json（向后兼容）..."; \
-		node -e "const fs=require('fs');const d='hugo-teek-site/data/sidebar/';const w=JSON.parse(fs.readFileSync(d+'weights.json','utf8'));const p=JSON.parse(fs.readFileSync(d+'prevnext.json','utf8'));const b=JSON.parse(fs.readFileSync(d+'breadcrumbs.json','utf8'));const t=JSON.parse(fs.readFileSync(d+'tree.json','utf8'));const o={...w,prevNextMap:p,breadcrumbsMap:b,tree:t};fs.writeFileSync('hugo-teek-site/static/data/sidebarOrder.json',JSON.stringify(o))"; \
-		echo "   ✅ 已生成合并文件 sidebarOrder.json"; \
-	fi
-	@# 兼容：如果有单文件 sidebarOrder.json，也复制
-	@if [ -f "hugo-teek-site/data/sidebarOrder.json" ]; then \
-		cp hugo-teek-site/data/sidebarOrder.json hugo-teek-site/static/data/sidebarOrder.json; \
-		echo "   ✅ 已复制单文件侧边栏数据 (sidebarOrder.json)"; \
 	fi
 
 # 生成索引页
@@ -304,20 +294,10 @@ build-docker:
 	@echo "📊 [5/10] 生成侧边栏排序..."
 	@/usr/bin/hugo-teek-tools sidebar --base-dir /workspace
 	@echo "📋 复制侧边栏数据到 static 目录..."
-	@mkdir -p /workspace/hugo-teek-site/static/data
-	@# 复制拆分模式的 sidebar 目录
+	@mkdir -p /workspace/hugo-teek-site/static/data/sidebar
 	@if [ -d "/workspace/hugo-teek-site/data/sidebar" ]; then \
-		mkdir -p /workspace/hugo-teek-site/static/data/sidebar; \
 		cp -r /workspace/hugo-teek-site/data/sidebar/* /workspace/hugo-teek-site/static/data/sidebar/; \
 		echo "   ✅ 已复制拆分侧边栏数据 (data/sidebar/ → static/data/sidebar/)"; \
-		echo "   🔄 合并拆分文件以生成 sidebarOrder.json（向后兼容）..."; \
-		node -e "const fs=require('fs');const d='/workspace/hugo-teek-site/data/sidebar/';const w=JSON.parse(fs.readFileSync(d+'weights.json','utf8'));const p=JSON.parse(fs.readFileSync(d+'prevnext.json','utf8'));const b=JSON.parse(fs.readFileSync(d+'breadcrumbs.json','utf8'));const t=JSON.parse(fs.readFileSync(d+'tree.json','utf8'));const o={...w,prevNextMap:p,breadcrumbsMap:b,tree:t};fs.writeFileSync('/workspace/hugo-teek-site/static/data/sidebarOrder.json',JSON.stringify(o))"; \
-		echo "   ✅ 已生成合并文件 sidebarOrder.json"; \
-	fi
-	@# 兼容：如果有单文件 sidebarOrder.json，也复制
-	@if [ -f "/workspace/hugo-teek-site/data/sidebarOrder.json" ]; then \
-		cp /workspace/hugo-teek-site/data/sidebarOrder.json /workspace/hugo-teek-site/static/data/sidebarOrder.json; \
-		echo "   ✅ 已复制单文件侧边栏数据 (sidebarOrder.json)"; \
 	fi
 	@echo ""
 	@echo "📋 验证侧边栏数据..."
@@ -331,9 +311,6 @@ build-docker:
 				echo "      - $$FILE_NAME: $$FILE_SIZE"; \
 			fi; \
 		done; \
-	elif [ -f "/workspace/hugo-teek-site/data/sidebarOrder.json" ]; then \
-		echo "   ✅ 单文件模式 sidebarOrder.json 已生成"; \
-		echo "   📊 Tree 节点数: $$(cat /workspace/hugo-teek-site/data/sidebarOrder.json | grep -o '"title"' | wc -l)"; \
 	else \
 		echo "   ❌ 警告: 侧边栏数据未生成！"; \
 		ls -la /workspace/hugo-teek-site/data/ || echo "   data 目录不存在"; \
@@ -350,17 +327,15 @@ build-docker:
 	@echo ""
 	@echo "🏗️  [9/10] 构建站点..."
 	@echo "📋 构建前检查..."
-	@if [ -f "/workspace/hugo-teek-site/data/sidebarOrder.json" ]; then \
-		TREE_COUNT=$$(cat /workspace/hugo-teek-site/data/sidebarOrder.json | grep -o '"title"' | wc -l); \
-		FILE_SIZE=$$(ls -lh /workspace/hugo-teek-site/data/sidebarOrder.json | awk '{print $$5}'); \
-		echo "   ✅ sidebarOrder.json 存在"; \
-		echo "   📊 标题数量: $$TREE_COUNT"; \
-		echo "   📂 文件大小: $$FILE_SIZE"; \
-		if [ "$$TREE_COUNT" -eq "0" ]; then \
-			echo "   ⚠️  警告: 数据文件为空！"; \
+	@if [ -d "/workspace/hugo-teek-site/data/sidebar" ]; then \
+		FILE_COUNT=$$(ls /workspace/hugo-teek-site/data/sidebar/*.json 2>/dev/null | wc -l); \
+		if [ "$$FILE_COUNT" -eq "4" ]; then \
+			echo "   ✅ 侧边栏拆分数据完整 (4个文件)"; \
+		else \
+			echo "   ⚠️  警告: 侧边栏数据不完整 (预期4个文件，实际$$FILE_COUNT个)"; \
 		fi; \
 	else \
-		echo "   ❌ 错误: sidebarOrder.json 不存在！"; \
+		echo "   ❌ 错误: 侧边栏数据目录不存在！"; \
 		exit 1; \
 	fi
 	@/usr/local/bin/hugo --environment=$$THEME --source=hugo-teek-site --contentDir=.content-vp-converted --minify

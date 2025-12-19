@@ -34,16 +34,35 @@
     let retryCount = 0;
 
     function loadData() {
-      fetch('/data/sidebarOrder.json')
-        .then(res => {
-          if (!res.ok) {
-            throw new Error(`HTTP ${res.status}: ${res.statusText}`);
-          }
-          return res.json();
+      // 并行加载4个拆分文件（性能更优）
+      Promise.all([
+        fetch('/data/sidebar/weights.json').then(r => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}: weights.json`);
+          return r.json();
+        }),
+        fetch('/data/sidebar/prevnext.json').then(r => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}: prevnext.json`);
+          return r.json();
+        }),
+        fetch('/data/sidebar/breadcrumbs.json').then(r => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}: breadcrumbs.json`);
+          return r.json();
+        }),
+        fetch('/data/sidebar/tree.json').then(r => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}: tree.json`);
+          return r.json();
         })
-        .then(data => {
-          window.sidebarData = data;
-          console.log('[Sidebar Lazy] Loaded sidebar data:', data.tree?.length || 0, 'top-level sections');
+      ])
+        .then(([weights, prevnext, breadcrumbs, tree]) => {
+          // 合并数据结构（与原格式保持一致）
+          window.sidebarData = {
+            weights: weights.weights,
+            weightsMap: weights.weightsMap,
+            prevNextMap: prevnext,
+            breadcrumbsMap: breadcrumbs,
+            tree: tree
+          };
+          console.log('[Sidebar Lazy] ✓ Loaded sidebar data (split mode):', tree?.length || 0, 'top-level sections');
 
           // 为所有懒加载占位符绑定事件
           attachLazyLoadHandlers();
