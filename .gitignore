@@ -71,4 +71,5 @@ tools/admin-server/web/dist/
 .env
 admin-dist
 ./hugo-teek-site/static/data/sidebarOrder.json
+./hugo-teek-site/static/data/sidebar
 hugo-teek-site/data/sidebar
