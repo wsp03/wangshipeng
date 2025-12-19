@@ -193,7 +193,7 @@ dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink 
 	@echo "   💡 如需管理后台，请运行: make dev-admin"
 	@echo ""
 # @hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --templateMetrics   --templateMetricsHints
-	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT)
+	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --templateMetrics   --templateMetricsHints
 
 
 # 启动配置中心服务
@@ -265,8 +265,8 @@ build: clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-in
 	@echo "🏗️  构建生产版本..."
 	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
-	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB) --exclude-selectors "nav,aside,footer,.toc,.sidebar" --exclude-selectors "nav,aside,footer,.toc,.sidebar"
+	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB), 8 并发)..."
+	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB) --exclude-selectors "nav,aside,footer,.toc,.sidebar" --workers 8
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
 # docker镜像生产构建(容器内置 hugo 和 pagefind)
