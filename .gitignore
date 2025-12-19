@@ -72,4 +72,4 @@ tools/admin-server/web/dist/
 admin-dist
 ./hugo-teek-site/static/data/sidebarOrder.json
 ./hugo-teek-site/static/data/sidebar
-hugo-teek-site/data/sidebar
+./hugo-teek-site/data/sidebar
