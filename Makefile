@@ -152,7 +152,20 @@ gen-sidebar-order: check-bins
 	@$(TOOLS_BIN) sidebar
 	@echo "📋 复制侧边栏数据到 static 目录..."
 	@mkdir -p hugo-teek-site/static/data
-	@cp hugo-teek-site/data/sidebarOrder.json hugo-teek-site/static/data/sidebarOrder.json
+	@# 复制拆分模式的 sidebar 目录
+	@if [ -d "hugo-teek-site/data/sidebar" ]; then \
+		mkdir -p hugo-teek-site/static/data/sidebar; \
+		cp -r hugo-teek-site/data/sidebar/* hugo-teek-site/static/data/sidebar/; \
+		echo "   ✅ 已复制拆分侧边栏数据 (data/sidebar/ → static/data/sidebar/)"; \
+		echo "   🔄 合并拆分文件以生成 sidebarOrder.json（向后兼容）..."; \
+		node -e "const fs=require('fs');const d='hugo-teek-site/data/sidebar/';const w=JSON.parse(fs.readFileSync(d+'weights.json','utf8'));const p=JSON.parse(fs.readFileSync(d+'prevnext.json','utf8'));const b=JSON.parse(fs.readFileSync(d+'breadcrumbs.json','utf8'));const t=JSON.parse(fs.readFileSync(d+'tree.json','utf8'));const o={...w,prevNextMap:p,breadcrumbsMap:b,tree:t};fs.writeFileSync('hugo-teek-site/static/data/sidebarOrder.json',JSON.stringify(o))"; \
+		echo "   ✅ 已生成合并文件 sidebarOrder.json"; \
+	fi
+	@# 兼容：如果有单文件 sidebarOrder.json，也复制
+	@if [ -f "hugo-teek-site/data/sidebarOrder.json" ]; then \
+		cp hugo-teek-site/data/sidebarOrder.json hugo-teek-site/static/data/sidebarOrder.json; \
+		echo "   ✅ 已复制单文件侧边栏数据 (sidebarOrder.json)"; \
+	fi
 
 # 生成索引页
 gen-index: check-bins
@@ -292,14 +305,37 @@ build-docker:
 	@/usr/bin/hugo-teek-tools sidebar --base-dir /workspace
 	@echo "📋 复制侧边栏数据到 static 目录..."
 	@mkdir -p /workspace/hugo-teek-site/static/data
-	@cp /workspace/hugo-teek-site/data/sidebarOrder.json /workspace/hugo-teek-site/static/data/sidebarOrder.json
+	@# 复制拆分模式的 sidebar 目录
+	@if [ -d "/workspace/hugo-teek-site/data/sidebar" ]; then \
+		mkdir -p /workspace/hugo-teek-site/static/data/sidebar; \
+		cp -r /workspace/hugo-teek-site/data/sidebar/* /workspace/hugo-teek-site/static/data/sidebar/; \
+		echo "   ✅ 已复制拆分侧边栏数据 (data/sidebar/ → static/data/sidebar/)"; \
+		echo "   🔄 合并拆分文件以生成 sidebarOrder.json（向后兼容）..."; \
+		node -e "const fs=require('fs');const d='/workspace/hugo-teek-site/data/sidebar/';const w=JSON.parse(fs.readFileSync(d+'weights.json','utf8'));const p=JSON.parse(fs.readFileSync(d+'prevnext.json','utf8'));const b=JSON.parse(fs.readFileSync(d+'breadcrumbs.json','utf8'));const t=JSON.parse(fs.readFileSync(d+'tree.json','utf8'));const o={...w,prevNextMap:p,breadcrumbsMap:b,tree:t};fs.writeFileSync('/workspace/hugo-teek-site/static/data/sidebarOrder.json',JSON.stringify(o))"; \
+		echo "   ✅ 已生成合并文件 sidebarOrder.json"; \
+	fi
+	@# 兼容：如果有单文件 sidebarOrder.json，也复制
+	@if [ -f "/workspace/hugo-teek-site/data/sidebarOrder.json" ]; then \
+		cp /workspace/hugo-teek-site/data/sidebarOrder.json /workspace/hugo-teek-site/static/data/sidebarOrder.json; \
+		echo "   ✅ 已复制单文件侧边栏数据 (sidebarOrder.json)"; \
+	fi
 	@echo ""
 	@echo "📋 验证侧边栏数据..."
-	@if [ -f "/workspace/hugo-teek-site/data/sidebarOrder.json" ]; then \
-		echo "   ✅ sidebarOrder.json 已生成"; \
+	@if [ -d "/workspace/hugo-teek-site/data/sidebar" ]; then \
+		echo "   ✅ 拆分模式侧边栏数据已生成 (data/sidebar/)"; \
+		echo "   📊 文件数量: $$(ls /workspace/hugo-teek-site/data/sidebar/ | wc -l)"; \
+		for file in /workspace/hugo-teek-site/data/sidebar/*.json; do \
+			if [ -f "$$file" ]; then \
+				FILE_SIZE=$$(ls -lh "$$file" | awk '{print $$5}'); \
+				FILE_NAME=$$(basename "$$file"); \
+				echo "      - $$FILE_NAME: $$FILE_SIZE"; \
+			fi; \
+		done; \
+	elif [ -f "/workspace/hugo-teek-site/data/sidebarOrder.json" ]; then \
+		echo "   ✅ 单文件模式 sidebarOrder.json 已生成"; \
 		echo "   📊 Tree 节点数: $$(cat /workspace/hugo-teek-site/data/sidebarOrder.json | grep -o '"title"' | wc -l)"; \
 	else \
-		echo "   ❌ 警告: sidebarOrder.json 未生成！"; \
+		echo "   ❌ 警告: 侧边栏数据未生成！"; \
 		ls -la /workspace/hugo-teek-site/data/ || echo "   data 目录不存在"; \
 	fi
 	@echo ""
