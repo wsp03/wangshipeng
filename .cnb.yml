@@ -1,7 +1,5 @@
 master:
   push:
-    "volume-cache":
-      name: 云原生构建
       runner:
         cpus: 64
       imports:	
