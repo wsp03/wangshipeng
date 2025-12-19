@@ -9,8 +9,8 @@
   性能影响：
   - 预期构建性能提升：10-15%
 */}}
-{{- /* 动态获取当前 section 的根路径 */ -}}
-{{- $currentSection := .Section | default "docs" -}}
+{{- /* 动态获取当前 section 的根路径 - 强制使用 docs 作为内容根目录 */ -}}
+{{- $currentSection := "docs" -}}
 {{- $rootPath := printf "/%s" $currentSection -}}
 {{- $rootPathWithSlash := printf "%s/" $rootPath -}}
 {{- $root := site.GetPage $rootPath -}}
