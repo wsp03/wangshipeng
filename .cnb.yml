@@ -1,8 +1,8 @@
 master:
   push:
     name: 云原生构建
-    - runner:
-        cpus: 64
+    runner:
+      cpus: 64
     imports:	
       - https://cnb.cool/yuwen-gueen/secrets/-/blob/main/wiki.yml        
     docker:
