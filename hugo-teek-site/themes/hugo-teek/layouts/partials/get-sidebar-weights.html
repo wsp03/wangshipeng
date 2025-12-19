@@ -1,0 +1,30 @@
+{{/*
+  极速版：直接返回 weightsMap（零转换开销）
+  全局缓存（所有页面共享同一份）
+
+  支持两种数据源：
+  - 拆分模式：site.Data.sidebar.weights.weightsMap (推荐，性能更优)
+  - 传统模式：site.Data.sidebarOrder.weightsMap (向后兼容)
+*/}}
+{{- $sidebarOrder := site.Data.sidebarOrder -}}
+{{- $weights := dict -}}
+{{- if site.Data.sidebar.weights -}}
+  {{/* 拆分模式：从 sidebar/weights.json 读取 */}}
+  {{- $weights = site.Data.sidebar.weights.weightsMap -}}
+{{- else if $sidebarOrder -}}
+  {{/* 传统模式：从 sidebarOrder.json 读取（向后兼容） */}}
+  {{- if $sidebarOrder.weightsMap -}}
+    {{/* 新格式：直接使用 dict，零开销 */}}
+    {{- $weights = $sidebarOrder.weightsMap -}}
+  {{- else if reflect.IsSlice $sidebarOrder.weights -}}
+    {{/* 兼容旧格式：数组转换（性能较慢） */}}
+    {{- range $sidebarOrder.weights -}}
+      {{- $weights = merge $weights (dict .path .weight) -}}
+    {{- end -}}
+  {{- else -}}
+    {{/* 兼容最旧的 map 格式 */}}
+    {{- $weights = $sidebarOrder.weights -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $weights -}}

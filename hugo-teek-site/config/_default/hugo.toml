@@ -123,9 +123,9 @@ ignoreFiles = [
     notAlternative = true
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
-  page = ["HTML"]  # 只生成HTML,content.json由wechat命令生成
-  section = ["HTML", "RSS"]
+  home = ["HTML"]  # 暂时禁用 RSS 和 JSON 测试性能
+  page = ["HTML"]
+  section = ["HTML"]  # 暂时禁用 section RSS 测试性能
 
 [pagination]
   defaultContentLanguage = "zh-cn"

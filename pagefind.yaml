@@ -1,0 +1,11 @@
+---
+site: public
+showEmptyFilters: true
+root_selector: ".vp-doc.tk-doc-content, .article-card-compact, .tk-doc-header__title"
+exclude_selectors:
+  - ".material-symbols-outlined"
+  - "nav"
+  - "header" 
+  - "footer"
+  - ".card-meta-item"
+  - ".tk-article-meta__icon"

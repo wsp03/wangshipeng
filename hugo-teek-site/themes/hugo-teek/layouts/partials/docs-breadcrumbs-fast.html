@@ -1,0 +1,39 @@
+{{/*
+  极速版面包屑：O(1) 查表，零计算开销
+
+  性能对比：
+  - 旧版：遍历 .Ancestors，正则替换，O(n) 复杂度
+  - 新版：直接查 breadcrumbsMap，O(1) 复杂度
+
+  支持两种数据源：
+  - 拆分模式：site.Data.sidebar.breadcrumbs (推荐，性能更优)
+  - 传统模式：site.Data.sidebarOrder.breadcrumbsMap (向后兼容)
+*/}}
+{{- $current := . -}}
+
+{{/* 标准化文件路径 */}}
+{{- $relPath := $current.File.Path -}}
+{{- $relPath = strings.TrimPrefix "/" $relPath -}}
+{{- $relPath = strings.TrimPrefix ".content-vp-converted/docs/" $relPath -}}
+{{- $relPath = strings.TrimPrefix "content/docs/" $relPath -}}
+{{- $relPath = strings.TrimPrefix "docs/" $relPath -}}
+
+{{/* 从预生成的 breadcrumbsMap 中查表（支持拆分和传统模式） */}}
+{{- $breadcrumbsMap := site.Data.sidebar.breadcrumbs | default site.Data.sidebarOrder.breadcrumbsMap -}}
+{{- $breadcrumbs := index $breadcrumbsMap $relPath -}}
+
+{{ if $breadcrumbs }}
+<nav class="tk-breadcrumbs" aria-label="面包屑导航">
+  <ol class="tk-breadcrumbs__list">
+    {{ range $breadcrumbs }}
+    <li class="tk-breadcrumbs__item">
+      {{ if .isLink }}
+      <a href="{{ .url }}" class="tk-breadcrumbs__link">{{ .title }}</a>
+      {{ else }}
+      <span class="tk-breadcrumbs__text">{{ .title }}</span>
+      {{ end }}
+    </li>
+    {{ end }}
+  </ol>
+</nav>
+{{ end }}

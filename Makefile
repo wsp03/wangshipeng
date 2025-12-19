@@ -192,7 +192,9 @@ dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink 
 	@echo "   📂 内容目录: .content-vp-converted（VitePress 语法已转换）"
 	@echo "   💡 如需管理后台，请运行: make dev-admin"
 	@echo ""
-	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --buildDrafts
+# @hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --templateMetrics   --templateMetricsHints
+	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT)
+
 
 # 启动配置中心服务
 start-config:

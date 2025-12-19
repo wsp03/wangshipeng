@@ -29,11 +29,11 @@
         <!-- {{ partial "docs/article-style-toggle.html" . }} -->
         <header class="tk-doc-header">
           <div class="tk-doc-header__info" aria-label="文章信息">
-            {{ partial "docs-breadcrumbs.html" . }}
-            {{ partial "docs-meta.html" . }}
+            {{ partialCached "docs-breadcrumbs-fast.html" . .File.Path }}
+            {{ partialCached "docs-meta.html" . .File.Path }}
           </div>
           <h1 class="tk-doc-header__title">{{ .Title }}</h1>
-          {{ partial "article-last-updated.html" . }}
+          {{ partialCached "article-last-updated.html" . .File.Path }}
         </header>
 
         <div class="tk-vp-container">
@@ -42,10 +42,11 @@
           </div>
         </div>
 
-        {{ partial "doc-copyright.html" . }}
-        {{ partial "appreciation.html" . }}
-        {{ partial "docs-prev-next.html" . }}
-        {{ partial "docs-update.html" . }}
+        {{ partialCached "doc-copyright.html" . .Section }}
+        {{ partialCached "appreciation.html" . .Section }}
+        {{/* 极速版：O(1) 查表，零计算开销 */}}
+        {{ partialCached "docs-prev-next-fast.html" . .File.Path }}
+        {{ partialCached "docs-update.html" . .Section }}
 
         {{/* 评论区 */}}
         {{ if .Site.Params.comment.enabled }}
@@ -61,19 +62,19 @@
           <div class="aside-curtain"></div>
           <div class="aside-content">
             <div class="content tk-toc-wrapper">
-              {{ partial "docs-toc.html" (dict "page" . "variant" "docs") }}
+              {{ partialCached "docs-toc.html" (dict "page" . "variant" "docs") .File.Path }}
             </div>
           </div>
         </div>
       </aside>
 
       {{/* 移动端组件 - FAB按钮和TOC抽屉需要在Swup容器内，以便随页面更新 */}}
-      {{ partial "mobile-fab-buttons.html" . }}
+      {{ partialCached "mobile-fab-buttons.html" . .Section }}
       {{ partial "mobile-toc-drawer.html" . }}
     </div>
   </div>
 
-  {{/* 移动端侧边栏抽屉 - 保持在Swup容器外，因为显示的是全局导航 */}}
-  {{ partial "mobile-sidebar-drawer.html" . }}
+  {{/* 移动端侧边栏抽屉 - 按 section 缓存（同一分类共享） */}}
+  {{ partialCached "mobile-sidebar-drawer.html" . .Section }}
 </div>
 {{ end }}
