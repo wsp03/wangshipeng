@@ -25,6 +25,8 @@
     page_pv = true        # 显示页面浏览量
     site_pv = true        # 显示站点总浏览量
     site_uv = true        # 显示站点独立访客数
+    type = 'eo'           # 用于区分 EO 版本和 classic 版本
+    api = 'https://busuanzi-eo.xxdevops.cn/api/count' #  API 端点地址
 
   # Umami 网站分析
   [analytics.umami]
