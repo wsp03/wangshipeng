@@ -92,7 +92,16 @@ if exist "%TOOL_PATH%" (
 
             REM Compare versions (simple string comparison)
             if "!LOCAL_VERSION!" NEQ "%REMOTE_VERSION%" (
-                echo [*] Version mismatch, updating hugo-teek-tools.exe...
+                echo.
+                echo ====================================================
+                echo 🎉 NEW VERSION AVAILABLE!
+                echo ====================================================
+                echo Current version: !LOCAL_VERSION!
+                echo Latest version:  %REMOTE_VERSION%
+                echo.
+                echo Auto-updating hugo-teek-tools.exe...
+                echo ====================================================
+                echo.
                 set "NEED_DOWNLOAD=1"
                 del "%TOOL_PATH%" 2>nul
             ) else (
@@ -115,7 +124,13 @@ if defined NEED_DOWNLOAD (
     if exist "%TOOL_PATH%" (
         for %%A in ("%TOOL_PATH%") do (
             if %%~zA GTR 10240 (
-                echo [OK] hugo-teek-tools.exe downloaded successfully
+                echo.
+                echo ====================================================
+                echo ✅ UPDATE SUCCESSFUL!
+                echo ====================================================
+                echo hugo-teek-tools.exe updated to version %REMOTE_VERSION%
+                echo ====================================================
+                echo.
             ) else (
                 echo [ERROR] Download failed or file too small
                 del "%TOOL_PATH%" 2>nul
