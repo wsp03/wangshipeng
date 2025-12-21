@@ -18,7 +18,7 @@
   # 不蒜子访问统计
   [analytics.busuanzi]
     enabled = true  # 总开关：启用/禁用不蒜子统计
-    url = "https://cdn.xxdevops.cn/projects/busuanzi/js/busuanzi.js"
+    url = "https://busuanzi-eo.xxdevops.cn/busuanzi.eo.js"
     prefix = "busuanzi"
     style = "comma"       # 数字显示格式：comma（千分位）| none（纯数字）
     pjax = false

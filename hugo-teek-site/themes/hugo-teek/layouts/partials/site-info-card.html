@@ -226,12 +226,23 @@
       }, 60000);
     })();
 
-    // 兜底：直接请求 Busuanzi API 并填充（有值就显示，无值不显示）
+    // 兜底：直接请求 Busuanzi API 并填充（仅 classic 模式使用）
+    // EO 模式下，busuanzi.eo.js 已经通过 POST 自动处理统计和显示，无需兜底
     (function populateBusuanziFallback() {
       try {
+        var type = '{{ .Site.Params.analytics.busuanzi.type | default "classic" }}';
+
+        // EO 版本：完全由 busuanzi.eo.js 自动处理，跳过兜底逻辑
+        if (type === 'eo') {
+          console.log('[Busuanzi EO] 跳过兜底逻辑，由 busuanzi.eo.js 处理');
+          return;
+        }
+
+        // classic 版本才执行兜底逻辑
         var api = '{{ .Site.Params.analytics.busuanzi.api | default "https://busuanzi.xxdevops.cn/api" }}';
         var prefix = '{{ .Site.Params.analytics.busuanzi.prefix | default "busuanzi" }}';
         if (!api) return;
+
         fetch(api, { method: 'GET' }).then(function(r){ return r.json(); }).then(function(json){
           var data = json && (json.data || json) || {};
           var keys = ['site_pv','site_uv','page_pv','page_uv','today_pv','today_uv','yesterday_pv','yesterday_uv','month_pv','month_uv'];

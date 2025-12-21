@@ -119,7 +119,9 @@
 
 <!-- Performance: 预连接第三方域名 -->
 {{ if .Site.Params.analytics.busuanzi.enabled }}
-<link rel="preconnect" href="https://busuanzi.xxdevops.cn" crossorigin>
+{{ $busuanziUrl := .Site.Params.analytics.busuanzi.url | default "https://busuanzi-eo.xxdevops.cn/busuanzi.eo.js" }}
+{{ $busuanziDomain := replaceRE "^(https?://[^/]+).*$" "$1" $busuanziUrl }}
+<link rel="preconnect" href="{{ $busuanziDomain }}" crossorigin>
 {{ end }}
 {{ if .Site.Params.analytics.umami.enabled }}
 <link rel="preconnect" href="{{ .Site.Params.analytics.umami.url }}" crossorigin>

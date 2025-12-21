@@ -419,16 +419,30 @@
 {{ $busuanziPrefix := .Site.Params.analytics.busuanzi.prefix | default "busuanzi" }}
 {{ $busuanziStyle := .Site.Params.analytics.busuanzi.style | default "default" }}
 {{ $busuanziPjax := .Site.Params.analytics.busuanzi.pjax }}
+{{ $busuanziType := .Site.Params.analytics.busuanzi.type | default "classic" }}
+{{ if eq $busuanziType "eo" }}
+<!-- EO 版本：先设置全局配置（确保在 busuanzi.eo.js 加载前执行） -->
+<script>
+  window.BUSUANZI_API_URL = '{{ $busuanziApi }}';
+  window.BUSUANZI_CONFIG = {
+    apiUrl: '{{ $busuanziApi }}',
+    autoInit: true,
+    debug: false
+  };
+</script>
+{{ end }}
 <script>
 (function() {
   // 优化加载策略：减少延迟，提升用户体验
   function loadBusuanzi() {
     var script = document.createElement('script');
     script.src = '{{ $busuanziUrl }}';
+    {{ if eq $busuanziType "classic" }}
     script.setAttribute('data-api', '{{ $busuanziApi }}');
     script.setAttribute('data-prefix', '{{ $busuanziPrefix }}');
     script.setAttribute('data-style', '{{ $busuanziStyle }}');
     {{ if $busuanziPjax }}script.setAttribute('pjax', '');{{ end }}
+    {{ end }}
     script.async = true;
     document.body.appendChild(script);
   }
