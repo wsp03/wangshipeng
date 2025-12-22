@@ -157,6 +157,22 @@ gen-sidebar-order: check-bins
 		echo "   ✅ 已复制拆分侧边栏数据 (data/sidebar/ → static/data/sidebar/)"; \
 	fi
 
+# 生成侧边栏数据并拆分（优化版）
+.PHONY: gen-sidebar-split
+gen-sidebar-split: gen-sidebar-order
+	@echo "📦 拆分侧边栏数据..."
+	@node tools/split-sidebar-data.js
+	@echo "📋 同步 chunks 到 static 目录..."
+	@if [ -d "hugo-teek-site/data/sidebar/chunks" ]; then \
+		cp -r hugo-teek-site/data/sidebar/chunks hugo-teek-site/static/data/sidebar/; \
+		echo "   ✅ 已同步 chunks 目录"; \
+	fi
+	@if [ -f "hugo-teek-site/data/sidebar/index.json" ]; then \
+		cp hugo-teek-site/data/sidebar/index.json hugo-teek-site/static/data/sidebar/; \
+		echo "   ✅ 已同步 index.json"; \
+	fi
+	@echo "$(GREEN)✅ 侧边栏数据拆分完成$(NC)"
+
 # 生成索引页
 gen-index: check-bins
 	@echo "📄 生成索引页..."
@@ -174,7 +190,7 @@ gen-vp-convert: check-bins
 	@$(TOOLS_BIN) convert
 
 # 开发模式（统一流程，配置驱动）
-dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
+dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink gen-sidebar-split gen-index gen-vp-convert gen-doc-analysis
 	@echo "🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@echo "   💡 提示: 可通过 'make dev THEME=主题名' 手动覆盖"
 	@echo ""
@@ -264,7 +280,7 @@ cleanup-dev:
 	@$(MAKE) stop-config
 
 # 本地生产构建(如果有hugo 和 pagefind 在当前代码目录下)
-build: clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
+build: clean merge-config fix-frontmatter gen-permalink gen-sidebar-split gen-index gen-vp-convert gen-doc-analysis
 	@echo "🏗️  构建生产版本..."
 	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify

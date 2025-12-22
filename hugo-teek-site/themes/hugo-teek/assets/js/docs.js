@@ -5,6 +5,11 @@
   // 路径索引 Map (O(1) 查找优化)
   let pathIndexMap = null;
 
+  // 数据分片相关变量 (按需加载优化)
+  const categoryCache = new Map();
+  let sidebarIndex = null;
+  let currentCategoryId = null;
+
   document.addEventListener('DOMContentLoaded', function () {
     initSidebarToggle();
     initSidebarGlobalToggle();
@@ -166,15 +171,19 @@
 
       // 第二个 RAF: 在下一帧开始过渡
       requestAnimationFrame(() => {
+        // 启用硬件加速 (添加 .expanding 类)
+        itemElement.classList.add('expanding');
+
         itemsContainer.style.maxHeight = actualHeight + 'px';
         itemsContainer.classList.add('expanded');
         itemElement.classList.add('expanded');
         itemElement.classList.remove('collapsed');
 
-        // 过渡结束后移除固定高度
+        // 过渡结束后移除固定高度和 expanding 类
         const handleTransitionEnd = () => {
           itemsContainer.style.maxHeight = 'none';
           itemsContainer.dataset.expanding = 'false';
+          itemElement.classList.remove('expanding');  // 禁用硬件加速,节省内存
           itemsContainer.removeEventListener('transitionend', handleTransitionEnd);
         };
         itemsContainer.addEventListener('transitionend', handleTransitionEnd);

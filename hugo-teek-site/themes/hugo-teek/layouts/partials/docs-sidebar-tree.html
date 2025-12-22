@@ -98,28 +98,12 @@
   {{- $forceRender := .forceRender | default false -}}
   {{- $hasChildren := gt (len $node.children) 0 -}}
 
-  {{/* 判断是否应该渲染此节点（智能过滤） */}}
+  {{/* 禁用智能过滤 - 渲染所有节点（配合前端懒加载和性能优化） */}}
   {{- $nodePath := strings.TrimSuffix "/_index.md" $node.path -}}
-  {{- $shouldRender := $forceRender -}}
+  {{- $shouldRender := true -}}
 
-  {{- if not $shouldRender -}}
-    {{/* 1. 总是渲染前2层（提供基础导航） */}}
-    {{- if le $level 1 -}}
-      {{- $shouldRender = true -}}
-    {{/* 2. 当前页 */}}
-    {{- else if or (eq $node.path $currentPath) (eq $nodePath $currentPath) -}}
-      {{- $shouldRender = true -}}
-    {{/* 3. 祖先节点 */}}
-    {{- else if in $ancestorPaths $nodePath -}}
-      {{- $shouldRender = true -}}
-    {{/* 4. 当前页的兄弟和子节点（通过路径前缀判断） */}}
-    {{- else if and (ne $currentPath "") (or (strings.HasPrefix $nodePath (printf "%s/" (strings.TrimSuffix "/" $currentPath))) (strings.HasPrefix $currentPath (printf "%s/" (strings.TrimSuffix "/" $nodePath)))) -}}
-      {{- $shouldRender = true -}}
-    {{- end -}}
-  {{- end -}}
-
-  {{/* 过滤空目录 - 如果是文件夹但没有子内容，不渲染 */}}
-  {{- if and $shouldRender $node.isFolder (not $hasChildren) -}}
+  {{/* 仅过滤空目录 - 如果是文件夹但没有子内容，不渲染 */}}
+  {{- if and $node.isFolder (not $hasChildren) -}}
     {{- $shouldRender = false -}}
   {{- end -}}
 
