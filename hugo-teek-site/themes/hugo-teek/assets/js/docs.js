@@ -447,24 +447,45 @@
       }
     };
 
-    // 滚动到当前激活项
+    // 滚动到当前激活项（居中显示）
     const scrollToActiveItem = () => {
-      const activeItem = document.querySelector('.VPSidebarItem.is-active');
-      if (activeItem) {
-        const sidebar = document.querySelector('.VPSidebar');
-        if (sidebar) {
-          const itemTop = activeItem.offsetTop;
-          const sidebarHeight = sidebar.clientHeight;
-          const scrollTop = sidebar.scrollTop;
+      // 修复：正确的选择器应该是 .is-link 下的 .is-active
+      const activeLink = document.querySelector('.VPSidebarItem.is-link .item.is-active');
+      if (!activeLink) return;
 
-          // 如果激活项不在可视区域内，平滑滚动到该位置
-          if (itemTop < scrollTop || itemTop > scrollTop + sidebarHeight - 100) {
-            sidebar.scrollTo({
-              top: Math.max(0, itemTop - sidebarHeight / 2),
-              behavior: 'smooth'
-            });
-          }
-        }
+      // 查找实际的滚动容器
+      // 桌面端：.VPSidebar .nav (position: fixed 的滚动容器)
+      // 移动端：.VPSidebar
+      let scrollContainer = document.querySelector('.VPSidebar .nav');
+      if (!scrollContainer || getComputedStyle(scrollContainer).position !== 'fixed') {
+        // 如果.nav不是fixed定位（移动端），使用.VPSidebar
+        scrollContainer = document.querySelector('.VPSidebar');
+      }
+
+      if (!scrollContainer) return;
+
+      // 获取激活项相对于滚动容器的位置
+      const activeItem = activeLink.closest('.VPSidebarItem');
+      const containerRect = scrollContainer.getBoundingClientRect();
+      const itemRect = activeItem.getBoundingClientRect();
+
+      // 计算激活项在滚动容器中的相对位置
+      const itemRelativeTop = itemRect.top - containerRect.top + scrollContainer.scrollTop;
+      const containerHeight = scrollContainer.clientHeight;
+
+      // 计算居中位置：让激活项出现在容器的35%位置（视觉上偏上居中更舒适）
+      const targetScrollTop = Math.max(0, itemRelativeTop - containerHeight * 0.35);
+
+      // 检查是否需要滚动（如果已经接近居中位置，不滚动）
+      const currentScrollTop = scrollContainer.scrollTop;
+      const visibleTop = itemRelativeTop - currentScrollTop;
+      const isInComfortZone = visibleTop > containerHeight * 0.2 && visibleTop < containerHeight * 0.6;
+
+      if (!isInComfortZone) {
+        scrollContainer.scrollTo({
+          top: targetScrollTop,
+          behavior: 'smooth'
+        });
       }
     };
 
