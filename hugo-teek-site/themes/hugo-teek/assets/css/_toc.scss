@@ -26,7 +26,8 @@
   padding: 12px 12px 12px 16px;
   border-left: 1px dashed var(--vp-c-divider, #e2e8f0);
   max-height: inherit;
-  overflow: visible;
+  overflow-y: auto;
+  overflow-x: hidden;
   background: transparent;
 }
 
@@ -212,7 +213,8 @@
 .VPDocAsideOutline.tk-aside-outline--docs .outline-content {
   padding: 0;
   padding-left: 16px;
-  overflow-y: visible;
+  overflow-y: auto;
+  overflow-x: hidden;
   flex: 1;
   min-height: 0;
   max-height: 100%;
