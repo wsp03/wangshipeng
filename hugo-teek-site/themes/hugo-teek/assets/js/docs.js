@@ -991,4 +991,86 @@
   window.initSidebarToggle = initSidebarToggle;
   window.saveSidebarState = saveSidebarState;
   window.restoreSidebarState = restoreSidebarState;
+
+  /**
+   * 自动展开侧边栏到指定层级
+   * 用于在减少服务端渲染后，客户端补充完整树
+   */
+  let expandedCount = 0;
+
+  function autoExpandToLevel(targetLevel) {
+    // 等待 tree.json 加载完成
+    if (!window.sidebarData || !window.sidebarData.tree) {
+      setTimeout(() => autoExpandToLevel(targetLevel), 50);
+      return;
+    }
+
+    const startTime = performance.now();
+    const topLevelItems = document.querySelectorAll('.VPSidebarItem.level-0, .VPSidebarItem.level-1');
+
+    expandedCount = 0;
+    topLevelItems.forEach(item => {
+      expandToLevel(item, targetLevel, 0);
+    });
+
+    const duration = performance.now() - startTime;
+    console.log(`[Sidebar] Auto-expanded to level ${targetLevel} in ${duration.toFixed(2)}ms, expanded ${expandedCount} nodes`);
+  }
+
+  /**
+   * 递归展开单个节点到指定层级
+   */
+  function expandToLevel(item, targetLevel, currentLevel) {
+    if (currentLevel >= targetLevel) return;
+
+    // 如果是懒加载节点，触发加载
+    if (item.classList.contains('js-lazy-load')) {
+      loadChildren(item);
+      expandedCount++;
+
+      // 等待子节点加载完成后继续展开
+      setTimeout(() => {
+        const children = item.querySelectorAll(':scope > .items > .VPSidebarItem');
+        children.forEach(child => {
+          expandToLevel(child, targetLevel, currentLevel + 1);
+        });
+      }, 20);
+    }
+    // 如果是已渲染但折叠的节点，展开它
+    else if (item.classList.contains('collapsed')) {
+      const itemDiv = item.querySelector('.item');
+      if (itemDiv) {
+        toggleSection(item); // 使用已有的展开函数
+
+        // 递归展开子节点
+        const children = item.querySelectorAll(':scope > .items > .VPSidebarItem');
+        children.forEach(child => {
+          expandToLevel(child, targetLevel, currentLevel + 1);
+        });
+      }
+    }
+  }
+
+  /**
+   * 初始化自动展开功能
+   */
+  function initAutoExpand() {
+    // 等待 DOMContentLoaded 和 tree.json 加载完成
+    const targetLevel = 5; // 展开到第 5 层
+    const delay = 100; // 延迟 100ms，确保页面稳定
+
+    setTimeout(() => {
+      autoExpandToLevel(targetLevel);
+    }, delay);
+  }
+
+  // 在页面加载完成后执行
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAutoExpand);
+  } else {
+    initAutoExpand();
+  }
+
+  // 导出自动展开函数供外部使用
+  window.autoExpandToLevel = autoExpandToLevel;
 })();

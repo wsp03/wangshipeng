@@ -60,6 +60,7 @@
       document.body.classList.add('dark-mode');
     }
   </script>
+  {{- partial "svg-sprites.html" . -}}
   <div id="app"{{ if $appClasses }} class="{{ delimit $appClasses " " }}"{{ end }}>
     {{ if ne (default true $scrollProgress.enabled) false }}
       {{ partial "scroll-progress.html" . }}

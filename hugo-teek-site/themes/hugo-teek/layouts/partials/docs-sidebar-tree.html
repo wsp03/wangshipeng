@@ -14,8 +14,6 @@
 {{- $rootPath := printf "/%s" $currentSection -}}
 {{- $rootPathWithSlash := printf "%s/" $rootPath -}}
 {{- $root := site.GetPage $rootPath -}}
-{{- $folderIcon := `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg>` -}}
-{{- $docIcon := `<svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M623.104 76.8v159.232c0 30.72 25.088 55.808 55.808 55.808h169.472l-225.28-215.04z"/><path fill="currentColor" d="M848.384 317.44h-189.952c-34.304 0-62.464-28.16-62.464-62.464V76.8h-358.4c-34.304 0-62.464 28.16-62.464 62.464v745.472c0 34.304 28.16 62.464 62.464 62.464h548.864c34.304 0 62.464-28.16 62.464-62.464L848.384 317.44z m-578.56 101.376h271.872c18.432 0 33.792 15.36 33.792 33.792s-15.36 33.792-33.792 33.792H269.824c-18.432 0-33.792-15.36-33.792-33.792s15.36-33.792 33.792-33.792z m422.4 382.464H269.824c-18.432 0-33.792-15.36-33.792-33.792 0-18.432 15.36-33.792 33.792-33.792h422.4c18.432 0 33.792 15.36 33.792 33.792 0 18.944-14.848 33.792-33.792 33.792z m16.384-157.184H269.824c-18.432 0-33.792-15.36-33.792-33.792s15.36-33.792 33.792-33.792h438.784c18.432 0 33.792 15.36 33.792 33.792s-14.848 33.792-33.792 33.792z"/></svg>` -}}
 
 {{/* 使用缓存的辅助函数查找顶级 section（按页面路径缓存，避免不同顶级分类共享缓存） */}}
 {{- $topSection := partialCached "get-top-section.html" (dict "current" . "root" $root "rootPathWithSlash" $rootPathWithSlash) .RelPermalink -}}
@@ -73,7 +71,7 @@
         {{- range $sidebarTree -}}
           {{/* 匹配顶级 section 的 URL 路径 */}}
           {{- if eq .relPermalink $topSectionPath -}}
-            {{- template "teek-render-sidebar-node" (dict "node" . "level" 0 "folderIcon" $folderIcon "docIcon" $docIcon "currentPath" $currentPath "ancestorPaths" $ancestorPaths) -}}
+            {{- template "teek-render-sidebar-node" (dict "node" . "level" 0 "currentPath" $currentPath "ancestorPaths" $ancestorPaths) -}}
           {{- end -}}
         {{- end -}}
       {{- else -}}
@@ -95,8 +93,6 @@
 {{- define "teek-render-sidebar-node" -}}
   {{- $node := .node -}}
   {{- $level := .level -}}
-  {{- $folderIcon := .folderIcon -}}
-  {{- $docIcon := .docIcon -}}
   {{- $currentPath := .currentPath -}}
   {{- $ancestorPaths := .ancestorPaths -}}
   {{- $forceRender := .forceRender | default false -}}
@@ -143,20 +139,19 @@
       <div class="item"{{ if $hasChildren }} role="button" tabindex="0" aria-expanded="false" aria-label="展开/折叠 {{ $node.title }}"{{ end }}>
         <div class="indicator"></div>
         {{- if $hasChildren -}}
-          {{- $icon := ($folderIcon | safeHTML) -}}
           {{- if eq $level 0 -}}
             <h2 class="text">
-              <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
+              <svg class="sidebar-icon sidebar-icon--folder" aria-hidden="true"><use xlink:href="#icon-folder"/></svg>
               {{ $node.title }}
             </h2>
           {{- else if eq $level 1 -}}
             <h3 class="text">
-              <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
+              <svg class="sidebar-icon sidebar-icon--folder" aria-hidden="true"><use xlink:href="#icon-folder"/></svg>
               {{ $node.title }}
             </h3>
           {{- else -}}
             <span class="text">
-              <span class="sidebar-icon sidebar-icon--folder">{{ $icon }}</span>
+              <svg class="sidebar-icon sidebar-icon--folder" aria-hidden="true"><use xlink:href="#icon-folder"/></svg>
               {{ $node.title }}
             </span>
           {{- end -}}
@@ -164,26 +159,23 @@
             <span class="vpi-chevron-right caret-icon"></span>
           </div>
         {{- else -}}
-          {{- $icon := ($docIcon | safeHTML) -}}
           <a class="VPLink link" href="{{ $permalink }}" data-path="{{ $permalink }}">
-            <span class="sidebar-icon sidebar-icon--doc">{{ $icon }}</span>
+            <svg class="sidebar-icon sidebar-icon--doc" aria-hidden="true"><use xlink:href="#icon-doc"/></svg>
             <span class="text">{{ $node.title }}</span>
           </a>
         {{- end -}}
       </div>
       {{- if $hasChildren -}}
         <div class="items">
-          {{/* 递归渲染子节点 - 前3层强制渲染直接子节点，深层则由智能过滤决定 */}}
+          {{/* 递归渲染子节点 - 仅强制渲染 0-1 层，深层则由智能过滤决定 */}}
           {{- $forceRenderChildren := false -}}
-          {{- if le $level 5 -}}
+          {{- if le $level 1 -}}
             {{- $forceRenderChildren = true -}}
           {{- end -}}
           {{- range $node.children -}}
             {{- template "teek-render-sidebar-node" (dict
                 "node" .
                 "level" (add $level 1)
-                "folderIcon" $folderIcon
-                "docIcon" $docIcon
                 "currentPath" $currentPath
                 "ancestorPaths" $ancestorPaths
                 "forceRender" $forceRenderChildren) -}}
@@ -202,7 +194,7 @@
         <div class="item" role="button" tabindex="0" aria-expanded="false" aria-label="展开/折叠 {{ $node.title }}">
           <div class="indicator"></div>
           <span class="text">
-            <span class="sidebar-icon sidebar-icon--folder">{{ $folderIcon | safeHTML }}</span>
+            <svg class="sidebar-icon sidebar-icon--folder" aria-hidden="true"><use xlink:href="#icon-folder"/></svg>
             {{ $node.title }}
           </span>
           <div class="caret" role="presentation">
