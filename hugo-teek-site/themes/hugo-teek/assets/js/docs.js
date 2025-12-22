@@ -2,6 +2,9 @@
   // 全局变量存储侧边栏数据
   window.sidebarData = null;
 
+  // 路径索引 Map (O(1) 查找优化)
+  let pathIndexMap = null;
+
   document.addEventListener('DOMContentLoaded', function () {
     initSidebarToggle();
     initSidebarGlobalToggle();
@@ -14,7 +17,7 @@
   window.initSidebarGlobalToggle = initSidebarGlobalToggle;
   window.initTocHighlight = initTocHighlight;
   window.initLazySidebar = initLazySidebar; // 导出到全局
-  window.attachLazyLoadHandlers = attachLazyLoadHandlers; // 导出到全局（供Swup调用）
+  window.initSidebarEvents = initSidebarEvents; // 导出到全局（供Swup调用）
 
   // ========================================
   // 侧边栏懒加载相关函数
@@ -24,8 +27,8 @@
   function initLazySidebar() {
     // 检查是否已经加载过数据
     if (window.sidebarData) {
-      console.log('[Sidebar Lazy] Data already loaded, binding handlers');
-      attachLazyLoadHandlers();
+      console.log('[Sidebar Lazy] Data already loaded, initializing events');
+      initSidebarEvents();
       return;
     }
 
@@ -64,8 +67,11 @@
           };
           console.log('[Sidebar Lazy] ✓ Loaded sidebar data (split mode):', tree?.length || 0, 'top-level sections');
 
-          // 为所有懒加载占位符绑定事件
-          attachLazyLoadHandlers();
+          // 构建路径索引 (O(1) 查找优化)
+          pathIndexMap = buildPathIndex(tree);
+
+          // 初始化侧边栏事件委托
+          initSidebarEvents();
         })
         .catch(err => {
           console.error('[Sidebar Lazy] Failed to load sidebar data:', err);
@@ -84,31 +90,102 @@
     loadData();
   }
 
-  // 绑定懒加载事件处理器
-  function attachLazyLoadHandlers() {
-    const lazyItems = document.querySelectorAll('.VPSidebarItem.js-lazy-load');
-    console.log('[Sidebar Lazy] Found', lazyItems.length, 'lazy-load items');
+  // 初始化侧边栏事件委托 (单一监听器处理所有交互)
+  function initSidebarEvents() {
+    const sidebar = document.querySelector('.docs-sidebar, .VPSidebar');
+    if (!sidebar) {
+      console.warn('[Sidebar Events] 侧边栏元素未找到');
+      return;
+    }
 
-    lazyItems.forEach(item => {
-      const trigger = item.querySelector('.item');
-      if (!trigger) return;
+    // 防止重复初始化
+    if (sidebar.dataset.eventsInitialized) {
+      return;
+    }
+    sidebar.dataset.eventsInitialized = 'true';
 
-      // 标记是否已绑定
-      if (trigger.dataset.lazyBound) return;
-      trigger.dataset.lazyBound = 'true';
-
-      trigger.addEventListener('click', function(e) {
+    // 单一监听器代理所有点击事件
+    sidebar.addEventListener('click', (e) => {
+      // 1. 处理懒加载触发
+      const lazyTrigger = e.target.closest('.js-lazy-load:not(.js-loaded) .item');
+      if (lazyTrigger) {
         e.preventDefault();
         e.stopPropagation();
 
-        if (item.classList.contains('js-loaded')) {
-          // 已加载，执行正常展开/折叠
-          toggleSection(item);
-        } else {
-          // 首次点击，加载子节点
-          loadChildren(item);
+        const lazyItem = lazyTrigger.closest('.js-lazy-load');
+        if (lazyItem) {
+          if (lazyItem.classList.contains('js-loaded')) {
+            // 已加载,执行正常展开/折叠
+            toggleSection(lazyItem);
+          } else {
+            // 首次点击,加载子节点
+            loadChildren(lazyItem);
+          }
         }
-      }, { once: false });
+        return;
+      }
+
+      // 2. 处理已加载节点的折叠/展开
+      const collapsibleTrigger = e.target.closest('.VPSidebarItem.collapsible.js-loaded .item');
+      if (collapsibleTrigger) {
+        const treeItem = collapsibleTrigger.closest('.VPSidebarItem');
+        if (treeItem) {
+          toggleSection(treeItem);
+          e.preventDefault();
+        }
+      }
+    });
+
+    console.log('[Sidebar Events] 事件委托已初始化');
+  }
+
+  /**
+   * 安全展开侧边栏节点,避免空白显示
+   * @param {HTMLElement} itemsContainer - 子节点容器
+   * @param {HTMLElement} itemElement - 父节点元素
+   */
+  function expandNodeSafely(itemsContainer, itemElement) {
+    if (itemsContainer.dataset.expanding === 'true') return;
+    itemsContainer.dataset.expanding = 'true';
+
+    // 第一个 RAF: 确保 DOM 插入完成
+    requestAnimationFrame(() => {
+      // 临时设置为 auto 以计算实际高度
+      const originalMaxHeight = itemsContainer.style.maxHeight;
+      itemsContainer.style.maxHeight = 'none';
+      itemsContainer.style.visibility = 'hidden';
+      itemsContainer.style.position = 'absolute';
+
+      // 强制 reflow,获取实际内容高度
+      const actualHeight = itemsContainer.scrollHeight;
+
+      // 恢复原始状态
+      itemsContainer.style.maxHeight = originalMaxHeight;
+      itemsContainer.style.visibility = '';
+      itemsContainer.style.position = '';
+
+      // 第二个 RAF: 在下一帧开始过渡
+      requestAnimationFrame(() => {
+        itemsContainer.style.maxHeight = actualHeight + 'px';
+        itemsContainer.classList.add('expanded');
+        itemElement.classList.add('expanded');
+        itemElement.classList.remove('collapsed');
+
+        // 过渡结束后移除固定高度
+        const handleTransitionEnd = () => {
+          itemsContainer.style.maxHeight = 'none';
+          itemsContainer.dataset.expanding = 'false';
+          itemsContainer.removeEventListener('transitionend', handleTransitionEnd);
+        };
+        itemsContainer.addEventListener('transitionend', handleTransitionEnd);
+
+        // 兜底: 400ms后强制清理
+        setTimeout(() => {
+          if (itemsContainer.dataset.expanding === 'true') {
+            handleTransitionEnd();
+          }
+        }, 400);
+      });
     });
   }
 
@@ -126,8 +203,8 @@
     itemElement.classList.add('js-loading');
     console.log('[Sidebar Lazy] Loading children for:', nodePath);
 
-    // 在树中查找节点
-    const node = findNodeByPath(window.sidebarData.tree, nodePath);
+    // 使用 O(1) Map 索引查找节点
+    const node = findNodeByPath(nodePath);
 
     if (node && node.children && node.children.length > 0) {
       // 创建items容器
@@ -136,12 +213,14 @@
       itemsContainer.style.maxHeight = '0';
       itemsContainer.style.overflow = 'hidden';
 
-      // 渲染所有子节点
+      // 渲染所有子节点 (使用 DocumentFragment 批量插入,减少 reflow)
       const level = parseInt(itemElement.className.match(/level-(\d+)/)?.[1] || '0') + 1;
+      const fragment = document.createDocumentFragment();
       node.children.forEach(child => {
         const childElement = renderSidebarNode(child, level);
-        itemsContainer.appendChild(childElement);
+        fragment.appendChild(childElement);
       });
+      itemsContainer.appendChild(fragment);  // 一次性插入,单次 reflow
 
       // 插入DOM
       itemElement.appendChild(itemsContainer);
@@ -150,20 +229,11 @@
       itemElement.classList.remove('js-lazy-load', 'js-loading');
       itemElement.classList.add('js-loaded');
 
-      // 重新绑定新节点的事件（如果有懒加载子节点）
-      attachLazyLoadHandlers();
-
       // 为新创建的collapsible items绑定toggle事件
       initSidebarToggle();
 
-      // 立即展开（使用统一的方式）
-      requestAnimationFrame(() => {
-        itemElement.classList.add('expanded');
-        itemElement.classList.remove('collapsed');
-
-        // 使用固定的大值，与 toggleSection 保持一致
-        itemsContainer.style.maxHeight = '9999px';
-      });
+      // 安全展开节点,避免空白显示
+      expandNodeSafely(itemsContainer, itemElement);
 
       console.log('[Sidebar Lazy] Loaded', node.children.length, 'children for:', nodePath);
     } else {
@@ -173,19 +243,52 @@
     }
   }
 
-  // 在树中查找节点（递归）
-  function findNodeByPath(tree, path) {
-    for (const node of tree) {
-      const nodePath = node.path.replace(/\/_index\.md$/, '');
-      if (nodePath === path) {
-        return node;
-      }
-      if (node.children) {
-        const found = findNodeByPath(node.children, path);
-        if (found) return found;
-      }
+  /**
+   * 构建路径索引 Map (O(1) 查找优化)
+   * @param {Array} tree - 侧边栏树数据
+   * @returns {Map} 路径 → 节点信息映射
+   */
+  function buildPathIndex(tree) {
+    const map = new Map();
+
+    function traverse(nodes, ancestors = []) {
+      nodes.forEach(node => {
+        // 标准化路径
+        const nodePath = node.path.replace(/\/_index\.md$/, '');
+
+        // 存储节点 + 祖先链
+        map.set(nodePath, {
+          node: node,
+          ancestors: [...ancestors],
+          level: ancestors.length
+        });
+
+        // 递归处理子节点
+        if (node.children && Array.isArray(node.children)) {
+          traverse(node.children, [...ancestors, node]);
+        }
+      });
     }
-    return null;
+
+    traverse(tree);
+    console.log(`✅ 路径索引构建完成，共 ${map.size} 个节点`);
+    return map;
+  }
+
+  /**
+   * O(1) 查找节点
+   * @param {string} path - 文档路径
+   * @returns {Object|null} 节点对象
+   */
+  function findNodeByPath(path) {
+    if (!pathIndexMap) {
+      console.warn('⚠️ 路径索引尚未构建');
+      return null;
+    }
+
+    const normalizedPath = path.replace(/\/_index\.md$/, '');
+    const result = pathIndexMap.get(normalizedPath);
+    return result ? result.node : null;
   }
 
   // 渲染侧边栏节点（从JSON生成HTML）
