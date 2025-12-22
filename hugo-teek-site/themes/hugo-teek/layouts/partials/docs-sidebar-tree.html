@@ -175,7 +175,7 @@
         <div class="items">
           {{/* 递归渲染子节点 - 前3层强制渲染直接子节点，深层则由智能过滤决定 */}}
           {{- $forceRenderChildren := false -}}
-          {{- if le $level 2 -}}
+          {{- if le $level 5 -}}
             {{- $forceRenderChildren = true -}}
           {{- end -}}
           {{- range $node.children -}}
