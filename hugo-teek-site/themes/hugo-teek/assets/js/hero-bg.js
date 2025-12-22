@@ -578,26 +578,13 @@ class HeroBgSlider {
   }
 
   /**
-   * 更新导航栏样式
-   * @param {boolean} isLight - 是否为浅色壁纸
+   * 更新导航栏样式 - 已禁用自动换色，固定为白色文本
+   * @param {boolean} isLight - 是否为浅色壁纸（已忽略）
    */
   updateNavBarStyle(isLight) {
-    if (!this.navBar) {
-      console.warn('⚠️ 导航栏元素未找到 (.VPNavBar)');
-      return;
-    }
-
-    console.log('🔍 当前导航栏类:', this.navBar.className);
-
-    if (isLight) {
-      this.navBar.classList.add('light-bg');
-      console.log('🌕 浅色背景 → 黑色文字');
-      console.log('✅ 已添加 .light-bg 类，当前类:', this.navBar.className);
-    } else {
-      this.navBar.classList.remove('light-bg');
-      console.log('🌑 深色背景 → 白色文字');
-      console.log('✅ 已移除 .light-bg 类，当前类:', this.navBar.className);
-    }
+    // 导航栏文本颜色已固定为白色，不再随壁纸变化
+    // 保留方法但不执行任何操作
+    console.log('📌 导航栏文本颜色已固定，自动换色功能已禁用');
   }
 
 

@@ -34,11 +34,12 @@
     .VPNavBarMenuGroup .text,
     .VPNavBarMenuLink,
     .VPNavBarTitle .title {
-      color: #1a1a1a !important;
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 
       &.active,
       &:hover {
-        color: rgba(59, 130, 246, 1) !important;
+        color: rgb(61, 139, 255) !important;
       }
     }
 
@@ -47,26 +48,32 @@
     .VPSwitchAppearance,
     .social-link,
     .VPSocialLink {
-      color: #1a1a1a !important;
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
     }
 
     .DocSearch-Button {
-      color: #1a1a1a !important;
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 
       .DocSearch-Button-Placeholder {
-        color: rgba(0, 0, 0, 0.6) !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
       }
     }
 
     #clock,
     .header-clock .clock-time {
-      color: #1a1a1a !important;
+      background-color: transparent;
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 
       .hour,
       .minute,
       .second,
       .separator {
-        color: #1a1a1a !important;
+        color: #ffffff !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
       }
     }
 
@@ -89,6 +96,7 @@
     .VPNavBarMenuLink,
     .VPNavBarTitle .title {
       color: #ffffff !important;
+      text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 导航栏文本的阴影色
       transition: color 0.3s ease;
 
       &.active,
@@ -103,28 +111,33 @@
     .social-link,
     .VPSocialLink {
       color: #ffffff !important;
+      text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 导航栏文本的阴影色
       transition: color 0.3s ease;
     }
 
     .DocSearch-Button {
       background-color: rgba(0, 0, 0, 0.5);
       color: #ffffff !important;
+      text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 导航栏文本的阴影色
 
       .DocSearch-Button-Placeholder {
         color: rgba(255, 255, 255, 0.8) !important;
+        text-shadow: 0 1px 4px rgba(138, 43, 226, 0.6); // 导航栏文本的阴影色
       }
     }
 
     #clock,
     .header-clock .clock-time {
-      background-color: rgba(0, 0, 0, 0.2);
+      background-color: transparent;
       color: #ffffff !important;
+      text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 导航栏文本的阴影色
 
       .hour,
       .minute,
       .second,
       .separator {
         color: #ffffff !important;
+        text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 导航栏文本的阴影色
       }
     }
 
@@ -139,15 +152,15 @@
     }
   }
 
-  // 🚀 首页离开壁纸区：使用系统亮暗模式颜色
+  // 🚀 首页离开壁纸区：白色文字（固定）
   .home-page &.left-hero {
     .blogger-name,
     .VPNavBarMenu .text,
     .VPNavBarMenuGroup .text,
     .VPNavBarMenuLink,
     .VPNavBarTitle .title {
-      color: var(--text-color) !important;
-      text-shadow: none;
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 
       &.active,
       &:hover {
@@ -160,28 +173,33 @@
     .VPSwitchAppearance,
     .social-link,
     .VPSocialLink {
-      color: var(--text-color) !important;
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
     }
 
     .DocSearch-Button {
       background-color: var(--bg-color);
-      color: var(--text-color) !important;
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 
       .DocSearch-Button-Placeholder {
-        color: var(--text-secondary) !important;
+        color: rgba(255, 255, 255, 0.8) !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
       }
     }
 
     #clock,
     .header-clock .clock-time {
-      background-color: transparent;
-      color: var(--text-color) !important;
+      background-color: rgba(0, 0, 0, 0.2);
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 
       .hour,
       .minute,
       .second,
       .separator {
-        color: var(--text-color) !important;
+        color: #ffffff !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
       }
     }
 
@@ -264,9 +282,28 @@
         color: var(--text-secondary);
       }
     }
+
+    // 滚动后时钟样式
+    #clock,
+    .header-clock,
+    .header-clock .clock-time {
+      background-color: transparent !important;
+      backdrop-filter: none;
+      border: none;
+      box-shadow: none;
+    }
+
+    // 滚动后时钟文本添加紫色阴影
+    .header-clock .clock-time,
+    .header-clock .clock-time .hour,
+    .header-clock .clock-time .minute,
+    .header-clock .clock-time .second,
+    .header-clock .clock-time .separator {
+      text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8) !important; // w文本的阴影色
+    }
   }
 
-  // 非首页的Header样式（使用系统颜色）
+  // 非首页的Header样式（固定白色文本）
   body:not(.home-page) & {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -282,17 +319,65 @@
     .brand-name,
     .nav-link,
     .header-icon-btn {
-      color: var(--text-color);
-      text-shadow: none;
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
     }
 
     .search-icon {
-      color: var(--text-secondary);
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .header-clock {
+      background-color: transparent;
     }
 
     .header-clock .clock-time {
-      color: var(--text-color);
-      text-shadow: none;
+      background-color: transparent;
+      color: #ffffff !important;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+
+      .hour,
+      .minute,
+      .second,
+      .separator {
+        color: #ffffff !important;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+      }
+    }
+
+    // 深色模式下使用紫色阴影
+    .dark-mode & {
+      .brand-name,
+      .nav-link,
+      .header-icon-btn,
+      .search-icon,
+      .header-clock .clock-time,
+      .header-clock .clock-time .hour,
+      .header-clock .clock-time .minute,
+      .header-clock .clock-time .second,
+      .header-clock .clock-time .separator {
+        text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 导航栏文本的阴影色
+      }
+    }
+  }
+
+  // ⏰ 定义时钟样式，又大又粗
+  .VPNavBarExtra .header-clock {
+    font-size: 18px !important;
+    font-weight: 900 !important;
+  }
+
+  .header-clock .clock-time {
+    font-size: 18px !important;
+    font-weight: 900 !important;
+
+    .hour,
+    .minute,
+    .second,
+    .separator {
+      font-size: 18px !important;
+      font-weight: 900 !important;
     }
   }
 
@@ -800,7 +885,8 @@
       margin-right: clamp(0.375rem, 2vw, 0.75rem);
 
       .clock-time {
-        font-size: 13px;
+        font-size: 16px !important;
+        font-weight: 900 !important;
       }
     }
 
