@@ -6,6 +6,9 @@ hugo-teek-site/resources/
 vitepress-theme-teek-1.5.1/
 hugo-teek-site/data/sidebarOrder.json
 hugo-teek-site/data/sidebar-order.json
+settings.*.json
+_index.md
+
 
 # 图库数据文件（不提交，可通过同步功能从文件系统重建）
 hugo-teek-site/data/gallery.json
@@ -70,6 +73,9 @@ tools/admin-server/web/dist/
 # 环境变量配置（不提交）
 .env
 admin-dist
-./hugo-teek-site/static/data/sidebarOrder.json
-./hugo-teek-site/static/data/sidebar
-./hugo-teek-site/data/sidebar
+
+# 自动生成的数据文件（不提交，运行 hugo-teek-tools.exe sidebar 生成）
+hugo-teek-site/static/data/sidebarOrder.json
+hugo-teek-site/static/data/sidebar/
+hugo-teek-site/data/sidebar/
+.cover-image-index.json
