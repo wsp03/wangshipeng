@@ -7,14 +7,90 @@
     initSidebarGlobalToggle();
     initTocHighlight();
     initLazySidebar(); // 新增：初始化侧边栏懒加载
+    setActiveSidebarItem(); // 新增：设置当前页面的侧边栏激活状态
     // initSidebarMarker();  // 暂时禁用，调试中
   });
+
+  // 设置当前页面的侧边栏激活状态
+  function setActiveSidebarItem() {
+    const currentUrl = window.location.pathname;
+    const sidebarItems = document.querySelectorAll('.VPSidebarItem');
+    
+    // 移除所有已有的激活状态
+    sidebarItems.forEach(item => {
+      item.classList.remove('is-active');
+      const itemElement = item.querySelector('.item');
+      if (itemElement) {
+        itemElement.classList.remove('is-active');
+      }
+    });
+    
+    // 查找匹配当前URL的侧边栏项
+    sidebarItems.forEach(item => {
+      const dataPath = item.dataset.path;
+      if (dataPath) {
+        // 比较路径，忽略末尾斜杠差异
+        const normalizedPath = dataPath.replace(/\/$/, '');
+        const normalizedCurrent = currentUrl.replace(/\/$/, '');
+        
+        if (normalizedPath === normalizedCurrent) {
+          // 添加激活状态
+          item.classList.add('is-active');
+          const itemElement = item.querySelector('.item');
+          if (itemElement) {
+            itemElement.classList.add('is-active');
+          }
+          return;
+        }
+      }
+    });
+  }
+
+  // 自动展开到当前激活项的所有父级目录
+  function expandToActiveItem() {
+    // 首先设置当前页面的激活状态
+    setActiveSidebarItem();
+    
+    const activeItem = document.querySelector('.VPSidebarItem.is-active');
+    if (!activeItem) return;
+
+    // 递归展开所有父级目录
+    const expandParent = (element) => {
+      const parent = element.parentElement;
+      if (!parent || parent.classList.contains('VPSidebar')) return;
+
+      // 检查父级是否是可折叠的侧边栏项
+      if (parent.classList.contains('VPSidebarItem') && 
+          parent.classList.contains('collapsible') && 
+          !parent.classList.contains('expanded')) {
+        
+        // 展开父级目录
+        const children = parent.querySelector('.items');
+        if (children) {
+          parent.classList.add('expanded');
+          parent.classList.remove('collapsed');
+          children.style.maxHeight = '9999px';
+          
+          // 递归处理更高层级的父级
+          expandParent(parent);
+        }
+      } else {
+        // 递归处理更高层级的父级
+        expandParent(parent);
+      }
+    };
+
+    // 从当前激活项开始，递归展开所有父级
+    expandParent(activeItem);
+  }
 
   window.initSidebarToggle = initSidebarToggle;
   window.initSidebarGlobalToggle = initSidebarGlobalToggle;
   window.initTocHighlight = initTocHighlight;
   window.initLazySidebar = initLazySidebar; // 导出到全局
   window.attachLazyLoadHandlers = attachLazyLoadHandlers; // 导出到全局（供Swup调用）
+  window.expandToActiveItem = expandToActiveItem; // 导出到全局
+  window.setActiveSidebarItem = setActiveSidebarItem; // 导出到全局（设置激活状态）
 
   // ========================================
   // 侧边栏懒加载相关函数
@@ -356,6 +432,41 @@
       }
     };
 
+    // 自动展开到当前激活项的所有父级目录
+    const expandToActiveItem = () => {
+      const activeItem = document.querySelector('.VPSidebarItem.is-active');
+      if (!activeItem) return;
+
+      // 递归展开所有父级目录
+      const expandParent = (element) => {
+        const parent = element.parentElement;
+        if (!parent || parent.classList.contains('VPSidebar')) return;
+
+        // 检查父级是否是可折叠的侧边栏项
+        if (parent.classList.contains('VPSidebarItem') && 
+            parent.classList.contains('collapsible') && 
+            !parent.classList.contains('expanded')) {
+          
+          // 展开父级目录
+          const children = parent.querySelector('.items');
+          if (children) {
+            parent.classList.add('expanded');
+            parent.classList.remove('collapsed');
+            children.style.maxHeight = '9999px';
+            
+            // 递归处理更高层级的父级
+            expandParent(parent);
+          }
+        } else {
+          // 递归处理更高层级的父级
+          expandParent(parent);
+        }
+      };
+
+      // 从当前激活项开始，递归展开所有父级
+      expandParent(activeItem);
+    };
+
     items.forEach((item) => {
       // 防止重复初始化（Swup替换侧边栏后会重新调用此函数）
       if (item.dataset.sidebarToggleInitialized) {
@@ -476,6 +587,9 @@
         }
       });
 
+      // 自动展开到当前激活项
+      expandToActiveItem();
+      
       // 滚动到当前激活项
       scrollToActiveItem();
     }, 150);
@@ -918,6 +1032,15 @@
         });
       }
 
+      // 设置当前页面的激活状态
+      setActiveSidebarItem();
+      
+      // 自动展开到当前激活项
+      expandToActiveItem();
+      
+      // 滚动到当前激活项
+      scrollToActiveItem();
+      
       // 恢复滚动位置
       if (state.scrollTop) {
         const sidebar = document.querySelector('.VPSidebar');
