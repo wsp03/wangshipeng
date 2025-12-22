@@ -17,8 +17,8 @@
 {{- $folderIcon := `<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg>` -}}
 {{- $docIcon := `<svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M623.104 76.8v159.232c0 30.72 25.088 55.808 55.808 55.808h169.472l-225.28-215.04z"/><path fill="currentColor" d="M848.384 317.44h-189.952c-34.304 0-62.464-28.16-62.464-62.464V76.8h-358.4c-34.304 0-62.464 28.16-62.464 62.464v745.472c0 34.304 28.16 62.464 62.464 62.464h548.864c34.304 0 62.464-28.16 62.464-62.464L848.384 317.44z m-578.56 101.376h271.872c18.432 0 33.792 15.36 33.792 33.792s-15.36 33.792-33.792 33.792H269.824c-18.432 0-33.792-15.36-33.792-33.792s15.36-33.792 33.792-33.792z m422.4 382.464H269.824c-18.432 0-33.792-15.36-33.792-33.792 0-18.432 15.36-33.792 33.792-33.792h422.4c18.432 0 33.792 15.36 33.792 33.792 0 18.944-14.848 33.792-33.792 33.792z m16.384-157.184H269.824c-18.432 0-33.792-15.36-33.792-33.792s15.36-33.792 33.792-33.792h438.784c18.432 0 33.792 15.36 33.792 33.792s-14.848 33.792-33.792 33.792z"/></svg>` -}}
 
-{{/* 使用缓存的辅助函数查找顶级 section（按 section 缓存） */}}
-{{- $topSection := partialCached "get-top-section.html" (dict "current" . "root" $root "rootPathWithSlash" $rootPathWithSlash) .Section -}}
+{{/* 使用缓存的辅助函数查找顶级 section（按页面路径缓存，避免不同顶级分类共享缓存） */}}
+{{- $topSection := partialCached "get-top-section.html" (dict "current" . "root" $root "rootPathWithSlash" $rootPathWithSlash) .RelPermalink -}}
 
 {{- if not $root -}}
   <p class="tk-text-muted">未找到文档内容。</p>
@@ -67,25 +67,12 @@
       {{- $sidebarTree := site.Data.sidebar.tree | default site.Data.sidebarOrder.tree -}}
 
       {{- if $sidebarTree -}}
-        {{/* 使用文件路径而不是URL路径进行匹配（避免 section mapping 干扰） */}}
-        {{- $topSectionFilePath := "" -}}
-        {{- if $topSection.File -}}
-          {{/* 从 File.Path 提取目录名（去掉 content/docs/ 前缀和 _index.md） */}}
-          {{- $filePath := $topSection.File.Path -}}
-          {{- $filePath = strings.TrimPrefix "content/docs/" $filePath -}}
-          {{- $filePath = strings.TrimPrefix "docs/" $filePath -}}
-          {{- $filePath = strings.TrimPrefix ".content-vp-converted/docs/" $filePath -}}
-          {{- if strings.HasSuffix $filePath "_index.md" -}}
-            {{- $topSectionFilePath = strings.TrimSuffix "/_index.md" $filePath -}}
-          {{- else -}}
-            {{- $topSectionFilePath = $filePath -}}
-          {{- end -}}
-        {{- end -}}
+        {{/* 使用 RelPermalink 进行匹配，因为 section mapping 会改变 URL */}}
+        {{- $topSectionPath := $topSection.RelPermalink -}}
 
         {{- range $sidebarTree -}}
-          {{/* 匹配顶级 section 的文件路径 */}}
-          {{- $nodePath := strings.TrimSuffix "/_index.md" .path -}}
-          {{- if eq $nodePath $topSectionFilePath -}}
+          {{/* 匹配顶级 section 的 URL 路径 */}}
+          {{- if eq .relPermalink $topSectionPath -}}
             {{- template "teek-render-sidebar-node" (dict "node" . "level" 0 "folderIcon" $folderIcon "docIcon" $docIcon "currentPath" $currentPath "ancestorPaths" $ancestorPaths) -}}
           {{- end -}}
         {{- end -}}
@@ -133,6 +120,11 @@
     {{- else if and (ne $currentPath "") (or (strings.HasPrefix $nodePath (printf "%s/" (strings.TrimSuffix "/" $currentPath))) (strings.HasPrefix $currentPath (printf "%s/" (strings.TrimSuffix "/" $nodePath)))) -}}
       {{- $shouldRender = true -}}
     {{- end -}}
+  {{- end -}}
+
+  {{/* 过滤空目录 - 如果是文件夹但没有子内容，不渲染 */}}
+  {{- if and $shouldRender $node.isFolder (not $hasChildren) -}}
+    {{- $shouldRender = false -}}
   {{- end -}}
 
   {{- if $shouldRender -}}
