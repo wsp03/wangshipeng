@@ -2,9 +2,17 @@
 // 文档标题锚点偏移（避免被导航栏遮挡）
 // ========================================
 .tk-doc-content,
-.vp-doc {
+.vp-doc,
+.VPDoc,
+.content-container {
   h1, h2, h3, h4, h5, h6 {
     scroll-margin-top: calc(var(--vp-nav-height, 64px) + var(--vp-layout-top-height, 0px) + 120px);
+  }
+  
+  // 📸 文章图片居中显示
+  img {
+    display: block;
+    margin: 0 auto;
   }
 }
 

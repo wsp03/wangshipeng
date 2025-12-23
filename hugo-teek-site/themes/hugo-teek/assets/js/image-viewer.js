@@ -278,7 +278,13 @@
     // Bind events
     closeBtn.addEventListener('click', destroy);
     overlay.addEventListener('click', (evt) => {
-      if (evt.target === overlay) destroy();
+      // Close when clicking overlay background or image container background
+      if (evt.target === overlay || evt.target === imgContainer) destroy();
+    });
+    
+    // Prevent image clicks from closing viewer but allow clicks outside image to close
+    img.addEventListener('click', (evt) => {
+      evt.stopPropagation();
     });
 
     if (prevBtn && nextBtn) {
@@ -382,6 +388,9 @@
 
   const onClick = (evt) => {
     let target = evt.target;
+
+    // Check if clicked inside an existing image viewer
+    if (target.closest('.tk-image-viewer')) return;
 
     // Check if clicked element is an image
     if (!target || target.tagName.toLowerCase() !== 'img') return;

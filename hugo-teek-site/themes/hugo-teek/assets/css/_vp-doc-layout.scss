@@ -186,19 +186,24 @@
           pointer-events: none;
         }
 
+        // 优化右侧边栏 - 即本页导航栏的样式
         .aside-content {
           display: flex;
           flex-direction: column;
-          max-height: calc(100vh - var(--vp-nav-height) - var(--vp-layout-top-height, 0px) - 80px);
-          padding-bottom: 32px;
-          overflow: visible;
+          // max-height: calc(100vh - var(--vp-nav-height) - var(--vp-layout-top-height, 0px) - 80px);
+          // padding-bottom: 32px;
+          // overflow: visible;
+          height: 100%;
+          max-height: 100%;
+          padding-bottom: 0;
+          overflow: hidden;
 
           .content {
             display: flex;
             flex-direction: column;
             flex: 1;
             min-height: 0;
-            overflow: visible;
+            overflow: auto; // 原visible
           }
         }
 
