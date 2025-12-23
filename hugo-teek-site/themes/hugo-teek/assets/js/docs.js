@@ -49,9 +49,8 @@
         const normalizedPath = dataPath.replace(/\/$/, '');
         const normalizedCurrent = currentUrl.replace(/\/$/, '');
 
-        console.log(`[Sidebar] 🔍 检查 [${checkedCount}]: ${dataPath} ${normalizedPath === normalizedCurrent ? '✓ 匹配' : '✗'}`);
-
         if (normalizedPath === normalizedCurrent) {
+          console.log(`[Sidebar] ✓ 匹配: ${dataPath}`);
           item.classList.add('is-active');
           const itemElement = item.querySelector('.item');
           if (itemElement) {
@@ -420,7 +419,19 @@
     const map = new Map();
 
     function traverse(nodes, ancestors = []) {
+      // 安全检查：确保 nodes 是数组
+      if (!Array.isArray(nodes)) {
+        console.warn('[buildPathIndex] nodes is not an array:', nodes);
+        return;
+      }
+
       nodes.forEach(node => {
+        // 安全检查：确保 node 是对象且有 path 属性
+        if (!node || typeof node !== 'object' || !node.path) {
+          console.warn('[buildPathIndex] Invalid node:', node);
+          return;
+        }
+
         // 标准化路径
         const nodePath = node.path.replace(/\/_index\.md$/, '');
 
@@ -436,6 +447,12 @@
           traverse(node.children, [...ancestors, node]);
         }
       });
+    }
+
+    // 安全检查：确保 tree 是数组
+    if (!Array.isArray(tree)) {
+      console.error('[buildPathIndex] tree is not an array:', tree);
+      return map;
     }
 
     traverse(tree);
@@ -1262,8 +1279,50 @@
       // 自动展开到当前激活项
       expandToActiveItem();
       
-      // 滚动到当前激活项
-      scrollToActiveItem();
+      // 滚动到当前激活项（使用 initSidebarToggle 中的内部函数）
+      // 由于 scrollToActiveItem 是 initSidebarToggle 的内部函数，需要在这里重新定义
+      const doScrollToActiveItem = () => {
+        // 修复：正确的选择器应该是 .is-link 下的 .is-active
+        const activeLink = document.querySelector('.VPSidebarItem.is-link .item.is-active');
+        if (!activeLink) return;
+
+        // 查找实际的滚动容器
+        // 桌面端：.VPSidebar .nav (position: fixed 的滚动容器)
+        // 移动端：.VPSidebar
+        let scrollContainer = document.querySelector('.VPSidebar .nav');
+        if (!scrollContainer || getComputedStyle(scrollContainer).position !== 'fixed') {
+          // 如果.nav不是fixed定位（移动端），使用.VPSidebar
+          scrollContainer = document.querySelector('.VPSidebar');
+        }
+
+        if (!scrollContainer) return;
+
+        // 获取激活项相对于滚动容器的位置
+        const activeItem = activeLink.closest('.VPSidebarItem');
+        const containerRect = scrollContainer.getBoundingClientRect();
+        const itemRect = activeItem.getBoundingClientRect();
+
+        // 计算激活项在滚动容器中的相对位置
+        const itemRelativeTop = itemRect.top - containerRect.top + scrollContainer.scrollTop;
+        const containerHeight = scrollContainer.clientHeight;
+
+        // 计算居中位置：让激活项出现在容器的35%位置（视觉上偏上居中更舒适）
+        const targetScrollTop = Math.max(0, itemRelativeTop - containerHeight * 0.35);
+
+        // 检查是否需要滚动（如果已经接近居中位置，不滚动）
+        const currentScrollTop = scrollContainer.scrollTop;
+        const visibleTop = itemRelativeTop - currentScrollTop;
+        const isInComfortZone = visibleTop > containerHeight * 0.2 && visibleTop < containerHeight * 0.6;
+
+        if (!isInComfortZone) {
+          scrollContainer.scrollTo({
+            top: targetScrollTop,
+            behavior: 'smooth'
+          });
+        }
+      };
+      
+      doScrollToActiveItem();
       
       // 恢复滚动位置
       if (state.scrollTop) {

@@ -100,7 +100,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0px;
 }
 
 .tk-aside-outline .vp-outline-item,
@@ -117,13 +117,13 @@
 .tk-aside-outline .outline-link,
 .VPDocAsideOutline .outline-link {
   display: block;
-  padding: 4px 8px 4px 0; // 增加上下padding,扩大点击区域
+  padding: 0 8px 0 0; // 移除上下padding
   color: var(--vp-c-text-2, var(--text-secondary));
   text-decoration: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  line-height: 24px; // 减小line-height，配合padding来控制总高度
+  line-height: 16px; // 进一步减小line-height
   font-size: 14px;
   font-weight: 400;
   cursor: pointer; // 确保鼠标指针正确显示
