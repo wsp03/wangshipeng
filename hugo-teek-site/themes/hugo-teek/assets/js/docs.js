@@ -703,7 +703,9 @@
       if (sectionTitle) {
         try {
           const expandedSections = JSON.parse(localStorage.getItem('sidebar-expanded') || '{}');
-          if (expandedSections[sectionTitle] && !parent.classList.contains('has-active')) {
+          // 优化：只有在 localStorage 中明确标记为 true 的项才展开
+          // 不自动展开到当前激活项的父级，除非用户之前手动展开过
+          if (expandedSections[sectionTitle] === true) {
             parent.classList.add('expanded');
             parent.classList.remove('collapsed');
             updateMaxHeight(parent, children);
@@ -744,6 +746,16 @@
 
     // 页面加载后，对所有展开项进行一次高度更新（从下往上）
     setTimeout(() => {
+      // 检查是否有 localStorage 记忆的展开状态
+      const hasSavedExpandedState = () => {
+        try {
+          const expandedSections = JSON.parse(localStorage.getItem('sidebar-expanded') || '{}');
+          return Object.values(expandedSections).some(v => v === true);
+        } catch (e) {
+          return false;
+        }
+      };
+
       // 先收集所有展开的项目
       const expandedItems = Array.from(document.querySelectorAll('.VPSidebarItem.collapsible.expanded'));
 
@@ -771,12 +783,12 @@
         }
       });
 
-      // 自动展开到当前激活项
-      if (window.expandToActiveItem) {
+      // 优化：只有在有 localStorage 记忆时才自动展开到当前激活项
+      if (window.expandToActiveItem && hasSavedExpandedState()) {
         window.expandToActiveItem();
       }
 
-      // 滚动到当前激活项
+      // 滚动到当前激活项（如果有激活项）
       scrollToActiveItem();
     }, 150);
   }
