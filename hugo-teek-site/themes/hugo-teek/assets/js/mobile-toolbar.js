@@ -142,28 +142,30 @@
             closeTocDrawer();
             deactivateButton(tocBtn);
 
-            // 等待动画完成后跳转
-            setTimeout(function () {
-              const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-nav-height')) || 64;
-              const layoutTopHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-layout-top-height')) || 0;
-              const toolbarHeight = 48; // 工具栏高度
-              const offset = navHeight + layoutTopHeight + toolbarHeight + 20; // 额外20px间距
+            // 缩短等待时间，使用requestAnimationFrame优化
+            requestAnimationFrame(() => {
+              setTimeout(function () {
+                const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-nav-height')) || 64;
+                const layoutTopHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-layout-top-height')) || 0;
+                const toolbarHeight = 48; // 工具栏高度
+                const offset = navHeight + layoutTopHeight + toolbarHeight + 20; // 额外20px间距
 
-              const targetPosition = heading.getBoundingClientRect().top + window.pageYOffset - offset;
+                const targetPosition = heading.getBoundingClientRect().top + window.pageYOffset - offset;
 
-              window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-              });
+                window.scrollTo({
+                  top: targetPosition,
+                  behavior: 'smooth'
+                });
 
-              history.replaceState(null, '', '#' + hash);
+                history.replaceState(null, '', '#' + hash);
 
-              // 高亮当前链接
-              tocLinks.forEach(function (l) {
-                l.classList.remove('active');
-              });
-              link.classList.add('active');
-            }, 300);
+                // 高亮当前链接
+                tocLinks.forEach(function (l) {
+                  l.classList.remove('active');
+                });
+                link.classList.add('active');
+              }, 200); // 缩短延迟
+            });
           }
         });
       });
@@ -172,7 +174,9 @@
     // 打开sidebar
     function openSidebar() {
       // 先关闭TOC抽屉（互斥）
-      closeTocDrawer();
+      if (tocDrawer && tocDrawer.classList.contains('open')) {
+        tocDrawer.classList.remove('open');
+      }
       deactivateButton(tocBtn);
 
       if (sidebar) {
@@ -181,6 +185,7 @@
         document.body.style.top = `-${scrollY}px`;
         document.body.setAttribute('data-scroll-y', scrollY);
 
+        // 批量DOM操作
         sidebar.classList.add('open');
         overlay.classList.add('active');
         document.body.classList.add('mobile-drawer-open');
@@ -189,7 +194,8 @@
 
     // 关闭sidebar
     function closeSidebar() {
-      if (sidebar) {
+      if (sidebar && sidebar.classList.contains('open')) {
+        // 批量DOM操作
         sidebar.classList.remove('open');
         overlay.classList.remove('active');
         document.body.classList.remove('mobile-drawer-open');
@@ -198,14 +204,18 @@
         const scrollY = parseInt(document.body.getAttribute('data-scroll-y') || '0', 10);
         document.body.style.top = '';
         document.body.removeAttribute('data-scroll-y');
-        window.scrollTo(0, scrollY);
+        if (scrollY > 0) {
+          window.scrollTo(0, scrollY);
+        }
       }
     }
 
     // 打开TOC抽屉
     function openTocDrawer() {
       // 先关闭侧边栏（互斥）
-      closeSidebar();
+      if (sidebar && sidebar.classList.contains('open')) {
+        sidebar.classList.remove('open');
+      }
       deactivateButton(menuBtn);
 
       if (tocDrawer) {
@@ -214,6 +224,7 @@
         document.body.style.top = `-${scrollY}px`;
         document.body.setAttribute('data-scroll-y', scrollY);
 
+        // 批量DOM操作
         tocDrawer.classList.add('open');
         overlay.classList.add('active');
         document.body.classList.add('mobile-drawer-open');
@@ -222,7 +233,8 @@
 
     // 关闭TOC抽屉
     function closeTocDrawer() {
-      if (tocDrawer) {
+      if (tocDrawer && tocDrawer.classList.contains('open')) {
+        // 批量DOM操作
         tocDrawer.classList.remove('open');
         overlay.classList.remove('active');
         document.body.classList.remove('mobile-drawer-open');
@@ -231,7 +243,9 @@
         const scrollY = parseInt(document.body.getAttribute('data-scroll-y') || '0', 10);
         document.body.style.top = '';
         document.body.removeAttribute('data-scroll-y');
-        window.scrollTo(0, scrollY);
+        if (scrollY > 0) {
+          window.scrollTo(0, scrollY);
+        }
       }
     }
 
@@ -306,38 +320,45 @@
       observer.observe(heading);
     });
 
-    // 滚动时手动检测最近的标题
+    // 滚动时手动检测最近的标题（防抖优化）
     let scrollTimeout;
+    let ticking = false;
     window.addEventListener('scroll', function () {
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(function () {
-        const headings = Array.from(linkMap.keys());
-        let closestHeading = null;
-        let closestDistance = Infinity;
+      if (!ticking) {
+        window.requestAnimationFrame(function() {
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(function () {
+            const headings = Array.from(linkMap.keys());
+            let closestHeading = null;
+            let closestDistance = Infinity;
 
-        headings.forEach(function (heading) {
-          const rect = heading.getBoundingClientRect();
-          const distance = Math.abs(rect.top - 100);
+            headings.forEach(function (heading) {
+              const rect = heading.getBoundingClientRect();
+              const distance = Math.abs(rect.top - 100);
 
-          if (rect.top < window.innerHeight && rect.top > -rect.height) {
-            if (distance < closestDistance) {
-              closestDistance = distance;
-              closestHeading = heading;
-            }
-          }
-        });
-
-        if (closestHeading && closestHeading !== activeHeading) {
-          activeHeading = closestHeading;
-          const link = linkMap.get(closestHeading);
-          if (link) {
-            links.forEach(function (l) {
-              l.classList.remove('active');
+              if (rect.top < window.innerHeight && rect.top > -rect.height) {
+                if (distance < closestDistance) {
+                  closestDistance = distance;
+                  closestHeading = heading;
+                }
+              }
             });
-            link.classList.add('active');
-          }
-        }
-      }, 50);
+
+            if (closestHeading && closestHeading !== activeHeading) {
+              activeHeading = closestHeading;
+              const link = linkMap.get(closestHeading);
+              if (link) {
+                links.forEach(function (l) {
+                  l.classList.remove('active');
+                });
+                link.classList.add('active');
+              }
+            }
+          }, 100); // 增加防抖延迟
+          ticking = false;
+        });
+        ticking = true;
+      }
     }, { passive: true });
 
     // 初始化 - 激活第一个链接或当前hash对应的链接

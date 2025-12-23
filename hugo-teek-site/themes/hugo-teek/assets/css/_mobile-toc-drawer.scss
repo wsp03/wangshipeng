@@ -28,15 +28,22 @@
   width: 100%;
   background: var(--vp-c-bg, var(--card-bg, #fff));
   border-radius: 0;
-  box-shadow: -2px 0 16px rgba(0, 0, 0, 0.15); // 左侧阴影
-  transform: translateX(100%); // 从右侧滑出
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -2px 0 16px rgba(0, 0, 0, 0.15);
+  transform: translate3d(100%, 0, 0); // 使用translate3d更好的性能
+  transition: transform 0.2s ease-out; // 使用ease-out更流畅，缩短到200ms
   pointer-events: all;
   display: flex;
   flex-direction: column;
+  will-change: transform;
+  backface-visibility: hidden;
+  // 添加硬件加速优化
+  -webkit-transform: translate3d(100%, 0, 0);
+  -webkit-backface-visibility: hidden;
+  -webkit-perspective: 1000;
 
   .mobile-toc-drawer.open & {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(0, 0, 0);
   }
 }
 

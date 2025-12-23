@@ -82,23 +82,24 @@
   }
 }
 
-// 遮罩层
+// 遮罩层 - 完全透明，仅用于点击关闭
 .mobile-toolbar-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(2px);
+  background: transparent; // 完全透明，不暗化背景
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
   z-index: 900;
+  pointer-events: none;
 
   &.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
   }
 }
 
@@ -122,10 +123,7 @@
       border-color: var(--vp-c-brand-1, #06b6d4);
     }
   }
-
-  .mobile-toolbar-overlay {
-    background: rgba(0, 0, 0, 0.7);
-  }
+  // 不需要遮罩层样式，因为是透明的
 }
 
 // 当工具栏显示时,为内容区域添加顶部间距
@@ -137,6 +135,39 @@
   // 调整内容区域顶部间距
   .tk-doc-header {
     margin-top: 0; // 移除原有的顶部边距
+  }
+
+  // 移动端字体整体缩小2px
+  .vp-doc, .tk-doc-content {
+    font-size: 14px; // 默认16px缩小到14px
+
+    p {
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: 28px; // 原30px
+    }
+
+    h2 {
+      font-size: 22px; // 原24px
+    }
+
+    h3 {
+      font-size: 18px; // 原20px
+    }
+
+    h4 {
+      font-size: 16px; // 原18px
+    }
+
+    h5, h6 {
+      font-size: 14px; // 原16px
+    }
+
+    li {
+      font-size: 14px;
+    }
   }
 }
 
