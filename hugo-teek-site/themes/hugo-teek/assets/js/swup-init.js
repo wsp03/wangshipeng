@@ -32,26 +32,31 @@
 
     // 页面切换后重新初始化 JavaScript（三级优先级，异步优化）
     swup.hooks.on('page:view', () => {
-      console.log('[Swup] 页面即时切换完成');
+      console.log('[Swup] 🔄 页面切换事件 - 重新初始化侧边栏');
+      console.log('[Swup] 📍 新页面URL:', window.location.pathname);
 
       // ============================================================
       // 优先级1：立即执行 - 关键路径脚本（阻塞主线程）
       // ============================================================
       // 侧边栏折叠交互：必须尽快绑定事件，否则用户点击无反应
       if (window.initSidebarToggle) {
+        console.log('[Swup] 🔧 重新初始化侧边栏折叠功能');
         window.initSidebarToggle();
       }
 
-      // 侧边栏懒加载：重新绑定事件（不重复加载JSON数据）
-      if (window.sidebarData && window.attachLazyLoadHandlers) {
-        // 数据已加载，只需重新绑定事件处理器
-        window.attachLazyLoadHandlers();
-        console.log('[Swup] 重新绑定侧边栏懒加载事件');
-      } else if (window.initLazySidebar) {
-        // 首次加载或数据未加载，完整初始化
-        window.initLazySidebar();
-        console.log('[Swup] 初始化侧边栏懒加载');
-      }
+      // 重新设置激活状态（延迟以确保DOM准备好）
+      setTimeout(() => {
+        if (window.setActiveSidebarItem) {
+          console.log('[Swup] 🎯 重新设置激活状态');
+          const found = window.setActiveSidebarItem();
+          if (found && window.expandToActiveItem) {
+            console.log('[Swup] 📂 展开父级目录');
+            window.expandToActiveItem();
+          } else {
+            console.warn('[Swup] ⚠️ 未找到匹配项');
+          }
+        }
+      }, 100);
 
       // 分享按钮初始化：必须尽快绑定，否则点击无反应
       if (window.initShareButton) {
@@ -69,7 +74,8 @@
       // TOC 高亮：给一点时间让 DOM 布局稳定，确保能正确获取元素高度
       if (window.initTocHighlight) {
         setTimeout(() => {
-             window.initTocHighlight();
+          console.log('[Swup] 📝 重新初始化TOC高亮');
+          window.initTocHighlight();
         }, 150);
       }
 

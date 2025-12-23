@@ -62,7 +62,21 @@
     <div class="sidebar-marker" aria-hidden="true"></div>
     <div class="group no-transition">
       {{/* 使用预生成的树形结构 - 支持拆分和传统模式 */}}
-      {{- $sidebarTree := site.Data.sidebar.tree | default site.Data.sidebarOrder.tree -}}
+      {{- $sidebarTreeData := site.Data.sidebar.tree | default site.Data.sidebarOrder -}}
+      {{- $sidebarTree := slice -}}
+      {{- $maxDepth := 2 -}}  {{/* 默认深度限制 */}}
+
+      {{/* 新格式：{ "tree": [...], "maxDepth": 5 } */}}
+      {{- if $sidebarTreeData.tree -}}
+        {{- $sidebarTree = $sidebarTreeData.tree -}}
+        {{- $maxDepth = $sidebarTreeData.maxDepth | default 2 -}}
+      {{/* 旧格式：直接是数组 [...] */}}
+      {{- else if reflect.IsSlice $sidebarTreeData -}}
+        {{- $sidebarTree = $sidebarTreeData -}}
+      {{- else if $sidebarTreeData.Tree -}}
+        {{/* 兼容传统单文件模式 */}}
+        {{- $sidebarTree = $sidebarTreeData.Tree -}}
+      {{- end -}}
 
       {{- if $sidebarTree -}}
         {{/* 使用 RelPermalink 进行匹配，因为 section mapping 会改变 URL */}}
@@ -71,7 +85,7 @@
         {{- range $sidebarTree -}}
           {{/* 匹配顶级 section 的 URL 路径 */}}
           {{- if eq .relPermalink $topSectionPath -}}
-            {{- template "teek-render-sidebar-node" (dict "node" . "level" 0 "currentPath" $currentPath "ancestorPaths" $ancestorPaths) -}}
+            {{- template "teek-render-sidebar-node" (dict "node" . "level" 0 "currentPath" $currentPath "ancestorPaths" $ancestorPaths "maxDepth" $maxDepth) -}}
           {{- end -}}
         {{- end -}}
       {{- else -}}
@@ -96,11 +110,12 @@
   {{- $currentPath := .currentPath -}}
   {{- $ancestorPaths := .ancestorPaths -}}
   {{- $forceRender := .forceRender | default false -}}
+  {{- $maxDepth := .maxDepth | default 2 -}}  {{/* 从JSON获取的最大深度，默认2 */}}
   {{- $hasChildren := gt (len $node.children) 0 -}}
 
-  {{/* 深度限制渲染策略 + 空目录过滤 */}}
+  {{/* 智能深度限制：渲染到maxDepth层，或强制渲染 */}}
   {{- $nodePath := strings.TrimSuffix "/_index.md" $node.path -}}
-  {{- $shouldRender := or (le $level 2) $forceRender -}}
+  {{- $shouldRender := or (le $level $maxDepth) $forceRender -}}
 
   {{/* 仅过滤空目录 - 如果是文件夹但没有子内容，不渲染 */}}
   {{- if and $node.isFolder (not $hasChildren) -}}
@@ -162,6 +177,7 @@
                 "level" (add $level 1)
                 "currentPath" $currentPath
                 "ancestorPaths" $ancestorPaths
+                "maxDepth" $maxDepth
                 "forceRender" $forceRenderChildren) -}}
           {{- end -}}
         </div>

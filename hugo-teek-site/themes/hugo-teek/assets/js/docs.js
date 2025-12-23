@@ -15,15 +15,19 @@
     initSidebarGlobalToggle();
     initTocHighlight();
     initLazySidebar(); // 新增：初始化侧边栏懒加载
-    setActiveSidebarItem(); // 新增：设置当前页面的侧边栏激活状态
+    // 移除同步调用 setActiveSidebarItem()
+    // 改为在 initLazySidebar 完成后调用（见第155行）
     // initSidebarMarker();  // 暂时禁用，调试中
   });
 
-  // 设置当前页面的侧边栏激活状态
+  // 设置当前页面的侧边栏激活状态（支持自动展开懒加载节点）
   function setActiveSidebarItem() {
     const currentUrl = window.location.pathname;
     const sidebarItems = document.querySelectorAll('.VPSidebarItem');
-    
+
+    console.log('[Sidebar] 🎯 设置激活项 - 当前URL:', currentUrl);
+    console.log('[Sidebar] 📊 侧边栏元素总数:', sidebarItems.length);
+
     // 移除所有已有的激活状态
     sidebarItems.forEach(item => {
       item.classList.remove('is-active');
@@ -32,35 +36,99 @@
         itemElement.classList.remove('is-active');
       }
     });
-    
+
     // 查找匹配当前URL的侧边栏项
+    let found = false;
+    let checkedCount = 0;
+
     sidebarItems.forEach(item => {
       const dataPath = item.dataset.path;
-      if (dataPath) {
+      if (dataPath && !found) {
+        checkedCount++;
         // 比较路径，忽略末尾斜杠差异
         const normalizedPath = dataPath.replace(/\/$/, '');
         const normalizedCurrent = currentUrl.replace(/\/$/, '');
-        
+
+        console.log(`[Sidebar] 🔍 检查 [${checkedCount}]: ${dataPath} ${normalizedPath === normalizedCurrent ? '✓ 匹配' : '✗'}`);
+
         if (normalizedPath === normalizedCurrent) {
-          // 添加激活状态
           item.classList.add('is-active');
           const itemElement = item.querySelector('.item');
           if (itemElement) {
             itemElement.classList.add('is-active');
+
+            // 确保indicator元素存在
+            if (!itemElement.querySelector('.indicator')) {
+              const indicator = document.createElement('div');
+              indicator.className = 'indicator';
+              itemElement.insertBefore(indicator, itemElement.firstChild);
+              console.log('[Sidebar] 📍 已添加indicator元素');
+            }
           }
-          return;
+          found = true;
+          console.log('[Sidebar] ✅ 激活成功:', dataPath);
         }
       }
     });
+
+    if (!found) {
+      console.warn('[Sidebar] ⚠️ 未找到匹配项');
+      console.log('[Sidebar] 💡 提示: 已检查', checkedCount, '个元素');
+
+      // 🆕 智能展开：尝试查找懒加载节点
+      console.log('[Sidebar] 🔍 查找可能包含当前页面的懒加载节点...');
+      const lazyItems = document.querySelectorAll('.VPSidebarItem.js-lazy-load');
+      console.log('[Sidebar] 📦 找到', lazyItems.length, '个懒加载节点');
+
+      lazyItems.forEach((lazyItem, idx) => {
+        const lazyPath = lazyItem.dataset.path;
+        if (lazyPath) {
+          const normalizedLazyPath = lazyPath.replace(/\/$/, '');
+          const normalizedCurrent = currentUrl.replace(/\/$/, '');
+
+          // 检查当前URL是否在这个懒加载节点的路径下
+          if (normalizedCurrent.startsWith(normalizedLazyPath + '/') ||
+              normalizedCurrent === normalizedLazyPath) {
+            console.log(`[Sidebar] 🎯 找到匹配的懒加载节点 [${idx + 1}]:`, lazyPath);
+            console.log('[Sidebar] 🚀 自动展开该节点以查找目标...');
+
+            // 展开懒加载节点
+            if (window.loadChildren) {
+              window.loadChildren(lazyItem);
+              // 标记找到了潜在匹配，等待懒加载完成后重新尝试
+              found = 'pending';
+            }
+          }
+        }
+      });
+
+      if (found === 'pending') {
+        // 等待懒加载完成后重新尝试激活
+        setTimeout(() => {
+          console.log('[Sidebar] 🔄 懒加载完成，重新尝试激活...');
+          setActiveSidebarItem();
+        }, 200);
+        return found;
+      }
+    }
+
+    return found;
   }
 
   // 自动展开到当前激活项的所有父级目录
   function expandToActiveItem() {
+    console.log('[Sidebar] 📂 开始展开到激活项...');
     // 首先设置当前页面的激活状态
     setActiveSidebarItem();
-    
+
     const activeItem = document.querySelector('.VPSidebarItem.is-active');
-    if (!activeItem) return;
+    if (!activeItem) {
+      console.warn('[Sidebar] ⚠️ 未找到激活项，无法展开');
+      return;
+    }
+
+    console.log('[Sidebar] ✓ 找到激活项:', activeItem.dataset.path);
+    let expandCount = 0;
 
     // 递归展开所有父级目录
     const expandParent = (element) => {
@@ -68,17 +136,19 @@
       if (!parent || parent.classList.contains('VPSidebar')) return;
 
       // 检查父级是否是可折叠的侧边栏项
-      if (parent.classList.contains('VPSidebarItem') && 
-          parent.classList.contains('collapsible') && 
+      if (parent.classList.contains('VPSidebarItem') &&
+          parent.classList.contains('collapsible') &&
           !parent.classList.contains('expanded')) {
-        
+
         // 展开父级目录
         const children = parent.querySelector('.items');
         if (children) {
           parent.classList.add('expanded');
           parent.classList.remove('collapsed');
           children.style.maxHeight = '9999px';
-          
+          expandCount++;
+
+          console.log(`[Sidebar] 📂 展开父级 [${expandCount}]:`, parent.dataset.path || '(未知路径)');
           // 递归处理更高层级的父级
           expandParent(parent);
         }
@@ -90,6 +160,7 @@
 
     // 从当前激活项开始，递归展开所有父级
     expandParent(activeItem);
+    console.log(`[Sidebar] ✅ 展开完成 - 共展开 ${expandCount} 个父级目录`);
   }
 
   window.initSidebarToggle = initSidebarToggle;
@@ -146,13 +217,25 @@
             breadcrumbsMap: breadcrumbs,
             tree: tree
           };
-          console.log('[Sidebar Lazy] ✓ Loaded sidebar data (split mode):', tree?.length || 0, 'top-level sections');
+          console.log('[Sidebar] ✅ 数据加载完成 - 树节点数:', tree?.length || 0);
 
           // 构建路径索引 (O(1) 查找优化)
           pathIndexMap = buildPathIndex(tree);
 
           // 初始化侧边栏事件委托
           initSidebarEvents();
+
+          // ✅ 新增：JSON加载完成后设置激活状态并展开
+          console.log('[Sidebar] 🚀 准备激活当前页面...');
+          requestAnimationFrame(() => {
+            const found = setActiveSidebarItem();
+            if (found) {
+              console.log('[Sidebar] 📂 展开父级目录...');
+              expandToActiveItem();
+            } else {
+              console.warn('[Sidebar] ⚠️ 未能激活项，跳过展开');
+            }
+          });
         })
         .catch(err => {
           console.error('[Sidebar Lazy] Failed to load sidebar data:', err);
@@ -566,39 +649,7 @@
     };
 
     // 自动展开到当前激活项的所有父级目录
-    const expandToActiveItem = () => {
-      const activeItem = document.querySelector('.VPSidebarItem.is-active');
-      if (!activeItem) return;
-
-      // 递归展开所有父级目录
-      const expandParent = (element) => {
-        const parent = element.parentElement;
-        if (!parent || parent.classList.contains('VPSidebar')) return;
-
-        // 检查父级是否是可折叠的侧边栏项
-        if (parent.classList.contains('VPSidebarItem') && 
-            parent.classList.contains('collapsible') && 
-            !parent.classList.contains('expanded')) {
-          
-          // 展开父级目录
-          const children = parent.querySelector('.items');
-          if (children) {
-            parent.classList.add('expanded');
-            parent.classList.remove('collapsed');
-            children.style.maxHeight = '9999px';
-            
-            // 递归处理更高层级的父级
-            expandParent(parent);
-          }
-        } else {
-          // 递归处理更高层级的父级
-          expandParent(parent);
-        }
-      };
-
-      // 从当前激活项开始，递归展开所有父级
-      expandParent(activeItem);
-    };
+    // 注意：此处使用全局的 expandToActiveItem 函数，已在第82-119行定义
 
     items.forEach((item) => {
       // 防止重复初始化（Swup替换侧边栏后会重新调用此函数）
@@ -721,8 +772,10 @@
       });
 
       // 自动展开到当前激活项
-      expandToActiveItem();
-      
+      if (window.expandToActiveItem) {
+        window.expandToActiveItem();
+      }
+
       // 滚动到当前激活项
       scrollToActiveItem();
     }, 150);
@@ -1329,4 +1382,105 @@
 
   // 导出自动展开函数供外部使用
   window.autoExpandToLevel = autoExpandToLevel;
+
+  // ========================================
+  // 调试辅助工具
+  // ========================================
+
+  /**
+   * 侧边栏调试函数 - 在浏览器控制台输入 debugSidebar() 使用
+   */
+  window.debugSidebar = function() {
+    console.log('\n' + '='.repeat(60));
+    console.log('🔍 侧边栏调试信息');
+    console.log('='.repeat(60));
+
+    // 基础信息
+    console.log('\n📍 当前页面:');
+    console.log('  URL:', window.location.pathname);
+    console.log('  Hash:', window.location.hash);
+
+    // DOM元素统计
+    console.log('\n📊 DOM元素:');
+    const sidebarItems = document.querySelectorAll('.VPSidebarItem');
+    console.log('  侧边栏总元素:', sidebarItems.length);
+    console.log('  - 文件夹 (collapsible):', document.querySelectorAll('.VPSidebarItem.collapsible').length);
+    console.log('  - 文档链接 (is-link):', document.querySelectorAll('.VPSidebarItem.is-link').length);
+    console.log('  - 懒加载占位符:', document.querySelectorAll('.VPSidebarItem.js-lazy-load').length);
+    console.log('  - 已加载节点:', document.querySelectorAll('.VPSidebarItem.js-loaded').length);
+
+    // 激活状态
+    console.log('\n✅ 激活状态:');
+    const activeItems = document.querySelectorAll('.VPSidebarItem.is-active');
+    const activeItemElements = document.querySelectorAll('.VPSidebarItem .item.is-active');
+    console.log('  激活的VPSidebarItem:', activeItems.length);
+    console.log('  激活的.item元素:', activeItemElements.length);
+
+    if (activeItems.length > 0) {
+      activeItems.forEach((item, idx) => {
+        console.log(`  [${idx + 1}] data-path:`, item.dataset.path);
+        const indicator = item.querySelector('.indicator');
+        console.log(`      indicator存在:`, !!indicator);
+        if (indicator) {
+          const styles = getComputedStyle(indicator);
+          console.log(`      indicator背景:`, styles.background);
+        }
+      });
+    } else {
+      console.warn('  ⚠️ 未找到激活的侧边栏项');
+    }
+
+    // 数据加载状态
+    console.log('\n💾 数据状态:');
+    console.log('  sidebarData:', window.sidebarData ? '✓ 已加载' : '✗ 未加载');
+    if (window.sidebarData) {
+      console.log('  - 树节点数:', window.sidebarData.tree?.length || 0);
+      console.log('  - 权重数据:', window.sidebarData.weights ? '✓' : '✗');
+      console.log('  - 面包屑数据:', window.sidebarData.breadcrumbsMap ? '✓' : '✗');
+    }
+
+    // 路径匹配分析
+    console.log('\n🔍 路径匹配分析:');
+    const currentUrl = window.location.pathname;
+    const normalizedCurrent = currentUrl.replace(/\/$/, '');
+
+    let exactMatches = [];
+    let potentialMatches = [];
+
+    sidebarItems.forEach(item => {
+      const path = item.dataset.path;
+      if (path) {
+        const normalizedPath = path.replace(/\/$/, '');
+        if (normalizedPath === normalizedCurrent) {
+          exactMatches.push({ element: item, path: path });
+        } else if (normalizedPath.includes(normalizedCurrent) || normalizedCurrent.includes(normalizedPath)) {
+          potentialMatches.push({ element: item, path: path });
+        }
+      }
+    });
+
+    console.log('  精确匹配:', exactMatches.length);
+    exactMatches.forEach((match, idx) => {
+      console.log(`    [${idx + 1}]`, match.path);
+    });
+
+    if (potentialMatches.length > 0) {
+      console.log('  可能匹配:', potentialMatches.length);
+      potentialMatches.slice(0, 5).forEach((match, idx) => {
+        console.log(`    [${idx + 1}]`, match.path);
+      });
+    }
+
+    // 展开状态
+    console.log('\n📂 展开状态:');
+    const expanded = document.querySelectorAll('.VPSidebarItem.expanded');
+    const collapsed = document.querySelectorAll('.VPSidebarItem.collapsed');
+    console.log('  已展开:', expanded.length);
+    console.log('  已折叠:', collapsed.length);
+
+    console.log('\n' + '='.repeat(60) + '\n');
+  };
+
+  // 启动时提示
+  console.log('[Sidebar] 💡 调试工具已加载 - 在控制台输入 debugSidebar() 查看详细信息');
 })();
