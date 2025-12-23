@@ -845,7 +845,7 @@
   let tocCleanup = null;  // 全局变量存储清理函数
 
   function initTocHighlight() {
-    // 1. 清理旧的副作用（观察者、事件监听器等）
+    //1. 清理旧的副作用（观察者、事件监听器等）
     if (tocCleanup) {
       tocCleanup();
       tocCleanup = null;
@@ -856,12 +856,28 @@
       tocObserver = null;
     }
 
-    // 2. 获取 DOM 元素
+    //2. 获取 DOM 元素
     const toc = document.querySelector('.VPDocAsideOutline');
     if (!toc) return;
 
     const links = toc.querySelectorAll('.outline-link');
     if (!links.length) return;
+
+    // 为被截断的 TOC 链接添加 data-title 属性（用于悬停显示完整文本）
+    links.forEach(link => {
+      // 检查文本是否被截断（scrollWidth > clientWidth）
+      if (link.scrollWidth > link.clientWidth) {
+        const text = link.textContent.trim();
+        if (text && !link.hasAttribute('data-title')) {
+          link.setAttribute('data-title', text);
+        }
+      } else {
+        // 移除不需要的 data-title 属性
+        if (link.hasAttribute('data-title')) {
+          link.removeAttribute('data-title');
+        }
+      }
+    });
 
     const scrollContainer = toc.querySelector('[data-outline-scroll]');
     const marker = toc.querySelector('.outline-marker');

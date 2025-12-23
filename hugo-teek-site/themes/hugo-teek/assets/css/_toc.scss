@@ -133,6 +133,44 @@
     transform 0.2s ease,
     font-weight 0.15s ease;
   will-change: transform, color;
+  position: relative; // 为伪元素定位做准备
+}
+
+// 悬停时显示完整文本（仅当文本被截断时）
+.tk-aside-outline .outline-link:hover::before,
+.VPDocAsideOutline .outline-link:hover::before {
+  content: attr(data-title);
+  position: absolute;
+  z-index: 1000;
+  left: 0;
+  top: 100%;
+  margin-top: 4px;
+  background: var(--vp-c-bg-soft, rgba(0, 0, 0, 0.85));
+  color: var(--vp-c-text-1, #fff);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: normal;
+  max-width: 300px;
+  word-wrap: break-word;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.tk-aside-outline .outline-link:hover::before,
+.VPDocAsideOutline .outline-link:hover::before {
+  opacity: 1;
+}
+
+// 暗色模式调整
+.dark .tk-aside-outline .outline-link:hover::before,
+.dark .VPDocAsideOutline .outline-link:hover::before {
+  background: var(--vp-c-bg-soft, rgba(255,255,255, 0.95));
+  color: var(--vp-c-text-1, #000);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .tk-aside-outline .outline-link:hover,
