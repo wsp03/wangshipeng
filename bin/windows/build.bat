@@ -113,6 +113,13 @@ if errorlevel 1 (
 )
 
 echo.
+echo [*] Cleaning legacy data files...
+if exist "hugo-teek-site\public\data\sidebarOrder.json" (
+    del /Q "hugo-teek-site\public\data\sidebarOrder.json"
+    echo Removed legacy sidebarOrder.json ^(863KB^)
+)
+
+echo.
 echo ====================================================
 echo Generate Search Index
 echo ====================================================

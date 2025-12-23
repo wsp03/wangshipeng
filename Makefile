@@ -278,8 +278,10 @@ build: clean merge-config fix-frontmatter gen-permalink gen-sidebar-split gen-in
 	@echo "🏗️  构建生产版本..."
 	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
-	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB), 8 并发)..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB) --exclude-selectors "nav,aside,footer,.toc,.sidebar" --workers 8
+	@echo "🧹 清理遗留数据文件..."
+	@rm -f hugo-teek-site/public/data/sidebarOrder.json && echo "   ✅ 已删除 sidebarOrder.json (863KB)" || true
+	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."
+	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB) --exclude-selectors "nav,aside,footer,.toc,.sidebar"
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
 # docker镜像生产构建(容器内置 hugo 和 pagefind)
@@ -349,6 +351,9 @@ build-docker:
 		exit 1; \
 	fi
 	@/usr/local/bin/hugo --environment=$$THEME --source=hugo-teek-site --contentDir=.content-vp-converted --minify
+	@echo ""
+	@echo "🧹 清理遗留数据文件..."
+	@rm -f /workspace/hugo-teek-site/public/data/sidebarOrder.json && echo "   ✅ 已删除 sidebarOrder.json (863KB)" || true
 	@echo ""
 	@echo "🔍 [10/10] 生成 Pagefind 搜索索引..."
 	@/usr/local/bin/pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "{docs,topic}/**/*.html" --exclude-selectors "nav,aside,footer,.toc,.sidebar"
