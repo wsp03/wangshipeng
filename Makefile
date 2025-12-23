@@ -371,6 +371,9 @@ clean:
 		rm -rf hugo-teek-site/.content-vp-converted; \
 		rm -rf hugo-teek-site/config/_default/params.toml; \
 	fi
+	@echo "🧹 清理自动生成的数据文件..."
+	@rm -rf hugo-teek-site/data/sidebar
+	@rm -rf hugo-teek-site/static/data/sidebar
 	@echo "✅ 清理完成"
 
 # ============================================

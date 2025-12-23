@@ -74,6 +74,11 @@ echo.
 
 bin\windows\hugo-teek-tools.exe clean
 
+REM Clean auto-generated sidebar data
+echo Cleaning auto-generated sidebar data...
+if exist "hugo-teek-site\data\sidebar" rmdir /s /q "hugo-teek-site\data\sidebar"
+if exist "hugo-teek-site\static\data\sidebar" rmdir /s /q "hugo-teek-site\static\data\sidebar"
+
 echo.
 echo ====================================================
 echo Merge Configurations
