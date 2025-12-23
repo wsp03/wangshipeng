@@ -216,10 +216,10 @@
             breadcrumbsMap: breadcrumbs,
             tree: tree
           };
-          console.log('[Sidebar] ✅ 数据加载完成 - 树节点数:', tree?.length || 0);
+          console.log('[Sidebar] ✅ 数据加载完成 - 树节点数:', tree?.tree?.length || 0);
 
-          // 构建路径索引 (O(1) 查找优化)
-          pathIndexMap = buildPathIndex(tree);
+          // 构建路径索引 (O(1) 查找优化) - 传入 tree.tree 而不是整个对象
+          pathIndexMap = buildPathIndex(tree.tree);
 
           // 初始化侧边栏事件委托
           initSidebarEvents();
