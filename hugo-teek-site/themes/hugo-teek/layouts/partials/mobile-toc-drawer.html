@@ -1,13 +1,8 @@
-{{/* Mobile TOC Drawer - 移动端本页大纲抽屉 */}}
+{{/* Mobile TOC Drawer - 移动端本页大纲抽屉（从右侧滑出） */}}
 {{- with .TableOfContents }}
   {{- if in . "<li" }}
   <div class="mobile-toc-drawer" id="mobile-toc-drawer">
     <div class="mobile-toc-drawer__container">
-      {{/* 拖拽指示器 */}}
-      <div class="mobile-toc-drawer__handle" aria-hidden="true">
-        <div class="handle-bar"></div>
-      </div>
-
       {{/* 标题 */}}
       <div class="mobile-toc-drawer__header">
         <h2 class="drawer-title">本页导航</h2>

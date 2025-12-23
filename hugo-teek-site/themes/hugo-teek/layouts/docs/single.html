@@ -1,4 +1,7 @@
 {{ define "main" }}
+{{/* 移动端工具栏 - 在容器外部，固定在顶部 */}}
+{{ partial "mobile-toolbar.html" . }}
+
 <div class="VPDoc has-sidebar tk-card">
   <div class="container">
     <aside class="VPSidebar" id="VPSidebarContainer" aria-label="文档导航">
@@ -68,13 +71,12 @@
         </div>
       </aside>
 
-      {{/* 移动端组件 - FAB按钮和TOC抽屉需要在Swup容器内，以便随页面更新 */}}
-      {{ partialCached "mobile-fab-buttons.html" . .Section }}
+      {{/* 移动端组件 */}}
       {{ partial "mobile-toc-drawer.html" . }}
     </div>
   </div>
 
-  {{/* 移动端侧边栏抽屉 - 按 section 缓存（同一分类共享） */}}
+  {{/* 移动端侧边栏抽屉 */}}
   {{ partialCached "mobile-sidebar-drawer.html" . .Section }}
 </div>
 {{ end }}

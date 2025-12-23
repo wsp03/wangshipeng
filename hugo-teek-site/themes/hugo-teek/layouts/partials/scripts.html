@@ -350,12 +350,19 @@
     <script defer src="{{ $styleJs.RelPermalink }}"></script>
   {{ end }}
   {{/* share-card.js已移至全局加载 */}}
-  {{/* 移动端FAB按钮交互 */}}
+  {{/* 移动端工具栏交互 - 新版 */}}
+  {{ $mobileToolbarJs := resources.Get "js/mobile-toolbar.js" }}
+  {{ if $mobileToolbarJs }}
+    {{ $mobileToolbarJs = $mobileToolbarJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $mobileToolbarJs.RelPermalink }}"></script>
+  {{ end }}
+  {{/* 移动端FAB按钮交互 - 旧版（已注释，保留以防需要回滚）
   {{ $mobileFabJs := resources.Get "js/mobile-fab.js" }}
   {{ if $mobileFabJs }}
     {{ $mobileFabJs = $mobileFabJs | resources.Minify | resources.Fingerprint }}
     <script defer src="{{ $mobileFabJs.RelPermalink }}"></script>
   {{ end }}
+  */}}
   {{/* 文章内容丝滑淡入 - 已禁用（实现即时切换效果） */}}
   {{/*
   {{ $contentFadeInJs := resources.Get "js/content-fade-in.js" }}

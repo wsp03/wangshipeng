@@ -1,6 +1,6 @@
 // ========================================
 // Mobile Sidebar Drawer
-// 移动端文档导航抽屉
+// 移动端文档导航抽屉 - 从左侧滑出
 // ========================================
 
 .mobile-sidebar-drawer {
@@ -10,9 +10,11 @@
   @media (max-width: 960px) {
     display: block;
     position: fixed;
+    top: calc(var(--vp-nav-height, 64px) + 48px); // 导航栏 + 工具栏下方
     left: 0;
-    right: 0;
     bottom: 0;
+    width: 85%; // 侧边栏宽度
+    max-width: 320px; // 最大宽度
     z-index: 951;
     pointer-events: none;
   }
@@ -20,37 +22,21 @@
 
 .mobile-sidebar-drawer__container {
   position: absolute;
+  top: 0;
   left: 0;
-  right: 0;
   bottom: 0;
-  height: 70vh;  // 固定高度，确保 flex 子元素能正确计算滚动
-  max-height: 70vh;  // 保留 max-height 作为后备
+  width: 100%;
   background: var(--vp-c-bg, var(--card-bg, #fff));
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
-  transform: translateY(100%);
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 0;
+  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.15);
+  transform: translateX(-100%); // 从左侧滑出
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: all;
   display: flex;
   flex-direction: column;
 
   .mobile-sidebar-drawer.open & {
-    transform: translateY(0);
-  }
-}
-
-// 拖拽指示器
-.mobile-sidebar-drawer__handle {
-  display: flex;
-  justify-content: center;
-  padding: 12px 0 8px;
-  cursor: grab;
-
-  .handle-bar {
-    width: 36px;
-    height: 4px;
-    background: var(--vp-c-divider, rgba(60, 60, 67, 0.29));
-    border-radius: 2px;
+    transform: translateX(0);
   }
 }
 
@@ -59,8 +45,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 20px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--vp-c-divider, rgba(60, 60, 67, 0.18));
+  flex-shrink: 0; // 防止被压缩
 
   .drawer-title {
     font-size: 16px;
@@ -174,23 +161,20 @@
 .dark-mode {
   .mobile-sidebar-drawer__container {
     background: var(--vp-c-bg, #1b1b1f);
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
-  }
-
-  .mobile-sidebar-drawer__handle .handle-bar {
-    background: var(--vp-c-divider, rgba(84, 84, 88, 0.65));
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.4);
   }
 }
 
 // 超小屏优化
 @media (max-width: 640px) {
-  .mobile-sidebar-drawer__container {
-    height: 75vh;
-    max-height: 75vh;
+  .mobile-sidebar-drawer {
+    width: 90%; // 小屏幕占更多宽度
+    max-width: 280px;
+    top: calc(var(--vp-nav-height, 64px) + 44px); // 适配小屏幕工具栏高度
   }
 
   .mobile-sidebar-drawer__header {
-    padding: 10px 16px;
+    padding: 12px 16px;
 
     .drawer-title {
       font-size: 15px;

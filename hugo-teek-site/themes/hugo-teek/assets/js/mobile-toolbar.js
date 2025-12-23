@@ -1,0 +1,365 @@
+// ========================================
+// Mobile Toolbar Interactions
+// 移动端工具栏交互逻辑
+// ========================================
+
+(function () {
+  'use strict';
+
+  // 仅在移动端执行
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.innerWidth <= 960) {
+      initMobileToolbar();
+      initMobileTocHighlight();
+    }
+
+    // 监听窗口大小变化
+    let isMobileInitialized = window.innerWidth <= 960;
+    window.addEventListener('resize', function () {
+      const isMobile = window.innerWidth <= 960;
+
+      if (isMobile && !isMobileInitialized) {
+        initMobileToolbar();
+        initMobileTocHighlight();
+        isMobileInitialized = true;
+      } else if (!isMobile && isMobileInitialized) {
+        // 清理移动端状态
+        const sidebar = document.getElementById('mobile-sidebar-drawer');
+        const tocDrawer = document.getElementById('mobile-toc-drawer');
+        if (sidebar) sidebar.classList.remove('open');
+        if (tocDrawer) tocDrawer.classList.remove('open');
+        document.body.classList.remove('mobile-drawer-open');
+
+        const overlay = document.getElementById('mobile-toolbar-overlay');
+        if (overlay) overlay.classList.remove('active');
+
+        isMobileInitialized = false;
+      }
+    });
+  });
+
+  function initMobileToolbar() {
+    // 获取DOM元素
+    const menuBtn = document.getElementById('mobile-toolbar-menu-btn');
+    const tocBtn = document.getElementById('mobile-toolbar-toc-btn');
+    const overlay = document.getElementById('mobile-toolbar-overlay');
+    const sidebar = document.getElementById('mobile-sidebar-drawer');
+    const sidebarCloseBtn = document.getElementById('mobile-sidebar-close');
+    const tocDrawer = document.getElementById('mobile-toc-drawer');
+    const tocCloseBtn = document.getElementById('mobile-toc-close');
+
+    if (!overlay) return;
+
+    // 导出清理函数到全局，供 Swup 在页面切换时调用
+    window.closeMobileDrawers = function() {
+      closeSidebar();
+      closeTocDrawer();
+      deactivateButton();
+    };
+
+    // 按钮激活/取消激活逻辑
+    function activateButton(btn) {
+      if (btn) {
+        btn.classList.add('active');
+      }
+    }
+
+    function deactivateButton(btn) {
+      if (btn) {
+        btn.classList.remove('active');
+      } else {
+        // 取消激活所有按钮
+        if (menuBtn) menuBtn.classList.remove('active');
+        if (tocBtn) tocBtn.classList.remove('active');
+      }
+    }
+
+    // 左按钮 - 打开/关闭文档树
+    if (menuBtn && sidebar) {
+      menuBtn.addEventListener('click', function () {
+        const isOpen = sidebar.classList.contains('open');
+
+        if (isOpen) {
+          closeSidebar();
+          deactivateButton(menuBtn);
+        } else {
+          openSidebar();
+          activateButton(menuBtn);
+        }
+      });
+    }
+
+    // 右按钮 - 打开/关闭TOC抽屉
+    if (tocBtn && tocDrawer) {
+      tocBtn.addEventListener('click', function () {
+        const isOpen = tocDrawer.classList.contains('open');
+
+        if (isOpen) {
+          closeTocDrawer();
+          deactivateButton(tocBtn);
+        } else {
+          openTocDrawer();
+          activateButton(tocBtn);
+        }
+      });
+    }
+
+    // TOC关闭按钮
+    if (tocCloseBtn) {
+      tocCloseBtn.addEventListener('click', function () {
+        closeTocDrawer();
+        deactivateButton(tocBtn);
+      });
+    }
+
+    // 侧边栏关闭按钮
+    if (sidebarCloseBtn) {
+      sidebarCloseBtn.addEventListener('click', function () {
+        closeSidebar();
+        deactivateButton(menuBtn);
+      });
+    }
+
+    // 遮罩层点击关闭所有弹层
+    overlay.addEventListener('click', function () {
+      closeSidebar();
+      closeTocDrawer();
+      deactivateButton();
+    });
+
+    // TOC链接点击时关闭抽屉并跳转
+    if (tocDrawer) {
+      const tocLinks = tocDrawer.querySelectorAll('.mobile-toc-link');
+      tocLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const hash = decodeURIComponent(link.getAttribute('href') || '').replace(/^#/, '');
+          if (!hash) return;
+
+          const heading = document.getElementById(hash);
+          if (heading) {
+            // 关闭抽屉
+            closeTocDrawer();
+            deactivateButton(tocBtn);
+
+            // 等待动画完成后跳转
+            setTimeout(function () {
+              const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-nav-height')) || 64;
+              const layoutTopHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-layout-top-height')) || 0;
+              const toolbarHeight = 48; // 工具栏高度
+              const offset = navHeight + layoutTopHeight + toolbarHeight + 20; // 额外20px间距
+
+              const targetPosition = heading.getBoundingClientRect().top + window.pageYOffset - offset;
+
+              window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+              });
+
+              history.replaceState(null, '', '#' + hash);
+
+              // 高亮当前链接
+              tocLinks.forEach(function (l) {
+                l.classList.remove('active');
+              });
+              link.classList.add('active');
+            }, 300);
+          }
+        });
+      });
+    }
+
+    // 打开sidebar
+    function openSidebar() {
+      // 先关闭TOC抽屉（互斥）
+      closeTocDrawer();
+      deactivateButton(tocBtn);
+
+      if (sidebar) {
+        // 保存当前滚动位置并锁定页面
+        const scrollY = window.scrollY || window.pageYOffset;
+        document.body.style.top = `-${scrollY}px`;
+        document.body.setAttribute('data-scroll-y', scrollY);
+
+        sidebar.classList.add('open');
+        overlay.classList.add('active');
+        document.body.classList.add('mobile-drawer-open');
+      }
+    }
+
+    // 关闭sidebar
+    function closeSidebar() {
+      if (sidebar) {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.classList.remove('mobile-drawer-open');
+
+        // 恢复滚动位置
+        const scrollY = parseInt(document.body.getAttribute('data-scroll-y') || '0', 10);
+        document.body.style.top = '';
+        document.body.removeAttribute('data-scroll-y');
+        window.scrollTo(0, scrollY);
+      }
+    }
+
+    // 打开TOC抽屉
+    function openTocDrawer() {
+      // 先关闭侧边栏（互斥）
+      closeSidebar();
+      deactivateButton(menuBtn);
+
+      if (tocDrawer) {
+        // 保存当前滚动位置并锁定页面
+        const scrollY = window.scrollY || window.pageYOffset;
+        document.body.style.top = `-${scrollY}px`;
+        document.body.setAttribute('data-scroll-y', scrollY);
+
+        tocDrawer.classList.add('open');
+        overlay.classList.add('active');
+        document.body.classList.add('mobile-drawer-open');
+      }
+    }
+
+    // 关闭TOC抽屉
+    function closeTocDrawer() {
+      if (tocDrawer) {
+        tocDrawer.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.classList.remove('mobile-drawer-open');
+
+        // 恢复滚动位置
+        const scrollY = parseInt(document.body.getAttribute('data-scroll-y') || '0', 10);
+        document.body.style.top = '';
+        document.body.removeAttribute('data-scroll-y');
+        window.scrollTo(0, scrollY);
+      }
+    }
+
+    // ESC键关闭
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeSidebar();
+        closeTocDrawer();
+        deactivateButton();
+      }
+    });
+  }
+
+  // 移动端TOC高亮逻辑
+  function initMobileTocHighlight() {
+    const tocDrawer = document.getElementById('mobile-toc-drawer');
+    if (!tocDrawer) return;
+
+    const links = tocDrawer.querySelectorAll('.mobile-toc-link');
+    if (!links.length) return;
+
+    const linkMap = new Map();
+    links.forEach(function (link) {
+      const hash = decodeURIComponent(link.getAttribute('href') || '').replace(/^#/, '');
+      if (!hash) return;
+      const heading = document.getElementById(hash);
+      if (heading) {
+        linkMap.set(heading, link);
+      }
+    });
+
+    if (!linkMap.size) return;
+
+    let activeHeading = null;
+
+    // 使用IntersectionObserver检测可见标题
+    const observer = new IntersectionObserver(function (entries) {
+      const visibleHeadings = [];
+
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          visibleHeadings.push({
+            heading: entry.target,
+            top: entry.boundingClientRect.top
+          });
+        }
+      });
+
+      if (visibleHeadings.length > 0) {
+        visibleHeadings.sort(function (a, b) {
+          return a.top - b.top;
+        });
+        const topHeading = visibleHeadings[0].heading;
+
+        if (topHeading !== activeHeading) {
+          activeHeading = topHeading;
+          const link = linkMap.get(topHeading);
+          if (link) {
+            links.forEach(function (l) {
+              l.classList.remove('active');
+            });
+            link.classList.add('active');
+          }
+        }
+      }
+    }, {
+      rootMargin: '-100px 0px -66% 0px',
+      threshold: [0, 0.5, 1]
+    });
+
+    linkMap.forEach(function (_, heading) {
+      observer.observe(heading);
+    });
+
+    // 滚动时手动检测最近的标题
+    let scrollTimeout;
+    window.addEventListener('scroll', function () {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(function () {
+        const headings = Array.from(linkMap.keys());
+        let closestHeading = null;
+        let closestDistance = Infinity;
+
+        headings.forEach(function (heading) {
+          const rect = heading.getBoundingClientRect();
+          const distance = Math.abs(rect.top - 100);
+
+          if (rect.top < window.innerHeight && rect.top > -rect.height) {
+            if (distance < closestDistance) {
+              closestDistance = distance;
+              closestHeading = heading;
+            }
+          }
+        });
+
+        if (closestHeading && closestHeading !== activeHeading) {
+          activeHeading = closestHeading;
+          const link = linkMap.get(closestHeading);
+          if (link) {
+            links.forEach(function (l) {
+              l.classList.remove('active');
+            });
+            link.classList.add('active');
+          }
+        }
+      }, 50);
+    }, { passive: true });
+
+    // 初始化 - 激活第一个链接或当前hash对应的链接
+    setTimeout(function () {
+      const currentHash = location.hash.replace(/^#/, '');
+      if (currentHash) {
+        links.forEach(function (link) {
+          if (link.getAttribute('href') === '#' + currentHash) {
+            link.classList.add('active');
+          }
+        });
+      } else if (links.length > 0) {
+        links[0].classList.add('active');
+      }
+    }, 100);
+  }
+
+  // 导出到全局，供 Swup 调用
+  window.initMobileToolbar = function() {
+    if (window.innerWidth <= 960) {
+      initMobileToolbar();
+      initMobileTocHighlight();
+    }
+  };
+})();
