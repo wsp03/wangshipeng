@@ -939,6 +939,7 @@
     let activeHeading = null;
 
     // 5. 初始化 IntersectionObserver
+    // 优化：减少 threshold 数量，降低回调频率
     tocObserver = new IntersectionObserver((entries) => {
       // 收集所有可见的标题
       const visibleHeadings = [];
@@ -967,22 +968,40 @@
       }
     }, {
       rootMargin: '-80px 0px -60% 0px',
-      threshold: [0, 0.25, 0.5, 0.75, 1]
+      threshold: 0.5  // 优化：只使用单一阈值，减少回调频率
     });
 
     linkMap.forEach((_, heading) => tocObserver.observe(heading));
 
     // 6. 绑定滚动同步事件
+    // 优化：使用 requestAnimationFrame 和节流减少 DOM 计算
     let scrollTimeout;
+    let ticking = false;
+    let cachedHeadingRects = null;
+    let lastCacheTime = 0;
+
     const updateActiveOnScroll = () => {
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(() => {
-        const headings = Array.from(linkMap.keys());
+      // 优化：使用 requestAnimationFrame 防抖
+      if (ticking) return;
+      ticking = true;
+
+      requestAnimationFrame(() => {
+        const now = performance.now();
+        
+        // 缓存优化：每 200ms 更新一次 getBoundingClientRect 缓存
+        if (!cachedHeadingRects || now - lastCacheTime > 200) {
+          const headings = Array.from(linkMap.keys());
+          cachedHeadingRects = headings.map(heading => ({
+            heading,
+            rect: heading.getBoundingClientRect()
+          }));
+          lastCacheTime = now;
+        }
+
         let closestHeading = null;
         let closestDistance = Infinity;
 
-        headings.forEach((heading) => {
-          const rect = heading.getBoundingClientRect();
+        cachedHeadingRects.forEach(({ heading, rect }) => {
           // 计算标题到导航栏下方的距离（80px 是导航栏高度 + 偏移）
           const distance = Math.abs(rect.top - 80);
 
@@ -1002,10 +1021,17 @@
             setActive(link);
           }
         }
-      }, 30);
+
+        ticking = false;
+      });
     };
 
     window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+    
+    // 优化：滚动停止时清理缓存，节省内存
+    window.addEventListener('scrollend', () => {
+      cachedHeadingRects = null;
+    }, { passive: true });
 
     const syncMarker = () => {
       if (activeLink) {
@@ -1373,14 +1399,16 @@
     }, delay);
   }
 
-  // 在页面加载完成后执行
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initAutoExpand);
-  } else {
-    initAutoExpand();
-  }
+  // 优化：默认禁用自动展开所有层级
+  // 只有 localStorage 中有保存的展开状态时才恢复
+  // 注释掉自动展开，避免 TOC 默认全部展开
+  // if (document.readyState === 'loading') {
+  //   document.addEventListener('DOMContentLoaded', initAutoExpand);
+  // } else {
+  //   initAutoExpand();
+  // }
 
-  // 导出自动展开函数供外部使用
+  // 导出自动展开函数供外部使用（可选手动调用）
   window.autoExpandToLevel = autoExpandToLevel;
 
   // ========================================

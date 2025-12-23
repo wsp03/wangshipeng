@@ -106,35 +106,13 @@
 .tk-aside-outline .vp-outline-item,
 .VPDocAsideOutline .vp-outline-item {
   position: relative;
-  opacity: 0;
-  transform: translateX(-5px);
-  animation: tocItemFadeIn 0.3s ease-out forwards;
+  opacity: 1;  // 优化：直接显示，移除初始透明度
+  transform: translateX(0);  // 优化：移除初始位移
+  animation: none;  // 优化：移除动画，减少重排
 }
 
-/* 层叠延迟动画 - 更快的瀑布流效果 */
-.tk-aside-outline .vp-outline-item:nth-child(1),
-.VPDocAsideOutline .vp-outline-item:nth-child(1) { animation-delay: 0ms; }
-.tk-aside-outline .vp-outline-item:nth-child(2),
-.VPDocAsideOutline .vp-outline-item:nth-child(2) { animation-delay: 30ms; }
-.tk-aside-outline .vp-outline-item:nth-child(3),
-.VPDocAsideOutline .vp-outline-item:nth-child(3) { animation-delay: 60ms; }
-.tk-aside-outline .vp-outline-item:nth-child(4),
-.VPDocAsideOutline .vp-outline-item:nth-child(4) { animation-delay: 90ms; }
-.tk-aside-outline .vp-outline-item:nth-child(5),
-.VPDocAsideOutline .vp-outline-item:nth-child(5) { animation-delay: 120ms; }
-.tk-aside-outline .vp-outline-item:nth-child(n+6),
-.VPDocAsideOutline .vp-outline-item:nth-child(n+6) { animation-delay: 150ms; }
-
-@keyframes tocItemFadeIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-5px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
+// 优化：移除层叠延迟动画，避免多个 TOC 项导致重排
+// 性能优化：移除动画可显著减少重排和重绘
 
 .tk-aside-outline .outline-link,
 .VPDocAsideOutline .outline-link {
