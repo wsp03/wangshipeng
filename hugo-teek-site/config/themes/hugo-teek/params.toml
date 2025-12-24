@@ -6,13 +6,13 @@
 # ========================================
 
 # ========================================
-# 站点基础信息 (Site Information)
+# 主题专属配置 (Theme-Specific Configuration)
 # ========================================
-description = "余温Gueen的技术博客，专注于Linux运维、容器编排、前端开发、编程语言等技术分享，记录技术成长之路"
-keywords = ["技术博客", "DevOps", "Linux", "Docker", "Kubernetes", "前端开发", "编程"]
+# 注意：站点基础信息（description、keywords、siteStartDate 等）
+# 已迁移至 config/teek-plugins/site.toml
+
+# 布局模式（主题特定的UI配置）
 layoutMode = "bothWidthAdjustable"
-siteStartDate = "2024-11-11"
-defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.avif"
 
 # ========================================
 # 首页分页配置 (Homepage Pagination)
@@ -56,12 +56,8 @@ defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.avif"
     verifyDelay = 500                   # 验证延迟（毫秒），防止暴力破解
 
 # ========================================
-# 作者信息 (Author Information)
+# 作者信息已迁移至 config/teek-plugins/author.toml
 # ========================================
-[author]
-    email = ""
-    link = "https://xxdevops.cn"
-    name = "余温Gueen"
 
 # ========================================
 # 博主卡片 (Blogger Card)
@@ -118,32 +114,18 @@ defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.avif"
 # 评论系统配置已移至 config/_default/services.toml
 
 # ========================================
-# 文档版权 (Document Copyright)
+# 文档版权配置已迁移至 config/teek-plugins/docmeta.toml
 # ========================================
-[docCopyright]
-    authorName = "余温Gueen"
-    authorUrl = "https://wiki.xxdevops.cn/"
-    enabled = true
-    licenseName = "CC BY-NC-SA 4.0"
-    licenseUrl = "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh"
-    siteName = "余温Gueen Blog"
-    siteUrl = "https://xxdevops.cn"
 
 # ========================================
 # 页脚配置 (Footer)
 # ========================================
+# 注意：通用页脚信息（版权、ICP备案等）已迁移至 config/teek-plugins/footer.toml
+# 此处仅保留 UI 显示控制配置
 [footer]
-    copyright_suffix = "余温Gueen的博客"
-    copyright_year_start = 2024.11
-    custom_message = "初闻不知曲中意，再听已是曲中人"
-    show_services = true
-    show_theme_info = true
+    show_services = true      # 是否显示服务信息
+    show_theme_info = true    # 是否显示主题信息
     # footer.analytics 配置已移至 config/_default/services.toml
-
-[footer.icp]
-      enabled = true
-      number = "苏ICP备2024144209号"
-      url = "http://beian.miit.gov.cn/"
 
 # ========================================
 # 首页背景配置 (Hero Background)
@@ -230,13 +212,12 @@ defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.avif"
 # ========================================
 # 布局宽度 (Layout Widths)
 # ========================================
+# 注意：mainSections 等通用配置已迁移至 config/teek-plugins/site.toml
+# 此处仅保留主题特定的宽度值
 [layoutWidths]
-    description = "余温Gueen的技术博客，分享运维、前端、游戏开发相关知识"
-    doc = "960px"
-    full = "1440px"
-    keywords = ["技术博客", "运维", "DevOps", "前端", "Hugo"]
-    mainSections = ["docs"]
-    page = "1280px"
+    doc = "960px"      # 文档页面宽度
+    full = "1440px"    # 全宽页面宽度
+    page = "1280px"    # 普通页面宽度
 
 # ========================================
 # 滚动进度条 (Scroll Progress)
