@@ -329,13 +329,16 @@ build-docker:
 		ls -la /workspace/hugo-teek-site/data/ || echo "   data 目录不存在"; \
 	fi
 	@echo ""
-	@echo "🔄 [7/10] VitePress 语法转换..."
+	@echo "🔄 [7/11] VitePress 语法转换..."
 	@/usr/bin/hugo-teek-tools convert --base-dir /workspace
 	@echo ""
-	@echo "📊 [8/10] 文档分析..."
+	@echo "📊 [8/11] 文档分析..."
 	@/usr/bin/hugo-teek-tools analysis --base-dir /workspace
 	@echo ""
-	@echo "🏗️  [9/10] 构建站点..."
+	@echo "🔍 [9/11] 生成搜索索引..."
+	@/usr/bin/hugo-teek-tools search --base-dir /workspace
+	@echo ""
+	@echo "🏗️  [10/11] 构建站点..."
 	@echo "📋 构建前检查..."
 	@if [ -d "/workspace/hugo-teek-site/data/sidebar" ]; then \
 		FILE_COUNT=$$(ls /workspace/hugo-teek-site/data/sidebar/*.json 2>/dev/null | wc -l); \

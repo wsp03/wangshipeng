@@ -46,7 +46,7 @@
       console.log('[FlexSearch] 🔍 开始加载搜索索引...');
 
       try {
-        // 🔥 加载 gzip 压缩索引（使用 pako 解压）
+        // 🔥 加载 gzip 压缩索引（智能检测服务器是否已解压）
         const indexUrl = '/data/search/index.json.gz';
 
         console.log('[FlexSearch] 📦 加载压缩索引 (gzip, ~1.35MB)');
@@ -55,11 +55,23 @@
           throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
 
-        // 🔥 使用 pako 解压 gzip 数据
-        const arrayBuffer = await response.arrayBuffer();
-        const uint8Array = new Uint8Array(arrayBuffer);
-        const decompressed = window.pako.inflate(uint8Array, { to: 'string' });
-        const indexData = JSON.parse(decompressed);
+        let indexData;
+        const contentType = response.headers.get('Content-Type');
+        const contentEncoding = response.headers.get('Content-Encoding');
+
+        // 🔥 检查服务器是否已经自动解压（Nginx/CDN 常见行为）
+        if (contentEncoding === 'gzip' || contentType?.includes('application/json')) {
+          // 服务器已经解压，或返回 JSON，直接解析
+          console.log('[FlexSearch] 服务器已解压，直接读取 JSON');
+          indexData = await response.json();
+        } else {
+          // 需要手动解压
+          console.log('[FlexSearch] 手动解压 gzip 数据');
+          const arrayBuffer = await response.arrayBuffer();
+          const uint8Array = new Uint8Array(arrayBuffer);
+          const decompressed = window.pako.inflate(uint8Array, { to: 'string' });
+          indexData = JSON.parse(decompressed);
+        }
 
         this.indexData = indexData;
         console.log(`[FlexSearch] ✅ 加载到 ${this.indexData.length} 个文档`);

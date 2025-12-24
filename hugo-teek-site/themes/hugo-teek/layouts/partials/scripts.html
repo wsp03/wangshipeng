@@ -552,10 +552,25 @@
   {{ end }}
 {{ end }}
 
-<!-- Swup.js - SPA式页面过渡 (全站启用) -->
-<script src="https://unpkg.com/swup@4" defer></script>
-<script src="https://unpkg.com/@swup/preload-plugin@3" defer></script>
-<script src="https://unpkg.com/@swup/fade-theme@2" defer></script>
+<!-- Swup.js - SPA式页面过渡 (全站启用, 本地文件) -->
+{{ $swupJs := resources.Get "js/swup.modern.js" }}
+{{ if $swupJs }}
+  {{ $swupJs = $swupJs | resources.Fingerprint }}
+  <script defer src="{{ $swupJs.RelPermalink }}"></script>
+{{ end }}
+
+{{ $swupPreloadJs := resources.Get "js/swup-preload-plugin.modern.js" }}
+{{ if $swupPreloadJs }}
+  {{ $swupPreloadJs = $swupPreloadJs | resources.Fingerprint }}
+  <script defer src="{{ $swupPreloadJs.RelPermalink }}"></script>
+{{ end }}
+
+{{ $swupFadeJs := resources.Get "js/swup-fade-theme.modern.js" }}
+{{ if $swupFadeJs }}
+  {{ $swupFadeJs = $swupFadeJs | resources.Fingerprint }}
+  <script defer src="{{ $swupFadeJs.RelPermalink }}"></script>
+{{ end }}
+
 {{ $swupInitJs := resources.Get "js/swup-init.js" }}
 {{ if $swupInitJs }}
   {{ $swupInitJs = $swupInitJs | resources.Minify | resources.Fingerprint }}
