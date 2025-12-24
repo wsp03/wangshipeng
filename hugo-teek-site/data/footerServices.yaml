@@ -15,10 +15,10 @@ services:
     url: "https://twikoo.js.org/"
     title: "本站评论系统使用 Twikoo"
     
-  - name: "Pagefind"
+  - name: "Flexsearch"
     badge: "https://img.xxdevops.cn/blog/badge/Search-Pagefind.svg"
-    url: "https://pagefind.app/"
-    title: "本站搜索服务使用 Pagefind"
+    url: "https://github.com/nextapps-de/flexsearch"
+    title: "本站搜索服务使用 Flexsearch"
     
   - name: "Tencent Cloud"
     badge: "https://img.xxdevops.cn/blog/badge/Server-Cloud.svg"

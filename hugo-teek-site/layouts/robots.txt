@@ -3,7 +3,7 @@ Allow: /
 
 # Disallow private or admin paths
 Disallow: /admin/
-Disallow: /_pagefind/
+Disallow: /data/search/
 Disallow: /search/
 
 # Allow search engines to crawl main content

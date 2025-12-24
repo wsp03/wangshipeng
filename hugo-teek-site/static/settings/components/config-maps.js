@@ -277,7 +277,7 @@ const configMaps = {
 
         search: [
             { key: 'searchEnabled', label: '启用搜索功能', type: 'boolean', path: 'params.search.enabled' },
-            { key: 'searchProvider', label: '提供商', type: 'text', path: 'params.search.provider', placeholder: 'pagefind' }
+            { key: 'searchProvider', label: '提供商', type: 'text', path: 'params.search.provider', placeholder: 'flexsearch' }
         ],
 
         baidu: [

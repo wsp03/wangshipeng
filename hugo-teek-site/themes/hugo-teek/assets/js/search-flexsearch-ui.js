@@ -71,11 +71,12 @@
     console.log('[Search] ✅ 搜索模态框初始化完成');
   }
 
-  // 等待 FlexSearch 库加载
+  // 等待 FlexSearch 库加载（Web Worker 版本不需要主线程加载 FlexSearch）
   function waitForFlexSearch() {
     return new Promise((resolve) => {
       function check() {
-        if (typeof FlexSearch !== 'undefined' && window.FlexSearchProvider && window.SearchMatcher) {
+        // 只需要等待 FlexSearchProvider 和 SearchMatcher
+        if (window.FlexSearchProvider && window.SearchMatcher) {
           resolve();
         } else {
           setTimeout(check, 100);
@@ -384,7 +385,7 @@
     modal.style.display = 'block';
     document.body.style.overflow = 'hidden';
 
-    // 🔥 懒加载：首次打开时才加载搜索索引
+    // 🚀 懒加载：首次点击时从 localStorage/网络加载索引
     if (flexSearch && !flexSearch.initialized && !flexSearch.initializing) {
       console.log('[Search] 首次打开，开始加载搜索索引...');
       showLoading(); // 显示加载状态

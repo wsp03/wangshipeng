@@ -303,3 +303,48 @@
 }
 </style>
 
+<!-- Service Worker Registration for Search Index Caching -->
+<script>
+// 注册 Service Worker 实现搜索索引持久化缓存
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' })
+      .then(function(registration) {
+        console.log('[FlexSearch] ✅ Service Worker 注册成功');
+
+        // 监听索引更新通知
+        navigator.serviceWorker.addEventListener('message', function(event) {
+          if (event.data.type === 'INDEX_UPDATE_AVAILABLE') {
+            console.log('[FlexSearch] 🆕 搜索索引已更新，新版本:', event.data.version);
+            // 可选：显示通知提示用户刷新
+            // 或者：自动重新加载索引
+          }
+        });
+
+        // 检查是否有等待激活的 SW
+        if (registration.waiting) {
+          console.log('[FlexSearch] ⏳ 有新版本 Service Worker 等待激活');
+        }
+
+        // 监听 SW 更新
+        registration.addEventListener('updatefound', function() {
+          const newWorker = registration.installing;
+          console.log('[FlexSearch] 🔄 检测到 Service Worker 更新');
+
+          newWorker.addEventListener('statechange', function() {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              console.log('[FlexSearch] ✅ 新版本 Service Worker 已安装');
+            }
+          });
+        });
+      })
+      .catch(function(err) {
+        console.warn('[FlexSearch] ⚠️ Service Worker 注册失败:', err);
+      });
+  });
+} else if ('serviceWorker' in navigator) {
+  console.log('[FlexSearch] ℹ️ Service Worker 仅在 HTTPS 下工作（localhost 除外）');
+}
+</script>
+
+

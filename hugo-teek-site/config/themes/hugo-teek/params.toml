@@ -230,7 +230,7 @@ layoutMode = "bothWidthAdjustable"
 # ========================================
 [search]
     enabled = true
-    provider = "pagefind"
+    provider = "flexsearch"
 
 # ========================================
 # 赞助商配置 (Sponsors)
