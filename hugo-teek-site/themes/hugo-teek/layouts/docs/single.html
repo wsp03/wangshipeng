@@ -77,6 +77,6 @@
   </div>
 
   {{/* 移动端侧边栏抽屉 */}}
-  {{ partialCached "mobile-sidebar-drawer.html" . .Section }}
+  {{ partialCached "mobile-sidebar-drawer.html" $topSection $topSection.RelPermalink }}
 </div>
 {{ end }}
