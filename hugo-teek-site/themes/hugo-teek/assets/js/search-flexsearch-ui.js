@@ -48,23 +48,17 @@
       return;
     }
 
-    // 初始化 FlexSearch
+    // 🔥 创建 FlexSearch 实例，但不立即初始化（懒加载）
     try {
-      console.log('[Search] 等待 FlexSearch 加载...');
+      console.log('[Search] 等待 FlexSearch 库加载...');
       await waitForFlexSearch();
 
       flexSearch = new window.FlexSearchProvider();
       searchMatcher = new window.SearchMatcher();
 
-      const success = await flexSearch.init();
-      if (!success) {
-        console.error('[Search] FlexSearch initialization failed');
-        return;
-      }
-
-      console.log('[Search] ✅ FlexSearch 初始化成功');
+      console.log('[Search] ✅ FlexSearch 实例已创建（索引将在打开搜索时加载）');
     } catch (err) {
-      console.error('[Search] Failed to initialize FlexSearch:', err);
+      console.error('[Search] Failed to create FlexSearch instance:', err);
       return;
     }
 
@@ -384,11 +378,31 @@
   }
 
   // 打开模态框
-  function openModal() {
+  async function openModal() {
     if (!modal) return;
 
     modal.style.display = 'block';
     document.body.style.overflow = 'hidden';
+
+    // 🔥 懒加载：首次打开时才加载搜索索引
+    if (flexSearch && !flexSearch.initialized && !flexSearch.initializing) {
+      console.log('[Search] 首次打开，开始加载搜索索引...');
+      showLoading(); // 显示加载状态
+
+      try {
+        const success = await flexSearch.init();
+        if (!success) {
+          console.error('[Search] 索引加载失败');
+          showError();
+          return;
+        }
+        console.log('[Search] ✅ 搜索索引加载完成');
+      } catch (err) {
+        console.error('[Search] 索引加载出错:', err);
+        showError();
+        return;
+      }
+    }
 
     setTimeout(() => {
       if (input) {

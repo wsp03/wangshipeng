@@ -80,3 +80,4 @@ hugo-teek-site/static/data/sidebar/
 hugo-teek-site/data/sidebar/
 .cover-image-index.json
 hugo-teek-site/static/unlocked/*
+index.json.gz

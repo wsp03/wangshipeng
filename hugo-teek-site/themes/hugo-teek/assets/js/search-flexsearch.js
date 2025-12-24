@@ -20,21 +20,49 @@
       this.cjkIndex = null;
       this.indexData = [];
       this.initialized = false;
+      this.initializing = false;
     }
 
-    // 初始化
+    // 初始化（懒加载）
     async init() {
-      console.log('[FlexSearch] 开始初始化...');
+      // 如果已经初始化，直接返回
+      if (this.initialized) {
+        return true;
+      }
+
+      // 如果正在初始化，等待完成
+      if (this.initializing) {
+        return new Promise((resolve) => {
+          const checkInterval = setInterval(() => {
+            if (this.initialized || !this.initializing) {
+              clearInterval(checkInterval);
+              resolve(this.initialized);
+            }
+          }, 100);
+        });
+      }
+
+      this.initializing = true;
+      console.log('[FlexSearch] 🔍 开始加载搜索索引...');
 
       try {
-        // 加载索引数据
-        const response = await fetch('/data/search/index.json');
+        // 🔥 加载 gzip 压缩索引（使用 pako 解压）
+        const indexUrl = '/data/search/index.json.gz';
+
+        console.log('[FlexSearch] 📦 加载压缩索引 (gzip, ~1.35MB)');
+        const response = await fetch(indexUrl);
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
 
-        this.indexData = await response.json();
-        console.log(`[FlexSearch] 加载到 ${this.indexData.length} 个文档`);
+        // 🔥 使用 pako 解压 gzip 数据
+        const arrayBuffer = await response.arrayBuffer();
+        const uint8Array = new Uint8Array(arrayBuffer);
+        const decompressed = window.pako.inflate(uint8Array, { to: 'string' });
+        const indexData = JSON.parse(decompressed);
+
+        this.indexData = indexData;
+        console.log(`[FlexSearch] ✅ 加载到 ${this.indexData.length} 个文档`);
 
         // 创建英文索引
         this.index = new FlexSearch.Document({
@@ -78,11 +106,13 @@
         }
 
         this.initialized = true;
+        this.initializing = false;
         console.log('[FlexSearch] ✅ 初始化完成');
 
         return true;
       } catch (error) {
         console.error('[FlexSearch] 初始化失败:', error);
+        this.initializing = false;
         return false;
       }
     }

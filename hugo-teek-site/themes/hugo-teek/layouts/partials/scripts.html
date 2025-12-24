@@ -419,6 +419,13 @@
 
 <!-- Search (if enabled) -->
 {{ if .Site.Params.search.enabled }}
+  <!-- Pako gzip 解压库 (用于解压搜索索引) -->
+  {{ $pakoLib := resources.Get "js/pako.min.js" }}
+  {{ if $pakoLib }}
+    {{ $pakoLib = $pakoLib | resources.Fingerprint }}
+    <script defer src="{{ $pakoLib.RelPermalink }}"></script>
+  {{ end }}
+
   <!-- FlexSearch 库 (本地) -->
   {{ $flexSearchLib := resources.Get "js/flexsearch.bundle.min.js" }}
   {{ if $flexSearchLib }}
