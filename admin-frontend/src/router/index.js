@@ -120,7 +120,7 @@ const routes = [
           {
             path: 'settings',
             name: 'SystemSettings',
-            component: () => import('@/views/Settings/Basic.vue'),
+            component: () => import('@/views/Settings/Index.vue'),
             meta: { title: '设置' }
           },
           // 备份
