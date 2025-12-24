@@ -175,31 +175,8 @@ if not exist "%HUGO_PATH%" (
 echo.
 
 REM ====================================================
-REM Check and download pagefind.exe
+REM pagefind.exe 已移除 (已迁移到 FlexSearch)
 REM ====================================================
-
-set "PAGEFIND_PATH=%BIN_DIR%\pagefind.exe"
-
-if not exist "%PAGEFIND_PATH%" (
-    echo [*] Downloading pagefind.exe...
-    curl -L -o "%PAGEFIND_PATH%" "%BASE_URL%/pagefind.exe" 2>nul
-    if exist "%PAGEFIND_PATH%" (
-        for %%A in ("%PAGEFIND_PATH%") do (
-            if %%~zA GTR 102400 (
-                echo [OK] pagefind.exe downloaded
-            ) else (
-                echo [ERROR] Download failed or file too small
-                del "%PAGEFIND_PATH%" 2>nul
-                exit /b 1
-            )
-        )
-    ) else (
-        echo [ERROR] Download failed
-        exit /b 1
-    )
-) else (
-    echo [OK] pagefind.exe exists
-)
 
 echo.
 echo ====================================================

@@ -40,7 +40,7 @@ help:
 	@echo "  make stop-content-watcher - 停止内容监听器"
 	@echo ""
 	@echo "Docker 命令:"
-	@echo "  make download-tools      - 下载 Hugo 和 Pagefind"
+	@echo "  make download-tools      - 下载 Hugo（FlexSearch 索引已集成）"
 	@echo "  make docker-build        - 构建 Docker 镜像（使用本地二进制）"
 	@echo "  make docker-build-ci     - 构建 Docker 镜像（CI 专用，完全自包含）✨"
 	@echo "  make docker-run          - 运行 Docker 容器测试构建"
@@ -72,11 +72,6 @@ HUGO_ENV = --environment=$(THEME)
 # 自动检测主题是否启用搜索功能（从合并后的 params.toml 读取配置）
 # 注意：需要在 merge-config 之后才能读取到正确的值
 SEARCH_ENABLED = $(shell grep -A 1 '^\[search\]' hugo-teek-site/config/_default/params.toml 2>/dev/null | grep 'enabled = true' >/dev/null && echo "yes" || echo "no")
-
-# Pagefind 索引范围配置
-# 优化：只索引 docs 和 topic 目录的文章页，跳过 tags/categories/admin 等页面
-# 使用方法: make dev PAGEFIND_GLOB="docs/**/*.html"
-PAGEFIND_GLOB ?= "{docs,topic}/**/*.html"
 
 # 端口配置
 FRONTEND_PORT ?= 8090
@@ -172,6 +167,11 @@ gen-index: check-bins
 	@echo "📄 生成索引页..."
 	@$(TOOLS_BIN) index
 
+# 生成 FlexSearch 搜索索引
+gen-search-index: check-bins
+	@echo "🔍 生成 FlexSearch 搜索索引..."
+	@$(TOOLS_BIN) search
+
 # 生成文档分析数据
 gen-doc-analysis: check-bins
 	@echo "📊 生成文档分析数据..."
@@ -184,21 +184,18 @@ gen-vp-convert: check-bins
 	@$(TOOLS_BIN) convert
 
 # 开发模式（统一流程，配置驱动）
-dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink gen-index gen-sidebar-split gen-vp-convert gen-doc-analysis
+dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink gen-index gen-sidebar-split gen-vp-convert gen-doc-analysis gen-search-index
 	@echo "🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@echo "   💡 提示: 可通过 'make dev THEME=主题名' 手动覆盖"
 	@echo ""
-	@# 根据主题配置决定是否生成搜索索引（支持 [search] 和 [params.search] 两种格式）
+	@# 根据主题配置决定是否生成搜索索引（FlexSearch 索引在数据生成阶段已完成）
 	@SEARCH_CHECK=$$(grep -E '^\[(params\.)?search\]' hugo-teek-site/config/_default/params.toml 2>/dev/null | head -1 > /dev/null && \
 		grep -A 3 -E '^\[(params\.)?search\]' hugo-teek-site/config/_default/params.toml 2>/dev/null | grep 'enabled = true' >/dev/null && echo "yes" || echo "no"); \
 	if [ "$$SEARCH_CHECK" = "yes" ]; then \
-		echo "🏗️  构建站点用于搜索索引..."; \
-		hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify; \
-		echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."; \
-		pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB) --exclude-selectors "nav,aside,footer,.toc,.sidebar"; \
+		echo "🔍 搜索功能已启用（FlexSearch 索引已在数据生成阶段完成）"; \
 		echo ""; \
 	else \
-		echo "💡 当前主题未启用搜索功能，跳过索引生成"; \
+		echo "💡 当前主题未启用搜索功能"; \
 		echo ""; \
 	fi
 	@echo "🚀 启动 Hugo 开发服务器..."
@@ -273,18 +270,16 @@ cleanup-dev:
 	@$(MAKE) stop-content-watcher
 	@$(MAKE) stop-config
 
-# 本地生产构建(如果有hugo 和 pagefind 在当前代码目录下)
-build: clean merge-config fix-frontmatter gen-permalink gen-index gen-sidebar-split gen-vp-convert gen-doc-analysis
+# 本地生产构建(FlexSearch 索引在数据生成阶段已完成)
+build: clean merge-config fix-frontmatter gen-permalink gen-index gen-sidebar-split gen-vp-convert gen-doc-analysis gen-search-index
 	@echo "🏗️  构建生产版本..."
 	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo "🧹 清理遗留数据文件..."
 	@rm -f hugo-teek-site/public/data/sidebarOrder.json && echo "   ✅ 已删除 sidebarOrder.json (863KB)" || true
-	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB) --exclude-selectors "nav,aside,footer,.toc,.sidebar"
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
-# docker镜像生产构建(容器内置 hugo 和 pagefind)
+# docker镜像生产构建(容器内置 hugo, FlexSearch 索引在数据生成阶段完成)
 build-docker:
 	@echo "🏗️  Docker 容器内构建..."
 	@DETECTED_THEME=$$(grep '^theme = ' /workspace/hugo-teek-site/config/_default/hugo.toml 2>/dev/null | sed 's/.*["'\'']\(.*\)["'\''].*/\1/' | head -1); \
@@ -358,9 +353,6 @@ build-docker:
 	@echo "🧹 清理遗留数据文件..."
 	@rm -f /workspace/hugo-teek-site/public/data/sidebarOrder.json && echo "   ✅ 已删除 sidebarOrder.json (863KB)" || true
 	@echo ""
-	@echo "🔍 [10/10] 生成 Pagefind 搜索索引..."
-	@/usr/local/bin/pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob "{docs,topic}/**/*.html" --exclude-selectors "nav,aside,footer,.toc,.sidebar"
-	@echo ""
 	@echo "✅ 构建完成！输出目录: hugo-teek-site/public"
 
 # 清理构建文件
@@ -383,22 +375,24 @@ clean:
 # 性能优化相关命令
 # ============================================
 
-# 清理但保留搜索索引（增量构建用）
+# 清理但保留搜索索引(增量构建用)
 clean-keep-index:
-	@echo "🧹 清理构建文件（保留搜索索引）..."
-	@if [ -d "hugo-teek-site/public/_pagefind" ]; then \
-		echo "   💾 备份搜索索引..."; \
-		cp -r hugo-teek-site/public/_pagefind /tmp/_pagefind_backup; \
+	@echo "🧹 清理构建文件（保留 FlexSearch 索引）..."
+	@if [ -f "hugo-teek-site/static/data/search/index.json" ]; then \
+		echo "   💾 备份 FlexSearch 索引..."; \
+		mkdir -p /tmp/flexsearch_backup; \
+		cp -r hugo-teek-site/static/data/search /tmp/flexsearch_backup/; \
 	fi
 	@rm -rf hugo-teek-site/public
 	@rm -rf hugo-teek-site/resources
 	@rm -rf hugo-teek-site/.content-vp-converted
-	@if [ -d "/tmp/_pagefind_backup" ]; then \
-		mkdir -p hugo-teek-site/public; \
-		echo "   ♻️  恢复搜索索引..."; \
-		mv /tmp/_pagefind_backup hugo-teek-site/public/_pagefind; \
+	@if [ -d "/tmp/flexsearch_backup/search" ]; then \
+		mkdir -p hugo-teek-site/static/data; \
+		echo "   ♻️  恢复 FlexSearch 索引..."; \
+		mv /tmp/flexsearch_backup/search hugo-teek-site/static/data/search; \
+		rm -rf /tmp/flexsearch_backup; \
 	fi
-	@echo "✅ 清理完成（搜索索引已保留）"
+	@echo "✅ 清理完成（FlexSearch 索引已保留）"
 
 # 快速重建（开发模式，复用搜索索引）
 rebuild-fast: clean-keep-index merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
@@ -412,15 +406,10 @@ build-fastest: clean merge-config gen-vp-convert
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted
 	@echo "⚡ 完成！输出目录: hugo-teek-site/public（无搜索索引）"
 
-# 标准构建（含优化后的搜索索引）
-build-optimized: clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis
-	@echo "🏗️  标准构建（含搜索优化）..."
+# 标准构建（含 FlexSearch 搜索索引）
+build-optimized: clean merge-config fix-frontmatter gen-permalink gen-sidebar-order gen-index gen-vp-convert gen-doc-analysis gen-search-index
+	@echo "🏗️  标准构建（含 FlexSearch 搜索）..."
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
-	@echo "🔍 生成优化后的搜索索引..."
-	@pagefind --site hugo-teek-site/public \
-	  --output-subdir _pagefind \
-	  --glob "{docs,topic}/**/*.html" \
-	  --exclude-selectors "nav,aside,footer,.toc,.sidebar"
 	@echo "✅ 构建完成！预计耗时 ~60秒"
 
 # ============================================
@@ -466,8 +455,6 @@ build-new: check-bins
 	@echo "🏗️  构建站点..."
 	@echo "   🎨 当前主题: $(THEME)"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
-	@echo "🔍 生成 Pagefind 搜索索引 (范围: $(PAGEFIND_GLOB))..."
-	@pagefind --site hugo-teek-site/public --output-subdir _pagefind --glob $(PAGEFIND_GLOB) --exclude-selectors "nav,aside,footer,.toc,.sidebar"
 	@echo "✅ 构建完成！"
 
 # ============================================
@@ -478,9 +465,9 @@ build-new: check-bins
 DOCKER_IMAGE = yuwen-gueen/hugo-teek-site
 DOCKER_TAG = latest
 
-# 下载 Hugo 和 Pagefind
+# 下载 Hugo
 download-tools:
-	@echo "📥 检查 Hugo 和 Pagefind..."
+	@echo "📥 检查 Hugo..."
 	@./scripts/download-tools.sh
 
 # 使用本地二进制构建 Docker 镜像（需要预先编译好二进制）
@@ -500,7 +487,6 @@ docker-build-ci:
 	@echo "🐳 构建 Docker 镜像（CI 完全自包含）..."
 	@docker build -f docker/Dockerfile.ci \
 		--build-arg HUGO_VERSION=0.151.0 \
-		--build-arg PAGEFIND_VERSION=1.0.4 \
 		-t $(DOCKER_IMAGE):$(DOCKER_TAG) \
 		.
 	@echo "✅ Docker 镜像构建完成: $(DOCKER_IMAGE):$(DOCKER_TAG)"

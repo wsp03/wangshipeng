@@ -94,63 +94,10 @@ if [ ! -f "$HUGO_BIN" ]; then
 fi
 
 # ====================================================
-# 下载 Pagefind
+# Pagefind 已移除 (已迁移到 FlexSearch)
 # ====================================================
-
-PAGEFIND_BIN="$BIN_DIR/pagefind"
-
-if [ -f "$PAGEFIND_BIN" ]; then
-    echo -e "${GREEN}✅ Pagefind 已存在${NC}"
-    EXISTING_VERSION=$("$PAGEFIND_BIN" --version 2>/dev/null | grep -oP '[\d.]+' | head -1 || echo "unknown")
-    echo -e "   当前版本: ${YELLOW}$EXISTING_VERSION${NC}"
-    echo -e "   期望版本: ${YELLOW}$PAGEFIND_VERSION${NC}"
-
-    if [[ "$EXISTING_VERSION" != "$PAGEFIND_VERSION" ]]; then
-        echo -e "${YELLOW}⚠️  版本不匹配，将重新下载${NC}"
-        rm -f "$PAGEFIND_BIN"
-    else
-        echo ""
-    fi
-fi
-
-if [ ! -f "$PAGEFIND_BIN" ]; then
-    echo -e "${BLUE}📥 下载 Pagefind v$PAGEFIND_VERSION...${NC}"
-
-    PAGEFIND_URL="https://github.com/CloudCannon/pagefind/releases/download/v${PAGEFIND_VERSION}/pagefind-v${PAGEFIND_VERSION}-x86_64-unknown-linux-musl.tar.gz"
-    PAGEFIND_TMP="/tmp/pagefind_${PAGEFIND_VERSION}.tar.gz"
-
-    echo -e "   URL: ${YELLOW}$PAGEFIND_URL${NC}"
-
-    # 下载
-    if command -v wget &> /dev/null; then
-        wget -q --show-progress -O "$PAGEFIND_TMP" "$PAGEFIND_URL" || {
-            echo -e "${RED}❌ 下载失败${NC}"
-            exit 1
-        }
-    elif command -v curl &> /dev/null; then
-        curl -L --progress-bar -o "$PAGEFIND_TMP" "$PAGEFIND_URL" || {
-            echo -e "${RED}❌ 下载失败${NC}"
-            exit 1
-        }
-    else
-        echo -e "${RED}❌ 未找到 wget 或 curl${NC}"
-        exit 1
-    fi
-
-    # 解压
-    echo -e "${BLUE}📦 解压 Pagefind...${NC}"
-    tar -xzf "$PAGEFIND_TMP" -C /tmp pagefind
-    mv /tmp/pagefind "$PAGEFIND_BIN"
-    chmod +x "$PAGEFIND_BIN"
-    rm -f "$PAGEFIND_TMP"
-
-    # 验证
-    INSTALLED_VERSION=$("$PAGEFIND_BIN" --version 2>/dev/null | grep -oP '[\d.]+' | head -1 || echo "unknown")
-    echo -e "${GREEN}✅ Pagefind 下载完成${NC}"
-    echo -e "   版本: ${YELLOW}$INSTALLED_VERSION${NC}"
-    echo -e "   位置: ${YELLOW}$PAGEFIND_BIN${NC}"
-    echo ""
-fi
+echo -e "${GREEN}✅ Pagefind 已移除 (使用 FlexSearch 替代)${NC}"
+echo ""
 
 # ====================================================
 # 总结

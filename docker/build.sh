@@ -46,11 +46,6 @@ check_prerequisites() {
         exit 1
     fi
 
-    if [ ! -f "pagefind" ]; then
-        print_error "pagefind 可执行文件不存在！"
-        exit 1
-    fi
-
     print_info "✅ 所有前置条件满足"
 }
 
@@ -137,9 +132,6 @@ test_tools() {
 
     print_info "测试 Hugo..."
     docker run --rm "$tag" bash -c "hugo version"
-
-    print_info "测试 Pagefind..."
-    docker run --rm "$tag" bash -c "pagefind --version"
 
     print_info "测试 Go 工具..."
     for tool in config-server content-watcher doc-analysis frontmatter-fixer index-generator permalink-gen remove-coverimg sidebar-order vp-syntax-converter; do

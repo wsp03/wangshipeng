@@ -419,11 +419,41 @@
 
 <!-- Search (if enabled) -->
 {{ if .Site.Params.search.enabled }}
+  <!-- FlexSearch 库 (本地) -->
+  {{ $flexSearchLib := resources.Get "js/flexsearch.bundle.min.js" }}
+  {{ if $flexSearchLib }}
+    {{ $flexSearchLib = $flexSearchLib | resources.Fingerprint }}
+    <script defer src="{{ $flexSearchLib.RelPermalink }}"></script>
+  {{ end }}
+
+  <!-- FlexSearch 提供者 -->
+  {{ $searchFlexSearchJs := resources.Get "js/search-flexsearch.js" }}
+  {{ if $searchFlexSearchJs }}
+    {{ $searchFlexSearchJs = $searchFlexSearchJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $searchFlexSearchJs.RelPermalink }}"></script>
+  {{ end }}
+
+  <!-- 搜索匹配器 (三层匹配逻辑) -->
+  {{ $searchMatcherJs := resources.Get "js/search-matcher.js" }}
+  {{ if $searchMatcherJs }}
+    {{ $searchMatcherJs = $searchMatcherJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $searchMatcherJs.RelPermalink }}"></script>
+  {{ end }}
+
+  <!-- 搜索 UI (FlexSearch 版本) -->
+  {{ $searchUIJs := resources.Get "js/search-flexsearch-ui.js" }}
+  {{ if $searchUIJs }}
+    {{ $searchUIJs = $searchUIJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $searchUIJs.RelPermalink }}"></script>
+  {{ end }}
+
+  {{/* 旧版 Pagefind 搜索已弃用
   {{ $searchJs := resources.Get "js/search.js" }}
   {{ if $searchJs }}
     {{ $searchJs = $searchJs | resources.Minify | resources.Fingerprint }}
     <script defer src="{{ $searchJs.RelPermalink }}"></script>
   {{ end }}
+  */}}
 {{ end }}
 
 <!-- Busuanzi Analytics - 优化加载速度 -->

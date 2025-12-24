@@ -143,29 +143,12 @@ if errorlevel 1 (
 
 echo.
 echo ====================================================
-echo Generate Pagefind Search Index
+echo FlexSearch index already generated
 echo ====================================================
 echo.
-
-REM Check if Pagefind exists
-if exist "bin\windows\pagefind.exe" (
-    echo Generating search index...
-    bin\windows\pagefind.exe --site hugo-teek-site\public --output-subdir _pagefind --glob "**/*.html"
-    if errorlevel 1 (
-        echo.
-        echo [WARNING] Pagefind indexing failed, search may not work
-        echo Continuing anyway...
-        echo.
-    ) else (
-        echo Search index generated successfully
-        echo.
-    )
-) else (
-    echo [WARNING] Pagefind not found at bin\windows\pagefind.exe
-    echo Search functionality will not be available
-    echo To fix: Run 'bin\windows\start.bat --force' to download tools
-    echo.
-)
+echo FlexSearch index was generated during data generation phase
+echo No additional indexing step needed
+echo.
 
 echo.
 echo ====================================================

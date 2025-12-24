@@ -121,16 +121,10 @@ if exist "hugo-teek-site\public\data\sidebarOrder.json" (
 
 echo.
 echo ====================================================
-echo Generate Search Index
+echo FlexSearch index already generated
 echo ====================================================
+echo FlexSearch index was generated during data generation phase
 echo.
-
-bin\windows\pagefind.exe --site hugo-teek-site\public --output-subdir _pagefind
-if errorlevel 1 (
-    echo [ERROR] Search index generation failed
-    pause
-    exit /b 1
-)
 
 echo.
 echo ====================================================
