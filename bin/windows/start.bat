@@ -100,22 +100,22 @@ REM Generate Permalink
 echo [2/6] Generate Permalink...
 bin\windows\hugo-teek-tools.exe permalink
 
+REM Generate Index Pages (MUST before sidebar!)
+echo [3/6] Generate Index Pages...
+bin\windows\hugo-teek-tools.exe index
+
 REM Generate Sidebar Order
-echo [3/6] Generate Sidebar Order...
+echo [4/6] Generate Sidebar Order...
 bin\windows\hugo-teek-tools.exe sidebar
 
 REM Copy sidebar data to static directory
-echo [3.5/6] Copy sidebar data to static...
+echo [4.5/6] Copy sidebar data to static...
 if not exist "hugo-teek-site\static\data\sidebar" mkdir "hugo-teek-site\static\data\sidebar"
 if exist "hugo-teek-site\data\sidebar" (
     xcopy /E /I /Y /Q "hugo-teek-site\data\sidebar" "hugo-teek-site\static\data\sidebar" >nul 2>&1
     echo Sidebar data copied to static directory
 )
 echo.
-
-REM Generate Index Pages
-echo [4/6] Generate Index Pages...
-bin\windows\hugo-teek-tools.exe index
 
 REM VitePress Syntax Conversion
 echo [5/6] VitePress Syntax Conversion...

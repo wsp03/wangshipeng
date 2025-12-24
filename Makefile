@@ -184,7 +184,7 @@ gen-vp-convert: check-bins
 	@$(TOOLS_BIN) convert
 
 # 开发模式（统一流程，配置驱动）
-dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink gen-sidebar-split gen-index gen-vp-convert gen-doc-analysis
+dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink gen-index gen-sidebar-split gen-vp-convert gen-doc-analysis
 	@echo "🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@echo "   💡 提示: 可通过 'make dev THEME=主题名' 手动覆盖"
 	@echo ""
@@ -274,7 +274,7 @@ cleanup-dev:
 	@$(MAKE) stop-config
 
 # 本地生产构建(如果有hugo 和 pagefind 在当前代码目录下)
-build: clean merge-config fix-frontmatter gen-permalink gen-sidebar-split gen-index gen-vp-convert gen-doc-analysis
+build: clean merge-config fix-frontmatter gen-permalink gen-index gen-sidebar-split gen-vp-convert gen-doc-analysis
 	@echo "🏗️  构建生产版本..."
 	@echo "   🎨 当前主题: $(THEME) $(if $(DETECTED_THEME),(自动检测自 hugo.toml),(使用默认值))"
 	@hugo $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --minify
@@ -292,7 +292,10 @@ build-docker:
 	echo "   🎨 检测到主题: $$THEME"; \
 	echo ""; \
 	echo "🧹 [1/10] 清理旧文件..."; \
-	/usr/bin/hugo-teek-tools clean --base-dir /workspace
+	/usr/bin/hugo-teek-tools clean --base-dir /workspace; \
+	echo "🧹 清理自动生成的数据文件..."; \
+	rm -rf /workspace/hugo-teek-site/data/sidebar; \
+	rm -rf /workspace/hugo-teek-site/static/data/sidebar
 	@echo ""
 	@echo "⚙️  [2/10] 合并配置文件..."; \
 	/usr/bin/hugo-teek-tools config merge --base-dir /workspace
@@ -303,7 +306,10 @@ build-docker:
 	@echo "🔗 [4/10] 生成 Permalink..."
 	@/usr/bin/hugo-teek-tools permalink --base-dir /workspace
 	@echo ""
-	@echo "📊 [5/10] 生成侧边栏排序..."
+	@echo "📄 [5/10] 生成索引页..."
+	@/usr/bin/hugo-teek-tools index --base-dir /workspace
+	@echo ""
+	@echo "📊 [6/10] 生成侧边栏排序..."
 	@/usr/bin/hugo-teek-tools sidebar --base-dir /workspace
 	@echo "📋 复制侧边栏数据到 static 目录..."
 	@mkdir -p /workspace/hugo-teek-site/static/data/sidebar
@@ -327,9 +333,6 @@ build-docker:
 		echo "   ❌ 警告: 侧边栏数据未生成！"; \
 		ls -la /workspace/hugo-teek-site/data/ || echo "   data 目录不存在"; \
 	fi
-	@echo ""
-	@echo "📄 [6/10] 生成索引页..."
-	@/usr/bin/hugo-teek-tools index --base-dir /workspace
 	@echo ""
 	@echo "🔄 [7/10] VitePress 语法转换..."
 	@/usr/bin/hugo-teek-tools convert --base-dir /workspace
@@ -437,10 +440,10 @@ rebuild-data:
 	@$(MAKE) fix-frontmatter
 	@echo "⚙️  [2/6] 生成 Permalink..."
 	@$(MAKE) gen-permalink
-	@echo "⚙️  [3/6] 生成侧边栏排序..."
-	@$(MAKE) gen-sidebar-order
-	@echo "⚙️  [4/6] 生成索引页..."
+	@echo "⚙️  [3/6] 生成索引页..."
 	@$(MAKE) gen-index
+	@echo "⚙️  [4/6] 生成侧边栏排序..."
+	@$(MAKE) gen-sidebar-order
 	@echo "⚙️  [5/6] 转换 VitePress 语法..."
 	@$(MAKE) gen-vp-convert
 	@echo "⚙️  [6/6] 生成文档分析..."
