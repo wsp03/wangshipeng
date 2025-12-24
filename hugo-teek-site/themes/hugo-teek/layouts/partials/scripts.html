@@ -307,6 +307,13 @@
     <script defer src="{{ $articleMetaDropdownJs.RelPermalink }}"></script>
   {{ end }}
 
+  <!-- 🆕 TOC Enhanced (Rspress 风格优化) -->
+  {{ $tocEnhancedJs := resources.Get "js/toc-enhanced.js" }}
+  {{ if $tocEnhancedJs }}
+    {{ $tocEnhancedJs = $tocEnhancedJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $tocEnhancedJs.RelPermalink }}"></script>
+  {{ end }}
+
   <!-- TOC Resize (目录宽度拖拽调整) -->
   {{ $tocResizeJs := resources.Get "js/toc-resize.js" }}
   {{ if $tocResizeJs }}
@@ -508,14 +515,12 @@
   {{ end }}
 {{ end }}
 
-<!-- Swup.js - SPA式页面过渡 (docs pages only) -->
-{{ if eq .Type "docs" }}
-  <script src="https://unpkg.com/swup@4" defer></script>
-  <script src="https://unpkg.com/@swup/preload-plugin@3" defer></script>
-  <script src="https://unpkg.com/@swup/fade-theme@2" defer></script>
-  {{ $swupInitJs := resources.Get "js/swup-init.js" }}
-  {{ if $swupInitJs }}
-    {{ $swupInitJs = $swupInitJs | resources.Minify | resources.Fingerprint }}
-    <script defer src="{{ $swupInitJs.RelPermalink }}"></script>
-  {{ end }}
+<!-- Swup.js - SPA式页面过渡 (全站启用) -->
+<script src="https://unpkg.com/swup@4" defer></script>
+<script src="https://unpkg.com/@swup/preload-plugin@3" defer></script>
+<script src="https://unpkg.com/@swup/fade-theme@2" defer></script>
+{{ $swupInitJs := resources.Get "js/swup-init.js" }}
+{{ if $swupInitJs }}
+  {{ $swupInitJs = $swupInitJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $swupInitJs.RelPermalink }}"></script>
 {{ end }}

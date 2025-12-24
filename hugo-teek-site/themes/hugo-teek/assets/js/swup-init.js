@@ -9,25 +9,37 @@
       return;
     }
 
-    // 初始化 Swup
+    // 初始化 Swup - 全站 SPA 优化配置
     const swup = new Swup({
-      // 将侧边栏容器 #VPSidebarContainer 加入到替换列表
-      // 这样在切换大分类（如从运维 -> 专题）时，侧边栏内容会随之更新
+      // 🆕 智能容器选择 - 根据页面类型替换不同内容
+      // #swup: docs 页面的内容容器 (优先)
+      // #VPSidebarContainer: docs 页面的侧边栏
+      // 移除 #swup-global 避免首页渲染问题
       containers: ['#swup', '#VPSidebarContainer'],
 
       plugins: [
-        new SwupPreloadPlugin(),  // 鼠标悬停时预加载
+        new SwupPreloadPlugin({
+          // 🆕 鼠标悬停 200ms 后预加载 (平衡性能与网络开销)
+          preloadHoverDelay: 200,
+          // 🆕 同时预加载 3 个链接
+          throttle: 3
+        }),
         new SwupFadeTheme({
-          mainElement: '#swup'
+          mainElement: '#swup',
+          // 🆕 快速过渡 150ms (接近 Rspress 体验)
+          duration: 150
         })
       ],
 
       cache: true,  // 启用缓存
 
-      // 忽略外部链接和特定链接
-      linkSelector: 'a[href^="/"]:not([data-no-swup]):not([href^="#"]):not([target]):not([href*="admin-center"])',
+      // 🆕 忽略外部链接、锚点、特殊链接、下载链接
+      linkSelector: 'a[href^="/"]:not([data-no-swup]):not([href^="#"]):not([target]):not([href*="admin-center"]):not([href*=".pdf"]):not([href*=".zip"]):not([download])',
 
-      animationSelector: '[class*="transition-"]'
+      animationSelector: '[class*="transition-"]',
+
+      // 🆕 浏览器前进后退也有平滑动画
+      animateHistoryBrowsing: true
     });
 
     // 页面切换后重新初始化 JavaScript（三级优先级，异步优化）
@@ -173,7 +185,34 @@
     // 将 swup 实例挂载到 window，供其他脚本使用
     window.swup = swup;
 
-    console.log('[Swup] 初始化完成');
+    // 🆕 性能监控
+    let navigationStart = 0;
+    swup.hooks.on('visit:start', () => {
+      navigationStart = Date.now();
+      if (window.performance && window.performance.mark) {
+        performance.mark('swup-navigation-start');
+      }
+    });
+
+    swup.hooks.on('page:view', () => {
+      const duration = Date.now() - navigationStart;
+      if (window.performance && window.performance.mark) {
+        performance.mark('swup-navigation-end');
+        performance.measure('swup-navigation', 'swup-navigation-start', 'swup-navigation-end');
+      }
+      console.log(`[Swup] ⚡ 页面切换耗时: ${duration}ms`);
+
+      // 发送到 Google Analytics (如果可用)
+      if (window.gtag) {
+        gtag('event', 'page_transition', {
+          event_category: 'Navigation',
+          event_label: window.location.pathname,
+          value: duration
+        });
+      }
+    });
+
+    console.log('[Swup] ✅ 全站 SPA 初始化完成');
   }
 
   // 更新侧边栏当前页面高亮（性能优化版）

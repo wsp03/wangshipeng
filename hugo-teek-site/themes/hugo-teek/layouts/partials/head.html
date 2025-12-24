@@ -117,6 +117,10 @@
 <!-- 已禁用：字体文件不存在，style.css 会自动加载，降级到系统字体 -->
 <!-- <link rel="preload" as="font" type="font/woff2" href="/assets/inter-roman-latin.Di8DUHzh.woff2" crossorigin> -->
 
+<!-- 🆕 Performance: Swup CDN 预连接 (全站 SPA 优化) -->
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="dns-prefetch" href="https://unpkg.com">
+
 <!-- Performance: 预连接第三方域名 -->
 {{ if .Site.Params.analytics.busuanzi.enabled }}
 {{ $busuanziUrl := .Site.Params.analytics.busuanzi.url | default "https://busuanzi-eo.xxdevops.cn/busuanzi.eo.js" }}

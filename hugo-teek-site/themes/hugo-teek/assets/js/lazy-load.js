@@ -117,8 +117,16 @@
         }
       });
     }, {
-      rootMargin: '50px 0px',
+      rootMargin: '200px 0px',  // 🆕 提前 200px 加载 (更激进的策略)
       threshold: 0.01
+    });
+
+    // 🆕 优先加载关键图片 (首屏、高优先级)
+    const criticalImages = document.querySelectorAll('img[data-priority="high"], img[loading="eager"]');
+    criticalImages.forEach(function(img) {
+      if (img.dataset.src) {
+        loadImage(img, false);  // 立即加载，无动画
+      }
     });
 
     const lazyImages = document.querySelectorAll('img[loading="lazy"]');
@@ -129,5 +137,38 @@
         imageObserver.observe(img);
       }
     });
+  }
+
+  // 🆕 智能链接预加载 - 鼠标悬停时预取 HTML
+  function initLinkPrefetch() {
+    let prefetchTimeout;
+    const prefetchedLinks = new Set();
+
+    document.addEventListener('mouseover', function(e) {
+      const link = e.target.closest('a[href^="/"]');
+
+      // 排除条件：没有链接、已预取、Swup 管理的链接
+      if (!link || prefetchedLinks.has(link.href) || link.dataset.noSwup) {
+        return;
+      }
+
+      clearTimeout(prefetchTimeout);
+      prefetchTimeout = setTimeout(() => {
+        // 使用 <link rel="prefetch"> 预取页面
+        const prefetch = document.createElement('link');
+        prefetch.rel = 'prefetch';
+        prefetch.href = link.href;
+        prefetch.as = 'document';
+        document.head.appendChild(prefetch);
+
+        prefetchedLinks.add(link.href);
+        console.log('[Prefetch] 🔗', link.href);
+      }, 200);  // 悬停 200ms 后触发
+    }, { passive: true });
+  }
+
+  // 初始化链接预加载 (仅在非 Swup 页面或作为后备方案)
+  if (!window.swup) {
+    initLinkPrefetch();
   }
 })();
