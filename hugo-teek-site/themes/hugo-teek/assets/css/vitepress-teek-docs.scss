@@ -9,10 +9,28 @@
     scroll-margin-top: calc(var(--vp-nav-height, 64px) + var(--vp-layout-top-height, 0px) + 120px);
   }
   
-  // 📸 文章图片居中显示
+  // 📸 文章图片样式
   img {
     display: block;
     margin: 0 auto;
+    border: 2px solid #3364ea; // ◀️ 图片边框颜色
+    border-radius: 4px; // ◀️ 图片圆角
+    transition: border 0.2s ease;
+  }
+  
+  // 🎨 全局图片样式悬停效果 - 移除边框
+  img:hover {
+    border: 2px solid transparent; // ◀️ 悬停图片时，边框移除
+  }
+  
+  // 🌆 暗色模式下的全局图片样式
+  .dark-mode img {
+    border-color: #a855f7; // ◀️ 图片边框颜色 - 暗色模式下
+  }
+  
+  // 🌆 暗色模式下的全局图片样式
+  .dark-mode img:hover {
+    border-color: transparent; // ◀️ 悬停图片时，边框移除 - 暗色模式下
   }
 }
 
