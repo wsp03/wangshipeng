@@ -11,7 +11,9 @@
       <DirectoryTree
         :data="directoryTree"
         :current-path="currentDirectory"
+        :draggable="true"
         @select="selectDirectory"
+        @refresh="loadDirectories"
       />
     </el-drawer>
 
@@ -24,7 +26,9 @@
         <DirectoryTree
           :data="directoryTree"
           :current-path="currentDirectory"
+          :draggable="true"
           @select="selectDirectory"
+          @refresh="loadDirectories"
         />
       </div>
 
@@ -156,11 +160,19 @@
           type="selection"
           width="55"
         />
-        <el-table-column prop="title" label="标题" min-width="300">
+        <el-table-column prop="title" label="标题" min-width="250">
           <template #default="{ row }">
             <a class="post-title-link" @click="editPost(row)">
               {{ row.title }}
             </a>
+          </template>
+        </el-table-column>
+        <el-table-column prop="directory" label="所属目录" width="300">
+          <template #default="{ row }">
+            <el-tag v-if="row.directory" type="info" size="small">
+              {{ row.directory }}
+            </el-tag>
+            <span v-else class="no-directory">-</span>
           </template>
         </el-table-column>
         <el-table-column prop="categories" label="分类" width="150">
@@ -505,6 +517,15 @@ const formatDate = (dateStr) => {
   return `${month}-${day}`
 }
 
+// 格式化目录路径（去除数字前缀，如 "11.运维" -> "运维"）
+const formatDirectory = (directory) => {
+  if (!directory) return ''
+  return directory
+    .split('/')
+    .map(part => part.replace(/^\d+\./, '').trim())
+    .join(' / ')
+}
+
 // 加载目录树
 const loadDirectories = async () => {
   try {
@@ -830,6 +851,11 @@ onMounted(() => {
 
 .no-weight:hover {
   color: #1890ff;
+}
+
+.no-directory {
+  color: #c0c4cc;
+  font-size: 12px;
 }
 
 .post-title-link {

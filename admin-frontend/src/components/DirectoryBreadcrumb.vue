@@ -95,22 +95,15 @@ const breadcrumbItems = computed((): BreadcrumbItem[] => {
   for (const part of parts) {
     currentPath = currentPath ? `${currentPath}/${part}` : part
 
-    // 去除数字前缀（如 "11.运维" -> "运维"）
-    const title = removePrefixNumber(part)
-
+    // 保留完整名称（包括数字前缀）
     items.push({
-      title,
+      title: part,
       path: currentPath
     })
   }
 
   return items
 })
-
-// 去除标题中的数字前缀
-function removePrefixNumber(title: string): string {
-  return title.replace(/^\d+\./, '').trim()
-}
 
 // 点击面包屑项
 function handleClick(path: string) {
