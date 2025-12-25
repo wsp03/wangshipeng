@@ -3,6 +3,12 @@
 
 [[sponsors]]
   name = "One"
+  amount = "10"
+  date = "2025/12/25"
+  message = "小小心意，群主开发辛苦了，期待配置中心的问世😄"
+
+[[sponsors]]
+  name = "One"
   amount = "20"
   date = "2025/11/18"
   message = "失眠了，起来更新博客，群主最近更新博客辛苦了🌹。"

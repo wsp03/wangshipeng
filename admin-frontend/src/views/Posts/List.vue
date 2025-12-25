@@ -98,6 +98,21 @@
                 :value="cat"
               />
             </el-select>
+
+            <el-select
+              v-model="selectedTag"
+              placeholder="筛选标签"
+              clearable
+              style="width: 200px"
+              @change="loadPosts"
+            >
+              <el-option
+                v-for="tag in tags"
+                :key="tag"
+                :label="tag"
+                :value="tag"
+              />
+            </el-select>
           </div>
 
           <!-- 批量操作工具栏 -->
@@ -177,27 +192,27 @@
         </el-table-column>
         <el-table-column prop="categories" label="分类" width="150">
           <template #default="{ row }">
-            <el-tag v-if="row.categories && row.categories[0]" size="small">
-              {{ row.categories[0] }}
+            <el-tag v-if="row.params?.categories && row.params.categories[0]" size="small">
+              {{ row.params.categories[0] }}
             </el-tag>
           </template>
         </el-table-column>
         <el-table-column prop="weight" label="权重" width="120" align="center">
           <template #default="{ row }">
             <WeightEditor
-              v-model="row.weight"
+              v-model="row.params.weight"
               type="weight"
               mode="inline"
               @save="(value) => updateWeight(row, value)"
-              v-if="typeof row.weight === 'number'"
+              v-if="typeof row.params?.weight === 'number'"
             />
-            <span v-else class="no-weight" @click="row.weight = 0">-</span>
+            <span v-else class="no-weight" @click="row.params = row.params || {}; row.params.weight = 0">-</span>
           </template>
         </el-table-column>
         <el-table-column prop="tags" label="标签" width="200">
           <template #default="{ row }">
             <el-tag
-              v-for="tag in (row.tags || []).slice(0, 3)"
+              v-for="tag in (row.params?.tags || []).slice(0, 3)"
               :key="tag"
               size="small"
               type="info"
@@ -234,17 +249,17 @@
           </div>
           <div class="post-card-meta">
             <el-tag
-              v-if="post.categories && post.categories[0]"
+              v-if="post.params?.categories && post.params.categories[0]"
               size="small"
               class="meta-tag"
             >
-              {{ post.categories[0] }}
+              {{ post.params.categories[0] }}
             </el-tag>
             <span class="post-card-date">{{ formatDate(post.date) }}</span>
           </div>
-          <div v-if="post.tags && post.tags.length" class="post-card-tags">
+          <div v-if="post.params?.tags && post.params.tags.length" class="post-card-tags">
             <el-tag
-              v-for="tag in post.tags.slice(0, 3)"
+              v-for="tag in post.params.tags.slice(0, 3)"
               :key="tag"
               size="small"
               type="info"
@@ -401,7 +416,9 @@ const router = useRouter()
 const loading = ref(false)
 const searchQuery = ref('')
 const selectedCategory = ref('')
+const selectedTag = ref('')
 const categories = ref([])
+const tags = ref([])
 
 // 目录相关状态
 const showDirectoryDrawer = ref(false)
@@ -447,6 +464,7 @@ const loadPosts = async () => {
       size: pagination.value.size,
       search: searchQuery.value,
       category: selectedCategory.value,
+      tag: selectedTag.value,
       directory: currentDirectory.value // 新增：传递当前目录
     }
     console.log('📄 加载文章列表，参数:', params)
@@ -461,11 +479,20 @@ const loadPosts = async () => {
     // 提取分类
     const cats = new Set()
     posts.value.forEach(post => {
-      if (post.categories && post.categories.length > 0) {
-        post.categories.forEach(cat => cats.add(cat))
+      if (post.params?.categories && post.params.categories.length > 0) {
+        post.params.categories.forEach(cat => cats.add(cat))
       }
     })
     categories.value = Array.from(cats)
+
+    // 提取标签
+    const tagSet = new Set()
+    posts.value.forEach(post => {
+      if (post.params?.tags && post.params.tags.length > 0) {
+        post.params.tags.forEach(tag => tagSet.add(tag))
+      }
+    })
+    tags.value = Array.from(tagSet)
   } catch (error) {
     ElMessage.error('加载文章列表失败')
     console.error(error)
