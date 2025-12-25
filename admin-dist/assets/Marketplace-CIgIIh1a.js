@@ -1,1 +1,0 @@
-import{C as e}from"./ComingSoon-D6WTozdE.js";import{a as o,o as t}from"./element-plus-D7UzcTIr.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const i={__name:"Marketplace",setup(r){return(a,c)=>(t(),o(e,{title:"应用市场",description:"发现更多精彩应用和主题",features:["主题商店","插件商店","应用分类浏览","应用评分和评论","一键安装","应用更新提醒","付费应用支持"]}))}};export{i as default};

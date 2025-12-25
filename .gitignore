@@ -73,7 +73,6 @@ tools/admin-server/web/dist/
 
 # 环境变量配置（不提交）
 .env
-admin-dist
 
 # 自动生成的数据文件（不提交，运行 hugo-teek-tools.exe sidebar 生成）
 hugo-teek-site/static/data/sidebarOrder.json

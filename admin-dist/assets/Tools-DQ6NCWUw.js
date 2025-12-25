@@ -1,1 +1,0 @@
-import{C as o}from"./ComingSoon-D6WTozdE.js";import{a as t,o as e}from"./element-plus-D7UzcTIr.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const i={__name:"Tools",setup(r){return(a,s)=>(e(),t(o,{title:"系统工具",description:"强大的系统维护工具集",features:["缓存清理","数据库优化","日志查看","性能监控","系统信息查看","错误诊断","SEO工具"]}))}};export{i as default};

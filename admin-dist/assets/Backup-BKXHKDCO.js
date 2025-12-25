@@ -1,1 +1,0 @@
-import{C as o}from"./ComingSoon-D6WTozdE.js";import{a as t,o as e}from"./element-plus-D7UzcTIr.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const i={__name:"Backup",setup(r){return(a,c)=>(e(),t(o,{title:"备份管理",description:"保护您的网站数据安全",features:["一键全站备份","定时自动备份","增量备份","备份恢复","云存储备份（OSS、S3）","备份文件管理","备份历史记录"]}))}};export{i as default};

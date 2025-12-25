@@ -1,1 +1,0 @@
-import{C as o}from"./ComingSoon-D6WTozdE.js";import{a as t,o as e}from"./element-plus-D7UzcTIr.js";import"./_plugin-vue_export-helper-DlAUqK2U.js";const p={__name:"Plugins",setup(r){return(a,s)=>(e(),t(o,{title:"插件管理",description:"扩展您的网站功能",features:["插件安装和卸载","插件启用/禁用","插件配置管理","插件更新检测","插件冲突检测","热门插件推荐"]}))}};export{p as default};
