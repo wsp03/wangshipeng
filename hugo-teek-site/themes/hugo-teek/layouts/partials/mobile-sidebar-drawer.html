@@ -14,7 +14,7 @@
 
     {{/* 侧边栏内容 */}}
     <div class="mobile-sidebar-drawer__content">
-      {{ partial "docs-sidebar-tree.html" . }}
+      {{ partial "docs-sidebar-tree.html" (dict "context" . "isMobile" true) }}
     </div>
   </div>
 </div>

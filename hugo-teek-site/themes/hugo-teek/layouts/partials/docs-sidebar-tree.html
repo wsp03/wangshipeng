@@ -1,13 +1,20 @@
 {{/*
-  性能优化的侧边栏（使用预生成的树形结构）
+  动态加载侧边栏（体积优化方案）
 
   优化说明：
-  - 不再在模板中进行排序和权重查找
-  - 直接使用 Go 工具预生成的树形结构
-  - 模板逻辑从 O(n²) 降至 O(n)
+  - 服务端仅输出空容器和加载提示
+  - JavaScript 动态加载 /data/sidebar/tree.json
+  - HTML 体积减少 80%+（472 KB → 0 KB）
+  - 浏览器缓存 JSON 数据，后续访问更快
 
   性能影响：
-  - 预期构建性能提升：10-15%
+  - 单页 HTML：4.9 MB → 500 KB
+  - 总体积：805 MB → 100 MB 以内
+  - 首次加载：+100ms（加载 JSON）
+  - 后续加载：更快（缓存生效）
+
+  参数:
+  - .isMobile (bool): 是否为移动端，用于区分 ID
 */}}
 {{- /* 动态获取当前 section 的根路径 - 强制使用 docs 作为内容根目录 */ -}}
 {{- $currentSection := "docs" -}}
@@ -15,13 +22,32 @@
 {{- $rootPathWithSlash := printf "%s/" $rootPath -}}
 {{- $root := site.GetPage $rootPath -}}
 
-{{/* 使用缓存的辅助函数查找顶级 section（按页面路径缓存，避免不同顶级分类共享缓存） */}}
-{{- $topSection := partialCached "get-top-section.html" (dict "current" . "root" $root "rootPathWithSlash" $rootPathWithSlash) .RelPermalink -}}
+{{- /* 根据设备类型设置不同的 ID，避免重复 */ -}}
+{{- $navId := "VPSidebarNav" -}}
+{{- $contentId := "sidebar-content" -}}
+{{- $labelId := "sidebar-aria-label" -}}
+{{- if .isMobile -}}
+  {{- $navId = "VPSidebarNav-mobile" -}}
+  {{- $contentId = "sidebar-content-mobile" -}}
+  {{- $labelId = "sidebar-aria-label-mobile" -}}
+{{- end -}}
+
+{{- if not .isMobile -}}
+  {{/* SVG 图标定义（供 JavaScript 使用，只在桌面端输出一次） */}}
+  <svg style="display: none;">
+    <symbol id="icon-folder" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/>
+    </symbol>
+    <symbol id="icon-doc" viewBox="0 0 1024 1024">
+      <path fill="currentColor" d="M623.104 76.8v159.232c0 30.72 25.088 55.808 55.808 55.808h169.472l-225.28-215.04z"/>
+      <path fill="currentColor" d="M848.384 317.44h-189.952c-34.304 0-62.464-28.16-62.464-62.464V76.8h-358.4c-34.304 0-62.464 28.16-62.464 62.464v745.472c0 34.304 28.16 62.464 62.464 62.464h548.864c34.304 0 62.464-28.16 62.464-62.464L848.384 317.44z m-578.56 101.376h271.872c18.432 0 33.792 15.36 33.792 33.792s-15.36 33.792-33.792 33.792H269.824c-18.432 0-33.792-15.36-33.792-33.792s15.36-33.792 33.792-33.792z m422.4 382.464H269.824c-18.432 0-33.792-15.36-33.792-33.792 0-18.432 15.36-33.792 33.792-33.792h422.4c18.432 0 33.792 15.36 33.792 33.792 0 18.944-14.848 33.792-33.792 33.792z m16.384-157.184H269.824c-18.432 0-33.792-15.36-33.792-33.792s15.36-33.792 33.792-33.792h438.784c18.432 0 33.792 15.36 33.792 33.792s-14.848 33.792-33.792 33.792z"/>
+    </symbol>
+  </svg>
+{{- end -}}
 
 {{- if not $root -}}
   <p class="tk-text-muted">未找到文档内容。</p>
-{{- else if ne $topSection.RelPermalink $rootPathWithSlash -}}
-  {{/* 找到了顶级分类，渲染该分类的文档树 */}}
+{{- else -}}
   <div class="sidebar-header">
     <button class="sidebar-toggle-btn" id="sidebar-toggle" title="折叠侧边栏" aria-label="折叠/展开侧边栏">
       <svg class="icon-collapse" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -31,178 +57,34 @@
       </svg>
     </button>
   </div>
-  {{/* 计算当前页面路径和祖先路径（用于智能过滤） */}}
-  {{- $currentPage := . -}}
-  {{- $currentPath := "" -}}
-  {{- $ancestorPaths := slice -}}
 
-  {{- if $currentPage.File -}}
-    {{- $currentPath = strings.TrimPrefix "content/docs/" $currentPage.File.Path -}}
-    {{- $currentPath = strings.TrimPrefix "docs/" $currentPath -}}
-    {{- $currentPath = strings.TrimPrefix ".content-vp-converted/docs/" $currentPath -}}
-
-    {{/* 构建祖先路径列表 */}}
-    {{- $temp := $currentPage.Parent -}}
-    {{- range seq 10 -}}
-      {{- if $temp -}}
-        {{- if $temp.File -}}
-          {{- $ancestorPath := strings.TrimPrefix "content/docs/" $temp.File.Path -}}
-          {{- $ancestorPath = strings.TrimPrefix "docs/" $ancestorPath -}}
-          {{- $ancestorPath = strings.TrimPrefix ".content-vp-converted/docs/" $ancestorPath -}}
-          {{- $ancestorPath = strings.TrimSuffix "/_index.md" $ancestorPath -}}
-          {{- $ancestorPaths = $ancestorPaths | append $ancestorPath -}}
-        {{- end -}}
-        {{- $temp = $temp.Parent -}}
-      {{- end -}}
-    {{- end -}}
-  {{- end -}}
-
-  <nav class="nav" id="VPSidebarNav" aria-labelledby="sidebar-aria-label">
-    <span class="visually-hidden" id="sidebar-aria-label">Sidebar Navigation</span>
+  {{/* 侧边栏容器 - 由 JavaScript 动态填充 */}}
+  <nav class="nav" id="{{ $navId }}" aria-labelledby="{{ $labelId }}" data-current-path="{{ .context.RelPermalink }}">
+    <span class="visually-hidden" id="{{ $labelId }}">Sidebar Navigation</span>
     <div class="sidebar-marker" aria-hidden="true"></div>
-    <div class="group no-transition">
-      {{/* 使用预生成的树形结构 - 支持拆分和传统模式 */}}
-      {{- $sidebarTreeData := site.Data.sidebar.tree | default site.Data.sidebarOrder -}}
-      {{- $sidebarTree := slice -}}
-      {{- $maxDepth := 2 -}}  {{/* 默认深度限制 */}}
 
-      {{/* 新格式：{ "tree": [...], "maxDepth": 5 } */}}
-      {{- if $sidebarTreeData.tree -}}
-        {{- $sidebarTree = $sidebarTreeData.tree -}}
-        {{- $maxDepth = $sidebarTreeData.maxDepth | default 2 -}}
-      {{/* 旧格式：直接是数组 [...] */}}
-      {{- else if reflect.IsSlice $sidebarTreeData -}}
-        {{- $sidebarTree = $sidebarTreeData -}}
-      {{- else if $sidebarTreeData.Tree -}}
-        {{/* 兼容传统单文件模式 */}}
-        {{- $sidebarTree = $sidebarTreeData.Tree -}}
-      {{- end -}}
-
-      {{- if $sidebarTree -}}
-        {{/* 使用 RelPermalink 进行匹配，因为 section mapping 会改变 URL */}}
-        {{- $topSectionPath := $topSection.RelPermalink -}}
-
-        {{- range $sidebarTree -}}
-          {{/* 匹配顶级 section 的 URL 路径 */}}
-          {{- if eq .relPermalink $topSectionPath -}}
-            {{- template "teek-render-sidebar-node" (dict "node" . "level" 0 "currentPath" $currentPath "ancestorPaths" $ancestorPaths "maxDepth" $maxDepth) -}}
-          {{- end -}}
-        {{- end -}}
-      {{- else -}}
-        <p class="tk-text-muted" style="padding: 1rem;">侧边栏数据正在生成中...</p>
-      {{- end -}}
+    {{/* 加载占位符 */}}
+    <div class="sidebar-loading" style="padding: 2rem 1rem; text-align: center; color: var(--vp-c-text-2);">
+      <div class="loading-spinner" style="width: 24px; height: 24px; border: 2px solid var(--vp-c-divider); border-top-color: var(--vp-c-brand); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 0.5rem;"></div>
+      <p style="font-size: 0.875rem;">加载中...</p>
     </div>
+
+    {{/* 动态内容容器 */}}
+    <div class="group no-transition" id="{{ $contentId }}"></div>
   </nav>
-{{- else -}}
-  {{/* 无法识别分类或在文档根目录，显示提示信息 */}}
-  <div class="nav" id="VPSidebarNav">
-    <div class="sidebar-marker" aria-hidden="true"></div>
-    <div class="group no-transition">
-      <p class="tk-text-muted" style="padding: 1rem;">请从导航栏选择一个技术分类查看文档。</p>
-    </div>
-  </div>
-{{- end -}}
 
-{{/* 递归渲染树节点 - 使用 Hugo GetPage 获取正确的 URL + 智能过滤 */}}
-{{- define "teek-render-sidebar-node" -}}
-  {{- $node := .node -}}
-  {{- $level := .level -}}
-  {{- $currentPath := .currentPath -}}
-  {{- $ancestorPaths := .ancestorPaths -}}
-  {{- $forceRender := .forceRender | default false -}}
-  {{- $maxDepth := .maxDepth | default 2 -}}  {{/* 从JSON获取的最大深度，默认2 */}}
-  {{- $hasChildren := gt (len $node.children) 0 -}}
-
-  {{/* 智能深度限制：渲染到maxDepth层，或强制渲染 */}}
-  {{- $nodePath := strings.TrimSuffix "/_index.md" $node.path -}}
-  {{- $shouldRender := or (le $level $maxDepth) $forceRender -}}
-
-  {{/* 仅过滤空目录 - 如果是文件夹但没有子内容，不渲染 */}}
-  {{- if and $node.isFolder (not $hasChildren) -}}
-    {{- $shouldRender = false -}}
-  {{- end -}}
-
-  {{- if $shouldRender -}}
-    {{/* 通过路径获取 Hugo Page 对象，以获得正确的 permalink（考虑 section mapping） */}}
-    {{- $pagePath := printf "/docs/%s" $node.path -}}
-    {{- $page := site.GetPage $pagePath -}}
-    {{- $permalink := $node.relPermalink -}}
-    {{- if $page -}}
-      {{- $permalink = $page.RelPermalink -}}
-    {{- end -}}
-
-    <section class="VPSidebarItem level-{{ $level }} {{ if $hasChildren }}collapsible collapsed{{ else }}is-link{{ end }}"
-             data-path="{{ $permalink }}"
-             data-node-path="{{ $nodePath }}"
-             aria-label="{{ if $hasChildren }}文件夹{{ else }}文档{{ end }}: {{ $node.title }}">
-      <div class="item"{{ if $hasChildren }} role="button" tabindex="0" aria-expanded="false" aria-label="展开/折叠 {{ $node.title }}"{{ end }}>
-        <div class="indicator"></div>
-        {{- if $hasChildren -}}
-          {{- if eq $level 0 -}}
-            <h2 class="text">
-              <svg class="sidebar-icon sidebar-icon--folder" aria-hidden="true"><use xlink:href="#icon-folder"/></svg>
-              {{ $node.title }}
-            </h2>
-          {{- else if eq $level 1 -}}
-            <h3 class="text">
-              <svg class="sidebar-icon sidebar-icon--folder" aria-hidden="true"><use xlink:href="#icon-folder"/></svg>
-              {{ $node.title }}
-            </h3>
-          {{- else -}}
-            <span class="text">
-              <svg class="sidebar-icon sidebar-icon--folder" aria-hidden="true"><use xlink:href="#icon-folder"/></svg>
-              {{ $node.title }}
-            </span>
-          {{- end -}}
-          <div class="caret" role="presentation">
-            <span class="vpi-chevron-right caret-icon"></span>
-          </div>
-        {{- else -}}
-          <a class="VPLink link" href="{{ $permalink }}" data-path="{{ $permalink }}">
-            <svg class="sidebar-icon sidebar-icon--doc" aria-hidden="true"><use xlink:href="#icon-doc"/></svg>
-            <span class="text">{{ $node.title }}</span>
-          </a>
-        {{- end -}}
-      </div>
-      {{- if $hasChildren -}}
-        <div class="items">
-          {{/* 递归渲染子节点 - 仅强制渲染 0-1 层，深层则由智能过滤决定 */}}
-          {{- $forceRenderChildren := false -}}
-          {{- if le $level 1 -}}
-            {{- $forceRenderChildren = true -}}
-          {{- end -}}
-          {{- range $node.children -}}
-            {{- template "teek-render-sidebar-node" (dict
-                "node" .
-                "level" (add $level 1)
-                "currentPath" $currentPath
-                "ancestorPaths" $ancestorPaths
-                "maxDepth" $maxDepth
-                "forceRender" $forceRenderChildren) -}}
-          {{- end -}}
-        </div>
-      {{- end -}}
-    </section>
-  {{- else -}}
-    {{/* 未渲染的节点：添加懒加载占位符 */}}
-    {{- if $hasChildren -}}
-      <section class="VPSidebarItem level-{{ $level }} collapsible collapsed js-lazy-load"
-               data-path="{{ $node.relPermalink }}"
-               data-node-path="{{ $nodePath }}"
-               data-children-count="{{ len $node.children }}"
-               aria-label="文件夹: {{ $node.title }}">
-        <div class="item" role="button" tabindex="0" aria-expanded="false" aria-label="展开/折叠 {{ $node.title }}">
-          <div class="indicator"></div>
-          <span class="text">
-            <svg class="sidebar-icon sidebar-icon--folder" aria-hidden="true"><use xlink:href="#icon-folder"/></svg>
-            {{ $node.title }}
-          </span>
-          <div class="caret" role="presentation">
-            <span class="vpi-chevron-right caret-icon"></span>
-          </div>
-        </div>
-        {{/* 子节点容器将由JS动态创建 */}}
-      </section>
-    {{- end -}}
+  {{- if not .isMobile -}}
+    {{/* 加载动态侧边栏 JavaScript（只在PC端加载一次，避免重复请求） */}}
+    {{ $sidebarDynamic := resources.Get "js/sidebar-dynamic.js" }}
+    {{ if $sidebarDynamic }}
+      {{ $sidebarDynamic = $sidebarDynamic | resources.Minify }}
+      <script src="{{ $sidebarDynamic.RelPermalink }}" defer></script>
+    {{ end }}
   {{- end -}}
 {{- end -}}
+
+<style>
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+</style>

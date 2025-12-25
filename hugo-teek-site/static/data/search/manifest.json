@@ -1,8 +1,8 @@
 {
-  "buildTime": "2025-12-24T14:41:42Z",
+  "buildTime": "2025-12-25T03:02:25Z",
   "hash": "651e1641470086936caf82e2ea18c451a94392aebde09f95ea1b723ac5ecce67",
   "indexFile": "index.json.gz",
   "integrity": "sha256-ZR4WQUcAhpNsr4Li6hjEUalDkq694J+V6htyOsXszmc=",
   "size": 1383208,
-  "version": "20251224-651e1641"
+  "version": "20251225-651e1641"
 }
