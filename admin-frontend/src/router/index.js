@@ -85,6 +85,13 @@ const routes = [
             component: () => import('@/views/Appearance/ThemeSwitch.vue'),
             meta: { title: '主题' }
           },
+          // 主题配置
+          {
+            path: 'theme-config',
+            name: 'AppearanceThemeConfig',
+            component: () => import('@/views/Appearance/ThemeConfig.vue'),
+            meta: { title: '主题配置' }
+          },
           // 菜单
           {
             path: 'menus',

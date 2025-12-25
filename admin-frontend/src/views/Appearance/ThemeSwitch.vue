@@ -14,7 +14,6 @@
           <el-card
             :class="['theme-card', { active: theme.active }]"
             shadow="hover"
-            @click="switchTheme(theme)"
           >
             <div class="theme-name">
               {{ theme.displayName }}
@@ -25,6 +24,23 @@
             <div class="theme-description">
               {{ theme.description }}
             </div>
+            <div class="theme-actions">
+              <el-button
+                type="primary"
+                size="small"
+                @click.stop="switchTheme(theme)"
+                :disabled="theme.active"
+              >
+                {{ theme.active ? '当前使用' : '切换主题' }}
+              </el-button>
+              <el-button
+                type="default"
+                size="small"
+                @click.stop="configureTheme(theme)"
+              >
+                配置主题
+              </el-button>
+            </div>
           </el-card>
         </el-col>
       </el-row>
@@ -34,9 +50,11 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getThemes, switchThemeApi } from '@/api/theme'
 
+const router = useRouter()
 const loading = ref(false)
 const themes = ref([])
 
@@ -83,6 +101,14 @@ const switchTheme = async (theme) => {
   }
 }
 
+const configureTheme = (theme) => {
+  // 跳转到主题配置页面，并传递主题名称作为查询参数
+  router.push({
+    name: 'AppearanceThemeConfig',
+    query: { theme: theme.name }
+  })
+}
+
 onMounted(() => {
   loadThemes()
 })
@@ -117,5 +143,18 @@ onMounted(() => {
 .theme-description {
   color: #666;
   font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.theme-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.theme-actions .el-button {
+  flex: 1;
 }
 </style>

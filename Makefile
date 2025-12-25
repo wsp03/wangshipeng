@@ -78,27 +78,21 @@ FRONTEND_PORT ?= 8090
 # 尝试从 teektools.toml 读取后端端口，默认 8888
 BACKEND_PORT ?= $(shell grep "port =" hugo-teek-site/config/teek-plugins/teektools.toml 2>/dev/null | head -1 | awk -F'=' '{print $$2}' | tr -d ' ' || echo 8888)
 
-# 清理端口占用
+# 清理端口占用（仅清理前端端口，保留配置中心服务）
 clean-ports:
 	@echo "🧹 检查并清理端口占用..."
-	@# 尝试使用 lsof 清理
+	@# 只清理前端端口，保留配置中心服务 (8888)
 	@if command -v lsof >/dev/null 2>&1; then \
 		PID=$$(lsof -ti :$(FRONTEND_PORT)); \
 		if [ -n "$$PID" ]; then \
 			echo "   - 释放前端端口 $(FRONTEND_PORT) (PID: $$PID)..."; \
 			kill -9 $$PID 2>/dev/null || true; \
 		fi; \
-		PID=$$(lsof -ti :$(BACKEND_PORT)); \
-		if [ -n "$$PID" ]; then \
-			echo "   - 释放后端端口 $(BACKEND_PORT) (PID: $$PID)..."; \
-			kill -9 $$PID 2>/dev/null || true; \
-		fi; \
 	else \
 		echo "⚠️  lsof 未安装，尝试使用 fuser..."; \
 		fuser -k $(FRONTEND_PORT)/tcp >/dev/null 2>&1 || true; \
-		fuser -k $(BACKEND_PORT)/tcp >/dev/null 2>&1 || true; \
 	fi
-	@echo "✅ 端口清理完成"
+	@echo "✅ 端口清理完成（配置中心服务端口 $(BACKEND_PORT) 已保留）"
 
 # 安装构建工具
 install-tools:
