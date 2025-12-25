@@ -51,6 +51,7 @@
     defaultWeight = 50
     extractFromPrefix = true
     splitOutput = true  # 启用拆分输出，显著提升 Hugo 构建性能（推荐）
+    splitByCategory = true  # 按大类拆分 tree.json，减少首屏加载体积 85-90%
 
   # VitePress 语法转换配置
   [teekTools.convert]

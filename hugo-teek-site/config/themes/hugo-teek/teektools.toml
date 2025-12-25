@@ -25,7 +25,7 @@
     namespace = "1b671a64-40d5-491e-99b0-da01ff1f3341"
 
   # 文档分析配置
-  [teekTools.analysis]
+  [params.teekTools.analysis]
     enabled = true
     outputFile = "hugo-teek-site/data/docAnalysis.json"
     chineseWordsPerMin = 300
@@ -33,33 +33,34 @@
     excludeDirs = [".git", ".hg", ".svn", ".DS_Store", "node_modules", "dist", "public", "resources"]
 
   # 索引页生成配置
-  [teekTools.index]
+  [params.teekTools.index]
     enabled = true
     autoGenerate = true
     minimalMode = true
     overwriteExisting = true
 
   # Front Matter 修复配置
-  [teekTools.frontmatter]
+  [params.teekTools.frontmatter]
     enabled = true
     coverImages = "hugo-teek-site/data/coverImages.json"
 
   # 侧边栏配置
-  [teekTools.sidebar]
+  [params.teekTools.sidebar]
     enabled = true
     outputFile = "hugo-teek-site/data/sidebarOrder.json"
     defaultWeight = 50
     extractFromPrefix = true
     splitOutput = true  # 启用拆分输出，显著提升 Hugo 构建性能（推荐）
+    splitByCategory = true  # 按大类拆分 tree.json，减少首屏加载体积 85-90%
 
   # VitePress 语法转换配置
-  [teekTools.convert]
+  [params.teekTools.convert]
     enabled = true
     outputDir = "hugo-teek-site/.content-vp-converted"
     smartMode = true
 
   # 微信公众号解锁内容分离配置
-  [teekTools.wechatUnlock]
+  [params.teekTools.wechatUnlock]
     enabled = true
     # content.json 输出文件名（与Markdown同目录）
     outputFilename = "content.json"
@@ -67,13 +68,13 @@
     removeLockedContent = true
 
   # 构建流程配置
-  [teekTools.build]
+  [params.teekTools.build]
     steps = ["frontmatter", "permalink", "sidebar", "index", "wechat", "convert", "analysis"]
     parallel = false
     continueOnError = false
 
   # 日志配置
-  [teekTools.logging]
+  [params.teekTools.logging]
     level = "info"
     format = "text"
     color = true

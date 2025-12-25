@@ -1,33 +1,81 @@
 /**
  * 动态侧边栏加载模块
- * 从 /data/sidebar/tree.json 加载侧边栏数据并动态渲染
- * 优化方案：减少 HTML 体积 80%+
+ * 从 /data/sidebar/ 按需加载侧边栏数据并动态渲染
+ * 优化方案：按大类拆分，减少首屏加载体积 85-90%
  */
 
 (function() {
   'use strict';
 
   // 侧边栏数据缓存
-  let sidebarDataCache = null;
+  let categoriesIndex = null;  // 大类索引缓存
+  let categoryDataCache = {};   // 各分类数据缓存
 
-  // 加载侧边栏数据（带缓存）
-  async function loadSidebarData() {
-    if (sidebarDataCache) {
-      return sidebarDataCache;
+  // 加载侧边栏数据（按需加载当前大类）
+  async function loadSidebarData(currentPath) {
+    // 1. 加载索引（只加载一次）
+    if (!categoriesIndex) {
+      try {
+        const response = await fetch('/data/sidebar/categories.json');
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        categoriesIndex = await response.json();
+        console.log('[Sidebar] 索引加载成功，共', categoriesIndex.categories.length, '个大类');
+      } catch (error) {
+        console.error('[Sidebar] 索引加载失败:', error);
+        throw error;
+      }
+    }
+
+    // 2. 根据 currentPath 确定大类
+    const categorySlug = determineCategorySlug(currentPath, categoriesIndex);
+
+    if (!categorySlug) {
+      console.warn('[Sidebar] 无法确定大类:', currentPath);
+      return { tree: [], maxDepth: 0 };
+    }
+
+    console.log('[Sidebar] 当前大类:', categorySlug);
+
+    // 3. 从缓存或网络加载该大类数据
+    if (categoryDataCache[categorySlug]) {
+      console.log('[Sidebar] 使用缓存:', categorySlug);
+      return categoryDataCache[categorySlug];
     }
 
     try {
-      const response = await fetch('/data/sidebar/tree.json');
+      const response = await fetch(`/data/sidebar/${categorySlug}.json`);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       const data = await response.json();
-      sidebarDataCache = data;
+      categoryDataCache[categorySlug] = data;
+      console.log('[Sidebar] 分类数据加载成功:', categorySlug, '子节点数:', data.tree.length);
       return data;
     } catch (error) {
-      console.error('[Sidebar] 加载失败:', error);
+      console.error('[Sidebar] 分类数据加载失败:', categorySlug, error);
       throw error;
     }
+  }
+
+  // 从路径确定大类 slug
+  function determineCategorySlug(currentPath, index) {
+    // 从路径确定大类：/linux/docker/ -> "linux"
+    // 遍历 mapping，找到匹配的前缀
+    for (const [path, slug] of Object.entries(index.mapping)) {
+      if (currentPath.startsWith(path)) {
+        return slug;
+      }
+    }
+
+    // 如果路径是根路径（如 /topic/），直接匹配
+    const normalizedPath = currentPath.endsWith('/') ? currentPath : currentPath + '/';
+    if (index.mapping[normalizedPath]) {
+      return index.mapping[normalizedPath];
+    }
+
+    return null;
   }
 
   // 渲染侧边栏节点
@@ -141,29 +189,6 @@
     return section;
   }
 
-  // 查找当前页面所属的顶级分类
-  function findTopSection(tree, currentPath) {
-    for (const node of tree) {
-      if (isDescendant(node, currentPath)) {
-        return node;
-      }
-    }
-    return null;
-  }
-
-  // 检查路径是否是节点的后代
-  function isDescendant(node, path) {
-    if (node.relPermalink === path) return true;
-    if (!node.children || node.children.length === 0) return false;
-
-    for (const child of node.children) {
-      if (isDescendant(child, path)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
   // 展开包含当前页面的路径
   function expandActivePath(container, currentPath) {
     const activeItems = container.querySelectorAll(`[data-path="${currentPath}"]`);
@@ -182,6 +207,94 @@
       // 标记为活动状态
       item.classList.add('active');
     });
+  }
+
+  // 滚动到当前激活的侧边栏项
+  function scrollToActiveItem(container) {
+    // 查找当前激活的项（可能是链接或父容器）
+    const activeItem = container.querySelector('.VPSidebarItem.active');
+
+    if (!activeItem) {
+      console.log('[Sidebar] 未找到激活的项');
+      return;
+    }
+
+    // 查找滚动容器 - 尝试多个可能的容器
+    let scrollContainer = null;
+
+    // 1. PC端：查找最外层的 .VPSidebar
+    scrollContainer = activeItem.closest('.VPSidebar');
+
+    // 2. 移动端：查找 .mobile-sidebar-drawer__content
+    if (!scrollContainer) {
+      scrollContainer = activeItem.closest('.mobile-sidebar-drawer__content');
+    }
+
+    // 3. 备用：查找 .nav 容器
+    if (!scrollContainer) {
+      scrollContainer = activeItem.closest('.nav');
+    }
+
+    if (!scrollContainer) {
+      console.log('[Sidebar] 未找到滚动容器');
+      return;
+    }
+
+    console.log('[Sidebar] 找到滚动容器:', scrollContainer.className);
+
+    // 延迟滚动，等待展开动画完成（docs.js 会展开父级目录）
+    // 增加足够长的延迟确保所有父级目录都展开完毕
+    setTimeout(() => {
+      // 再次检查是否需要滚动（此时内容应该已经展开）
+      const isScrollable = scrollContainer.scrollHeight > scrollContainer.clientHeight + 8;
+
+      console.log('[Sidebar] 滚动检查 - scrollHeight:', scrollContainer.scrollHeight, 'clientHeight:', scrollContainer.clientHeight, '可滚动:', isScrollable);
+
+      // 即使内容未超出也尝试滚动，因为可能只是刚好在视野内但位置不理想
+      try {
+        const containerRect = scrollContainer.getBoundingClientRect();
+        const itemRect = activeItem.getBoundingClientRect();
+
+        // 计算激活项相对于容器的偏移
+        const relativeTop = itemRect.top - containerRect.top + scrollContainer.scrollTop;
+
+        // 目标滚动位置：让激活项显示在容器中间
+        const targetScrollTop = relativeTop - (containerRect.height / 2) + (itemRect.height / 2);
+
+        console.log('[Sidebar] 滚动计算:', {
+          containerTop: containerRect.top,
+          itemTop: itemRect.top,
+          relativeTop: relativeTop,
+          targetScrollTop: targetScrollTop,
+          currentScrollTop: scrollContainer.scrollTop
+        });
+
+        // 只有当目标位置与当前位置相差超过50px时才滚动
+        const scrollDiff = Math.abs(targetScrollTop - scrollContainer.scrollTop);
+        if (scrollDiff > 50) {
+          // 平滑滚动到目标位置
+          scrollContainer.scrollTo({
+            top: Math.max(0, targetScrollTop),
+            behavior: 'smooth'
+          });
+          console.log('[Sidebar] 已滚动到激活项 (差距: ' + scrollDiff + 'px)');
+        } else {
+          console.log('[Sidebar] 激活项已在理想位置，无需滚动 (差距: ' + scrollDiff + 'px)');
+        }
+      } catch (error) {
+        console.error('[Sidebar] 滚动失败:', error);
+        // 降级方案：使用 scrollIntoView
+        try {
+          activeItem.scrollIntoView({
+            block: 'center',
+            behavior: 'smooth'
+          });
+          console.log('[Sidebar] 使用降级方案滚动成功');
+        } catch (fallbackError) {
+          console.error('[Sidebar] 降级滚动也失败:', fallbackError);
+        }
+      }
+    }, 800); // 增加延迟到800ms，确保 docs.js 的展开动画完成
   }
 
   // 绑定折叠/展开事件（使用标记避免重复绑定）
@@ -231,38 +344,28 @@
       sidebarLoading.style.display = 'block';
     }
 
-    // 获取当前页面路径
     const currentPath = sidebarNav.dataset.currentPath || window.location.pathname;
-
     console.log(`[Sidebar] 当前路径: ${currentPath}`);
 
     try {
-      // 加载数据
-      const data = await loadSidebarData();
+      // 加载当前大类的数据（按需加载）
+      const categoryData = await loadSidebarData(currentPath);
 
-      if (!data || !data.tree || data.tree.length === 0) {
-        throw new Error('侧边栏数据为空');
-      }
-
-      console.log(`[Sidebar] 数据加载成功，共 ${data.tree.length} 个顶级分类`);
-
-      // 查找当前页面所属的顶级分类
-      const topSection = findTopSection(data.tree, currentPath);
-
-      if (!topSection) {
-        // 没有找到匹配的分类
-        console.log(`[Sidebar] 未找到匹配的分类: ${currentPath}`);
-        sidebarContent.innerHTML = '<p class="tk-text-muted" style="padding: 1rem;">请从导航栏选择一个技术分类查看文档。</p>';
+      if (!categoryData || !categoryData.tree || categoryData.tree.length === 0) {
+        sidebarContent.innerHTML = '<p class="tk-text-muted" style="padding: 1rem;">此分类暂无内容。</p>';
       } else {
-        console.log(`[Sidebar] 找到匹配分类: ${topSection.title}`);
-
-        // 渲染顶级分类的树
-        const fragment = document.createDocumentFragment();
-        const sectionNode = renderNode(topSection, currentPath, 0);
-        fragment.appendChild(sectionNode);
+        console.log(`[Sidebar] 渲染 ${categoryData.tree.length} 个子分类`);
 
         // 清空并添加新内容
         sidebarContent.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        // 直接渲染子节点（categoryData.tree 已经是子节点数组）
+        categoryData.tree.forEach(child => {
+          const childNode = renderNode(child, currentPath, 0);
+          fragment.appendChild(childNode);
+        });
+
         sidebarContent.appendChild(fragment);
 
         // 展开包含当前页面的路径
@@ -270,6 +373,9 @@
 
         // 绑定事件（避免重复绑定）
         bindToggleEvents(sidebarContent);
+
+        // 滚动到当前激活的项
+        scrollToActiveItem(sidebarContent);
 
         console.log(`[Sidebar] 渲染完成: ${navId}`);
       }

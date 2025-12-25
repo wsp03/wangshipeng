@@ -9,6 +9,8 @@ hugo-teek-site/data/sidebar-order.json
 settings.*.json
 _index.md
 manifest.json
+# FlexSearch 搜索索引自动生成的清单文件
+hugo-teek-site/static/data/search/manifest.json
 
 # 图库数据文件（不提交，可通过同步功能从文件系统重建）
 hugo-teek-site/data/gallery.json
