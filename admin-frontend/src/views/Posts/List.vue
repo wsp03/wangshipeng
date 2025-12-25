@@ -96,13 +96,66 @@
             </el-select>
           </div>
 
+          <!-- 批量操作工具栏 -->
+          <div class="batch-toolbar" v-if="batchMode || selectedPosts.length > 0">
+            <el-button
+              v-if="!batchMode"
+              type="primary"
+              plain
+              @click="toggleBatchMode"
+            >
+              <el-icon><Operation /></el-icon>
+              批量操作
+            </el-button>
+            <template v-if="batchMode">
+              <el-button plain @click="toggleBatchMode">
+                <el-icon><Close /></el-icon>
+                取消批量
+              </el-button>
+              <span class="batch-count" v-if="selectedPosts.length > 0">
+                已选择 {{ selectedPosts.length }} 篇
+              </span>
+              <el-button
+                v-if="selectedPosts.length > 0"
+                type="primary"
+                @click="showBatchMoveDialog"
+              >
+                <el-icon><FolderOpened /></el-icon>
+                移动 ({{ selectedPosts.length }})
+              </el-button>
+              <el-button
+                v-if="selectedPosts.length > 0"
+                type="warning"
+                @click="showBatchUpdateDialog"
+              >
+                <el-icon><Edit /></el-icon>
+                批量编辑
+              </el-button>
+              <el-button
+                v-if="selectedPosts.length > 0"
+                type="danger"
+                @click="confirmBatchDelete"
+              >
+                <el-icon><Delete /></el-icon>
+                删除 ({{ selectedPosts.length }})
+              </el-button>
+            </template>
+          </div>
+
       <!-- 桌面端：表格视图 -->
       <el-table
+        ref="tableRef"
         :data="posts"
         style="width: 100%"
         v-loading="loading"
         class="desktop-table"
+        @selection-change="handleSelectionChange"
       >
+        <el-table-column
+          v-if="batchMode"
+          type="selection"
+          width="55"
+        />
         <el-table-column prop="title" label="标题" min-width="300">
           <template #default="{ row }">
             <a class="post-title-link" @click="editPost(row)">
@@ -209,6 +262,114 @@
         </el-card>
       </div>
     </div>
+
+    <!-- 批量移动对话框 -->
+    <el-dialog
+      v-model="batchMoveDialogVisible"
+      title="批量移动文章"
+      width="500px"
+      :close-on-click-modal="false"
+    >
+      <el-form label-width="100px">
+        <el-form-item label="目标目录">
+          <DirectorySelector v-model="targetDirectory" placeholder="选择目标目录" />
+        </el-form-item>
+        <el-form-item>
+          <el-alert type="info" :closable="false">
+            已选择 {{ selectedPosts.length }} 篇文章
+          </el-alert>
+        </el-form-item>
+      </el-form>
+
+      <template #footer>
+        <el-button @click="batchMoveDialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="confirmBatchMove" :loading="batchMoving">
+          确定移动
+        </el-button>
+      </template>
+    </el-dialog>
+
+    <!-- 批量编辑对话框 -->
+    <el-dialog
+      v-model="batchUpdateDialogVisible"
+      title="批量编辑元数据"
+      width="600px"
+      :close-on-click-modal="false"
+    >
+      <el-form :model="batchUpdateForm" label-width="120px">
+        <el-form-item>
+          <el-alert type="info" :closable="false">
+            已选择 {{ selectedPosts.length }} 篇文章
+          </el-alert>
+        </el-form-item>
+
+        <el-form-item label="更新模式">
+          <el-radio-group v-model="batchUpdateForm.mode">
+            <el-radio value="replace">替换</el-radio>
+            <el-radio value="append">追加（仅分类/标签）</el-radio>
+          </el-radio-group>
+          <div class="form-hint">
+            替换：覆盖原有值 | 追加：保留原有值并添加新值
+          </div>
+        </el-form-item>
+
+        <el-form-item label="分类">
+          <el-select
+            v-model="batchUpdateForm.categories"
+            multiple
+            allow-create
+            filterable
+            placeholder="选择或输入分类"
+            style="width: 100%"
+          >
+            <el-option
+              v-for="cat in allCategories"
+              :key="cat.name"
+              :label="cat.name"
+              :value="cat.name"
+            />
+          </el-select>
+        </el-form-item>
+
+        <el-form-item label="标签">
+          <el-select
+            v-model="batchUpdateForm.tags"
+            multiple
+            allow-create
+            filterable
+            placeholder="选择或输入标签"
+            style="width: 100%"
+          >
+            <el-option
+              v-for="tag in allTags"
+              :key="tag.name"
+              :label="tag.name"
+              :value="tag.name"
+            />
+          </el-select>
+        </el-form-item>
+
+        <el-form-item label="权重">
+          <el-input-number
+            v-model="batchUpdateForm.weight"
+            :min="0"
+            :max="999"
+            placeholder="不填则不修改"
+            style="width: 100%"
+          />
+          <div class="form-hint">
+            留空表示不修改权重
+          </div>
+        </el-form-item>
+      </el-form>
+
+      <template #footer>
+        <el-button @click="batchUpdateDialogVisible = false">取消</el-button>
+        <el-button type="primary" @click="confirmBatchUpdate" :loading="batchUpdating">
+          确定更新
+        </el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -216,11 +377,12 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { FolderOpened, Close } from '@element-plus/icons-vue'
-import { getPostsList, deletePostApi, updatePostWeight } from '@/api/posts'
+import { FolderOpened, Close, Operation, Edit, Delete } from '@element-plus/icons-vue'
+import { getPostsList, deletePostApi, updatePostWeight, getAllTags, getAllCategories, batchMovePosts, batchDeletePosts, batchUpdatePosts } from '@/api/posts'
 import { getDirectories } from '@/api/directory'
 import DirectoryTree from '@/components/DirectoryTree.vue'
 import DirectoryBreadcrumb from '@/components/DirectoryBreadcrumb.vue'
+import DirectorySelector from '@/components/DirectorySelector.vue'
 import WeightEditor from '@/components/WeightEditor.vue'
 
 const router = useRouter()
@@ -240,6 +402,30 @@ const pagination = ref({
   size: 20,
   total: 0
 })
+
+// 批量操作状态
+const batchMode = ref(false)
+const selectedPosts = ref([])
+const tableRef = ref()
+
+// 批量移动
+const batchMoveDialogVisible = ref(false)
+const targetDirectory = ref('')
+const batchMoving = ref(false)
+
+// 批量编辑
+const batchUpdateDialogVisible = ref(false)
+const batchUpdating = ref(false)
+const batchUpdateForm = ref({
+  mode: 'replace',
+  categories: [],
+  tags: [],
+  weight: null
+})
+
+// 所有分类和标签（用于批量编辑）
+const allCategories = ref([])
+const allTags = ref([])
 
 const loadPosts = async () => {
   loading.value = true
@@ -366,6 +552,181 @@ const updateWeight = async (post, weight) => {
   } catch (error) {
     ElMessage.error('权重更新失败')
     console.error(error)
+  }
+}
+
+// 批量操作方法
+const toggleBatchMode = () => {
+  batchMode.value = !batchMode.value
+  if (!batchMode.value) {
+    // 退出批量模式时清空选择
+    selectedPosts.value = []
+    tableRef.value?.clearSelection()
+  }
+}
+
+const handleSelectionChange = (selection) => {
+  selectedPosts.value = selection
+}
+
+const showBatchMoveDialog = () => {
+  if (selectedPosts.value.length === 0) {
+    ElMessage.warning('请先选择要移动的文章')
+    return
+  }
+  targetDirectory.value = ''
+  batchMoveDialogVisible.value = true
+}
+
+const confirmBatchMove = async () => {
+  if (!targetDirectory.value) {
+    ElMessage.warning('请选择目标目录')
+    return
+  }
+
+  batchMoving.value = true
+  try {
+    const paths = selectedPosts.value.map(p => p.path)
+    const res = await batchMovePosts(paths, targetDirectory.value)
+
+    if (res.data && res.data.successCount > 0) {
+      ElMessage.success(`成功移动 ${res.data.successCount} 篇文章`)
+    }
+    if (res.data && res.data.failedCount > 0) {
+      ElMessage.warning(`${res.data.failedCount} 篇文章移动失败`)
+      console.error('失败的文章:', res.data.failedItems, res.data.messages)
+    }
+
+    batchMoveDialogVisible.value = false
+    selectedPosts.value = []
+    batchMode.value = false
+    await loadPosts()
+  } catch (error) {
+    ElMessage.error('批量移动失败：' + (error.message || '未知错误'))
+    console.error(error)
+  } finally {
+    batchMoving.value = false
+  }
+}
+
+const confirmBatchDelete = async () => {
+  if (selectedPosts.value.length === 0) {
+    ElMessage.warning('请先选择要删除的文章')
+    return
+  }
+
+  try {
+    await ElMessageBox.confirm(
+      `确定要删除选中的 ${selectedPosts.value.length} 篇文章吗？此操作不可恢复！`,
+      '批量删除确认',
+      {
+        confirmButtonText: '确定删除',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }
+    )
+
+    const paths = selectedPosts.value.map(p => p.path)
+    const res = await batchDeletePosts(paths)
+
+    if (res.data && res.data.successCount > 0) {
+      ElMessage.success(`成功删除 ${res.data.successCount} 篇文章`)
+    }
+    if (res.data && res.data.failedCount > 0) {
+      ElMessage.warning(`${res.data.failedCount} 篇文章删除失败`)
+      console.error('失败的文章:', res.data.failedItems, res.data.messages)
+    }
+
+    selectedPosts.value = []
+    batchMode.value = false
+    await loadPosts()
+  } catch (error) {
+    if (error !== 'cancel') {
+      ElMessage.error('批量删除失败：' + (error.message || '未知错误'))
+      console.error(error)
+    }
+  }
+}
+
+const showBatchUpdateDialog = async () => {
+  if (selectedPosts.value.length === 0) {
+    ElMessage.warning('请先选择要编辑的文章')
+    return
+  }
+
+  // 加载所有分类和标签
+  try {
+    const [categoriesRes, tagsRes] = await Promise.all([
+      getAllCategories(),
+      getAllTags()
+    ])
+
+    if (categoriesRes.data) {
+      allCategories.value = categoriesRes.data
+    }
+    if (tagsRes.data) {
+      allTags.value = tagsRes.data
+    }
+  } catch (error) {
+    console.error('加载分类标签失败:', error)
+  }
+
+  // 重置表单
+  batchUpdateForm.value = {
+    mode: 'replace',
+    categories: [],
+    tags: [],
+    weight: null
+  }
+
+  batchUpdateDialogVisible.value = true
+}
+
+const confirmBatchUpdate = async () => {
+  const metadata = {}
+  let hasChanges = false
+
+  // 构建要更新的元数据
+  if (batchUpdateForm.value.categories && batchUpdateForm.value.categories.length > 0) {
+    metadata.categories = batchUpdateForm.value.categories
+    hasChanges = true
+  }
+  if (batchUpdateForm.value.tags && batchUpdateForm.value.tags.length > 0) {
+    metadata.tags = batchUpdateForm.value.tags
+    hasChanges = true
+  }
+  if (batchUpdateForm.value.weight !== null && batchUpdateForm.value.weight !== undefined) {
+    metadata.weight = batchUpdateForm.value.weight
+    hasChanges = true
+  }
+
+  if (!hasChanges) {
+    ElMessage.warning('请至少选择一项要更新的内容')
+    return
+  }
+
+  batchUpdating.value = true
+  try {
+    const paths = selectedPosts.value.map(p => p.path)
+    const res = await batchUpdatePosts(paths, metadata, batchUpdateForm.value.mode)
+
+    if (res.data && res.data.successCount > 0) {
+      ElMessage.success(`成功更新 ${res.data.successCount} 篇文章`)
+    }
+    if (res.data && res.data.failedCount > 0) {
+      ElMessage.warning(`${res.data.failedCount} 篇文章更新失败`)
+      console.error('失败的文章:', res.data.failedItems, res.data.messages)
+    }
+
+    batchUpdateDialogVisible.value = false
+    selectedPosts.value = []
+    batchMode.value = false
+    await loadPosts()
+  } catch (error) {
+    ElMessage.error('批量更新失败：' + (error.message || '未知错误'))
+    console.error(error)
+  } finally {
+    batchUpdating.value = false
   }
 }
 
@@ -628,5 +989,30 @@ onMounted(() => {
   .post-card-date {
     font-size: 12px;
   }
+}
+
+/* 批量操作工具栏 */
+.batch-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: #f5f7fa;
+  border-radius: 4px;
+  border: 1px solid #e4e7ed;
+}
+
+.batch-count {
+  font-size: 14px;
+  color: #606266;
+  font-weight: 500;
+}
+
+.form-hint {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #909399;
+  line-height: 1.5;
 }
 </style>

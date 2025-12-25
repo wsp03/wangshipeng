@@ -35,3 +35,16 @@ export const getAllTags = () => {
 export const getAllCategories = () => {
   return request.get('/categories')
 }
+
+// 批量操作
+export const batchMovePosts = (paths, targetDir) => {
+  return request.post('/posts/batch-move', { paths, targetDir })
+}
+
+export const batchDeletePosts = (paths) => {
+  return request.post('/posts/batch-delete', { paths })
+}
+
+export const batchUpdatePosts = (paths, metadata, updateMode = 'replace') => {
+  return request.post('/posts/batch-update', { paths, metadata, updateMode })
+}
