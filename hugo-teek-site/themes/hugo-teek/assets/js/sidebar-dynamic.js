@@ -184,8 +184,13 @@
     });
   }
 
-  // 绑定折叠/展开事件
+  // 绑定折叠/展开事件（使用标记避免重复绑定）
   function bindToggleEvents(container) {
+    // 检查是否已经绑定过事件
+    if (container.dataset.eventsAttached === 'true') {
+      return;
+    }
+
     container.addEventListener('click', (e) => {
       const button = e.target.closest('.item[role="button"]');
       if (!button) return;
@@ -199,6 +204,9 @@
       const isCollapsed = section.classList.toggle('collapsed');
       button.setAttribute('aria-expanded', !isCollapsed);
     });
+
+    // 标记已绑定事件
+    container.dataset.eventsAttached = 'true';
   }
 
   /**
@@ -217,9 +225,14 @@
       return;
     }
 
+    // 立即显示加载提示
+    const sidebarLoading = sidebarNav.querySelector('.sidebar-loading');
+    if (sidebarLoading) {
+      sidebarLoading.style.display = 'block';
+    }
+
     // 获取当前页面路径
     const currentPath = sidebarNav.dataset.currentPath || window.location.pathname;
-    const sidebarLoading = sidebarNav.querySelector('.sidebar-loading');
 
     console.log(`[Sidebar] 当前路径: ${currentPath}`);
 
@@ -248,13 +261,14 @@
         const sectionNode = renderNode(topSection, currentPath, 0);
         fragment.appendChild(sectionNode);
 
-        // 替换加载占位符
+        // 清空并添加新内容
+        sidebarContent.innerHTML = '';
         sidebarContent.appendChild(fragment);
 
         // 展开包含当前页面的路径
         expandActivePath(sidebarContent, currentPath);
 
-        // 绑定事件
+        // 绑定事件（避免重复绑定）
         bindToggleEvents(sidebarContent);
 
         console.log(`[Sidebar] 渲染完成: ${navId}`);
@@ -295,11 +309,32 @@
       // 使用 Swup 的 hooks API
       window.swup.hooks.on('page:view', () => {
         console.log('[Sidebar] Swup 页面切换，重新初始化侧边栏');
-        // 清空之前的内容，避免重复
+
+        // 清空内容并显示加载提示
         const desktopContent = document.getElementById('sidebar-content');
         const mobileContent = document.getElementById('sidebar-content-mobile');
-        if (desktopContent) desktopContent.innerHTML = '';
-        if (mobileContent) mobileContent.innerHTML = '';
+        const desktopNav = document.getElementById('VPSidebarNav');
+        const mobileNav = document.getElementById('VPSidebarNav-mobile');
+
+        if (desktopContent) {
+          desktopContent.innerHTML = '';
+          desktopContent.dataset.eventsAttached = 'false'; // 重置事件绑定标记
+        }
+        if (mobileContent) {
+          mobileContent.innerHTML = '';
+          mobileContent.dataset.eventsAttached = 'false'; // 重置事件绑定标记
+        }
+
+        // 显示加载提示
+        if (desktopNav) {
+          const loading = desktopNav.querySelector('.sidebar-loading');
+          if (loading) loading.style.display = 'block';
+        }
+        if (mobileNav) {
+          const loading = mobileNav.querySelector('.sidebar-loading');
+          if (loading) loading.style.display = 'block';
+        }
+
         // 重新初始化
         initAll();
       });
