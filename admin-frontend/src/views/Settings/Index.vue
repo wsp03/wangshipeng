@@ -44,10 +44,10 @@ const activeTab = ref('hugo')
 
 <style scoped>
 .settings-container {
-  padding: 20px;
+  /* 移除 padding，由 MainLayout 统一控制 */
 }
 
 :deep(.el-tabs__content) {
-  padding: 20px 0;
+  padding: 20px;
 }
 </style>

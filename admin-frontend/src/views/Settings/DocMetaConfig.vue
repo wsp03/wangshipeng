@@ -151,7 +151,7 @@ onMounted(() => {
 
 <style scoped>
 .docmeta-config {
-  max-width: 800px;
+  max-width: 1200px;
 }
 
 .form-hint {

@@ -90,6 +90,6 @@ onMounted(() => {
 
 <style scoped>
 .basic-settings {
-  max-width: 800px;
+  max-width: 1200px;
 }
 </style>

@@ -58,8 +58,8 @@
             <el-icon><Setting /></el-icon>
             <span>系统</span>
           </template>
+          <el-menu-item index="/system/settings">站点配置</el-menu-item>
           <el-menu-item index="/system/plugins">插件</el-menu-item>
-          <el-menu-item index="/system/settings">设置</el-menu-item>
           <el-menu-item index="/system/backup">备份</el-menu-item>
           <el-menu-item index="/system/tools">工具</el-menu-item>
           <el-menu-item index="/system/marketplace">应用市场</el-menu-item>

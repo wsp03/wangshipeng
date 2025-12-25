@@ -109,19 +109,20 @@ const routes = [
         redirect: '/system/settings',
         meta: { title: '系统' },
         children: [
-          // 插件
+
+          // 站点配置
+          {
+            path: 'settings',
+            name: 'SystemSettings',
+            component: () => import('@/views/Settings/Index.vue'),
+            meta: { title: '站点配置' }
+          },
+                    // 插件
           {
             path: 'plugins',
             name: 'SystemPlugins',
             component: () => import('@/views/System/Plugins.vue'),
             meta: { title: '插件' }
-          },
-          // 设置
-          {
-            path: 'settings',
-            name: 'SystemSettings',
-            component: () => import('@/views/Settings/Index.vue'),
-            meta: { title: '设置' }
           },
           // 备份
           {

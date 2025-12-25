@@ -136,7 +136,8 @@ onMounted(() => {
 
 <style scoped>
 .site-config {
-  max-width: 800px;
+  /* 让表单占用更多空间，同时保持合理的最大宽度 */
+  max-width: 1200px;
 }
 
 .form-hint {
