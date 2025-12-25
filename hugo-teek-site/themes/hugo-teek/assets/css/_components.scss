@@ -414,10 +414,10 @@
 // Back to Top Button - VP火箭样式
 .back-to-top {
   position: fixed;
-  bottom: 4.5rem;
+  bottom: 6rem;
   right: 2rem;
-  width: 35px;
-  height: 35px;
+  width: 50px;
+  height: 50px;
   background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); // VP渐变背景
   border: none;
   border-radius: 50%;
@@ -535,8 +535,8 @@
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  width: 35px;
-  height: 35px;
+  width: 50px;
+  height: 50px;
   background: #3a5ccc !important; // 自定义蓝色
   border: none;
   border-radius: 50%;
@@ -573,6 +573,8 @@
     color: white !important; // 白色图标
     filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.3));
     transition: all 0.3s;
+    width: 28px;
+    height: 28px;
   }
 }
 
@@ -1180,7 +1182,7 @@
 // Responsive adjustments
 @media (max-width: 768px) {
   .back-to-top {
-    bottom: 5rem;
+    bottom: 7rem;
     right: 1.5rem;
     width: 52px; // VP移动端尺寸
     height: 52px;
