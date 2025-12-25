@@ -21,7 +21,6 @@
           throw new Error(`HTTP error! status: ${response.status}`);
         }
         categoriesIndex = await response.json();
-        console.log('[Sidebar] 索引加载成功，共', categoriesIndex.categories.length, '个大类');
       } catch (error) {
         console.error('[Sidebar] 索引加载失败:', error);
         throw error;
@@ -36,11 +35,8 @@
       return { tree: [], maxDepth: 0 };
     }
 
-    console.log('[Sidebar] 当前大类:', categorySlug);
-
     // 3. 从缓存或网络加载该大类数据
     if (categoryDataCache[categorySlug]) {
-      console.log('[Sidebar] 使用缓存:', categorySlug);
       return categoryDataCache[categorySlug];
     }
 
@@ -51,7 +47,6 @@
       }
       const data = await response.json();
       categoryDataCache[categorySlug] = data;
-      console.log('[Sidebar] 分类数据加载成功:', categorySlug, '子节点数:', data.tree.length);
       return data;
     } catch (error) {
       console.error('[Sidebar] 分类数据加载失败:', categorySlug, error);
@@ -201,14 +196,11 @@
     const activeItems = container.querySelectorAll(`[data-path]`);
     let foundCount = 0;
     
-    console.log('[Sidebar] 🎯 查找激活项:', normalizedCurrentPath, '总共有', activeItems.length, '个带 data-path 的元素');
-
     activeItems.forEach(item => {
       const itemPath = item.getAttribute('data-path');
       if (itemPath) {
         const normalizedItemPath = itemPath.replace(/\/$/, '');
         if (normalizedItemPath === normalizedCurrentPath) {
-          console.log('[Sidebar] ✅ 找到匹配项:', itemPath);
           foundCount++;
           
           // 向上查找所有父节点并展开
@@ -230,8 +222,6 @@
             }
 
             expandCount++;
-            console.log(`[Sidebar] 📂 展开父级 [${expandCount}]:`, parent.dataset.path || '(未知路径)');
-
             parent = parent.parentElement.closest('.VPSidebarItem.collapsible');
           }
 
@@ -241,13 +231,9 @@
           if (itemElement) {
             itemElement.classList.add('is-active');
           }
-
-          console.log('[Sidebar] ✅ 激活项设置完成');
         }
       }
     });
-    
-    console.log('[Sidebar] 📊 共找到', foundCount, '个匹配的激活项');
   }
 
   // 滚动到当前激活的侧边栏项
@@ -256,17 +242,14 @@
     const activeItem = container.querySelector('.VPSidebarItem.is-active');
 
     if (!activeItem) {
-      console.log('[Sidebar] ⚠️ 未找到激活的项，跳过滚动');
       return;
     }
 
-    console.log('[Sidebar] 🎯 找到激活项:', activeItem.dataset.path);
-
-    // 查找滚动容器 - 尝试多个可能的容器
+    // 🎯 查找滚动容器 - 优先选择 .VPSidebar .nav
     let scrollContainer = null;
 
-    // 1. PC端：查找最外层的 .VPSidebar
-    scrollContainer = activeItem.closest('.VPSidebar');
+    // 1. PC端：直接选择 .VPSidebar .nav（这是真正的滚动容器）
+    scrollContainer = document.querySelector('.VPSidebar .nav');
 
     // 2. 移动端：查找 .mobile-sidebar-drawer__content
     if (!scrollContainer) {
@@ -279,11 +262,8 @@
     }
 
     if (!scrollContainer) {
-      console.log('[Sidebar] ⚠️ 未找到滚动容器，跳过滚动');
       return;
     }
-
-    console.log('[Sidebar] ✅ 找到滚动容器:', scrollContainer.className);
 
     // 🎯 延迟滚动，等待DOM完全准备好
     // 使用 requestAnimationFrame 确保在下一帧执行
@@ -292,49 +272,25 @@
       requestAnimationFrame(() => {
         setTimeout(() => {
           try {
-            const containerRect = scrollContainer.getBoundingClientRect();
-            const itemRect = activeItem.getBoundingClientRect();
-
-            // 计算激活项相对于容器的偏移
-            const relativeTop = itemRect.top - containerRect.top + scrollContainer.scrollTop;
-
-            // 目标滚动位置：让激活项显示在容器中间偏上位置（30%）
-            const containerHeight = containerRect.height;
-            const targetScrollTop = relativeTop - (containerHeight * 0.3);
-
-            console.log('[Sidebar] 📊 滚动计算:', {
-              containerHeight: containerHeight,
-              itemHeight: itemRect.height,
-              relativeTop: relativeTop,
-              targetScrollTop: targetScrollTop,
-              currentScrollTop: scrollContainer.scrollTop
+            // 🎯 方法1：使用 scrollIntoView（最简单可靠）
+            activeItem.scrollIntoView({
+              block: 'center',
+              behavior: 'smooth',
+              inline: 'nearest'
             });
-
-            // 计算滚动差距
-            const scrollDiff = Math.abs(targetScrollTop - scrollContainer.scrollTop);
-
-            // 只有当目标位置与当前位置相差超过20px时才滚动
-            if (scrollDiff > 20) {
-              // 平滑滚动到目标位置
-              scrollContainer.scrollTo({
-                top: Math.max(0, targetScrollTop),
-                behavior: 'smooth'
-              });
-              console.log('[Sidebar] ✅ 已滚动到激活项 (差距: ' + scrollDiff + 'px)');
-            } else {
-              console.log('[Sidebar] ✅ 激活项已在理想位置，无需滚动 (差距: ' + scrollDiff + 'px)');
-            }
           } catch (error) {
-            console.error('[Sidebar] ❌ 滚动失败:', error);
-            // 降级方案：使用 scrollIntoView
+            console.error('[Sidebar] 滚动失败:', error);
+            // 降级方案：直接设置 scrollTop
             try {
-              activeItem.scrollIntoView({
-                block: 'center',
-                behavior: 'smooth'
-              });
-              console.log('[Sidebar] ✅ 使用降级方案滚动成功');
+              const itemRect = activeItem.getBoundingClientRect();
+              const containerRect = scrollContainer.getBoundingClientRect();
+              const relativeTop = itemRect.top - containerRect.top + scrollContainer.scrollTop;
+              const containerHeight = containerRect.height;
+              const targetScrollTop = relativeTop - (containerHeight * 0.3);
+              
+              scrollContainer.scrollTop = Math.max(0, targetScrollTop);
             } catch (fallbackError) {
-              console.error('[Sidebar] ❌ 降级滚动也失败:', fallbackError);
+              console.error('[Sidebar] 降级滚动也失败:', fallbackError);
             }
           }
         }, 100); // 100ms 延迟，确保展开动画完成
@@ -373,8 +329,6 @@
    * @param {string} contentId - 内容容器 ID
    */
   async function initSidebar(navId, contentId) {
-    console.log(`[Sidebar] 开始初始化: ${navId}`);
-
     const sidebarContent = document.getElementById(contentId);
     const sidebarNav = document.getElementById(navId);
 
@@ -391,7 +345,6 @@
 
     // 🎯 直接使用当前页面的路径，而不是依赖 data-current-path 属性
     const currentPath = window.location.pathname;
-    console.log(`[Sidebar] 当前路径: ${currentPath}`);
 
     try {
       // 加载当前大类的数据（按需加载）
@@ -400,8 +353,6 @@
       if (!categoryData || !categoryData.tree || categoryData.tree.length === 0) {
         sidebarContent.innerHTML = '<p class="tk-text-muted" style="padding: 1rem;">此分类暂无内容。</p>';
       } else {
-        console.log(`[Sidebar] 渲染 ${categoryData.tree.length} 个子分类`);
-
         // 清空并添加新内容
         sidebarContent.innerHTML = '';
         const fragment = document.createDocumentFragment();
@@ -425,8 +376,6 @@
 
             // 滚动到当前激活的项
             scrollToActiveItem(sidebarContent);
-
-            console.log(`[Sidebar] 渲染完成: ${navId}`);
           });
         });
       }
@@ -435,8 +384,6 @@
       if (sidebarLoading) {
         sidebarLoading.style.display = 'none';
       }
-
-      console.log('[Sidebar] 动态加载完成:', navId);
     } catch (error) {
       console.error('[Sidebar] 初始化失败:', navId, error);
 
@@ -465,8 +412,6 @@
     if (window.swup && window.swup.hooks && typeof window.swup.hooks.on === 'function') {
       // 使用 Swup 的 hooks API
       window.swup.hooks.on('page:view', () => {
-        console.log('[Sidebar] Swup 页面切换，重新初始化侧边栏');
-
         // 清空内容并显示加载提示
         const desktopContent = document.getElementById('sidebar-content');
         const mobileContent = document.getElementById('sidebar-content-mobile');
@@ -492,10 +437,38 @@
           if (loading) loading.style.display = 'block';
         }
 
-        // 重新初始化
-        initAll();
+        // 🎯 延迟重新初始化，确保 Swup 完全渲染页面后再执行
+        setTimeout(() => {
+          initAll();
+          
+          // 🎯 再次延迟，确保侧边栏完全渲染后再滚动
+          setTimeout(() => {
+            // 查找激活项并滚动
+            const desktopContainer = document.getElementById('sidebar-content');
+            const mobileContainer = document.getElementById('sidebar-content-mobile');
+            
+            if (desktopContainer) {
+              const activeItem = desktopContainer.querySelector('.VPSidebarItem.is-active');
+              if (activeItem) {
+                activeItem.scrollIntoView({
+                  block: 'center',
+                  behavior: 'smooth'
+                });
+              }
+            }
+            
+            if (mobileContainer) {
+              const activeItem = mobileContainer.querySelector('.VPSidebarItem.is-active');
+              if (activeItem) {
+                activeItem.scrollIntoView({
+                  block: 'center',
+                  behavior: 'smooth'
+                });
+              }
+            }
+          }, 300); // 300ms 延迟
+        }, 100); // 100ms 延迟
       });
-      console.log('[Sidebar] Swup 钩子已注册');
     } else {
       // Swup 还未初始化，延迟注册
       setTimeout(registerSwupHook, 200);
