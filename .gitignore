@@ -21,11 +21,10 @@ hugo-teek-site/.content-vp-converted/
 
 # 二进制文件
 hugo
-pagefind
 
 # Windows 自动下载的二进制文件（不提交）
 bin/windows/hugo.exe
-bin/windows/pagefind.exe
+
 *.exe
 # 保留已编译的构建工具（提交到仓库）
 # bin/windows/*.exe 中的其他文件会被保留
