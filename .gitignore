@@ -8,7 +8,7 @@ hugo-teek-site/data/sidebarOrder.json
 hugo-teek-site/data/sidebar-order.json
 settings.*.json
 _index.md
-
+manifest.json
 
 # 图库数据文件（不提交，可通过同步功能从文件系统重建）
 hugo-teek-site/data/gallery.json
