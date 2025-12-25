@@ -58,16 +58,21 @@
 
       // 重新设置激活状态（延迟以确保DOM准备好）
       setTimeout(() => {
-        if (window.setActiveSidebarItem) {
-          console.log('[Swup] 🎯 重新设置激活状态');
-          const found = window.setActiveSidebarItem();
-          if (found && window.expandToActiveItem) {
-            console.log('[Swup] 📂 展开父级目录');
-            window.expandToActiveItem();
-          } else {
-            console.warn('[Swup] ⚠️ 未找到匹配项');
-          }
-        }
+        // ⚠️ 不再调用 docs.js 的 setActiveSidebarItem，因为 sidebar-dynamic.js 已经负责
+        // if (window.setActiveSidebarItem) {
+        //   console.log('[Swup] 🎯 重新设置激活状态');
+        //   const found = window.setActiveSidebarItem();
+        //   if (found) {
+        //     console.log('[Swup] 📂 展开父级目录并滚动到激活项');
+        //     // 使用优化的展开和滚动函数
+        //     if (window.expandToActiveItem) {
+        //       window.expandToActiveItem();
+        //     }
+        //   } else {
+        //     console.warn('[Swup] ⚠️ 未找到匹配项');
+        //   }
+        // }
+        console.log('[Swup] ✅ 侧边栏激活由 sidebar-dynamic.js 处理');
       }, 100);
 
       // 分享按钮初始化：必须尽快绑定，否则点击无反应
@@ -218,19 +223,21 @@
   // 更新侧边栏当前页面高亮（性能优化版）
   function updateSidebarActiveState() {
     const currentPath = window.location.pathname;
+    // 🎯 标准化当前路径，忽略尾部斜杠
+    const normalizedCurrentPath = currentPath.replace(/\/$/, '');
 
     // 1. 快速清理旧状态：仅针对已知有 active 类的元素操作，避免全量遍历
     const activeItems = document.querySelectorAll('.VPSidebarItem.is-active, .VPSidebarItem .item.is-active');
     activeItems.forEach(el => el.classList.remove('is-active'));
 
     // 2. 查找新激活项
-    // 注意：Hugo 生成的链接可能包含也可能不包含尾部斜杠，做简单适配
+    // 🎯 标准化路径比较，忽略尾部斜杠差异
     // 尝试精确匹配
-    let activeLink = document.querySelector(`.VPSidebarItem a[href="${currentPath}"]`);
+    let activeLink = document.querySelector(`.VPSidebarItem a[href="${normalizedCurrentPath}"]`);
     
-    // 如果没找到，尝试匹配带/不带斜杠的版本
+    // 如果没找到，尝试匹配带斜杠的版本
     if (!activeLink) {
-        const altPath = currentPath.endsWith('/') ? currentPath.slice(0, -1) : currentPath + '/';
+        const altPath = normalizedCurrentPath + '/';
         activeLink = document.querySelector(`.VPSidebarItem a[href="${altPath}"]`);
     }
 
@@ -249,24 +256,63 @@
         // 3. 展开父级目录
         // 仅在父级未展开时操作 DOM
         let parent = parentItem.parentElement;
+        let expandCount = 0;
         while (parent) {
           if (parent.classList.contains('VPSidebarItem')) {
              // 检查是否已经是展开状态，避免重复操作 classList 导致重排
              if (!parent.classList.contains('expanded')) {
                 parent.classList.add('expanded');
                 parent.classList.remove('collapsed');
+                
+                // 确保子容器展开
+                const itemsContainer = parent.querySelector('.items');
+                if (itemsContainer) {
+                  itemsContainer.style.maxHeight = '9999px';
+                }
+                
+                expandCount++;
+                console.log(`[Swup] 📂 展开父级 [${expandCount}]:`, parent.dataset.path || '(未知路径)');
              }
           }
           parent = parent.parentElement;
         }
         
+        console.log(`[Swup] ✅ 展开完成 - 共展开 ${expandCount} 个父级目录`);
+        
         // 4. 滚动侧边栏到可见区域
-        // 使用 scrollIntoView 的 smooth 模式可能会在页面切换时造成视觉干扰，改用 auto
         // 延迟执行以确保 DOM 稳定
         setTimeout(() => {
-            activeLink.scrollIntoView({ block: 'center', behavior: 'auto' });
-        }, 100);
+            const scrollContainer = document.querySelector('.VPSidebar .nav') || document.querySelector('.VPSidebar');
+            if (scrollContainer) {
+              const containerRect = scrollContainer.getBoundingClientRect();
+              const itemRect = parentItem.getBoundingClientRect();
+              
+              // 计算激活项在滚动容器中的相对位置
+              const itemRelativeTop = itemRect.top - containerRect.top + scrollContainer.scrollTop;
+              const containerHeight = scrollContainer.clientHeight;
+              
+              // 计算居中位置：让激活项出现在容器的35%位置
+              const targetScrollTop = Math.max(0, itemRelativeTop - containerHeight * 0.35);
+              
+              // 检查是否需要滚动
+              const currentScrollTop = scrollContainer.scrollTop;
+              const visibleTop = itemRelativeTop - currentScrollTop;
+              const isInComfortZone = visibleTop > containerHeight * 0.2 && visibleTop < containerHeight * 0.6;
+              
+              if (!isInComfortZone) {
+                scrollContainer.scrollTo({
+                  top: targetScrollTop,
+                  behavior: 'smooth'
+                });
+                console.log('[Swup] ✅ 已滚动到激活项');
+              } else {
+                console.log('[Swup] ✅ 激活项已在理想位置，无需滚动');
+              }
+            }
+        }, 150);
       }
+    } else {
+      console.warn('[Swup] ⚠️ 未找到匹配的侧边栏项:', normalizedCurrentPath);
     }
   }
 

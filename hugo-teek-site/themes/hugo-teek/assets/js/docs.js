@@ -14,7 +14,8 @@
     initSidebarToggle();
     initSidebarGlobalToggle();
     initTocHighlight();
-    initLazySidebar(); // 新增：初始化侧边栏懒加载
+    // ⚠️ 不再调用 initLazySidebar，因为 sidebar-dynamic.js 已经负责侧边栏的动态加载和激活
+    // initLazySidebar(); 
     // 移除同步调用 setActiveSidebarItem()
     // 改为在 initLazySidebar 完成后调用（见第155行）
     // initSidebarMarker();  // 暂时禁用，调试中
@@ -23,9 +24,11 @@
   // 设置当前页面的侧边栏激活状态（支持自动展开懒加载节点）
   function setActiveSidebarItem() {
     const currentUrl = window.location.pathname;
+    // 🎯 标准化当前URL，忽略尾部斜杠
+    const normalizedCurrentUrl = currentUrl.replace(/\/$/, '');
     const sidebarItems = document.querySelectorAll('.VPSidebarItem');
 
-    console.log('[Sidebar] 🎯 设置激活项 - 当前URL:', currentUrl);
+    console.log('[Sidebar] 🎯 设置激活项 - 当前URL:', normalizedCurrentUrl);
     console.log('[Sidebar] 📊 侧边栏元素总数:', sidebarItems.length);
 
     // 移除所有已有的激活状态
@@ -45,11 +48,10 @@
       const dataPath = item.dataset.path;
       if (dataPath && !found) {
         checkedCount++;
-        // 比较路径，忽略末尾斜杠差异
+        // 🎯 标准化路径，忽略尾部斜杠差异
         const normalizedPath = dataPath.replace(/\/$/, '');
-        const normalizedCurrent = currentUrl.replace(/\/$/, '');
 
-        if (normalizedPath === normalizedCurrent) {
+        if (normalizedPath === normalizedCurrentUrl) {
           console.log(`[Sidebar] ✓ 匹配: ${dataPath}`);
           item.classList.add('is-active');
           const itemElement = item.querySelector('.item');
@@ -83,11 +85,10 @@
         const lazyPath = lazyItem.dataset.path;
         if (lazyPath) {
           const normalizedLazyPath = lazyPath.replace(/\/$/, '');
-          const normalizedCurrent = currentUrl.replace(/\/$/, '');
 
           // 检查当前URL是否在这个懒加载节点的路径下
-          if (normalizedCurrent.startsWith(normalizedLazyPath + '/') ||
-              normalizedCurrent === normalizedLazyPath) {
+          if (normalizedCurrentUrl.startsWith(normalizedLazyPath + '/') ||
+              normalizedCurrentUrl === normalizedLazyPath) {
             console.log(`[Sidebar] 🎯 找到匹配的懒加载节点 [${idx + 1}]:`, lazyPath);
             console.log('[Sidebar] 🚀 自动展开该节点以查找目标...');
 
@@ -118,48 +119,118 @@
   function expandToActiveItem() {
     console.log('[Sidebar] 📂 开始展开到激活项...');
     // 首先设置当前页面的激活状态
-    setActiveSidebarItem();
+    const found = setActiveSidebarItem();
 
-    const activeItem = document.querySelector('.VPSidebarItem.is-active');
-    if (!activeItem) {
-      console.warn('[Sidebar] ⚠️ 未找到激活项，无法展开');
+    if (!found) {
+      console.warn('[Sidebar] ⚠️ 未能激活项，跳过展开');
       return;
     }
 
-    console.log('[Sidebar] ✓ 找到激活项:', activeItem.dataset.path);
-    let expandCount = 0;
+    // 等待 DOM 更新后查找激活项
+    requestAnimationFrame(() => {
+      const activeItem = document.querySelector('.VPSidebarItem.is-active');
+      if (!activeItem) {
+        console.warn('[Sidebar] ⚠️ 未找到激活项，无法展开');
+        return;
+      }
 
-    // 递归展开所有父级目录
-    const expandParent = (element) => {
-      const parent = element.parentElement;
-      if (!parent || parent.classList.contains('VPSidebar')) return;
+      console.log('[Sidebar] ✓ 找到激活项:', activeItem.dataset.path);
+      let expandCount = 0;
 
-      // 检查父级是否是可折叠的侧边栏项
-      if (parent.classList.contains('VPSidebarItem') &&
-          parent.classList.contains('collapsible') &&
-          !parent.classList.contains('expanded')) {
+      // 递归展开所有父级目录
+      const expandParent = (element) => {
+        const parent = element.parentElement;
+        if (!parent || parent.classList.contains('VPSidebar')) return;
 
-        // 展开父级目录
-        const children = parent.querySelector('.items');
-        if (children) {
-          parent.classList.add('expanded');
-          parent.classList.remove('collapsed');
-          children.style.maxHeight = '9999px';
-          expandCount++;
+        // 检查父级是否是可折叠的侧边栏项
+        if (parent.classList.contains('VPSidebarItem') &&
+            parent.classList.contains('collapsible') &&
+            !parent.classList.contains('expanded')) {
 
-          console.log(`[Sidebar] 📂 展开父级 [${expandCount}]:`, parent.dataset.path || '(未知路径)');
+          // 展开父级目录
+          const children = parent.querySelector('.items');
+          if (children) {
+            parent.classList.add('expanded');
+            parent.classList.remove('collapsed');
+            children.style.maxHeight = '9999px';
+            expandCount++;
+
+            console.log(`[Sidebar] 📂 展开父级 [${expandCount}]:`, parent.dataset.path || '(未知路径)');
+            // 递归处理更高层级的父级
+            expandParent(parent);
+          }
+        } else {
           // 递归处理更高层级的父级
           expandParent(parent);
         }
-      } else {
-        // 递归处理更高层级的父级
-        expandParent(parent);
-      }
-    };
+      };
 
-    // 从当前激活项开始，递归展开所有父级
-    expandParent(activeItem);
-    console.log(`[Sidebar] ✅ 展开完成 - 共展开 ${expandCount} 个父级目录`);
+      // 从当前激活项开始，递归展开所有父级
+      expandParent(activeItem);
+      console.log(`[Sidebar] ✅ 展开完成 - 共展开 ${expandCount} 个父级目录`);
+
+      // 展开完成后，滚动到激活项
+      setTimeout(() => {
+        scrollToActiveItemInDocs();
+      }, 100);
+    });
+  }
+
+  // 滚动到当前激活项（docs.js 专用）
+  function scrollToActiveItemInDocs() {
+    const activeItem = document.querySelector('.VPSidebarItem.is-active');
+    if (!activeItem) {
+      console.log('[Sidebar] ⚠️ 未找到激活项，跳过滚动');
+      return;
+    }
+
+    console.log('[Sidebar] 🎯 开始滚动到激活项...');
+
+    // 查找滚动容器
+    let scrollContainer = document.querySelector('.VPSidebar .nav');
+    if (!scrollContainer || getComputedStyle(scrollContainer).position !== 'fixed') {
+      scrollContainer = document.querySelector('.VPSidebar');
+    }
+
+    if (!scrollContainer) {
+      console.log('[Sidebar] ⚠️ 未找到滚动容器，跳过滚动');
+      return;
+    }
+
+    const containerRect = scrollContainer.getBoundingClientRect();
+    const itemRect = activeItem.getBoundingClientRect();
+
+    // 计算激活项在滚动容器中的相对位置
+    const itemRelativeTop = itemRect.top - containerRect.top + scrollContainer.scrollTop;
+    const containerHeight = scrollContainer.clientHeight;
+
+    // 计算居中位置：让激活项出现在容器的35%位置（视觉上偏上居中更舒适）
+    const targetScrollTop = Math.max(0, itemRelativeTop - containerHeight * 0.35);
+
+    // 检查是否需要滚动（如果已经接近居中位置，不滚动）
+    const currentScrollTop = scrollContainer.scrollTop;
+    const visibleTop = itemRelativeTop - currentScrollTop;
+    const isInComfortZone = visibleTop > containerHeight * 0.2 && visibleTop < containerHeight * 0.6;
+
+    console.log('[Sidebar] 📊 滚动计算:', {
+      containerHeight,
+      itemHeight: itemRect.height,
+      itemRelativeTop,
+      targetScrollTop,
+      currentScrollTop,
+      visibleTop,
+      isInComfortZone
+    });
+
+    if (!isInComfortZone) {
+      scrollContainer.scrollTo({
+        top: targetScrollTop,
+        behavior: 'smooth'
+      });
+      console.log('[Sidebar] ✅ 已滚动到激活项');
+    } else {
+      console.log('[Sidebar] ✅ 激活项已在理想位置，无需滚动');
+    }
   }
 
   window.initSidebarToggle = initSidebarToggle;
@@ -623,48 +694,6 @@
       }
     };
 
-    // 滚动到当前激活项（居中显示）
-    const scrollToActiveItem = () => {
-      // 修复：正确的选择器应该是 .is-link 下的 .is-active
-      const activeLink = document.querySelector('.VPSidebarItem.is-link .item.is-active');
-      if (!activeLink) return;
-
-      // 查找实际的滚动容器
-      // 桌面端：.VPSidebar .nav (position: fixed 的滚动容器)
-      // 移动端：.VPSidebar
-      let scrollContainer = document.querySelector('.VPSidebar .nav');
-      if (!scrollContainer || getComputedStyle(scrollContainer).position !== 'fixed') {
-        // 如果.nav不是fixed定位（移动端），使用.VPSidebar
-        scrollContainer = document.querySelector('.VPSidebar');
-      }
-
-      if (!scrollContainer) return;
-
-      // 获取激活项相对于滚动容器的位置
-      const activeItem = activeLink.closest('.VPSidebarItem');
-      const containerRect = scrollContainer.getBoundingClientRect();
-      const itemRect = activeItem.getBoundingClientRect();
-
-      // 计算激活项在滚动容器中的相对位置
-      const itemRelativeTop = itemRect.top - containerRect.top + scrollContainer.scrollTop;
-      const containerHeight = scrollContainer.clientHeight;
-
-      // 计算居中位置：让激活项出现在容器的35%位置（视觉上偏上居中更舒适）
-      const targetScrollTop = Math.max(0, itemRelativeTop - containerHeight * 0.35);
-
-      // 检查是否需要滚动（如果已经接近居中位置，不滚动）
-      const currentScrollTop = scrollContainer.scrollTop;
-      const visibleTop = itemRelativeTop - currentScrollTop;
-      const isInComfortZone = visibleTop > containerHeight * 0.2 && visibleTop < containerHeight * 0.6;
-
-      if (!isInComfortZone) {
-        scrollContainer.scrollTo({
-          top: targetScrollTop,
-          behavior: 'smooth'
-        });
-      }
-    };
-
     // 自动展开到当前激活项的所有父级目录
     // 注意：此处使用全局的 expandToActiveItem 函数，已在第82-119行定义
 
@@ -800,13 +829,11 @@
         }
       });
 
-      // 优化：只有在有 localStorage 记忆时才自动展开到当前激活项
-      if (window.expandToActiveItem && hasSavedExpandedState()) {
+      // 优化：自动展开到当前激活项并滚动
+      if (window.expandToActiveItem) {
+        console.log('[Sidebar] 🚀 自动展开到当前激活项...');
         window.expandToActiveItem();
       }
-
-      // 滚动到当前激活项（如果有激活项）
-      scrollToActiveItem();
     }, 150);
   }
 
