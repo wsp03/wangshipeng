@@ -28,22 +28,29 @@
   width: 100%;
   background: var(--vp-c-bg, var(--card-bg, #fff));
   border-radius: 0;
-  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.15);
   transform: translate3d(-100%, 0, 0); // 使用translate3d更好的性能
-  transition: transform 0.2s ease-out; // 使用ease-out更流畅，缩短到200ms
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1); // 使用Material Design缓动函数
   pointer-events: all;
   display: flex;
   flex-direction: column;
-  will-change: transform;
-  backface-visibility: hidden;
+  // 关键性能优化
+  will-change: transform;  // 提前通知浏览器优化
+  backface-visibility: hidden;  // 防止闪烁
+  contain: layout style paint;  // 隔离渲染，防止影响其他元素
   // 添加硬件加速优化
   -webkit-transform: translate3d(-100%, 0, 0);
   -webkit-backface-visibility: hidden;
   -webkit-perspective: 1000;
+  // 动画期间移除阴影，动画完成后再添加（性能关键优化）
+  box-shadow: none;
 
   .mobile-sidebar-drawer.open & {
     transform: translate3d(0, 0, 0);
     -webkit-transform: translate3d(0, 0, 0);
+    // 动画完成后添加阴影
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0s 0.25s; // 延迟添加阴影
   }
 }
 
@@ -168,7 +175,15 @@
 .dark-mode {
   .mobile-sidebar-drawer__container {
     background: var(--vp-c-bg, #1b1b1f);
+    // 关闭时无阴影
+    box-shadow: none;
+  }
+
+  // 打开时才添加阴影
+  .mobile-sidebar-drawer.open .mobile-sidebar-drawer__container {
     box-shadow: 2px 0 16px rgba(0, 0, 0, 0.4);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0s 0.25s;
   }
 }
 
