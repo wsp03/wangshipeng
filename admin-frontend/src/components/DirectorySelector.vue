@@ -53,9 +53,6 @@
                   <el-icon><Folder /></el-icon>
                 </span>
                 <span class="node-label">
-                  <span v-if="data.weight !== undefined && data.weight !== null" class="node-weight">
-                    {{ data.weight }}.
-                  </span>
                   {{ data.title }}
                 </span>
                 <span v-if="data.fileCount !== undefined" class="node-count">
@@ -128,13 +125,13 @@ const treeProps = {
   label: 'title'
 }
 
-// 显示值（带前缀的完整路径或标题）
+// 显示值（显示完整路径，保留数字前缀）
 const displayValue = computed(() => {
   if (!props.modelValue) return ''
 
-  // 从树中查找对应节点
-  const node = findNodeByPath(treeData.value, props.modelValue)
-  return node ? node.title : props.modelValue
+  // 直接显示完整路径（路径本身就包含数字前缀）
+  // 例如: "40.专题/20.编程/20.go"
+  return props.modelValue
 })
 
 // 过滤后的树数据（基于搜索）

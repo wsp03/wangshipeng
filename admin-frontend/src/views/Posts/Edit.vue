@@ -277,7 +277,8 @@
 import { ref, reactive, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { getPostDetail, createPost, updatePost, getAllTags, getAllCategories } from '@/api/posts'
+import { getPostDetail, createPost, updatePost } from '@/api/posts'
+import { useTaxonomy } from '@/composables/useTaxonomy'
 import MarkdownEditor from '@/components/Editor/MarkdownEditor.vue'
 import DirectorySelector from '@/components/DirectorySelector.vue'
 import WeightEditor from '@/components/WeightEditor.vue'
@@ -305,38 +306,12 @@ const form = reactive({
   content: ''
 })
 
-const categoryOptions = ref([])
-const tagOptions = ref([])
+// 使用全局分类标签管理
+const { categories: categoryOptions, tags: tagOptions, addCategories, addTags } = useTaxonomy()
 
 const isCreate = computed(() => route.name === 'PostCreate')
 const postPath = ref('')
 const originalHasWeight = ref(false) // 记录原文章是否有 weight 字段
-
-// 加载所有标签和分类
-const loadOptions = async () => {
-  try {
-    const [tagsRes, categoriesRes] = await Promise.all([
-      getAllTags(),
-      getAllCategories()
-    ])
-
-    console.log('标签响应:', tagsRes)
-    console.log('分类响应:', categoriesRes)
-
-    if (tagsRes?.data?.success && Array.isArray(tagsRes.data.data)) {
-      tagOptions.value = tagsRes.data.data.map(item => item.name).filter(name => name && name !== '[]')
-    }
-
-    if (categoriesRes?.data?.success && Array.isArray(categoriesRes.data.data)) {
-      categoryOptions.value = categoriesRes.data.data.map(item => item.name).filter(name => name && name !== '[]')
-    }
-
-    console.log('标签选项:', tagOptions.value)
-    console.log('分类选项:', categoryOptions.value)
-  } catch (error) {
-    console.error('加载标签和分类失败:', error)
-  }
-}
 
 // 检测移动端
 const checkMobile = () => {
@@ -446,6 +421,10 @@ const savePost = async () => {
       ElMessage.success('保存成功')
     }
 
+    // 保存成功后，将新的分类和标签添加到缓存
+    addCategories(form.categories)
+    addTags(form.tags)
+
     goBack()
   } catch (error) {
     ElMessage.error(isCreate.value ? '创建失败' : '保存失败')
@@ -467,7 +446,6 @@ const handleImageError = (e) => {
 onMounted(() => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
-  loadOptions() // 加载标签和分类
   loadPost()
 })
 

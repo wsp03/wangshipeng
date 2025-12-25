@@ -74,10 +74,11 @@
           <div class="filter-bar">
             <el-input
               v-model="searchQuery"
-              placeholder="搜索文章标题"
+              placeholder="搜索文章标题（按回车搜索）"
               clearable
               style="width: 300px"
-              @change="loadPosts"
+              @keyup.enter="loadPosts"
+              @clear="loadPosts"
             >
               <template #prefix>
                 <el-icon><Search /></el-icon>
@@ -88,6 +89,7 @@
               v-model="selectedCategory"
               placeholder="筛选分类"
               clearable
+              filterable
               style="width: 200px"
               @change="loadPosts"
             >
@@ -103,6 +105,7 @@
               v-model="selectedTag"
               placeholder="筛选标签"
               clearable
+              filterable
               style="width: 200px"
               @change="loadPosts"
             >
@@ -190,10 +193,15 @@
             <span v-else class="no-directory">-</span>
           </template>
         </el-table-column>
-        <el-table-column prop="categories" label="分类" width="150">
+        <el-table-column prop="categories" label="分类" width="180">
           <template #default="{ row }">
-            <el-tag v-if="row.params?.categories && row.params.categories[0]" size="small">
-              {{ row.params.categories[0] }}
+            <el-tag
+              v-for="cat in (row.params?.categories || [])"
+              :key="cat"
+              size="small"
+              style="margin-right: 4px; margin-bottom: 4px"
+            >
+              {{ cat }}
             </el-tag>
           </template>
         </el-table-column>
@@ -209,14 +217,14 @@
             <span v-else class="no-weight" @click="row.params = row.params || {}; row.params.weight = 0">-</span>
           </template>
         </el-table-column>
-        <el-table-column prop="tags" label="标签" width="200">
+        <el-table-column prop="tags" label="标签" width="250">
           <template #default="{ row }">
             <el-tag
-              v-for="tag in (row.params?.tags || []).slice(0, 3)"
+              v-for="tag in (row.params?.tags || [])"
               :key="tag"
               size="small"
               type="info"
-              style="margin-right: 4px"
+              style="margin-right: 4px; margin-bottom: 4px"
             >
               {{ tag }}
             </el-tag>
@@ -350,10 +358,10 @@
             style="width: 100%"
           >
             <el-option
-              v-for="cat in allCategories"
-              :key="cat.name"
-              :label="cat.name"
-              :value="cat.name"
+              v-for="cat in categories"
+              :key="cat"
+              :label="cat"
+              :value="cat"
             />
           </el-select>
         </el-form-item>
@@ -368,10 +376,10 @@
             style="width: 100%"
           >
             <el-option
-              v-for="tag in allTags"
-              :key="tag.name"
-              :label="tag.name"
-              :value="tag.name"
+              v-for="tag in tags"
+              :key="tag"
+              :label="tag"
+              :value="tag"
             />
           </el-select>
         </el-form-item>
@@ -405,8 +413,9 @@ import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { FolderOpened, Close, Operation, Edit, Delete } from '@element-plus/icons-vue'
-import { getPostsList, deletePostApi, updatePostWeight, getAllTags, getAllCategories, batchMovePosts, batchDeletePosts, batchUpdatePosts } from '@/api/posts'
+import { getPostsList, deletePostApi, updatePostWeight, batchMovePosts, batchDeletePosts, batchUpdatePosts } from '@/api/posts'
 import { getDirectories } from '@/api/directory'
+import { useTaxonomy } from '@/composables/useTaxonomy'
 import DirectoryTree from '@/components/DirectoryTree.vue'
 import DirectoryBreadcrumb from '@/components/DirectoryBreadcrumb.vue'
 import DirectorySelector from '@/components/DirectorySelector.vue'
@@ -417,8 +426,9 @@ const loading = ref(false)
 const searchQuery = ref('')
 const selectedCategory = ref('')
 const selectedTag = ref('')
-const categories = ref([])
-const tags = ref([])
+
+// 使用全局分类标签管理
+const { categories, tags } = useTaxonomy()
 
 // 目录相关状态
 const showDirectoryDrawer = ref(false)
@@ -452,20 +462,19 @@ const batchUpdateForm = ref({
   weight: null
 })
 
-// 所有分类和标签（用于批量编辑）
-const allCategories = ref([])
-const allTags = ref([])
-
 const loadPosts = async () => {
   loading.value = true
   try {
+    // 如果使用了搜索、分类或标签筛选，则不限制目录（全局搜索）
+    const hasFilter = searchQuery.value || selectedCategory.value || selectedTag.value
+
     const params = {
       page: pagination.value.page,
       size: pagination.value.size,
       search: searchQuery.value,
       category: selectedCategory.value,
       tag: selectedTag.value,
-      directory: currentDirectory.value // 新增：传递当前目录
+      directory: hasFilter ? '' : currentDirectory.value // 有筛选条件时全局搜索
     }
     console.log('📄 加载文章列表，参数:', params)
 
@@ -475,24 +484,6 @@ const loadPosts = async () => {
     pagination.value.total = data.data.total || 0
 
     console.log(`✅ 已加载 ${posts.value.length} 篇文章（共 ${pagination.value.total} 篇）`)
-
-    // 提取分类
-    const cats = new Set()
-    posts.value.forEach(post => {
-      if (post.params?.categories && post.params.categories.length > 0) {
-        post.params.categories.forEach(cat => cats.add(cat))
-      }
-    })
-    categories.value = Array.from(cats)
-
-    // 提取标签
-    const tagSet = new Set()
-    posts.value.forEach(post => {
-      if (post.params?.tags && post.params.tags.length > 0) {
-        post.params.tags.forEach(tag => tagSet.add(tag))
-      }
-    })
-    tags.value = Array.from(tagSet)
   } catch (error) {
     ElMessage.error('加载文章列表失败')
     console.error(error)
@@ -696,27 +687,10 @@ const confirmBatchDelete = async () => {
   }
 }
 
-const showBatchUpdateDialog = async () => {
+const showBatchUpdateDialog = () => {
   if (selectedPosts.value.length === 0) {
     ElMessage.warning('请先选择要编辑的文章')
     return
-  }
-
-  // 加载所有分类和标签
-  try {
-    const [categoriesRes, tagsRes] = await Promise.all([
-      getAllCategories(),
-      getAllTags()
-    ])
-
-    if (categoriesRes.data) {
-      allCategories.value = categoriesRes.data
-    }
-    if (tagsRes.data) {
-      allTags.value = tagsRes.data
-    }
-  } catch (error) {
-    console.error('加载分类标签失败:', error)
   }
 
   // 重置表单
