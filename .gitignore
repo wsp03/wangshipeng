@@ -1,6 +1,6 @@
 hugo-teek-site/public/
 hugo-teek-site/resources/
-/*.md
+!/*.md
 !/README.md
 .gocache/
 vitepress-theme-teek-1.5.1/
@@ -57,6 +57,7 @@ tools/
 config.yaml
 docs_bak/
 docs/
+# 如果你希望你的文档，在提交到仓库时，不会被忽略，那么请麻烦删除上方的  docs/  ，祝您建站愉快，我的hugo-teek小伙伴~~
 # config.yaml.example 会被提交作为模板参考
 
 hugo-teek-site/config/_default/params.toml
