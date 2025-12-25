@@ -2,8 +2,8 @@
   <div class="settings-container">
     <el-card shadow="never">
       <el-tabs v-model="activeTab" type="border-card">
-        <!-- Hugo 核心配置 -->
-        <el-tab-pane label="Hugo 配置" name="hugo">
+        <!-- 基础配置 -->
+        <el-tab-pane label="基础配置" name="hugo">
           <HugoConfig />
         </el-tab-pane>
 
