@@ -312,6 +312,8 @@ const { categories: categoryOptions, tags: tagOptions, addCategories, addTags } 
 const isCreate = computed(() => route.name === 'PostCreate')
 const postPath = ref('')
 const originalHasWeight = ref(false) // 记录原文章是否有 weight 字段
+const originalDirectoryPath = ref('') // 记录原始目录路径
+const originalFilename = ref('') // 记录原始文件名
 
 // 检测移动端
 const checkMobile = () => {
@@ -359,9 +361,28 @@ const loadPost = async () => {
     form.content = post.content || ''
 
     // 从路径中提取目录和文件名
-    const pathParts = post.path.split('/')
+    // post.path 格式: "docs/40.专题/10.运维技术/test.md" 或 "hugo-teek-site/content/docs/40.专题/test.md"
+    let pathStr = post.path
+
+    // 去除可能的前缀
+    pathStr = pathStr.replace(/^hugo-teek-site\/content\/docs\//, '')
+    pathStr = pathStr.replace(/^content\/docs\//, '')
+    pathStr = pathStr.replace(/^docs\//, '')
+
+    const pathParts = pathStr.split('/')
     form.filename = pathParts.pop() || '' // 最后一部分是文件名
-    form.directoryPath = pathParts.join('/') // 剩余部分是目录路径
+    form.directoryPath = pathParts.join('/') // 剩余部分是目录路径（相对于 content/docs/）
+
+    // 保存原始值，用于判断是否修改
+    originalDirectoryPath.value = form.directoryPath
+    originalFilename.value = form.filename
+
+    console.log('📄 加载文章:', {
+      原始路径: post.path,
+      处理后路径: pathStr,
+      目录: form.directoryPath,
+      文件名: form.filename
+    })
   } catch (error) {
     ElMessage.error('加载文章失败')
     console.error(error)
@@ -415,8 +436,21 @@ const savePost = async () => {
       await createPost(data)
       ElMessage.success('创建成功')
     } else {
-      // 更新文章
+      // 更新文章 - 只在用户修改了目录或文件名时才发送
       data.path = postPath.value
+
+      // 检查目录是否修改
+      if (form.directoryPath && form.directoryPath !== originalDirectoryPath.value) {
+        data.directoryPath = form.directoryPath
+        console.log('📂 目录已修改:', originalDirectoryPath.value, '->', form.directoryPath)
+      }
+
+      // 检查文件名是否修改
+      if (form.filename && form.filename !== originalFilename.value) {
+        data.filename = form.filename
+        console.log('📄 文件名已修改:', originalFilename.value, '->', form.filename)
+      }
+
       await updatePost(postPath.value, data)
       ElMessage.success('保存成功')
     }
