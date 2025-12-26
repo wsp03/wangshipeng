@@ -81,5 +81,5 @@ const layoutClasses = computed(() => ({
 </script>
 
 <style lang="scss" scoped>
-@import './styles/PostEditorLayout.scss';
+@import './styles/index.scss';
 </style>
