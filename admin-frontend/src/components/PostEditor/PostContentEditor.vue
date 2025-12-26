@@ -42,5 +42,5 @@ const handleFullscreenChange = (fullscreen) => {
 </script>
 
 <style lang="scss" scoped>
-@import './styles/PostContentEditor.scss';
+@import './styles/index.scss';
 </style>
