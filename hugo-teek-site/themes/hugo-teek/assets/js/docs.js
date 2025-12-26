@@ -340,8 +340,8 @@
 
     // 单一监听器代理所有点击事件
     sidebar.addEventListener('click', (e) => {
-      // 1. 处理懒加载触发
-      const lazyTrigger = e.target.closest('.js-lazy-load:not(.js-loaded) .item');
+      // 🎯 更轻便的选择器，捕获更多点击目标
+      const lazyTrigger = e.target.closest('.js-lazy-load:not(.js-loaded) .item, .js-lazy-load:not(.js-loaded)');
       if (lazyTrigger) {
         e.preventDefault();
         e.stopPropagation();
@@ -359,13 +359,37 @@
         return;
       }
 
-      // 2. 处理已加载节点的折叠/展开
-      const collapsibleTrigger = e.target.closest('.VPSidebarItem.collapsible.js-loaded .item');
+      // 🎯 更轻便的选择器，处理已加载节点的折叠/展开
+      const collapsibleTrigger = e.target.closest('.VPSidebarItem.collapsible.js-loaded .item, .VPSidebarItem.collapsible.js-loaded');
       if (collapsibleTrigger) {
         const treeItem = collapsibleTrigger.closest('.VPSidebarItem');
         if (treeItem) {
           toggleSection(treeItem);
           e.preventDefault();
+        }
+      }
+    });
+
+    // 🎯 添加 mousedown 事件，提前准备状态
+    sidebar.addEventListener('mousedown', (e) => {
+      const trigger = e.target.closest('.VPSidebarItem.collapsible .item');
+      if (trigger) {
+        const treeItem = trigger.closest('.VPSidebarItem');
+        if (treeItem) {
+          treeItem.classList.add('shiroki-click-prepared'); // ◀️ 添加准备状态类
+        }
+      }
+    });
+
+    // 🎯 清理准备状态类
+    sidebar.addEventListener('mouseup', (e) => {
+      const trigger = e.target.closest('.VPSidebarItem.collapsible .item');
+      if (trigger) {
+        const treeItem = trigger.closest('.VPSidebarItem');
+        if (treeItem) {
+          setTimeout(() => {
+            treeItem.classList.remove('shiroki-click-prepared');
+          }, 100);
         }
       }
     });
@@ -623,11 +647,14 @@
     return section;
   }
 
-  // 切换展开/折叠
+  // 🎯 切换展开/折叠 - 优化响应性
   function toggleSection(section) {
     const items = section.querySelector('.items');
     if (!items) return;
 
+    // 🎯 立即添加视觉反馈
+    section.classList.add('shiroki-toggling');
+    
     if (section.classList.contains('expanded')) {
       section.classList.remove('expanded');
       items.style.maxHeight = '0';
@@ -635,6 +662,11 @@
       section.classList.add('expanded');
       items.style.maxHeight = '9999px';
     }
+    
+    // 🎯 清理切换状态
+    setTimeout(() => {
+      section.classList.remove('shiroki-toggling');
+    }, 300);
   }
 
   // ========================================

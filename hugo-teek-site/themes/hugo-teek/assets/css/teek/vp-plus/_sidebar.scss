@@ -131,6 +131,54 @@
   }
 }
 
+// 🎯 提高目录点击响应性
+.VPSidebarItem.shiroki-click-prepared {
+  .item {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+  
+  // 立即显示视觉反馈
+  .caret {
+    transform: rotate(90deg);
+    transition: transform 0.1s ease-out;
+  }
+}
+
+// 🎯 可折叠项目的悬停效果优化
+.VPSidebarItem.collapsible > .item {
+  cursor: pointer;
+  transition: background-color 0.15s ease-out;
+  
+  &:hover {
+    background-color: var(--vp-c-bg-soft, rgba(0, 0, 0, 0.05));
+    border-radius: 4px;
+  }
+  
+  // 防止文本选择干扰点击
+  .text {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+}
+
+// 🎯 切换动画状态
+.VPSidebarItem.shiroki-toggling {
+  .caret {
+    transform: rotate(90deg);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .items {
+    transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
 @keyframes sidebar-pulse {
   0%, 100% { opacity: 0.3; transform: scale(0.8); }
   50% { opacity: 1; transform: scale(1.2); }

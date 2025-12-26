@@ -306,17 +306,43 @@
     }
 
     container.addEventListener('click', (e) => {
-      const button = e.target.closest('.item[role="button"]');
+      // 🎯 更轻便的选择器，捕获更多点击目标
+      const button = e.target.closest('.item[role="button"], .VPSidebarItem.collapsible > .item');
       if (!button) return;
 
       const section = button.parentElement;
       if (!section.classList.contains('collapsible')) return;
 
+      // 🎯 只在必要时阻止默认行为，避免干扰正常链接点击
+      if (e.target.closest('a')) {
+        return; // 如果是链接，不处理折叠/展开
+      }
+
       e.preventDefault();
       e.stopPropagation();
 
-      const isCollapsed = section.classList.toggle('collapsed');
-      button.setAttribute('aria-expanded', !isCollapsed);
+      // 🎯 立即切换状态，确保响应性
+      const isCollapsed = section.classList.contains('collapsed');
+      if (isCollapsed) {
+        section.classList.remove('collapsed');
+        section.classList.add('expanded');
+        button.setAttribute('aria-expanded', 'true');
+      } else {
+        section.classList.add('collapsed');
+        section.classList.remove('expanded');
+        button.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // 🎯 添加 mousedown 事件，提前准备状态
+    container.addEventListener('mousedown', (e) => {
+      const button = e.target.closest('.item[role="button"], .VPSidebarItem.collapsible > .item');
+      if (!button) return;
+      
+      const section = button.parentElement;
+      if (section.classList.contains('collapsible')) {
+        section.classList.add('shiroki-click-prepared'); // ◀️ 添加准备状态类
+      }
     });
 
     // 标记已绑定事件
@@ -367,12 +393,12 @@
 
         // 🎯 等待DOM完全准备好后再展开和滚动
         requestAnimationFrame(() => {
+          // 🎯 先绑定事件，再进行其他操作，确保事件立即可用
+          bindToggleEvents(sidebarContent);
+          
           requestAnimationFrame(() => {
             // 展开包含当前页面的路径
             expandActivePath(sidebarContent, currentPath);
-
-            // 绑定事件（避免重复绑定）
-            bindToggleEvents(sidebarContent);
 
             // 滚动到当前激活的项
             scrollToActiveItem(sidebarContent);
