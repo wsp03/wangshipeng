@@ -73,16 +73,26 @@ if exist "%HUGO_BIN%" (
 
     if "%DOWNLOAD_SOURCE%"=="custom" (
         REM 自定义 CDN：直接下载二进制
-        echo    正在下载...
-        curl -L -o "%HUGO_BIN%" "!HUGO_URL!" || (
+        echo.
+        echo    开始下载 Hugo...
+        echo    ┌────────────────────────────────────────────────────────┐
+        echo    │ URL: !HUGO_URL!
+        echo    └────────────────────────────────────────────────────────┘
+        echo.
+        curl -L --progress-bar -o "%HUGO_BIN%" "!HUGO_URL!" || (
             echo [31m✗ 下载失败[0m
             exit /b 1
         )
     ) else (
         REM GitHub：下载压缩包并解压
         set "HUGO_TMP=%TEMP%\hugo_%HUGO_VERSION%.zip"
-        echo    正在下载...
-        curl -L -o "!HUGO_TMP!" "!HUGO_URL!" || (
+        echo.
+        echo    开始下载 Hugo 压缩包...
+        echo    ┌────────────────────────────────────────────────────────┐
+        echo    │ URL: !HUGO_URL!
+        echo    └────────────────────────────────────────────────────────┘
+        echo.
+        curl -L --progress-bar -o "!HUGO_TMP!" "!HUGO_URL!" || (
             echo [31m✗ 下载失败[0m
             exit /b 1
         )
@@ -94,9 +104,17 @@ if exist "%HUGO_BIN%" (
         rmdir /s /q "%TEMP%\hugo_extract"
     )
 
+    echo.
     echo [32m✓ Hugo Extended 下载完成[0m
+
+    REM 显示版本和文件大小
     for /f "tokens=*" %%i in ('"%HUGO_BIN%" version 2^>nul') do set INSTALLED_VERSION=%%i
     echo    版本: !INSTALLED_VERSION!
+
+    for %%A in ("%HUGO_BIN%") do (
+        set /a "SIZE_MB=%%~zA / 1048576"
+        echo    大小: !SIZE_MB! MB
+    )
     echo    位置: %HUGO_BIN%
     echo.
 )
@@ -115,14 +133,24 @@ if "%DOWNLOAD_SOURCE%"=="custom" (
     ) else (
         echo [34m下载 hugo-teek-tools...[0m
         echo    来源: 自定义 CDN
-        echo    URL: %HUGO_TEEK_TOOLS_DOWNLOAD_URL%
-
-        curl -L -o "%TOOLS_BIN%" "%HUGO_TEEK_TOOLS_DOWNLOAD_URL%" || (
+        echo.
+        echo    开始下载 hugo-teek-tools...
+        echo    ┌────────────────────────────────────────────────────────┐
+        echo    │ URL: %HUGO_TEEK_TOOLS_DOWNLOAD_URL%
+        echo    └────────────────────────────────────────────────────────┘
+        echo.
+        curl -L --progress-bar -o "%TOOLS_BIN%" "%HUGO_TEEK_TOOLS_DOWNLOAD_URL%" || (
             echo [31m✗ 下载失败[0m
             exit /b 1
         )
-
+        echo.
         echo [32m✓ hugo-teek-tools 下载完成[0m
+
+        REM 显示文件大小
+        for %%A in ("%TOOLS_BIN%") do (
+            set /a "SIZE_MB=%%~zA / 1048576"
+            echo    大小: !SIZE_MB! MB
+        )
         echo    位置: %TOOLS_BIN%
         echo.
     )
