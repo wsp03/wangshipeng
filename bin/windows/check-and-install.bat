@@ -125,10 +125,10 @@ if defined NEED_DOWNLOAD (
     echo [*] Downloading hugo-teek-tools.exe...
     echo.
     echo    +----------------------------------------------------------+
-    echo    ^| URL: %BASE_URL%/hugo-teek-tools.exe
+    echo    ^| URL: %BASE_URL%/hugo-teek-tools.exe?download=true
     echo    +----------------------------------------------------------+
     echo.
-    curl -L --progress-bar -o "%TOOL_PATH%" "%BASE_URL%/hugo-teek-tools.exe" 2>nul
+    curl -L --progress-bar -o "%TOOL_PATH%" "%BASE_URL%/hugo-teek-tools.exe?download=true" 2>nul
     if exist "%TOOL_PATH%" (
         for %%A in ("%TOOL_PATH%") do (
             if %%~zA GTR 10240 (
@@ -167,10 +167,10 @@ if not exist "%HUGO_PATH%" (
     echo [*] Downloading hugo.exe...
     echo.
     echo    +----------------------------------------------------------+
-    echo    ^| URL: %BASE_URL%/hugo.exe
+    echo    ^| URL: %BASE_URL%/hugo.exe?download=true
     echo    +----------------------------------------------------------+
     echo.
-    curl -L --progress-bar -o "%HUGO_PATH%" "%BASE_URL%/hugo.exe" 2>nul
+    curl -L --progress-bar -o "%HUGO_PATH%" "%BASE_URL%/hugo.exe?download=true" 2>nul
     if exist "%HUGO_PATH%" (
         for %%A in ("%HUGO_PATH%") do (
             if %%~zA GTR 1048576 (
