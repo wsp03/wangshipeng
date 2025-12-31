@@ -8,6 +8,9 @@ REM 2. Auto-detect project root and replace __PROJECT_ROOT__
 REM 3. Set all environment variables for current session
 REM ====================================================
 
+REM 设置控制台编码为 UTF-8，解决中文乱码问题
+chcp 65001 >nul 2>&1
+
 setlocal enabledelayedexpansion
 
 REM Get script directory and navigate to project root

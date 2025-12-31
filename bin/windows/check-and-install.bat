@@ -3,6 +3,9 @@ REM ====================================================
 REM Hugo Teek Tools - Auto Download with Version Check
 REM ====================================================
 
+REM 设置控制台编码为 UTF-8，解决中文乱码问题
+chcp 65001 >nul 2>&1
+
 setlocal enabledelayedexpansion
 
 set "BASE_URL=https://download.xxdevops.cn/dist/hugo-teek-tools/win"
@@ -120,15 +123,24 @@ if exist "%TOOL_PATH%" (
 
 if defined NEED_DOWNLOAD (
     echo [*] Downloading hugo-teek-tools.exe...
-    curl -L -o "%TOOL_PATH%" "%BASE_URL%/hugo-teek-tools.exe" 2>nul
+    echo.
+    echo    +----------------------------------------------------------+
+    echo    ^| URL: %BASE_URL%/hugo-teek-tools.exe
+    echo    +----------------------------------------------------------+
+    echo.
+    curl -L --progress-bar -o "%TOOL_PATH%" "%BASE_URL%/hugo-teek-tools.exe" 2>nul
     if exist "%TOOL_PATH%" (
         for %%A in ("%TOOL_PATH%") do (
             if %%~zA GTR 10240 (
                 echo.
                 echo ====================================================
-                echo ✅ UPDATE SUCCESSFUL!
+                echo ✅ UPDATE SUCCESSFUL
                 echo ====================================================
                 echo hugo-teek-tools.exe updated to version %REMOTE_VERSION%
+
+                REM 显示文件大小
+                set /a "SIZE_MB=%%~zA / 1048576"
+                echo File size: !SIZE_MB! MB
                 echo ====================================================
                 echo.
             ) else (
@@ -153,11 +165,21 @@ set "HUGO_PATH=%BIN_DIR%\hugo.exe"
 
 if not exist "%HUGO_PATH%" (
     echo [*] Downloading hugo.exe...
-    curl -L -o "%HUGO_PATH%" "%BASE_URL%/hugo.exe" 2>nul
+    echo.
+    echo    +----------------------------------------------------------+
+    echo    ^| URL: %BASE_URL%/hugo.exe
+    echo    +----------------------------------------------------------+
+    echo.
+    curl -L --progress-bar -o "%HUGO_PATH%" "%BASE_URL%/hugo.exe" 2>nul
     if exist "%HUGO_PATH%" (
         for %%A in ("%HUGO_PATH%") do (
             if %%~zA GTR 1048576 (
+                echo.
                 echo [OK] hugo.exe downloaded
+
+                REM 显示文件大小
+                set /a "SIZE_MB=%%~zA / 1048576"
+                echo      File size: !SIZE_MB! MB
             ) else (
                 echo [ERROR] Download failed or file too small
                 del "%HUGO_PATH%" 2>nul

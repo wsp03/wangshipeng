@@ -6,6 +6,9 @@ REM 强制清理所有缓存和构建文件
 REM 用于解决 CSS 更新不生效等缓存问题
 REM ====================================================
 
+REM 设置控制台编码为 UTF-8，解决中文乱码问题
+chcp 65001 >nul 2>&1
+
 setlocal
 
 REM Navigate to project root

@@ -3,6 +3,9 @@ REM ====================================================
 REM Hugo Teek - Development Server
 REM ====================================================
 
+REM 设置控制台编码为 UTF-8，解决中文乱码问题
+chcp 65001 >nul 2>&1
+
 setlocal
 
 REM Navigate to project root
