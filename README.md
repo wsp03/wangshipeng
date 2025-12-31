@@ -41,7 +41,7 @@ The theme includes built-in local search, comment system, analytics, VitePress s
 
 ### ⚡ 性能 | Performance
 - **极速构建** Fast Build - 基于 Hugo 引擎 Powered by Hugo
-- **本地搜索** Local Search - Pagefind 离线全文搜索 Offline full-text search
+- **本地搜索** Local Search - FlexSearch 离线全文搜索 Offline full-text search
 - **懒加载** Lazy Loading - 图片按需加载 On-demand image loading
 - **热重载** Hot Reload - 开发时实时预览 Real-time preview in dev mode
 
@@ -110,7 +110,7 @@ make build
 | **Go** | 构建工具 Build Tools | v1.21+ |
 | **SCSS** | 样式预处理器 CSS Preprocessor | - |
 | **JavaScript** | 前端交互 Frontend Interaction | ES6+ |
-| **Pagefind** | 本地搜索 Local Search | - |
+| **FlexSearch** | 本地搜索 Local Search | - |
 | **Twikoo** | 评论系统 Comment System | v1.6.41 |
 
 ---
@@ -118,7 +118,7 @@ make build
 ## 📚 文档 | Documentation
 
 - [Hugo 官方文档 Hugo Official Docs](https://gohugo.io/documentation/)
-- [Pagefind 文档 Pagefind Docs](https://pagefind.app/)
+- [FlexSearch 文档 FlexSearch Docs](https://github.com/nextapps-de/flexsearch)
 - [Twikoo 文档 Twikoo Docs](https://twikoo.js.org/)
 
 ---
