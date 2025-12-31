@@ -22,8 +22,8 @@ if not defined DOWNLOAD_SOURCE set DOWNLOAD_SOURCE=github
 
 REM 自定义 CDN 下载地址（DOWNLOAD_SOURCE=custom 时生效）
 if not defined CUSTOM_CDN_BASE set CUSTOM_CDN_BASE=https://cnb.cool/yuwen-gueen/hugo-teek-binary/-/git/raw/dist/dist
-if not defined HUGO_DOWNLOAD_URL set HUGO_DOWNLOAD_URL=%CUSTOM_CDN_BASE%/hugo-teek-tools/windows/hugo.exe?download=true
-if not defined HUGO_TEEK_TOOLS_DOWNLOAD_URL set HUGO_TEEK_TOOLS_DOWNLOAD_URL=%CUSTOM_CDN_BASE%/hugo-teek-tools/windows/hugo-teek-tools.exe?download=true
+if not defined HUGO_DOWNLOAD_URL set HUGO_DOWNLOAD_URL=%CUSTOM_CDN_BASE%/hugo-teek-tools/win/hugo.exe?download=true
+if not defined HUGO_TEEK_TOOLS_DOWNLOAD_URL set HUGO_TEEK_TOOLS_DOWNLOAD_URL=%CUSTOM_CDN_BASE%/hugo-teek-tools/win/hugo-teek-tools.exe?download=true
 
 REM ====================================================
 REM 以下为脚本内部逻辑，一般无需修改
