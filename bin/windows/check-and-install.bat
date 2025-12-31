@@ -8,7 +8,7 @@ chcp 65001 >nul 2>&1
 
 setlocal enabledelayedexpansion
 
-set "BASE_URL=https://download.xxdevops.cn/dist/hugo-teek-tools/win"
+set "BASE_URL=https://cnb.cool/yuwen-gueen/hugo-teek-binary/-/git/raw/dist/dist/hugo-teek-tools/win"
 set "VERSION_URL=https://download.xxdevops.cn/dist/blog-map.json"
 set "BIN_DIR=bin\windows"
 set "FORCE_UPDATE="
