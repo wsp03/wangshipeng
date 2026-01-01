@@ -14,19 +14,8 @@ REM ====================================================
 REM 配置区域 - 根据需要修改以下配置
 REM ====================================================
 
-REM 工具版本
-if not defined HUGO_VERSION set HUGO_VERSION=0.151.0
-
-REM 下载源配置
-REM DOWNLOAD_SOURCE: 下载源选择
-REM   - github: 从 GitHub 官方下载（默认）
-REM   - custom: 从自定义 CDN 下载
-if not defined DOWNLOAD_SOURCE set DOWNLOAD_SOURCE=github
-
-REM 自定义 CDN 下载地址（DOWNLOAD_SOURCE=custom 时生效）
-if not defined CUSTOM_CDN_BASE set CUSTOM_CDN_BASE=https://cnb.cool/yuwen-gueen/hugo-teek-binary/-/git/raw/dist/dist
-if not defined HUGO_DOWNLOAD_URL set HUGO_DOWNLOAD_URL=%CUSTOM_CDN_BASE%/hugo-teek-tools/win/hugo.exe?download=true
-if not defined HUGO_TEEK_TOOLS_DOWNLOAD_URL set HUGO_TEEK_TOOLS_DOWNLOAD_URL=%CUSTOM_CDN_BASE%/hugo-teek-tools/win/hugo-teek-tools.exe?download=true
+REM API 地址 - 获取最新下载链接
+if not defined API_URL set API_URL=https://download.xxdevops.cn/list
 
 REM ====================================================
 REM 以下为脚本内部逻辑，一般无需修改
@@ -42,7 +31,41 @@ if not exist "%BIN_DIR%" mkdir "%BIN_DIR%"
 echo =====================================================
 echo Hugo Teek Tools - 下载必需工具 (Windows)
 echo =====================================================
-echo 下载源: %DOWNLOAD_SOURCE%
+echo.
+
+REM ====================================================
+REM 从 API 获取下载链接
+REM ====================================================
+
+echo [34m从 API 获取最新下载链接...[0m
+echo    API: %API_URL%
+echo.
+
+REM 使用 PowerShell 获取 JSON 数据并解析
+for /f "delims=" %%i in ('curl -s "%API_URL%"') do set "JSON_DATA=%%i"
+
+if "%JSON_DATA%"=="" (
+    echo [31m✗ API 请求失败[0m
+    exit /b 1
+)
+
+REM 使用 PowerShell 解析 JSON
+for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = '%JSON_DATA%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo.exe'"') do set "HUGO_URL=%%i"
+for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = '%JSON_DATA%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo-teek-tools.exe'"') do set "TOOLS_URL=%%i"
+for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = '%JSON_DATA%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.version"') do set "VERSION_INFO=%%i"
+
+if "%HUGO_URL%"=="" (
+    echo [31m✗ 无法从 API 获取 Hugo 下载链接[0m
+    exit /b 1
+)
+
+if "%TOOLS_URL%"=="" (
+    echo [31m✗ 无法从 API 获取 hugo-teek-tools 下载链接[0m
+    exit /b 1
+)
+
+echo [32m✓ 获取成功[0m
+echo    版本: %VERSION_INFO%
 echo.
 
 REM ====================================================
@@ -55,56 +78,19 @@ if exist "%HUGO_BIN%" (
     echo [32m✓ Hugo 已存在[0m
     for /f "tokens=*" %%i in ('"%HUGO_BIN%" version 2^>nul') do set EXISTING_VERSION=%%i
     echo    当前版本: !EXISTING_VERSION!
-
-    if "%DOWNLOAD_SOURCE%"=="github" (
-        echo    期望版本: v%HUGO_VERSION%
-        REM 这里可以添加版本检查逻辑
-    )
     echo.
 ) else (
     echo [34m下载 Hugo Extended...[0m
-
-    if "%DOWNLOAD_SOURCE%"=="custom" (
-        set "HUGO_URL=%HUGO_DOWNLOAD_URL%"
-        echo    来源: 自定义 CDN
-    ) else (
-        set "HUGO_URL=https://github.com/gohugoio/hugo/releases/download/v%HUGO_VERSION%/hugo_extended_%HUGO_VERSION%_windows-amd64.zip"
-        echo    版本: v%HUGO_VERSION%
-    )
-
-    echo    URL: !HUGO_URL!
-
-    if "%DOWNLOAD_SOURCE%"=="custom" (
-        REM 自定义 CDN：直接下载二进制
-        echo.
-        echo    开始下载 Hugo...
-        echo    ┌────────────────────────────────────────────────────────┐
-        echo    │ URL: !HUGO_URL!
-        echo    └────────────────────────────────────────────────────────┘
-        echo.
-        curl -L --progress-bar -o "%HUGO_BIN%" "!HUGO_URL!" || (
-            echo [31m✗ 下载失败[0m
-            exit /b 1
-        )
-    ) else (
-        REM GitHub：下载压缩包并解压
-        set "HUGO_TMP=%TEMP%\hugo_%HUGO_VERSION%.zip"
-        echo.
-        echo    开始下载 Hugo 压缩包...
-        echo    ┌────────────────────────────────────────────────────────┐
-        echo    │ URL: !HUGO_URL!
-        echo    └────────────────────────────────────────────────────────┘
-        echo.
-        curl -L --progress-bar -o "!HUGO_TMP!" "!HUGO_URL!" || (
-            echo [31m✗ 下载失败[0m
-            exit /b 1
-        )
-
-        echo    正在解压...
-        powershell -command "Expand-Archive -Path '!HUGO_TMP!' -DestinationPath '%TEMP%\hugo_extract' -Force"
-        move /y "%TEMP%\hugo_extract\hugo.exe" "%HUGO_BIN%" >nul
-        del "!HUGO_TMP!"
-        rmdir /s /q "%TEMP%\hugo_extract"
+    echo    URL: %HUGO_URL%
+    echo.
+    echo    开始下载 Hugo...
+    echo    ┌────────────────────────────────────────────────────────┐
+    echo    │ URL: %HUGO_URL%
+    echo    └────────────────────────────────────────────────────────┘
+    echo.
+    curl -L --progress-bar -o "%HUGO_BIN%" "%HUGO_URL%" || (
+        echo [31m✗ 下载失败[0m
+        exit /b 1
     )
 
     echo.
@@ -123,43 +109,36 @@ if exist "%HUGO_BIN%" (
 )
 
 REM ====================================================
-REM 下载 hugo-teek-tools（仅在 custom 模式下）
+REM 下载 hugo-teek-tools
 REM ====================================================
 
 set "TOOLS_BIN=%BIN_DIR%\hugo-teek-tools.exe"
 
-if "%DOWNLOAD_SOURCE%"=="custom" (
-    if exist "%TOOLS_BIN%" (
-        echo [32m✓ hugo-teek-tools 已存在[0m
-        echo    位置: %TOOLS_BIN%
-        echo.
-    ) else (
-        echo [34m下载 hugo-teek-tools...[0m
-        echo    来源: 自定义 CDN
-        echo.
-        echo    开始下载 hugo-teek-tools...
-        echo    ┌────────────────────────────────────────────────────────┐
-        echo    │ URL: %HUGO_TEEK_TOOLS_DOWNLOAD_URL%
-        echo    └────────────────────────────────────────────────────────┘
-        echo.
-        curl -L --progress-bar -o "%TOOLS_BIN%" "%HUGO_TEEK_TOOLS_DOWNLOAD_URL%" || (
-            echo [31m✗ 下载失败[0m
-            exit /b 1
-        )
-        echo.
-        echo [32m✓ hugo-teek-tools 下载完成[0m
-
-        REM 显示文件大小
-        for %%A in ("%TOOLS_BIN%") do (
-            set /a "SIZE_MB=%%~zA / 1048576"
-            echo    大小: !SIZE_MB! MB
-        )
-        echo    位置: %TOOLS_BIN%
-        echo.
-    )
+if exist "%TOOLS_BIN%" (
+    echo [32m✓ hugo-teek-tools 已存在[0m
+    echo    位置: %TOOLS_BIN%
+    echo.
 ) else (
-    echo [33m! hugo-teek-tools 需要本地编译[0m
-    echo    运行: make install-tools
+    echo [34m下载 hugo-teek-tools...[0m
+    echo.
+    echo    开始下载 hugo-teek-tools...
+    echo    ┌────────────────────────────────────────────────────────┐
+    echo    │ URL: %TOOLS_URL%
+    echo    └────────────────────────────────────────────────────────┘
+    echo.
+    curl -L --progress-bar -o "%TOOLS_BIN%" "%TOOLS_URL%" || (
+        echo [31m✗ 下载失败[0m
+        exit /b 1
+    )
+    echo.
+    echo [32m✓ hugo-teek-tools 下载完成[0m
+
+    REM 显示文件大小
+    for %%A in ("%TOOLS_BIN%") do (
+        set /a "SIZE_MB=%%~zA / 1048576"
+        echo    大小: !SIZE_MB! MB
+    )
+    echo    位置: %TOOLS_BIN%
     echo.
 )
 
@@ -171,7 +150,8 @@ echo =====================================================
 echo [32m✓ 工具准备完成！[0m
 echo =====================================================
 echo.
-echo 下载源: %DOWNLOAD_SOURCE%
+echo API 地址: %API_URL%
+echo 版本信息: %VERSION_INFO%
 echo.
 echo 已安装工具:
 if exist "%HUGO_BIN%" (
@@ -184,25 +164,6 @@ echo.
 echo 工具位置:
 if exist "%HUGO_BIN%" echo   • %HUGO_BIN%
 if exist "%TOOLS_BIN%" echo   • %TOOLS_BIN%
-echo.
-
-REM 使用说明
-echo =====================================================
-echo 使用说明:
-echo =====================================================
-echo.
-echo 1. 使用默认 GitHub 源（默认）:
-echo    bin\windows\download-tools.bat
-echo.
-echo 2. 使用自定义 CDN 源:
-echo    set DOWNLOAD_SOURCE=custom
-echo    bin\windows\download-tools.bat
-echo.
-echo 3. 自定义下载地址:
-echo    set HUGO_DOWNLOAD_URL=https://your-cdn.com/hugo.exe
-echo    set HUGO_TEEK_TOOLS_DOWNLOAD_URL=https://your-cdn.com/hugo-teek-tools.exe
-echo    set DOWNLOAD_SOURCE=custom
-echo    bin\windows\download-tools.bat
 echo.
 
 endlocal
