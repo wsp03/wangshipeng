@@ -5,8 +5,7 @@ REM ====================================================
 
 setlocal enabledelayedexpansion
 
-set "BASE_URL=https://download.xxdevops.cn/dist/hugo-teek-tools/win"
-set "VERSION_URL=https://download.xxdevops.cn/dist/blog-map.json"
+set "API_URL=https://download.xxdevops.cn/list"
 set "BIN_DIR=bin\windows"
 
 REM Navigate to project root
@@ -20,30 +19,21 @@ echo ====================================================
 echo.
 
 REM ====================================================
-REM Fetch remote version from blog-map.json
+REM Fetch remote version from API
 REM ====================================================
 
-set "TEMP_JSON=%TEMP%\blog-map-%RANDOM%.json"
+set "TEMP_JSON=%TEMP%\download-list-%RANDOM%.json"
 set "REMOTE_VERSION="
+set "TOOLS_DOWNLOAD_URL="
 
-echo [*] Checking latest version from server...
-curl -sL -o "%TEMP_JSON%" "%VERSION_URL%" 2>nul
+echo [*] Checking latest version from API...
+curl -sL -o "%TEMP_JSON%" "%API_URL%" 2>nul
 if exist "%TEMP_JSON%" (
-    REM Extract version string from JSON
-    for /f "tokens=*" %%a in ('findstr /C:"\"version\"" "%TEMP_JSON%"') do (
-        set "VERSION_LINE=%%a"
-    )
+    REM Parse JSON using PowerShell
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo-teek-tools.exe'"') do set "TOOLS_DOWNLOAD_URL=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.version"') do set "VERSION_STRING=%%i"
 
-    REM Remove everything before the colon
-    for /f "tokens=2 delims=:" %%a in ("!VERSION_LINE!") do (
-        set "VERSION_STRING=%%a"
-    )
-
-    REM Remove quotes and commas
-    set "VERSION_STRING=!VERSION_STRING:"=!"
-    set "VERSION_STRING=!VERSION_STRING:,=!"
-
-    REM Extract version number (3rd token)
+    REM Extract version number from "hugo-teek-tools version 1.59 (commit: ...)"
     for /f "tokens=3" %%b in ("!VERSION_STRING!") do (
         set "REMOTE_VERSION=%%b"
     )
@@ -113,7 +103,7 @@ if "%LOCAL_VERSION%" NEQ "%REMOTE_VERSION%" (
     echo   bin\windows\start.bat --force
     echo.
     echo Or download manually from:
-    echo   %BASE_URL%/hugo-teek-tools.exe
+    echo   %TOOLS_DOWNLOAD_URL%
     echo ====================================================
 ) else (
     echo ====================================================

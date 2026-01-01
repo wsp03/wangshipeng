@@ -8,8 +8,7 @@ chcp 65001 >nul 2>&1
 
 setlocal enabledelayedexpansion
 
-set "BASE_URL=https://cnb.cool/yuwen-gueen/hugo-teek-binary/-/git/raw/dist/dist/hugo-teek-tools/win"
-set "VERSION_URL=https://download.xxdevops.cn/dist/blog-map.json"
+set "API_URL=https://download.xxdevops.cn/list"
 set "BIN_DIR=bin\windows"
 set "FORCE_UPDATE="
 
@@ -29,31 +28,23 @@ echo ====================================================
 echo.
 
 REM ====================================================
-REM Fetch remote version from blog-map.json
+REM Fetch download URLs and version from API
 REM ====================================================
 
-set "TEMP_JSON=%TEMP%\blog-map-%RANDOM%.json"
+set "TEMP_JSON=%TEMP%\download-list-%RANDOM%.json"
 set "REMOTE_VERSION="
+set "HUGO_DOWNLOAD_URL="
+set "TOOLS_DOWNLOAD_URL="
 
-echo [*] Fetching version info from server...
-curl -sL -o "%TEMP_JSON%" "%VERSION_URL%" 2>nul
+echo [*] Fetching latest download URLs from API...
+curl -sL -o "%TEMP_JSON%" "%API_URL%" 2>nul
 if exist "%TEMP_JSON%" (
-    REM Extract version string from JSON
-    REM Format: "version": "hugo-teek-tools version 3.0 (commit: ...)"
-    for /f "tokens=*" %%a in ('findstr /C:"\"version\"" "%TEMP_JSON%"') do (
-        set "VERSION_LINE=%%a"
-    )
+    REM Parse JSON using PowerShell
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo.exe'"') do set "HUGO_DOWNLOAD_URL=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo-teek-tools.exe'"') do set "TOOLS_DOWNLOAD_URL=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.version"') do set "VERSION_STRING=%%i"
 
-    REM Remove everything before the colon
-    for /f "tokens=2 delims=:" %%a in ("!VERSION_LINE!") do (
-        set "VERSION_STRING=%%a"
-    )
-
-    REM Remove quotes and commas
-    set "VERSION_STRING=!VERSION_STRING:"=!"
-    set "VERSION_STRING=!VERSION_STRING:,=!"
-
-    REM Extract version number (3rd token: hugo-teek-tools version 3.0)
+    REM Extract version number from "hugo-teek-tools version 1.59 (commit: ...)"
     for /f "tokens=3" %%b in ("!VERSION_STRING!") do (
         set "REMOTE_VERSION=%%b"
     )
@@ -64,7 +55,18 @@ if exist "%TEMP_JSON%" (
 if defined REMOTE_VERSION (
     echo [OK] Remote version: %REMOTE_VERSION%
 ) else (
-    echo [WARN] Could not fetch remote version, will check file existence only
+    echo [ERROR] Could not fetch download URLs from API
+    exit /b 1
+)
+
+if not defined HUGO_DOWNLOAD_URL (
+    echo [ERROR] Could not get Hugo download URL
+    exit /b 1
+)
+
+if not defined TOOLS_DOWNLOAD_URL (
+    echo [ERROR] Could not get hugo-teek-tools download URL
+    exit /b 1
 )
 
 echo.
@@ -125,10 +127,10 @@ if defined NEED_DOWNLOAD (
     echo [*] Downloading hugo-teek-tools.exe...
     echo.
     echo    +----------------------------------------------------------+
-    echo    ^| URL: %BASE_URL%/hugo-teek-tools.exe?download=true
+    echo    ^| URL: %TOOLS_DOWNLOAD_URL%
     echo    +----------------------------------------------------------+
     echo.
-    curl -L --progress-bar -o "%TOOL_PATH%" "%BASE_URL%/hugo-teek-tools.exe?download=true" 2>nul
+    curl -L --progress-bar -o "%TOOL_PATH%" "%TOOLS_DOWNLOAD_URL%" 2>nul
     if exist "%TOOL_PATH%" (
         for %%A in ("%TOOL_PATH%") do (
             if %%~zA GTR 10240 (
@@ -167,10 +169,10 @@ if not exist "%HUGO_PATH%" (
     echo [*] Downloading hugo.exe...
     echo.
     echo    +----------------------------------------------------------+
-    echo    ^| URL: %BASE_URL%/hugo.exe?download=true
+    echo    ^| URL: %HUGO_DOWNLOAD_URL%
     echo    +----------------------------------------------------------+
     echo.
-    curl -L --progress-bar -o "%HUGO_PATH%" "%BASE_URL%/hugo.exe?download=true" 2>nul
+    curl -L --progress-bar -o "%HUGO_PATH%" "%HUGO_DOWNLOAD_URL%" 2>nul
     if exist "%HUGO_PATH%" (
         for %%A in ("%HUGO_PATH%") do (
             if %%~zA GTR 1048576 (
