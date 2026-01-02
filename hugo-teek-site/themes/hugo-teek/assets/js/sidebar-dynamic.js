@@ -446,11 +446,11 @@
 
         if (desktopContent) {
           desktopContent.innerHTML = '';
-          desktopContent.dataset.eventsAttached = 'false'; // 重置事件绑定标记
+          // 保持 eventsAttached = 'true'，避免重复绑定事件监听器
         }
         if (mobileContent) {
           mobileContent.innerHTML = '';
-          mobileContent.dataset.eventsAttached = 'false'; // 重置事件绑定标记
+          // 保持 eventsAttached = 'true'，避免重复绑定事件监听器
         }
 
         // 显示加载提示
