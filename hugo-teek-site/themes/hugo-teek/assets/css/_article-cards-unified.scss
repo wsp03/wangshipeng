@@ -48,7 +48,7 @@
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--vp-c-divider);
   border-radius: var(--card-border-radius);
-  overflow: visible; // 允许 tooltip 溢出
+  overflow: hidden; // 改为 hidden，确保内容不溢出
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   z-index: 1;
@@ -61,6 +61,21 @@
   /* 鼠标悬浮时提升 z-index，确保 tooltip 不被遮挡 */
   &:hover {
     z-index: 10;
+  }
+  
+  /* 移除默认inset box-shadow，改为使用伪元素实现内边框 */
+  box-shadow: none;
+  
+  /* 封面图片容器调整 */
+  .card-cover-compact {
+    border-radius: var(--card-border-radius) var(--card-border-radius) 0 0;
+    overflow: hidden;
+  }
+  
+  /* 内容区域调整 */
+  .card-content-compact {
+    position: relative;
+    z-index: 1;
   }
 
   /* 卡片链接 */
@@ -86,7 +101,8 @@
     align-items: center;        /* 垂直居中 */
     justify-content: center;    /* 水平居中 */
     box-sizing: border-box;     /* 确保正确计算宽度 */
-    border-radius: var(--card-border-radius) var(--card-border-radius) 0 0;
+    /* 移除独立的border-radius，由父容器统一控制，避免造成一些样式被影响 */
+    // border-radius: var(--card-border-radius) var(--card-border-radius) 0 0;
 
     img {
       width: 100% !important;
@@ -364,24 +380,64 @@
 // 3. Hover 效果 (精确指针设备)
 // ========================================
 @media (hover: hover) and (pointer: fine) {
-  .article-card-compact:hover {
-    transform: translateY(-4px);
-    // 纯色蓝色光晕（非渐变）
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
-                0 0 0 2px rgba(59, 130, 246, 0.3),
-                0 0 15px rgba(59, 130, 246, 0.5),
-                0 0 30px rgba(59, 130, 246, 0.4),
-                0 0 50px rgba(59, 130, 246, 0.3);
-    .card-cover-compact img {
-      transform: scale(1.03);
-      opacity: 0.95;
+  .article-card-compact {
+    // 移除默认边框，改为在hover时通过伪元素显示
+    border: 0px solid transparent;
+    
+    // 添加伪元素用于内边框效果
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--card-border-radius);
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2; // 确保显示在所有内容之上
+      box-sizing: border-box; // 确保边框计算在尺寸内
+    }
+    
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
+                  0 0 15px rgba(59, 130, 246, 0.5),
+                  0 0 30px rgba(59, 130, 246, 0.4),
+                  0 0 50px rgba(59, 130, 246, 0.3);
+      
+      // 使用伪元素实现内边框，确保显示在所有内容之上
+      &::after {
+        // 替换为单一的内边框效果，消除白边
+        box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.6);
+        // 保持原边框颜色，确保过渡自然
+        border-color: transparent;
+      }
+      
+      .card-cover-compact img {
+        transform: scale(1.03);
+        opacity: 0.95;
+      }
     }
   }
 
-  // 暗色模式：同样使用纯色光晕
-  .dark-mode .article-card-compact:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
-                0 0 16px rgba(59, 130, 246, 0.8);
+  // 暗色模式：内边框 + 发光效果
+  .dark-mode .article-card-compact {
+    &::after {
+      // 暗色模式下的默认边框
+      border-color: var(--vp-c-divider);
+    }
+    
+    &:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
+                  0 0 16px rgba(59, 130, 246, 0.8);
+      
+      &::after {
+        // 替换为单一的内边框效果，消除白边
+        box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.8);
+        // 保持原边框颜色，确保过渡自然
+        border-color: transparent;
+      }
+    }
   }
 }
 
