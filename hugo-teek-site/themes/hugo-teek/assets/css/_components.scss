@@ -1379,7 +1379,7 @@
 // 文章最后更新时间（在标题下方）
 // ========================================
 .article-last-updated {
-  margin: 1rem 0 1.5rem;
+  margin: 0.2rem 0 0.2rem; // ◀️ 调整上下边距，特别是底部空白
   text-align: left;
 
   .last-updated-text {
@@ -1399,7 +1399,7 @@
 // 响应式
 @media (max-width: 768px) {
   .article-last-updated {
-    margin: 0.75rem 0 1rem;
+    margin: 0.5rem 0 0.5rem; // ◀️ 减少移动端上下边距
 
     .last-updated-text {
       font-size: 0.8125rem;
