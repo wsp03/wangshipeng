@@ -217,16 +217,18 @@
       line-height: 1.5;
     }
 
-    // 图片优化 - 严格限制宽度
-    img {
-      max-width: 100% !important;
-      width: auto !important;
-      height: auto !important;
-      border-radius: 8px;
-      margin: 16px auto;
-      display: block;
-      object-fit: contain;
-    }
+    // // 图片优化 - 严格限制宽度，继承全局样式 - 重构文档落地页的图片样式
+    // // 由 hugo-teek-site\themes\hugo-teek\assets\css\vitepress-teek-docs.scss 控制
+    // // 写了好像没用，先留着代码吧~
+    // img {
+    //   max-width: calc(100% - 32px) !important; // ◀️ 确保图片有足够空间显示阴影
+    //   width: auto !important;
+    //   height: auto !important;
+    //   margin: 16px auto !important; // ◀️ 继承全局样式
+    //   display: block !important;
+    //   object-fit: contain !important;
+    //   // 其他样式继承自全局定义，不再重复
+    // }
 
     // 视频/iframe优化
     iframe,
@@ -442,9 +444,10 @@
       }
     }
 
-    // 图片间距
+    // 图片间距，继承全局样式
     img {
-      margin: 12px auto;
+      margin: 12px auto !important;
+      max-width: calc(100% - 24px) !important; // ◀️ 小屏幕下调整边距
     }
   }
 
@@ -541,7 +544,7 @@
     margin-right: auto;
 
     img {
-      max-width: 100% !important;
+      max-width: calc(100% - 32px) !important; // ◀️ 确保图片有足够空间显示阴影
       height: auto !important;
     }
   }
