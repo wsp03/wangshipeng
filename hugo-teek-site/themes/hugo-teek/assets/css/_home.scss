@@ -288,7 +288,7 @@
     // VitePress标准移动端样式（对称留白）
     // ========================================
     @media (max-width: 768px) {
-      padding: 2rem 1.5rem; // 上下2rem，左右1.5rem（完全对称）
+      padding: 2rem 8px; // 上下2rem，左右8px，控制首页文章卡片左右间距、内容卡片左右间距
       overflow: visible; // 允许卡片光晕显示
 
       > .container {
@@ -301,7 +301,7 @@
 
     // 极小屏幕优化
     @media (max-width: 480px) {
-      padding: 1.5rem 1rem; // 更小的屏幕稍微减小留白
+      padding: 1.5rem 8px; // 更小的屏幕，左右8px，控制首页文章卡片左右间距、内容卡片左右间距
     }
   }
 
