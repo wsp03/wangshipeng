@@ -384,7 +384,7 @@
     // 移除默认边框，改为在hover时通过伪元素显示
     border: 0px solid transparent;
     
-    // 添加伪元素用于内边框效果
+    // 添加伪元素用于边框效果
     position: relative;
     
     &::after {
@@ -406,12 +406,12 @@
                   0 0 30px rgba(59, 130, 246, 0.4),
                   0 0 50px rgba(59, 130, 246, 0.3);
       
-      // 使用伪元素实现内边框，确保显示在所有内容之上
+      // 使用伪元素实现边框效果，改为贴边显示
       &::after {
-        // 替换为单一的内边框效果，消除白边
-        box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.6);
-        // 保持原边框颜色，确保过渡自然
-        border-color: transparent;
+        // 直接使用边框属性实现贴边效果
+        border: 2px solid rgba(59, 130, 246, 0.6);
+        // 移除inset box-shadow，避免内部显示
+        box-shadow: none;
       }
       
       .card-cover-compact img {
@@ -421,7 +421,7 @@
     }
   }
 
-  // 暗色模式：内边框 + 发光效果
+  // 暗色模式：边框 + 发光效果
   .dark-mode .article-card-compact {
     &::after {
       // 暗色模式下的默认边框
@@ -433,10 +433,10 @@
                   0 0 16px rgba(59, 130, 246, 0.8);
       
       &::after {
-        // 替换为单一的内边框效果，消除白边
-        box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.8);
-        // 保持原边框颜色，确保过渡自然
-        border-color: transparent;
+        // 直接使用边框属性实现贴边效果
+        border: 2px solid rgba(59, 130, 246, 0.8);
+        // 移除inset box-shadow，避免内部显示
+        box-shadow: none;
       }
     }
   }
