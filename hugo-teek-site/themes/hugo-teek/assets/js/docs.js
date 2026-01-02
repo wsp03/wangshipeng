@@ -13,7 +13,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     initSidebarToggle();
     initSidebarGlobalToggle();
-    initTocHighlight();
+    // ⚠️ 不再调用 initTocHighlight，因为 toc-enhanced.js 已经提供了增强版的 TOC 功能
+    // initTocHighlight();
     // ⚠️ 不再调用 initLazySidebar，因为 sidebar-dynamic.js 已经负责侧边栏的动态加载和激活
     // initLazySidebar(); 
     // 移除同步调用 setActiveSidebarItem()

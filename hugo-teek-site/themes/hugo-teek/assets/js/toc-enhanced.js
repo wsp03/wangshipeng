@@ -42,10 +42,9 @@
 
     // 更新激活项
     updateActive(id) {
-      if (this.activeId !== id) {
-        this.activeId = id;
-        this.notify({ type: 'active', id });
-      }
+      // 移除条件判断，确保每次调用都会触发更新
+      this.activeId = id;
+      this.notify({ type: 'active', id });
     }
   };
 
@@ -60,22 +59,40 @@
 
     // 提取标题数据
     extract() {
-      if (!this.container) return [];
+      if (!this.container) {
+        return [];
+      }
 
       const headers = [];
-      const headings = this.container.querySelectorAll('h2, h3, h4');
-
-      headings.forEach(heading => {
+      // 查找所有标题元素，包括在 .content 或其他子容器中的标题
+      const headings = this.container.querySelectorAll('h1, h2, h3, h4, h5, h6');
+      
+      headings.forEach((heading, index) => {
         // 跳过隐藏元素
-        if (!this.isVisible(heading)) return;
+        if (!this.isVisible(heading)) {
+          return;
+        }
 
         // 跳过被排除的元素
-        if (heading.closest('.rp-toc-exclude, .rspress-toc-exclude')) return;
+        if (heading.closest('.rp-toc-exclude, .rspress-toc-exclude')) {
+          return;
+        }
+
+        // 如果标题没有 id，生成一个唯一 id
+        let id = heading.id;
+        if (!id) {
+          id = `toc-heading-${Date.now()}-${index}`;
+          heading.id = id;
+        }
+
+        const title = this.extractText(heading);
+        const depth = parseInt(heading.tagName[1]);
+        
 
         headers.push({
-          id: heading.id,
-          text: this.extractText(heading),
-          depth: parseInt(heading.tagName[1]),
+          id: id,
+          text: title,
+          depth: depth,
           element: heading
         });
       });
@@ -201,15 +218,25 @@
 
       const offsets = this.calculateOffsets(headers);
       const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const viewportOffset = 100;  // 导航栏高度 + 容差
+      const viewportOffset = 120;  // 导航栏高度 + 容差（增加容差值）
 
-      // 查找已滚动过的标题
-      const scrolledIds = offsets
-        .filter(offset => offset.top < scrollTop + viewportOffset)
-        .map(offset => offset.id);
+      // 查找最接近视口顶部的标题
+      let activeId = null;
+      let minDistance = Infinity;
 
-      // 返回最后一个已滚动的标题
-      return scrolledIds.length > 0 ? scrolledIds[scrolledIds.length - 1] : null;
+      offsets.forEach(offset => {
+        // 计算标题顶部到滚动位置的距离
+        const distance = Math.abs(offset.top - scrollTop);
+        
+        // 如果标题在视口内或已滚动过，且距离更近
+        if (offset.top < scrollTop + viewportOffset && distance < minDistance) {
+          minDistance = distance;
+          activeId = offset.id;
+        }
+      });
+
+      // 如果没有找到，返回第一个标题
+      return activeId || headers[0].id;
     }
 
     // 启动滚动监听
@@ -258,11 +285,17 @@
     }
 
     init() {
-      if (!this.container) return;
+      if (!this.container) {
+        return;
+      }
 
-      // 收集所有 TOC 链接
-      const linkElements = this.container.querySelectorAll('.outline-link');
-      linkElements.forEach(link => {
+      
+      // 收集所有 TOC 链接，支持多种选择器
+      const linkSelectors = '.outline-link, .VPDocOutlineLink, .toc-link';
+      const linkElements = this.container.querySelectorAll(linkSelectors);
+      
+
+      linkElements.forEach((link, index) => {
         const href = link.getAttribute('href');
         if (href && href.startsWith('#')) {
           const id = decodeURIComponent(href.slice(1));
@@ -270,18 +303,68 @@
         }
       });
 
-      // 查找 marker 元素
-      this.marker = this.container.querySelector('.outline-marker');
+
+      // 查找 marker 元素，支持多种选择器
+      this.marker = this.container.querySelector('.outline-marker, .VPDocOutlineMarker');
+      
+      // 绑定 TOC 链接点击事件
+      this.bindClickEvents();
+    }
+    
+    // 绑定 TOC 链接点击事件
+    bindClickEvents() {
+      if (!this.container) return;
+      
+      // 找到所有 TOC 链接
+      const linkSelectors = '.outline-link, .VPDocOutlineLink, .toc-link';
+      const links = this.container.querySelectorAll(linkSelectors);
+      
+      links.forEach((link, index) => {
+        // 确保只绑定一次点击事件
+        if (link.hasAttribute('data-toc-click-bound')) return;
+        link.setAttribute('data-toc-click-bound', 'true');
+        
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          
+          const href = link.getAttribute('href');
+          if (!href || !href.startsWith('#')) return;
+          
+          const hash = decodeURIComponent(href.slice(1));
+          
+          const heading = document.getElementById(hash);
+          if (heading) {
+            // 计算导航栏高度和偏移量
+            const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-nav-height')) || 64;
+            const layoutTopHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-layout-top-height')) || 0;
+            const offset = navHeight + layoutTopHeight + 80; // 调整偏移量，确保标题显示在合适位置
+            
+            const targetPosition = heading.getBoundingClientRect().top + window.pageYOffset - offset;
+            
+            // 平滑滚动到目标位置
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth'
+            });
+            
+            // 更新 URL 哈希值
+            history.replaceState(null, '', `#${hash}`);
+            
+            // 立即更新激活状态
+            TOCState.updateActive(hash);
+          }
+        }, { passive: false });
+      });
     }
 
     // 更新激活项
     updateActive(id) {
+      
       const newLink = this.links.get(id);
 
-      // 移除旧的激活状态
-      if (this.activeLink && this.activeLink !== newLink) {
-        this.activeLink.classList.remove('active');
-      }
+      // 移除所有链接的激活状态
+      this.links.forEach(link => link.classList.remove('active'));
 
       // 添加新的激活状态
       if (newLink) {
@@ -289,15 +372,40 @@
         newLink.classList.add('active');
         this.updateMarker(newLink);
         this.scrollIntoView(newLink);
+      } else {
+        this.activeLink = null;
+        this.updateMarker(null);
+        // 尝试重新初始化链接映射
+        this.init();
+        const retryLink = this.links.get(id);
+        if (retryLink) {
+          this.activeLink = retryLink;
+          retryLink.classList.add('active');
+          this.updateMarker(retryLink);
+          this.scrollIntoView(retryLink);
+        }
       }
     }
 
     // 更新 marker 位置
     updateMarker(link) {
-      if (!this.marker || !link) return;
+      if (!this.marker || !link) {
+        if (this.marker) {
+          this.marker.style.opacity = '0';
+          this.marker.classList.remove('visible');
+        }
+        return;
+      }
 
       requestAnimationFrame(() => {
-        const top = link.offsetTop + 39;  // 固定偏移
+        // 获取链接的位置信息
+        const linkRect = link.getBoundingClientRect();
+        const containerRect = this.container.getBoundingClientRect();
+        
+        // 计算相对位置，确保 marker 与链接对齐
+        const top = linkRect.top - containerRect.top + link.offsetHeight / 2 - 9;  // 9px 是 marker 高度的一半
+        
+        // 更新 marker 位置
         this.marker.style.top = `${top}px`;
         this.marker.style.opacity = '1';
         this.marker.classList.add('visible');
@@ -306,11 +414,31 @@
 
     // 滚动到可见区域
     scrollIntoView(link) {
-      const scrollContainer = this.container.closest('.aside-container');
-      if (!scrollContainer) return;
+      if (!link) return;
 
-      const isScrollable = scrollContainer.scrollHeight > scrollContainer.clientHeight + 8;
-      if (!isScrollable) return;
+      // 查找实际的滚动容器，支持多种选择器
+      const scrollContainers = [
+        this.container.closest('.aside-container'),
+        this.container.closest('.aside'),
+        this.container.closest('.VPDocAside'),
+        this.container.closest('.VPSidebar'),
+        this.container
+      ];
+      
+      let scrollContainer = null;
+      for (const container of scrollContainers) {
+        if (container) {
+          const isScrollable = container.scrollHeight > container.clientHeight + 8;
+          if (isScrollable) {
+            scrollContainer = container;
+            break;
+          }
+        }
+      }
+
+      if (!scrollContainer) {
+        return;
+      }
 
       requestAnimationFrame(() => {
         const containerRect = scrollContainer.getBoundingClientRect();
@@ -320,19 +448,21 @@
         const containerHeight = scrollContainer.clientHeight;
         const currentScrollTop = scrollContainer.scrollTop;
 
-        // 检查是否在可见区域 (25%-75%)
+
+        // 检查是否在可见区域 (20%-80%)
         const visibleTop = currentScrollTop;
-        const targetTop = visibleTop + containerHeight * 0.25;
-        const targetBottom = visibleTop + containerHeight * 0.75;
+        const targetTop = visibleTop + containerHeight * 0.2;
+        const targetBottom = visibleTop + containerHeight * 0.8;
 
         const needScroll = linkRelativeTop < targetTop || linkRelativeTop > targetBottom;
 
         if (needScroll) {
-          const targetScrollTop = Math.max(0, linkRelativeTop - containerHeight * 0.35);
+          const targetScrollTop = Math.max(0, linkRelativeTop - containerHeight * 0.3);
           scrollContainer.scrollTo({
             top: targetScrollTop,
             behavior: 'smooth'
           });
+        } else {
         }
       });
     }
@@ -347,11 +477,17 @@
       this.scrollManager = null;
       this.uiManager = null;
       this.cleanup = [];
+      this.isInitialized = false;
     }
 
     init() {
+      // 防止重复初始化
+      if (this.isInitialized) {
+        return;
+      }
+      
       // 查找容器
-      const docContainer = document.querySelector('.vp-doc, .rspress-doc, .tk-doc-content');
+      const docContainer = document.querySelector('.vp-doc, .rspress-doc, .tk-doc-content, .VPDoc');
       const tocContainer = document.querySelector('.VPDocAsideOutline, .rp-outline__toc');
 
       if (!docContainer || !tocContainer) {
@@ -400,13 +536,46 @@
       const initialActive = this.scrollManager.findActiveHeader(headers);
       if (initialActive) {
         TOCState.updateActive(initialActive);
+      } else {
+        // 如果没有找到激活项，检查 URL 哈希值
+        const currentHash = location.hash.replace(/^#/, '');
+        if (currentHash) {
+          // 查找哈希值对应的标题
+          const hashHeader = headers.find(header => header.id === currentHash);
+          if (hashHeader) {
+            TOCState.updateActive(currentHash);
+          } else {
+            // 如果哈希值对应的标题不存在，激活第一个标题
+            if (headers.length > 0) {
+              TOCState.updateActive(headers[0].id);
+            }
+          }
+        } else {
+          // 如果没有哈希值，激活第一个标题
+          if (headers.length > 0) {
+            TOCState.updateActive(headers[0].id);
+          }
+        }
       }
 
       // 性能监控
       if (window.performance && window.performance.mark) {
         performance.mark('toc-init-complete');
-        console.log('[TOC] ⚡ 初始化完成');
       }
+      
+      // 标记为已初始化
+      this.isInitialized = true;
+      
+      // 添加窗口大小变化监听，重新计算位置
+      const handleResize = () => {
+        this.scrollManager.clearCache();
+        const activeId = this.scrollManager.findActiveHeader(TOCState.headers);
+        if (activeId) {
+          TOCState.updateActive(activeId);
+        }
+      };
+      window.addEventListener('resize', handleResize);
+      this.cleanup.push(() => window.removeEventListener('resize', handleResize));
     }
 
     // 清理资源
@@ -446,11 +615,24 @@
     controller.init();
   }
 
-  // DOM 加载完成后初始化
+  // DOM 加载完成后初始化，使用更可靠的方式
+  function safeInit() {
+    // 检查是否已经初始化
+    if (window._tocEnhancedInitialized) return;
+    window._tocEnhancedInitialized = true;
+    
+    // 延迟初始化，确保 DOM 完全加载
+    setTimeout(() => {
+      initTOCEnhanced();
+    }, 300);
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTOCEnhanced);
+    document.addEventListener('DOMContentLoaded', safeInit);
+    // 同时监听 load 事件，确保万无一失
+    window.addEventListener('load', safeInit);
   } else {
-    initTOCEnhanced();
+    safeInit();
   }
 
   // Swup 页面切换后重新初始化
