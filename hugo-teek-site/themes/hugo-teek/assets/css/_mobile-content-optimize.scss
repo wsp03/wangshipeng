@@ -390,7 +390,7 @@
       box-sizing: border-box !important;
 
       > pre {
-        padding: var(--tk-code-block-fold-height, 40px) 8px 10px !important;
+        padding: var(--tk-code-block-fold-height, 40px) 8px 24px !important; // ◀️ 增加底部内边距，确保代码块最后一行距离底部边缘有12px空白
         font-size: 14px !important;
         width: 100% !important;
         max-width: 100% !important;

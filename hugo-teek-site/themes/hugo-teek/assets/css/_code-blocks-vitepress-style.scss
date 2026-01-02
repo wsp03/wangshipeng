@@ -52,7 +52,7 @@ div[class*="language-"] {
   // 代码内容区域需要上边距，为三个圆点和语言标签留出空间
   pre,
   .vp-code {
-    padding-top: var(--tk-code-block-fold-height);
+    padding: var(--tk-code-block-fold-height) 0 24px 0; // ◀️ 增加底部内边距，确保代码块最后一行距离底部边缘有12px空白
     margin: 0;
     background: transparent;
   }
