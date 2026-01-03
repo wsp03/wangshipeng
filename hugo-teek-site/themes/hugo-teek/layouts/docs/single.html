@@ -45,8 +45,8 @@
           </div>
         </div>
 
-        {{ partialCached "doc-copyright.html" . .Section }}
-        {{ partialCached "appreciation.html" . .Section }}
+        {{ partialCached "doc-copyright.html" . .File.Path }}
+        {{ partialCached "appreciation.html" . .File.Path }}
         {{/* 极速版：O(1) 查表，零计算开销 */}}
         {{ partialCached "docs-prev-next-fast.html" . .File.Path }}
         {{ partialCached "docs-update.html" . .Section }}
