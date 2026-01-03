@@ -31,7 +31,8 @@
             <span class="meta-text">链接</span>:
           </span>
           <span class="doc-copyright-info">
-            <a href="{{ .Permalink | replaceRE `/$` `` }}" target="_blank" rel="noopener">{{ .Permalink | replaceRE `/$` `` }}</a>
+            {{ $url := cond (isset .Params "url") (.Params.url | absURL) (.Permalink | replaceRE `/$` ``) }}
+            <a href="{{ $url }}" target="_blank" rel="noopener">{{ $url }}</a>
           </span>
         </div>
         <div class="doc-copyright-item">
