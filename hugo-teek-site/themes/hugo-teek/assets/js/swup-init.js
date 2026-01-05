@@ -163,10 +163,11 @@
       }
     });
 
-    // 侧边栏高亮当前页面
-    swup.hooks.on('content:replace', () => {
-      updateSidebarActiveState();
-    });
+    // 🔧 侧边栏高亮由 sidebar-dynamic.js 统一管理，避免重复操作导致闪烁
+    // 注释原因：content:replace 钩子会在 page:view 之前触发，导致侧边栏状态被操作两次
+    // swup.hooks.on('content:replace', () => {
+    //   updateSidebarActiveState();
+    // });
 
     // 页面切换开始时的处理
     swup.hooks.on('animation:out:start', () => {

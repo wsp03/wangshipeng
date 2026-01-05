@@ -437,10 +437,12 @@
       // 3. 展开包含当前页面的路径
       expandActivePath(container, newPath);
 
-      // 4. 滚动到激活项（延迟以等待展开动画）
-      setTimeout(() => {
-        scrollToActiveItem(container);
-      }, 100);
+      // 4. 🔧 同一大类切换时不滚动，保持侧边栏完全静止（VitePress 风格）
+      // 原因：同一大类内切换时，新激活项通常就在附近，无需滚动
+      // 这样可以避免侧边栏出现任何视觉变化，只有激活状态的高亮会平滑切换
+      // setTimeout(() => {
+      //   scrollToActiveItem(container);
+      // }, 100);
     });
   }
 
