@@ -8,23 +8,41 @@
   'use strict';
 
   // 侧边栏数据缓存
-  let categoriesIndex = null;  // 大类索引缓存
-  let categoryDataCache = {};   // 各分类数据缓存
+  let categoriesIndex = null;           // 大类索引缓存（最终结果）
+  let categoriesIndexPromise = null;    // 大类索引加载 Promise（防止重复请求）
+  let categoryDataCache = {};            // 各分类数据缓存（最终结果）
+  let categoryDataPromises = {};         // 各分类数据加载 Promise（防止重复请求）
+
+  // 🆕 跟踪当前渲染的大类（用于优化页面切换）
+  let currentRenderedCategory = null;   // 当前渲染的大类 slug
 
   // 加载侧边栏数据（按需加载当前大类）
   async function loadSidebarData(currentPath) {
-    // 1. 加载索引（只加载一次）
+    // 1. 加载索引（只加载一次，使用 Promise 缓存）
     if (!categoriesIndex) {
-      try {
-        const response = await fetch('/data/sidebar/categories.json');
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        categoriesIndex = await response.json();
-      } catch (error) {
-        console.error('[Sidebar] 索引加载失败:', error);
-        throw error;
+      // 检查是否有正在进行的请求
+      if (!categoriesIndexPromise) {
+        // 创建新的 Promise 并缓存
+        categoriesIndexPromise = (async () => {
+          try {
+            const response = await fetch('/data/sidebar/categories.json');
+            if (!response.ok) {
+              throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const data = await response.json();
+            categoriesIndex = data;  // 缓存结果
+            return data;
+          } catch (error) {
+            console.error('[Sidebar] 索引加载失败:', error);
+            // 请求失败时清空 Promise 缓存，允许重试
+            categoriesIndexPromise = null;
+            throw error;
+          }
+        })();
       }
+
+      // 等待 Promise 完成（无论是当前创建的还是之前创建的）
+      await categoriesIndexPromise;
     }
 
     // 2. 根据 currentPath 确定大类
@@ -35,23 +53,34 @@
       return { tree: [], maxDepth: 0 };
     }
 
-    // 3. 从缓存或网络加载该大类数据
+    // 3. 从缓存或网络加载该大类数据（使用 Promise 缓存）
     if (categoryDataCache[categorySlug]) {
       return categoryDataCache[categorySlug];
     }
 
-    try {
-      const response = await fetch(`/data/sidebar/${categorySlug}.json`);
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      const data = await response.json();
-      categoryDataCache[categorySlug] = data;
-      return data;
-    } catch (error) {
-      console.error('[Sidebar] 分类数据加载失败:', categorySlug, error);
-      throw error;
+    // 检查是否有正在进行的请求
+    if (!categoryDataPromises[categorySlug]) {
+      // 创建新的 Promise 并缓存
+      categoryDataPromises[categorySlug] = (async () => {
+        try {
+          const response = await fetch(`/data/sidebar/${categorySlug}.json`);
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          const data = await response.json();
+          categoryDataCache[categorySlug] = data;  // 缓存结果
+          return data;
+        } catch (error) {
+          console.error('[Sidebar] 分类数据加载失败:', categorySlug, error);
+          // 请求失败时清空 Promise 缓存，允许重试
+          delete categoryDataPromises[categorySlug];
+          throw error;
+        }
+      })();
     }
+
+    // 等待 Promise 完成（无论是当前创建的还是之前创建的）
+    return categoryDataPromises[categorySlug];
   }
 
   // 从路径确定大类 slug
@@ -350,6 +379,72 @@
   }
 
   /**
+   * 仅更新激活状态（不重新渲染 DOM）
+   * 用于同一大类内切换页面时的快速更新
+   * @param {string} newPath - 新页面的路径
+   */
+  function updateActiveStateOnly(newPath) {
+    console.log('[Sidebar] 🎯 仅更新激活状态（无DOM重新渲染）:', newPath);
+
+    // 🆕 先隐藏加载提示
+    const desktopNav = document.getElementById('VPSidebarNav');
+    const mobileNav = document.getElementById('VPSidebarNav-mobile');
+    if (desktopNav) {
+      const loading = desktopNav.querySelector('.sidebar-loading');
+      if (loading) loading.style.display = 'none';
+    }
+    if (mobileNav) {
+      const loading = mobileNav.querySelector('.sidebar-loading');
+      if (loading) loading.style.display = 'none';
+    }
+
+    const desktopContent = document.getElementById('sidebar-content');
+    const mobileContent = document.getElementById('sidebar-content-mobile');
+
+    // 标准化路径（去除尾部斜杠）
+    const normalizedPath = newPath.replace(/\/$/, '');
+
+    // 同时处理桌面端和移动端容器
+    [desktopContent, mobileContent].forEach(container => {
+      if (!container) return;
+
+      // 1. 移除所有旧的激活状态
+      const activeItems = container.querySelectorAll('.VPSidebarItem.is-active, .item.is-active');
+      activeItems.forEach(item => {
+        item.classList.remove('is-active');
+      });
+
+      // 2. 为新页面添加激活状态
+      const items = container.querySelectorAll('.VPSidebarItem[data-path]');
+      let foundCount = 0;
+
+      items.forEach(item => {
+        const itemPath = item.getAttribute('data-path');
+        if (itemPath && itemPath.replace(/\/$/, '') === normalizedPath) {
+          item.classList.add('is-active');
+          const itemElement = item.querySelector('.item');
+          if (itemElement) {
+            itemElement.classList.add('is-active');
+          }
+          foundCount++;
+        }
+      });
+
+      if (foundCount > 0) {
+        console.log('[Sidebar] 🎯 找到', foundCount, '个匹配项');
+      }
+
+      // 3. 展开包含当前页面的路径
+      expandActivePath(container, newPath);
+
+      // 4. 滚动到激活项（延迟以等待展开动画）
+      setTimeout(() => {
+        scrollToActiveItem(container);
+      }, 100);
+    });
+  }
+
+  /**
    * 初始化指定的侧边栏容器
    * @param {string} navId - 导航容器 ID
    * @param {string} contentId - 内容容器 ID
@@ -375,6 +470,11 @@
     try {
       // 加载当前大类的数据（按需加载）
       const categoryData = await loadSidebarData(currentPath);
+
+      // 🆕 记录当前渲染的大类
+      const categorySlug = determineCategorySlug(currentPath, categoriesIndex);
+      currentRenderedCategory = categorySlug;
+      console.log('[Sidebar] ✅ 渲染完成，当前大类:', currentRenderedCategory);
 
       if (!categoryData || !categoryData.tree || categoryData.tree.length === 0) {
         sidebarContent.innerHTML = '<p class="tk-text-muted" style="padding: 1rem;">此分类暂无内容。</p>';
@@ -413,6 +513,9 @@
     } catch (error) {
       console.error('[Sidebar] 初始化失败:', navId, error);
 
+      // 🆕 渲染失败时清空状态
+      currentRenderedCategory = null;
+
       // 显示错误提示
       if (sidebarLoading) {
         sidebarLoading.innerHTML = '<p class="tk-text-muted" style="padding: 1rem;">侧边栏加载失败</p>';
@@ -421,9 +524,12 @@
   }
 
   // 初始化桌面端和移动端侧边栏
-  function initAll() {
-    initSidebar('VPSidebarNav', 'sidebar-content');
-    initSidebar('VPSidebarNav-mobile', 'sidebar-content-mobile');
+  async function initAll() {
+    // 🆕 使用 Promise.all 并行初始化，确保两个侧边栏都完成
+    await Promise.all([
+      initSidebar('VPSidebarNav', 'sidebar-content'),
+      initSidebar('VPSidebarNav-mobile', 'sidebar-content-mobile')
+    ]);
   }
 
   // 页面加载完成后初始化
@@ -437,63 +543,101 @@
   function registerSwupHook() {
     if (window.swup && window.swup.hooks && typeof window.swup.hooks.on === 'function') {
       // 使用 Swup 的 hooks API
-      window.swup.hooks.on('page:view', () => {
-        // 清空内容并显示加载提示
-        const desktopContent = document.getElementById('sidebar-content');
-        const mobileContent = document.getElementById('sidebar-content-mobile');
-        const desktopNav = document.getElementById('VPSidebarNav');
-        const mobileNav = document.getElementById('VPSidebarNav-mobile');
+      window.swup.hooks.on('page:view', async () => {
+        console.log('[Sidebar] 🔄 页面切换检测');
 
-        if (desktopContent) {
-          desktopContent.innerHTML = '';
-          // 保持 eventsAttached = 'true'，避免重复绑定事件监听器
-        }
-        if (mobileContent) {
-          mobileContent.innerHTML = '';
-          // 保持 eventsAttached = 'true'，避免重复绑定事件监听器
+        const newPath = window.location.pathname;
+        console.log('[Sidebar] 📍 新页面路径:', newPath);
+
+        // 1. 确保索引已加载
+        if (!categoriesIndex) {
+          console.log('[Sidebar] 📦 索引未加载，执行完整初始化');
+          // 清空状态
+          currentRenderedCategory = null;
+
+          // 显示加载提示
+          const desktopNav = document.getElementById('VPSidebarNav');
+          const mobileNav = document.getElementById('VPSidebarNav-mobile');
+          if (desktopNav) {
+            const loading = desktopNav.querySelector('.sidebar-loading');
+            if (loading) loading.style.display = 'block';
+          }
+          if (mobileNav) {
+            const loading = mobileNav.querySelector('.sidebar-loading');
+            if (loading) loading.style.display = 'block';
+          }
+
+          await initAll();
+          return;
         }
 
-        // 显示加载提示
-        if (desktopNav) {
-          const loading = desktopNav.querySelector('.sidebar-loading');
-          if (loading) loading.style.display = 'block';
-        }
-        if (mobileNav) {
-          const loading = mobileNav.querySelector('.sidebar-loading');
-          if (loading) loading.style.display = 'block';
-        }
+        // 2. 判断新页面的大类
+        const newCategorySlug = determineCategorySlug(newPath, categoriesIndex);
+        console.log('[Sidebar] 🏷️  新页面大类:', newCategorySlug);
+        console.log('[Sidebar] 🏷️  当前大类:', currentRenderedCategory);
 
-        // 🎯 延迟重新初始化，确保 Swup 完全渲染页面后再执行
-        setTimeout(() => {
-          initAll();
-          
-          // 🎯 再次延迟，确保侧边栏完全渲染后再滚动
-          setTimeout(() => {
-            // 查找激活项并滚动
-            const desktopContainer = document.getElementById('sidebar-content');
-            const mobileContainer = document.getElementById('sidebar-content-mobile');
-            
-            if (desktopContainer) {
-              const activeItem = desktopContainer.querySelector('.VPSidebarItem.is-active');
-              if (activeItem) {
-                activeItem.scrollIntoView({
-                  block: 'center',
-                  behavior: 'smooth'
-                });
+        // 3. 判断是否需要重新渲染
+        if (newCategorySlug === currentRenderedCategory && currentRenderedCategory !== null) {
+          // ✅ 同一大类 - 只更新激活状态
+          console.log('[Sidebar] ✅ 同一大类，仅更新激活状态（保持DOM不变）');
+          updateActiveStateOnly(newPath);
+        } else {
+          // 🔄 不同大类或无法识别 - 重新渲染
+          console.log('[Sidebar] 🔄 切换大类或无法识别，重新渲染侧边栏');
+
+          // 清空状态
+          currentRenderedCategory = null;
+
+          const desktopContent = document.getElementById('sidebar-content');
+          const mobileContent = document.getElementById('sidebar-content-mobile');
+          const desktopNav = document.getElementById('VPSidebarNav');
+          const mobileNav = document.getElementById('VPSidebarNav-mobile');
+
+          // 清空内容
+          if (desktopContent) desktopContent.innerHTML = '';
+          if (mobileContent) mobileContent.innerHTML = '';
+
+          // 显示加载提示
+          if (desktopNav) {
+            const loading = desktopNav.querySelector('.sidebar-loading');
+            if (loading) loading.style.display = 'block';
+          }
+          if (mobileNav) {
+            const loading = mobileNav.querySelector('.sidebar-loading');
+            if (loading) loading.style.display = 'block';
+          }
+
+          // 延迟重新初始化，确保 Swup 完全渲染页面后再执行
+          setTimeout(async () => {
+            await initAll();
+
+            // 再次延迟，确保侧边栏完全渲染后再滚动
+            setTimeout(() => {
+              const desktopContainer = document.getElementById('sidebar-content');
+              const mobileContainer = document.getElementById('sidebar-content-mobile');
+
+              if (desktopContainer) {
+                const activeItem = desktopContainer.querySelector('.VPSidebarItem.is-active');
+                if (activeItem) {
+                  activeItem.scrollIntoView({
+                    block: 'center',
+                    behavior: 'smooth'
+                  });
+                }
               }
-            }
-            
-            if (mobileContainer) {
-              const activeItem = mobileContainer.querySelector('.VPSidebarItem.is-active');
-              if (activeItem) {
-                activeItem.scrollIntoView({
-                  block: 'center',
-                  behavior: 'smooth'
-                });
+
+              if (mobileContainer) {
+                const activeItem = mobileContainer.querySelector('.VPSidebarItem.is-active');
+                if (activeItem) {
+                  activeItem.scrollIntoView({
+                    block: 'center',
+                    behavior: 'smooth'
+                  });
+                }
               }
-            }
-          }, 300); // 300ms 延迟
-        }, 100); // 100ms 延迟
+            }, 300);
+          }, 100);
+        }
       });
     } else {
       // Swup 还未初始化，延迟注册

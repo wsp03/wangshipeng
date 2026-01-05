@@ -11,11 +11,10 @@
 
     // 初始化 Swup - 全站 SPA 优化配置
     const swup = new Swup({
-      // 🆕 智能容器选择 - 根据页面类型替换不同内容
-      // #swup: docs 页面的内容容器 (优先)
-      // #VPSidebarContainer: docs 页面的侧边栏
-      // 移除 #swup-global 避免首页渲染问题
-      containers: ['#swup', '#VPSidebarContainer'],
+      // 🆕 智能容器选择 - 只替换主内容区域
+      // #swup: docs 页面的内容容器
+      // 🔧 移除 #VPSidebarContainer：侧边栏由 sidebar-dynamic.js 独立管理，避免页面切换时被 Swup 替换
+      containers: ['#swup'],
 
       plugins: [
         new SwupPreloadPlugin({
