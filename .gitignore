@@ -56,7 +56,19 @@ tools/
 # 配置文件（用户个性化配置，不提交）
 config.yaml
 docs_bak/
-docs/
+
+# 特殊处理：先忽略整个 docs，再放出博客搭建目录
+# 忽略 docs 下的所有内容
+hugo-teek-site/content/docs/**
+
+# 然后取消忽略博客搭建目录（必须逐层取消忽略父目录）
+!hugo-teek-site/content/docs/
+!hugo-teek-site/content/docs/40.专题/
+!hugo-teek-site/content/docs/40.专题/博客搭建/
+!hugo-teek-site/content/docs/40.专题/博客搭建/**
+
+# 忽略根目录下的 docs 文件夹（仅匹配根目录）
+/docs/
 # 如果你希望你的文档，在提交到仓库时，不会被忽略，那么请麻烦删除上方的  docs/  ，祝您建站愉快，我的hugo-teek小伙伴~~
 # config.yaml.example 会被提交作为模板参考
 
