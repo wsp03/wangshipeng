@@ -353,7 +353,7 @@ build-docker:
 		echo "   ❌ 错误: 侧边栏数据目录不存在！"; \
 		exit 1; \
 	fi
-	@/usr/local/bin/hugo --environment=$$THEME --source=hugo-teek-site --contentDir=.content-vp-converted
+	@/usr/local/bin/hugo --environment=$$THEME --source=hugo-teek-site --contentDir=.content-vp-converted --minify
 	@echo ""
 	@echo "🧹 清理遗留数据文件..."
 	@rm -f /workspace/hugo-teek-site/public/data/sidebarOrder.json && echo "   ✅ 已删除 sidebarOrder.json (863KB)" || true
