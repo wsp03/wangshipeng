@@ -336,10 +336,18 @@ build-docker:
 	@echo "📋 构建前检查..."
 	@if [ -d "/workspace/hugo-teek-site/data/sidebar" ]; then \
 		FILE_COUNT=$$(ls /workspace/hugo-teek-site/data/sidebar/*.json 2>/dev/null | wc -l); \
-		if [ "$$FILE_COUNT" -eq "4" ]; then \
-			echo "   ✅ 侧边栏拆分数据完整 (4个文件)"; \
+		if [ "$$FILE_COUNT" -gt "0" ]; then \
+			echo "   ✅ 侧边栏数据已生成 ($$FILE_COUNT 个文件)"; \
+			echo "   📋 关键文件检查:"; \
+			if [ -f "/workspace/hugo-teek-site/data/sidebar/categories.json" ]; then \
+				echo "      ✓ categories.json 存在"; \
+			else \
+				echo "      ✗ categories.json 缺失！"; \
+				exit 1; \
+			fi; \
 		else \
-			echo "   ⚠️  警告: 侧边栏数据不完整 (预期4个文件，实际$$FILE_COUNT个)"; \
+			echo "   ❌ 错误: 侧边栏数据目录为空！"; \
+			exit 1; \
 		fi; \
 	else \
 		echo "   ❌ 错误: 侧边栏数据目录不存在！"; \
