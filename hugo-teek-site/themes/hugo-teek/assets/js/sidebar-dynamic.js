@@ -579,13 +579,13 @@
         console.log('[Sidebar] 🏷️  新页面大类:', newCategorySlug);
         console.log('[Sidebar] 🏷️  当前大类:', currentRenderedCategory);
 
-        // 3. 关键：同一大类时，侧边栏完全静止
+        // 3. 关键：同一大类时，侧边栏保持静止，但需要更新激活状态
         if (newCategorySlug === currentRenderedCategory && currentRenderedCategory !== null) {
-          // ✅ 同一大类 - 侧边栏保持完全静止（零 DOM 操作）
-          console.log('[Sidebar] ✅ 同一大类，侧边栏保持静止（零操作）');
-          // 不调用 updateActiveStateOnly()
-          // 不操作任何 DOM
-          // 侧边栏完全静止 = 零闪烁
+          // ✅ 同一大类 - 侧边栏保持静止，但激活状态需要更新
+          console.log('[Sidebar] ✅ 同一大类，仅更新激活状态');
+
+          // ✅ 调用 updateActiveStateOnly() 更新激活状态
+          updateActiveStateOnly(newPath);
           return;
         } else {
           // 🔄 不同大类或无法识别 - 重新渲染
