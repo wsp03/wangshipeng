@@ -301,6 +301,13 @@
     <script defer src="{{ $docsJs.RelPermalink }}"></script>
   {{ end }}
 
+  <!-- ⚠️ 关键: Sidebar Dynamic (侧边栏动态加载和事件绑定) -->
+  {{ $sidebarDynamicJs := resources.Get "js/sidebar-dynamic.js" }}
+  {{ if $sidebarDynamicJs }}
+    {{ $sidebarDynamicJs = $sidebarDynamicJs | resources.Fingerprint }}
+    <script defer src="{{ $sidebarDynamicJs.RelPermalink }}"></script>
+  {{ end }}
+
   <!-- Article Meta Dropdown (分类/标签展开) -->
   {{ $articleMetaDropdownJs := resources.Get "js/article-meta-dropdown.js" }}
   {{ if $articleMetaDropdownJs }}
