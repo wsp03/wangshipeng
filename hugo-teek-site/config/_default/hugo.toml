@@ -40,10 +40,7 @@ enableRobotsTXT = true
   [minify.tdewolff.css]
     keepCSS2 = false
   [minify.tdewolff.js]
-    # 🔧 保留变量名，防止压缩破坏事件绑定和选择器
-    # 侧边栏折叠功能依赖 DOM 选择器和事件处理，不能压缩变量名
-    keepVarNames = true
-    precision = 0
+    keepVarNames = false
 
 # ========================================
 # 文件处理 (File Processing)
