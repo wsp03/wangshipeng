@@ -1429,40 +1429,40 @@
     setTimeout(restoreSidebarState, 200);
   });
 
-  // Swup 页面切换后恢复状态
-  function registerSwupHooks() {
-    if (window.swup && window.swup.hooks) {
+  // Pjax 页面切换后恢复状态
+  function registerPjaxHooks() {
+    if (window.pjax && typeof window.pjax.on === 'function') {
       // 避免重复注册
-      if (window.swup._docsHooksRegistered) return;
-      window.swup._docsHooksRegistered = true;
+      if (window.pjax._docsHooksRegistered) return;
+      window.pjax._docsHooksRegistered = true;
 
-      window.swup.hooks.on('page:view', () => {
-        console.log('[Sidebar] Swup 页面切换，恢复状态');
-        // 等待新页面的 DOMContentLoaded
+      window.pjax.on('after', () => {
+        console.log('[Docs] Pjax 页面切换，恢复状态');
+        // 等待新页面的 DOM 稳定
         setTimeout(restoreSidebarState, 300);
       });
-      console.log('[Docs] Swup hooks registered');
+      console.log('[Docs] Pjax hooks registered');
     }
   }
 
   // 尝试注册 hooks
-  if (window.swup) {
-    registerSwupHooks();
+  if (window.pjax) {
+    registerPjaxHooks();
   }
 
-  // 如果 Swup 还未初始化，监听 load 事件再次尝试
+  // 如果 Pjax 还未初始化，监听 load 事件再次尝试
   window.addEventListener('load', () => {
-    registerSwupHooks();
-    // 双重保险：如果 swup-init.js 在 load 之后才执行
-    if (!window.swup) {
+    registerPjaxHooks();
+    // 双重保险：如果 pjax-init.js 在 load 之后才执行
+    if (!window.pjax) {
       let checkCount = 0;
-      const checkSwup = setInterval(() => {
+      const checkPjax = setInterval(() => {
         checkCount++;
-        if (window.swup) {
-          registerSwupHooks();
-          clearInterval(checkSwup);
+        if (window.pjax) {
+          registerPjaxHooks();
+          clearInterval(checkPjax);
         } else if (checkCount > 50) { // 5秒后放弃
-          clearInterval(checkSwup);
+          clearInterval(checkPjax);
         }
       }, 100);
     }

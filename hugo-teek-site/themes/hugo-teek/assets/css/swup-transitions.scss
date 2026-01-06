@@ -1,33 +1,15 @@
 // ========================================
-// Swup.js 页面过渡动画（完全禁用 - 即时切换，类似Vue SPA）
+// PjaxLite 页面过渡动画（150ms 淡入淡出）
 // ========================================
 
-// 基础过渡 - 完全禁用所有动画
-.transition-fade {
-  transition: none !important; // 禁用所有过渡
-  opacity: 1;
-}
-
-// 页面切换出去时（旧页面）- 保持可见
-html.is-changing .transition-fade {
-  opacity: 1;
-}
-
-// 页面切换进来时（新页面）- 立即显示
-html.is-animating .transition-fade {
-  opacity: 1;
-}
-
-// 页面切换时禁用所有元素的过渡动画和CSS动画
-html.is-changing *,
-html.is-animating * {
-  transition: none !important;
-  animation: none !important;
-}
-
-// Swup 容器不影响布局
+// #swup 容器过渡动画
 #swup {
-  display: contents; // 让子元素直接参与父级的 flex 布局
+  // 150ms 淡入淡出过渡
+  transition: opacity 150ms ease-in-out;
+  opacity: 1;
+
+  // 让子元素直接参与父级的 flex 布局
+  display: contents;
 }
 
 // 确保固定定位的元素完全不受影响
@@ -36,25 +18,10 @@ html.is-animating * {
 .aside-container,
 header,
 .back-to-top,
-.search-modal {
+.search-modal,
+.mobile-sidebar-drawer,
+.mobile-toc-drawer {
   transition: none !important;
   transform: none !important;
 }
 
-// 页面切换时保持所有固定元素不动
-html.is-changing .VPSidebar,
-html.is-animating .VPSidebar,
-html.is-changing .aside,
-html.is-animating .aside,
-html.is-changing .aside-container,
-html.is-animating .aside-container,
-html.is-changing header,
-html.is-animating header {
-  opacity: 1 !important;
-  transform: none !important;
-}
-
-// 页面切换时禁用指针事件，避免重复点击
-html.is-changing {
-  pointer-events: none;
-}

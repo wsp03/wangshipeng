@@ -1,0 +1,191 @@
+/**
+ * PjaxLite 初始化
+ * 配置 Pjax 实例并注册页面切换后的回调
+ */
+
+(function() {
+  'use strict';
+
+  function initPjax() {
+    // 检查是否在文档页面（有 #swup 容器）
+    if (!document.querySelector('#swup')) {
+      console.log('[Pjax] 非文档页面，跳过初始化');
+      return;
+    }
+
+    // 检查 PjaxLite 类是否已加载
+    if (typeof PjaxLite === 'undefined') {
+      console.warn('[Pjax] PjaxLite 类未加载，等待中...');
+      setTimeout(initPjax, 100);
+      return;
+    }
+
+    // 创建 PjaxLite 实例
+    const pjax = new PjaxLite({
+      container: '#swup',
+      linkSelector: 'a[href^="/"]:not([data-no-pjax]):not([href^="#"]):not([target]):not([href*="admin-center"]):not([href*=".pdf"]):not([href*=".zip"]):not([download])',
+      animationDuration: 150,
+      cacheSize: 20,
+      preloadDelay: 200
+    });
+
+    // ============================================================
+    // 页面切换前的处理
+    // ============================================================
+    pjax.on('before', ({ url }) => {
+      console.log('[Pjax] 🔄 页面切换开始:', url);
+
+      // 关闭所有移动端抽屉
+      if (window.closeMobileDrawers) {
+        window.closeMobileDrawers();
+      }
+    });
+
+    // ============================================================
+    // 页面切换后的处理（重新初始化 JavaScript）
+    // ============================================================
+    pjax.on('after', ({ url }) => {
+      console.log('[Pjax] ✅ 页面切换完成:', url);
+
+      // === 优先级1：立即执行 - 关键路径脚本 ===
+
+      // 侧边栏折叠交互
+      if (window.initSidebarToggle) {
+        console.log('[Pjax] 🔧 重新初始化侧边栏折叠功能');
+        window.initSidebarToggle();
+      }
+
+      // 分享按钮初始化
+      if (window.initShareButton) {
+        window.initShareButton();
+      }
+
+      // 折叠所有导航下拉框
+      const dropdownButtons = document.querySelectorAll('.VPFlyout .button[aria-expanded="true"]');
+      dropdownButtons.forEach(button => {
+        button.setAttribute('aria-expanded', 'false');
+      });
+
+      // TOC 高亮：延迟以确保 DOM 稳定
+      if (window.initTocHighlight) {
+        setTimeout(() => {
+          console.log('[Pjax] 📝 重新初始化 TOC 高亮');
+          window.initTocHighlight();
+        }, 150);
+      }
+
+      // === 优先级2：异步执行 - 代码高亮 ===
+
+      const highlightCode = () => {
+        if (window.Prism) {
+          const swupContainer = document.querySelector('#swup');
+          if (swupContainer) {
+            Prism.highlightAllUnder(swupContainer);
+            console.log('[Pjax] 🎨 代码高亮完成');
+          }
+        }
+      };
+
+      // 使用 requestIdleCallback 延迟高亮，避免阻塞主线程
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(highlightCode, { timeout: 2000 });
+      } else {
+        setTimeout(highlightCode, 50);
+      }
+
+      // === 优先级3：延迟执行 - 低优先级脚本 ===
+
+      const lowPriorityTasks = [
+        () => window.initSearch && window.initSearch(),
+        () => window.initMobileFab && window.initMobileFab(),
+        () => window.initCodeBlocksVitePress && window.initCodeBlocksVitePress(),
+        () => window.initTocTooltip && window.initTocTooltip(),
+        () => window.initTocResize && window.initTocResize(),
+        () => window.initAppreciation && window.initAppreciation(),
+        () => window.initInlineToc && window.initInlineToc(),
+        () => window.initWechatUnlock && window.initWechatUnlock()
+      ];
+
+      // 使用任务队列分批执行，避免长任务
+      const processTask = () => {
+        if (lowPriorityTasks.length > 0) {
+          const task = lowPriorityTasks.shift();
+          task();
+          // 再次调度下一个任务
+          setTimeout(processTask, 10);
+        }
+      };
+
+      // 启动任务队列
+      setTimeout(processTask, 100);
+
+      // 评论系统单独处理 - 确保在 DOM 稳定后初始化
+      setTimeout(() => {
+        if (window.initTwikoo && document.getElementById('tcomment')) {
+          console.log('[Pjax] 💬 准备初始化评论系统');
+          window.initTwikoo();
+        }
+      }, 300);
+
+      // 更新 Google Analytics（如果可用）
+      if (window.gtag) {
+        gtag('config', window.GA_MEASUREMENT_ID || 'G-XXXXXXXXXX', {
+          page_path: url
+        });
+      }
+    });
+
+    // ============================================================
+    // 错误处理
+    // ============================================================
+    pjax.on('error', ({ url, error }) => {
+      console.error('[Pjax] ❌ 页面切换失败:', url, error);
+      // PjaxLite 会自动降级到完整刷新
+    });
+
+    // ============================================================
+    // 性能监控
+    // ============================================================
+    let navigationStart = 0;
+
+    pjax.on('before', () => {
+      navigationStart = Date.now();
+
+      if (window.performance && window.performance.mark) {
+        performance.mark('pjax-navigation-start');
+      }
+    });
+
+    pjax.on('after', ({ url }) => {
+      const duration = Date.now() - navigationStart;
+
+      if (window.performance && window.performance.mark) {
+        performance.mark('pjax-navigation-end');
+        performance.measure('pjax-navigation', 'pjax-navigation-start', 'pjax-navigation-end');
+      }
+
+      console.log(`[Pjax] ⚡ 页面切换耗时: ${duration}ms`);
+
+      // 发送到 Google Analytics（如果可用）
+      if (window.gtag) {
+        gtag('event', 'page_transition', {
+          event_category: 'Navigation',
+          event_label: url,
+          value: duration
+        });
+      }
+    });
+
+    // 将 pjax 实例挂载到 window，供其他脚本使用
+    window.pjax = pjax;
+
+    console.log('[Pjax] ✅ 初始化完成');
+  }
+
+  // DOM 加载完成后初始化
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPjax);
+  } else {
+    initPjax();
+  }
+})();

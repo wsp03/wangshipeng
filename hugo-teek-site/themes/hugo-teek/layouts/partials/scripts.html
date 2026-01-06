@@ -545,27 +545,17 @@
   {{ end }}
 {{ end }}
 
-<!-- Swup.js - SPA式页面过渡 (全站启用, 本地文件) -->
-{{ $swupJs := resources.Get "js/swup.modern.js" }}
-{{ if $swupJs }}
-  {{ $swupJs = $swupJs | resources.Fingerprint }}
-  <script defer src="{{ $swupJs.RelPermalink }}"></script>
-{{ end }}
+<!--  PjaxLite - 轻量级 SPA 页面过渡 (仅文档页面，本地文件) -->
+{{ if or (eq .Section "docs") (eq .Type "docs") (in (slice "linux" "frontend" "code" "hacker" "topic" "tools") .Section) }}
+  {{ $pjaxLiteJs := resources.Get "js/pjax-lite.js" }}
+  {{ if $pjaxLiteJs }}
+    {{ $pjaxLiteJs = $pjaxLiteJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $pjaxLiteJs.RelPermalink }}"></script>
+  {{ end }}
 
-{{ $swupPreloadJs := resources.Get "js/swup-preload-plugin.modern.js" }}
-{{ if $swupPreloadJs }}
-  {{ $swupPreloadJs = $swupPreloadJs | resources.Fingerprint }}
-  <script defer src="{{ $swupPreloadJs.RelPermalink }}"></script>
-{{ end }}
-
-{{ $swupFadeJs := resources.Get "js/swup-fade-theme.modern.js" }}
-{{ if $swupFadeJs }}
-  {{ $swupFadeJs = $swupFadeJs | resources.Fingerprint }}
-  <script defer src="{{ $swupFadeJs.RelPermalink }}"></script>
-{{ end }}
-
-{{ $swupInitJs := resources.Get "js/swup-init.js" }}
-{{ if $swupInitJs }}
-  {{ $swupInitJs = $swupInitJs | resources.Minify | resources.Fingerprint }}
-  <script defer src="{{ $swupInitJs.RelPermalink }}"></script>
+  {{ $pjaxInitJs := resources.Get "js/pjax-init.js" }}
+  {{ if $pjaxInitJs }}
+    {{ $pjaxInitJs = $pjaxInitJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $pjaxInitJs.RelPermalink }}"></script>
+  {{ end }}
 {{ end }}

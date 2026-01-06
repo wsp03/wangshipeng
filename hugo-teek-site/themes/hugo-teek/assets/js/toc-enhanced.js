@@ -635,22 +635,24 @@
     safeInit();
   }
 
-  // Swup 页面切换后重新初始化
-  function registerSwupHook() {
-    if (window.swup && window.swup.hooks && typeof window.swup.hooks.on === 'function') {
-      window.swup.hooks.on('page:view', () => {
-        console.log('[TOC] 🔄 Swup 页面切换，重新初始化...');
+  // Pjax 页面切换后重新初始化
+  function registerPjaxHook() {
+    if (window.pjax && typeof window.pjax.on === 'function') {
+      window.pjax.on('after', () => {
+        console.log('[TOC] 🔄 Pjax 页面切换，重新初始化...');
+        // 重置初始化标记
+        window._tocEnhancedInitialized = false;
         setTimeout(initTOCEnhanced, 100);
       });
-      console.log('[TOC] ✅ Swup 钩子已注册');
+      console.log('[TOC] ✅ Pjax 钩子已注册');
     } else {
-      // Swup 还未初始化，延迟注册
-      setTimeout(registerSwupHook, 200);
+      // Pjax 还未初始化，延迟注册
+      setTimeout(registerPjaxHook, 200);
     }
   }
 
-  // 延迟注册，确保 Swup 已完全初始化
-  setTimeout(registerSwupHook, 500);
+  // 延迟注册，确保 Pjax 已完全初始化
+  setTimeout(registerPjaxHook, 500);
 
   // 暴露 API
   window.TOCEnhanced = {

@@ -541,14 +541,14 @@
     initAll();
   }
 
-  // 支持 Swup 页面切换 - 延迟注册确保 Swup 已初始化
-  function registerSwupHook() {
-    if (window.swup && window.swup.hooks && typeof window.swup.hooks.on === 'function') {
-      // 使用 Swup 的 hooks API
-      window.swup.hooks.on('page:view', async () => {
-        console.log('[Sidebar] 🔄 页面切换检测');
+  // 支持 Pjax 页面切换 - 延迟注册确保 Pjax 已初始化
+  function registerPjaxHook() {
+    if (window.pjax && typeof window.pjax.on === 'function') {
+      // 使用 Pjax 的回调 API
+      window.pjax.on('after', async ({ url }) => {
+        console.log('[Sidebar] 🔄 Pjax 页面切换检测');
 
-        const newPath = window.location.pathname;
+        const newPath = new URL(url, window.location.origin).pathname;
         console.log('[Sidebar] 📍 新页面路径:', newPath);
 
         // 1. 确保索引已加载
@@ -578,11 +578,14 @@
         console.log('[Sidebar] 🏷️  新页面大类:', newCategorySlug);
         console.log('[Sidebar] 🏷️  当前大类:', currentRenderedCategory);
 
-        // 3. 判断是否需要重新渲染
+        // 3. 关键：同一大类时，侧边栏完全静止
         if (newCategorySlug === currentRenderedCategory && currentRenderedCategory !== null) {
-          // ✅ 同一大类 - 只更新激活状态
-          console.log('[Sidebar] ✅ 同一大类，仅更新激活状态（保持DOM不变）');
-          updateActiveStateOnly(newPath);
+          // ✅ 同一大类 - 侧边栏保持完全静止（零 DOM 操作）
+          console.log('[Sidebar] ✅ 同一大类，侧边栏保持静止（零操作）');
+          // 不调用 updateActiveStateOnly()
+          // 不操作任何 DOM
+          // 侧边栏完全静止 = 零闪烁
+          return;
         } else {
           // 🔄 不同大类或无法识别 - 重新渲染
           console.log('[Sidebar] 🔄 切换大类或无法识别，重新渲染侧边栏');
@@ -609,7 +612,7 @@
             if (loading) loading.style.display = 'block';
           }
 
-          // 延迟重新初始化，确保 Swup 完全渲染页面后再执行
+          // 延迟重新初始化，确保 Pjax 完全渲染页面后再执行
           setTimeout(async () => {
             await initAll();
 
@@ -641,12 +644,13 @@
           }, 100);
         }
       });
+      console.log('[Sidebar] ✅ Pjax 钩子已注册');
     } else {
-      // Swup 还未初始化，延迟注册
-      setTimeout(registerSwupHook, 200);
+      // Pjax 还未初始化，延迟注册
+      setTimeout(registerPjaxHook, 200);
     }
   }
 
-  // 延迟注册，确保 Swup 已完全初始化
-  setTimeout(registerSwupHook, 500);
+  // 延迟注册，确保 Pjax 已完全初始化
+  setTimeout(registerPjaxHook, 500);
 })();
