@@ -1280,7 +1280,7 @@ body.sidebar-collapsed {
 }
 
 .VPSidebarItem.collapsible.expanded > .items {
-  max-height: none;
+  max-height: 9999px;  /* 与 JavaScript 统一，确保多文件夹展开正常 */
   margin-top: 6px;
   opacity: 1;
 }

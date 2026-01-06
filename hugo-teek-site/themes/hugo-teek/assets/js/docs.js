@@ -655,15 +655,16 @@
 
     // 🎯 立即添加视觉反馈
     section.classList.add('shiroki-toggling');
-    
+
+    // 展开/折叠状态由 CSS 类控制，无需手动设置 maxHeight
     if (section.classList.contains('expanded')) {
       section.classList.remove('expanded');
-      items.style.maxHeight = '0';
+      // items.style.maxHeight = '0';  // 由 CSS 类 .collapsed 控制
     } else {
       section.classList.add('expanded');
-      items.style.maxHeight = '9999px';
+      // items.style.maxHeight = '9999px';  // 由 CSS 类 .expanded 控制
     }
-    
+
     // 🎯 清理切换状态
     setTimeout(() => {
       section.classList.remove('shiroki-toggling');
@@ -712,15 +713,15 @@
       }
     };
 
-    // 向上级联更新所有父级的高度
+    // 向上级联更新所有父级的高度（由 CSS 类 .expanded 控制，无需手动设置）
     const updateParentMaxHeight = (element) => {
       let current = element.parentElement;
       while (current) {
         if (current.classList.contains('VPSidebarItem') && current.classList.contains('expanded')) {
           const itemsContainer = current.querySelector('.items');
           if (itemsContainer) {
-            // 使用一个足够大的值
-            itemsContainer.style.maxHeight = '9999px';
+            // maxHeight 由 CSS 类 .expanded 控制，无需手动设置
+            // itemsContainer.style.maxHeight = '9999px';
           }
         }
         current = current.parentElement;

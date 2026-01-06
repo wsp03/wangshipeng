@@ -244,11 +244,11 @@
               button.setAttribute('aria-expanded', 'true');
             }
 
-            // 确保子容器展开
-            const itemsContainer = parent.querySelector('.items');
-            if (itemsContainer) {
-              itemsContainer.style.maxHeight = '9999px';
-            }
+            // 确保子容器展开（由 CSS 类 .expanded 控制，无需手动设置 maxHeight）
+            // const itemsContainer = parent.querySelector('.items');
+            // if (itemsContainer) {
+            //   itemsContainer.style.maxHeight = '9999px';
+            // }
 
             expandCount++;
             parent = parent.parentElement.closest('.VPSidebarItem.collapsible');
@@ -483,6 +483,7 @@
       } else {
         // 清空并添加新内容
         sidebarContent.innerHTML = '';
+        delete sidebarContent.dataset.eventsAttached;  // ✅ 清除标记，允许重新绑定事件
         const fragment = document.createDocumentFragment();
 
         // 直接渲染子节点（categoryData.tree 已经是子节点数组）
@@ -598,9 +599,15 @@
           const desktopNav = document.getElementById('VPSidebarNav');
           const mobileNav = document.getElementById('VPSidebarNav-mobile');
 
-          // 清空内容
-          if (desktopContent) desktopContent.innerHTML = '';
-          if (mobileContent) mobileContent.innerHTML = '';
+          // 清空内容并清除事件标记
+          if (desktopContent) {
+            desktopContent.innerHTML = '';
+            delete desktopContent.dataset.eventsAttached;  // ✅ 清除桌面端标记，允许重新绑定事件
+          }
+          if (mobileContent) {
+            mobileContent.innerHTML = '';
+            delete mobileContent.dataset.eventsAttached;  // ✅ 清除移动端标记，允许重新绑定事件
+          }
 
           // 显示加载提示
           if (desktopNav) {

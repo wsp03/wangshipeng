@@ -50,10 +50,11 @@
       // === 优先级1：立即执行 - 关键路径脚本 ===
 
       // 侧边栏折叠交互
-      if (window.initSidebarToggle) {
-        console.log('[Pjax] 🔧 重新初始化侧边栏折叠功能');
-        window.initSidebarToggle();
-      }
+      // 注释掉：sidebar-dynamic.js 已经有完整的 Pjax 钩子和事件绑定
+      // if (window.initSidebarToggle) {
+      //   console.log('[Pjax] 🔧 重新初始化侧边栏折叠功能');
+      //   window.initSidebarToggle();
+      // }
 
       // 分享按钮初始化
       if (window.initShareButton) {
@@ -96,6 +97,7 @@
       // === 优先级3：延迟执行 - 低优先级脚本 ===
 
       const lowPriorityTasks = [
+        () => window.initLazyLoad && window.initLazyLoad(),
         () => window.initSearch && window.initSearch(),
         () => window.initMobileFab && window.initMobileFab(),
         () => window.initCodeBlocksVitePress && window.initCodeBlocksVitePress(),

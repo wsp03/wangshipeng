@@ -94,6 +94,12 @@
    * 非首页默认懒加载逻辑（IntersectionObserver）
    */
   function initDefaultLazyLoad() {
+    // 清理旧的 observer（如果存在）
+    if (window._lazyLoadObserver) {
+      window._lazyLoadObserver.disconnect();
+      console.log('[LazyLoad] 🧹 清理旧的 IntersectionObserver');
+    }
+
     // 降级处理：不支持 IntersectionObserver 的浏览器
     if (!('IntersectionObserver' in window)) {
       const lazyImages = document.querySelectorAll('img[loading="lazy"]');
@@ -120,6 +126,9 @@
       rootMargin: '200px 0px',  // 🆕 提前 200px 加载 (更激进的策略)
       threshold: 0.01
     });
+
+    // 保存 observer 引用以便后续清理
+    window._lazyLoadObserver = imageObserver;
 
     // 🆕 优先加载关键图片 (首屏、高优先级)
     const criticalImages = document.querySelectorAll('img[data-priority="high"], img[loading="eager"]');
@@ -171,4 +180,7 @@
   if (!window.swup) {
     initLinkPrefetch();
   }
+
+  // 导出全局函数供 Pjax 重新初始化使用
+  window.initLazyLoad = initDefaultLazyLoad;
 })();
