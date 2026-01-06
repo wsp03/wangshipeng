@@ -141,10 +141,18 @@
     -ms-user-select: none;
   }
   
-  // 立即显示视觉反馈
+  // 立即显示视觉反馈 - 只改变背景，不旋转箭头
   .caret {
-    transform: rotate(90deg);
-    transition: transform 0.1s ease-out;
+    background: rgba(66, 133, 244, 0.15);  // ✅ 用背景色提供视觉反馈
+    transition: background 0.1s ease-out;
+  }
+
+  // 防止文本选择干扰点击
+  .text {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
   }
 }
 
@@ -169,14 +177,13 @@
 
 // 🎯 切换动画状态
 .VPSidebarItem.shiroki-toggling {
-  .caret {
-    transform: rotate(90deg);
-    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
+  // 只控制 .items 的动画，不影响 .caret 的旋转
   .items {
     transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
+
+  // .caret-icon 的旋转完全由 .expanded 类控制（在 vitepress-teek-docs.scss 中）
+  // 不需要在这里重复定义
 }
 
 @keyframes sidebar-pulse {
