@@ -40,7 +40,7 @@ enableRobotsTXT = true
   [minify.tdewolff.css]
     keepCSS2 = false
   [minify.tdewolff.js]
-    keepVarNames = true
+    keepVarNames = false
 
 # ========================================
 # 文件处理 (File Processing)
