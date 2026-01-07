@@ -1016,16 +1016,16 @@ body.sidebar-collapsed {
   font-weight: 600;
 }
 
-/* 激活文章的左侧蓝色指示条 */
+/* 激活文章的左侧蓝色指示条 - 已禁用 */
 .VPSidebarItem.is-link .item.is-active .indicator {
-  background: linear-gradient(180deg, #4a90e2, #357abd);
-  box-shadow: 0 0 12px rgba(74, 144, 226, 0.5);
+  background: transparent;
+  box-shadow: none;
 }
 
-/* 暗色模式下的激活文章指示条 */
+/* 暗色模式下的激活文章指示条 - 已禁用 */
 .dark-mode .VPSidebarItem.is-link .item.is-active .indicator {
-  background: linear-gradient(180deg, #5b9bf8, #4a90e2);
-  box-shadow: 0 0 12px rgba(91, 155, 248, 0.6);
+  background: transparent;
+  box-shadow: none;
 }
 
 .VPSidebarItem .VPLink {

@@ -39,6 +39,13 @@
       if (window.closeMobileDrawers) {
         window.closeMobileDrawers();
       }
+
+      // 预先激活侧边栏（在新页面渲染前就激活，实现完全同步）
+      if (window.pjaxPreActivateSidebar) {
+        requestAnimationFrame(() => {
+          window.pjaxPreActivateSidebar(url);
+        });
+      }
     });
 
     // ============================================================
@@ -67,12 +74,12 @@
         button.setAttribute('aria-expanded', 'false');
       });
 
-      // TOC 高亮：延迟以确保 DOM 稳定
+      // TOC 高亮：立即执行，实现同步更新
       if (window.initTocHighlight) {
-        setTimeout(() => {
+        requestAnimationFrame(() => {
           console.log('[Pjax] 📝 重新初始化 TOC 高亮');
           window.initTocHighlight();
-        }, 150);
+        });
       }
 
       // === 优先级2：异步执行 - 代码高亮 ===
@@ -120,6 +127,26 @@
 
       // 启动任务队列
       setTimeout(processTask, 100);
+
+      // 侧边栏激活状态：双重 requestAnimationFrame 确保DOM完全更新后再执行
+      // 第一帧：等待 DOM 更新
+      requestAnimationFrame(() => {
+        // 第二帧：DOM 已完全更新，立即激活侧边栏
+        requestAnimationFrame(() => {
+          if (window.initSidebarEvents) {
+            console.log('[Pjax] 📂 初始化侧边栏事件');
+            window.initSidebarEvents();
+          }
+          
+          if (window.setActiveSidebarItem) {
+            console.log('[Pjax] ✅ 设置侧边栏激活状态');
+            window.setActiveSidebarItem();
+            if (window.expandToActiveItem) {
+              window.expandToActiveItem();
+            }
+          }
+        });
+      });
 
       // 评论系统单独处理 - 确保在 DOM 稳定后初始化
       setTimeout(() => {

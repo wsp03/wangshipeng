@@ -13,13 +13,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     initSidebarToggle();
     initSidebarGlobalToggle();
-    // ⚠️ 不再调用 initTocHighlight，因为 toc-enhanced.js 已经提供了增强版的 TOC 功能
-    // initTocHighlight();
-    // ⚠️ 不再调用 initLazySidebar，因为 sidebar-dynamic.js 已经负责侧边栏的动态加载和激活
-    // initLazySidebar(); 
-    // 移除同步调用 setActiveSidebarItem()
-    // 改为在 initLazySidebar 完成后调用（见第155行）
-    // initSidebarMarker();  // 暂时禁用，调试中
   });
 
   // 设置当前页面的侧边栏激活状态（支持自动展开懒加载节点）
@@ -341,30 +334,26 @@
 
     // 单一监听器代理所有点击事件
     sidebar.addEventListener('click', (e) => {
-      // 🎯 更轻便的选择器，捕获更多点击目标
+      // 🎯 优先处理懒加载节点（未加载状态）
       const lazyTrigger = e.target.closest('.js-lazy-load:not(.js-loaded) .item, .js-lazy-load:not(.js-loaded)');
       if (lazyTrigger) {
         e.preventDefault();
         e.stopPropagation();
 
         const lazyItem = lazyTrigger.closest('.js-lazy-load');
-        if (lazyItem) {
-          if (lazyItem.classList.contains('js-loaded')) {
-            // 已加载,执行正常展开/折叠
-            toggleSection(lazyItem);
-          } else {
-            // 首次点击,加载子节点
-            loadChildren(lazyItem);
-          }
+        if (lazyItem && !lazyItem.classList.contains('js-loaded')) {
+          // 首次点击，加载子节点
+          loadChildren(lazyItem);
         }
         return;
       }
 
-      // 🎯 更轻便的选择器，处理已加载节点的折叠/展开
-      const collapsibleTrigger = e.target.closest('.VPSidebarItem.collapsible.js-loaded .item, .VPSidebarItem.collapsible.js-loaded');
+      // 🎯 处理所有可折叠节点（包括初始渲染和已加载的懒加载节点）
+      const collapsibleTrigger = e.target.closest('.VPSidebarItem.collapsible > .item');
       if (collapsibleTrigger) {
+        // 排除懒加载未加载的节点（已在上面处理）
         const treeItem = collapsibleTrigger.closest('.VPSidebarItem');
-        if (treeItem) {
+        if (treeItem && !treeItem.classList.contains('js-lazy-load:not(.js-loaded)')) {
           toggleSection(treeItem);
           e.preventDefault();
         }
@@ -493,6 +482,11 @@
       itemElement.classList.add('js-loaded');
 
       // 为新创建的collapsible items绑定toggle事件
+      // 移除已经存在的初始化标记，确保新节点能被绑定
+      const newCollapsibleItems = itemsContainer.querySelectorAll('.VPSidebarItem.collapsible > .item');
+      newCollapsibleItems.forEach((item) => {
+        delete item.dataset.sidebarToggleInitialized;
+      });
       initSidebarToggle();
 
       // 安全展开节点,避免空白显示
@@ -1439,8 +1433,8 @@
 
       window.pjax.on('after', () => {
         console.log('[Docs] Pjax 页面切换，恢复状态');
-        // 等待新页面的 DOM 稳定
-        setTimeout(restoreSidebarState, 300);
+        // 立即执行，实现完全同步的激活状态更新
+        requestAnimationFrame(restoreSidebarState);
       });
       console.log('[Docs] Pjax hooks registered');
     }
@@ -1474,6 +1468,73 @@
   window.initSidebarToggle = initSidebarToggle;
   window.saveSidebarState = saveSidebarState;
   window.restoreSidebarState = restoreSidebarState;
+
+  /**
+   * 预先激活侧边栏（在页面切换前就激活，实现完全同步）
+   * @param {string} targetUrl - 目标URL
+   */
+  window.pjaxPreActivateSidebar = function(targetUrl) {
+    console.log('[Sidebar] 🎯 预先激活侧边栏:', targetUrl);
+
+    // 标准化目标URL
+    const normalizedTargetUrl = new URL(targetUrl, window.location.origin).pathname.replace(/\/$/, '');
+
+    // 先移除所有已有的激活状态
+    const sidebarItems = document.querySelectorAll('.VPSidebarItem');
+    sidebarItems.forEach(item => {
+      item.classList.remove('is-active');
+      const itemElement = item.querySelector('.item');
+      if (itemElement) {
+        itemElement.classList.remove('is-active');
+      }
+    });
+
+    // 查找匹配目标URL的侧边栏项并立即激活
+    sidebarItems.forEach(item => {
+      const dataPath = item.dataset.path;
+      if (dataPath) {
+        const normalizedPath = dataPath.replace(/\/$/, '');
+
+        if (normalizedPath === normalizedTargetUrl) {
+          console.log(`[Sidebar] ✅ 预先激活: ${dataPath}`);
+          item.classList.add('is-active');
+          const itemElement = item.querySelector('.item');
+          if (itemElement) {
+            itemElement.classList.add('is-active');
+
+            // 确保indicator元素存在
+            if (!itemElement.querySelector('.indicator')) {
+              const indicator = document.createElement('div');
+              indicator.className = 'indicator';
+              itemElement.insertBefore(indicator, itemElement.firstChild);
+            }
+          }
+          return; // 找到匹配项后退出
+        }
+      }
+    });
+
+    // 检查是否需要展开懒加载节点
+    const lazyItems = document.querySelectorAll('.VPSidebarItem.js-lazy-load');
+    lazyItems.forEach((lazyItem) => {
+      const lazyPath = lazyItem.dataset.path;
+      if (lazyPath) {
+        const normalizedLazyPath = lazyPath.replace(/\/$/, '');
+
+        // 检查目标URL是否在这个懒加载节点的路径下
+        if (normalizedTargetUrl.startsWith(normalizedLazyPath + '/') ||
+            normalizedTargetUrl === normalizedLazyPath) {
+          console.log(`[Sidebar] 📂 预先展开懒加载节点: ${lazyPath}`);
+          // 预先展开懒加载节点
+          if (window.loadChildren) {
+            window.loadChildren(lazyItem);
+          }
+        }
+      }
+    });
+
+    console.log('[Sidebar] 🎯 预先激活完成');
+  };
 
   /**
    * 自动展开侧边栏到指定层级
