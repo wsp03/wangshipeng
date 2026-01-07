@@ -124,7 +124,14 @@ const routes = [
             component: () => import('@/views/Settings/Index.vue'),
             meta: { title: '站点配置' }
           },
-                    // 插件
+          // 预览
+          {
+            path: 'preview',
+            name: 'SystemPreview',
+            component: () => import('@/views/System/Preview.vue'),
+            meta: { title: '站点预览' }
+          },
+          // 插件
           {
             path: 'plugins',
             name: 'SystemPlugins',

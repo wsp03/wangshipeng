@@ -45,3 +45,21 @@ export const getFooterConfig = () => {
 export const updateFooterConfig = (data) => {
   return request.put('/config/footer', data)
 }
+
+// 配置验证
+export const validateConfig = (configType, content) => {
+  return request.post('/config/validate', {
+    configType,
+    content
+  })
+}
+
+// 获取默认配置
+export const getDefaultConfig = (type) => {
+  return request.get(`/config/defaults/${type}`)
+}
+
+// 触发配置合并
+export const mergeConfig = () => {
+  return request.post('/config/merge')
+}

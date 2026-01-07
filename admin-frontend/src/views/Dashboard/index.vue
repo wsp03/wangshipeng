@@ -78,6 +78,17 @@
         </el-card>
       </el-col>
     </el-row>
+
+    <el-row :gutter="20" style="margin-top: 20px">
+      <el-col :span="24">
+        <el-card shadow="hover">
+          <template #header>
+            <span>标签云</span>
+          </template>
+          <div ref="tagCloudChart" style="height: 300px"></div>
+        </el-card>
+      </el-col>
+    </el-row>
   </div>
 </template>
 
@@ -85,10 +96,12 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
+import 'echarts-wordcloud'
 import { getDashboard } from '@/api/dashboard'
 
 const router = useRouter()
 const categoryChart = ref(null)
+const tagCloudChart = ref(null)
 
 const stats = ref({
   totalPosts: 0,
@@ -96,7 +109,8 @@ const stats = ref({
   totalTags: 0,
   totalWords: 0,
   recentPosts: [],
-  categoryStats: []
+  categoryStats: [],
+  tagCloud: []
 })
 
 const formatNumber = (num) => {
@@ -108,7 +122,7 @@ const loadDashboard = async () => {
     const data = await getDashboard()
     stats.value = data.data
 
-    // 渲染图表
+    // 渲染分类图表
     if (categoryChart.value) {
       const chart = echarts.init(categoryChart.value)
       chart.setOption({
@@ -132,6 +146,50 @@ const loadDashboard = async () => {
             }
           }
         ]
+      })
+    }
+
+    // 渲染标签云
+    if (tagCloudChart.value && stats.value.tagCloud) {
+      const tagChart = echarts.init(tagCloudChart.value)
+      const tagData = stats.value.tagCloud.map(item => ({
+        name: item.name,
+        value: item.count
+      }))
+
+      tagChart.setOption({
+        tooltip: {
+          trigger: 'item',
+          formatter: '{b}: {c}篇'
+        },
+        series: [{
+          type: 'wordCloud',
+          shape: 'circle',
+          sizeRange: [14, 50],
+          rotationRange: [-45, 45],
+          rotationStep: 45,
+          gridSize: 8,
+          drawOutOfBound: false,
+          textStyle: {
+            fontFamily: 'sans-serif',
+            fontWeight: 'normal',
+            color: function() {
+              const colors = [
+                '#1890ff', '#13c2c2', '#52c41a', '#faad14',
+                '#f5222d', '#eb2f96', '#722ed1', '#2f54eb'
+              ]
+              return colors[Math.floor(Math.random() * colors.length)]
+            }
+          },
+          emphasis: {
+            focus: 'self',
+            textStyle: {
+              textShadowBlur: 10,
+              textShadowColor: '#333'
+            }
+          },
+          data: tagData
+        }]
       })
     }
   } catch (error) {
