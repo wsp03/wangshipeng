@@ -11,8 +11,9 @@
   let currentCategoryId = null;
 
   document.addEventListener('DOMContentLoaded', function () {
-    initSidebarToggle();
-    initSidebarGlobalToggle();
+    // ⚠️ 侧边栏功能已由 sidebar-dynamic.js 接管
+    // initSidebarToggle();  // 禁用
+    initSidebarGlobalToggle();  // 保留全局切换功能
   });
 
   // 设置当前页面的侧边栏激活状态（支持自动展开懒加载节点）
@@ -320,6 +321,11 @@
 
   // 初始化侧边栏事件委托 (单一监听器处理所有交互)
   function initSidebarEvents() {
+    // ⚠️ 已由 sidebar-dynamic.js 接管，此函数禁用
+    console.log('[Docs] 侧边栏事件由 sidebar-dynamic.js 管理，跳过初始化');
+    return;
+
+    // 保留原有代码以便后续参考
     const sidebar = document.querySelector('.docs-sidebar, .VPSidebar');
     if (!sidebar) {
       console.warn('[Sidebar Events] 侧边栏元素未找到');
@@ -1432,9 +1438,11 @@
       window.pjax._docsHooksRegistered = true;
 
       window.pjax.on('after', () => {
-        console.log('[Docs] Pjax 页面切换，恢复状态');
-        // 立即执行，实现完全同步的激活状态更新
-        requestAnimationFrame(restoreSidebarState);
+        console.log('[Docs] Pjax 页面切换');
+        // ⚠️ 侧边栏状态恢复已由 sidebar-dynamic.js 接管
+        // requestAnimationFrame(restoreSidebarState);  // 禁用
+
+        // 如果有其他非侧边栏相关的状态恢复,保留
       });
       console.log('[Docs] Pjax hooks registered');
     }

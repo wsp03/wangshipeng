@@ -327,14 +327,55 @@
     });
   }
 
-  // 绑定折叠/展开事件（使用标记避免重复绑定）
-  function bindToggleEvents(container) {
-    // 检查是否已经绑定过事件
-    if (container.dataset.eventsAttached === 'true') {
+  /**
+   * 检查事件绑定是否健康
+   * @param {HTMLElement} container - 容器元素
+   * @returns {boolean} - 是否健康
+   */
+  function isEventBindingHealthy(container) {
+    // 检查标记是否存在
+    if (container.dataset.eventsAttached !== 'true') {
+      return false;
+    }
+
+    // 检查是否有可折叠元素
+    const collapsibleItems = container.querySelectorAll('.VPSidebarItem.collapsible');
+    if (collapsibleItems.length === 0) {
+      return true; // 没有需要绑定的元素
+    }
+
+    // 检查绑定时间戳（超过5分钟认为失效）
+    const bindingTimestamp = container.dataset.eventsBindingTime;
+    const now = Date.now();
+    if (bindingTimestamp && (now - parseInt(bindingTimestamp)) > 300000) {
+      console.warn('[Sidebar] 事件绑定超时，需要重新绑定');
+      return false;
+    }
+
+    return true;
+  }
+
+  /**
+   * 绑定折叠/展开事件（支持强制重新绑定和健康检查）
+   * @param {HTMLElement} container - 容器元素
+   * @param {boolean} forceRebind - 是否强制重新绑定
+   */
+  function bindToggleEvents(container, forceRebind = false) {
+    // 健康检查：如果事件仍然有效且不强制重新绑定，跳过
+    if (!forceRebind && isEventBindingHealthy(container)) {
+      console.log('[Sidebar] 事件绑定仍然有效，跳过重新绑定');
       return;
     }
 
-    container.addEventListener('click', (e) => {
+    // 清理旧的事件监听器（如果存在）
+    if (container._sidebarClickHandler) {
+      container.removeEventListener('click', container._sidebarClickHandler);
+      delete container._sidebarClickHandler;
+      console.log('[Sidebar] 清理旧的事件监听器');
+    }
+
+    // 创建新的事件处理器
+    const clickHandler = (e) => {
       // 🎯 简化选择器，提高响应速度
       const button = e.target.closest('.item[role="button"], .VPSidebarItem.collapsible > .item');
       if (!button) return;
@@ -361,10 +402,19 @@
         section.classList.remove('expanded');
         button.setAttribute('aria-expanded', 'false');
       }
-    });
+    };
 
-    // 标记已绑定事件
+    // 绑定事件
+    container.addEventListener('click', clickHandler);
+
+    // 保存处理器引用，便于清理
+    container._sidebarClickHandler = clickHandler;
+
+    // 标记已绑定 + 记录时间戳
     container.dataset.eventsAttached = 'true';
+    container.dataset.eventsBindingTime = Date.now().toString();
+
+    console.log('[Sidebar] ✅ 事件绑定成功');
   }
 
   /**
@@ -433,6 +483,14 @@
       //   scrollToActiveItem(container);
       // }, 100);
     });
+
+    // 🆕 健康检查：确保事件绑定仍然有效
+    [desktopContent, mobileContent].forEach(container => {
+      if (container && !isEventBindingHealthy(container)) {
+        console.warn('[Sidebar] 检测到事件绑定失效，重新绑定');
+        bindToggleEvents(container, true); // 强制重新绑定
+      }
+    });
   }
 
   /**
@@ -473,6 +531,7 @@
         // 清空并添加新内容
         sidebarContent.innerHTML = '';
         delete sidebarContent.dataset.eventsAttached;  // ✅ 清除标记，允许重新绑定事件
+        delete sidebarContent.dataset.eventsBindingTime;  // ✅ 清除时间戳
         const fragment = document.createDocumentFragment();
 
         // 直接渲染子节点（categoryData.tree 已经是子节点数组）
@@ -483,18 +542,30 @@
 
         sidebarContent.appendChild(fragment);
 
-        // 🎯 等待DOM完全准备好后再展开和滚动
+        // 🎯 简化：使用单层RAF + setTimeout，更可靠
         requestAnimationFrame(() => {
-          // 🎯 先绑定事件，再进行其他操作，确保事件立即可用
-          bindToggleEvents(sidebarContent);
-          
-          requestAnimationFrame(() => {
-            // 展开包含当前页面的路径
-            expandActivePath(sidebarContent, currentPath);
+          try {
+            // 最高优先级：立即绑定事件
+            bindToggleEvents(sidebarContent);
+            console.log('[Sidebar] 事件绑定完成');
 
-            // 滚动到当前激活的项
-            scrollToActiveItem(sidebarContent);
-          });
+            // 次优先级：稍后执行展开和滚动
+            setTimeout(() => {
+              try {
+                expandActivePath(sidebarContent, currentPath);
+                scrollToActiveItem(sidebarContent);
+              } catch (error) {
+                console.error('[Sidebar] 展开/滚动失败:', error);
+                // 不影响事件绑定
+              }
+            }, 50);
+
+          } catch (error) {
+            console.error('[Sidebar] 事件绑定失败:', error);
+            // 清除标记，允许重试
+            delete sidebarContent.dataset.eventsAttached;
+            delete sidebarContent.dataset.eventsBindingTime;
+          }
         });
       }
 
@@ -517,11 +588,26 @@
 
   // 初始化桌面端和移动端侧边栏
   async function initAll() {
-    // 🆕 使用 Promise.all 并行初始化，确保两个侧边栏都完成
-    await Promise.all([
+    // 🆕 使用 Promise.allSettled 检测所有初始化结果
+    const results = await Promise.allSettled([
       initSidebar('VPSidebarNav', 'sidebar-content'),
       initSidebar('VPSidebarNav-mobile', 'sidebar-content-mobile')
     ]);
+
+    // 检查是否有失败的初始化
+    const failures = results.filter(r => r.status === 'rejected');
+    if (failures.length > 0) {
+      console.error('[Sidebar] 部分初始化失败:', failures);
+      failures.forEach((failure, idx) => {
+        console.error(`  [${idx + 1}]`, failure.reason);
+      });
+      // 抛出错误，触发上层重试机制
+      throw new Error(`${failures.length} 个侧边栏初始化失败`);
+    }
+
+    // 所有初始化成功
+    const successes = results.filter(r => r.status === 'fulfilled');
+    console.log(`[Sidebar] ✅ ${successes.length} 个侧边栏初始化成功`);
   }
 
   // 页面加载完成后初始化
@@ -588,14 +674,16 @@
           const desktopNav = document.getElementById('VPSidebarNav');
           const mobileNav = document.getElementById('VPSidebarNav-mobile');
 
-          // 清空内容并清除事件标记
+          // 清空内容并清除事件标记和时间戳
           if (desktopContent) {
             desktopContent.innerHTML = '';
-            delete desktopContent.dataset.eventsAttached;  // ✅ 清除桌面端标记，允许重新绑定事件
+            delete desktopContent.dataset.eventsAttached;  // ✅ 清除桌面端标记
+            delete desktopContent.dataset.eventsBindingTime;  // ✅ 清除时间戳
           }
           if (mobileContent) {
             mobileContent.innerHTML = '';
-            delete mobileContent.dataset.eventsAttached;  // ✅ 清除移动端标记，允许重新绑定事件
+            delete mobileContent.dataset.eventsAttached;  // ✅ 清除移动端标记
+            delete mobileContent.dataset.eventsBindingTime;  // ✅ 清除时间戳
           }
 
           // 显示加载提示
@@ -608,36 +696,58 @@
             if (loading) loading.style.display = 'block';
           }
 
-          // 延迟重新初始化，确保 Pjax 完全渲染页面后再执行
-          setTimeout(async () => {
-            await initAll();
+          // 🆕 带重试机制的初始化
+          const maxRetries = 2;  // 更保守：2次重试
+          let retryCount = 0;
 
-            // 再次延迟，确保侧边栏完全渲染后再滚动
-            setTimeout(() => {
-              const desktopContainer = document.getElementById('sidebar-content');
-              const mobileContainer = document.getElementById('sidebar-content-mobile');
+          const initWithRetry = async () => {
+            try {
+              await initAll();
 
-              if (desktopContainer) {
-                const activeItem = desktopContainer.querySelector('.VPSidebarItem.is-active');
-                if (activeItem) {
-                  activeItem.scrollIntoView({
-                    block: 'center',
-                    behavior: 'smooth'
-                  });
-                }
+              // 验证初始化是否成功
+              const desktopHealthy = !desktopContent || isEventBindingHealthy(desktopContent);
+              const mobileHealthy = !mobileContent || isEventBindingHealthy(mobileContent);
+
+              if (!desktopHealthy || !mobileHealthy) {
+                throw new Error('初始化后健康检查失败');
               }
 
-              if (mobileContainer) {
-                const activeItem = mobileContainer.querySelector('.VPSidebarItem.is-active');
-                if (activeItem) {
-                  activeItem.scrollIntoView({
-                    block: 'center',
-                    behavior: 'smooth'
-                  });
-                }
+              console.log('[Sidebar] ✅ 初始化成功并通过健康检查');
+
+              // 延迟滚动到激活项，确保DOM稳定
+              setTimeout(() => {
+                [desktopContent, mobileContent].forEach(container => {
+                  if (container) {
+                    const activeItem = container.querySelector('.VPSidebarItem.is-active');
+                    if (activeItem) {
+                      activeItem.scrollIntoView({
+                        block: 'center',
+                        behavior: 'smooth'
+                      });
+                    }
+                  }
+                });
+              }, 200);
+
+            } catch (error) {
+              console.error('[Sidebar] 初始化失败:', error);
+
+              // 重试逻辑
+              if (retryCount < maxRetries) {
+                retryCount++;
+                const delay = 300 * (retryCount + 1); // 更保守：600ms/900ms
+                console.log(`[Sidebar] 将在${delay}ms后重试 (${retryCount}/${maxRetries})`);
+                setTimeout(initWithRetry, delay);
+              } else {
+                console.error('[Sidebar] 达到最大重试次数，初始化失败');
+                // 清空状态，允许下次Pjax切换时重试
+                currentRenderedCategory = null;
               }
-            }, 300);
-          }, 100);
+            }
+          };
+
+          // 首次延迟初始化（更保守：从100ms增加到300ms）
+          setTimeout(initWithRetry, 300);
         }
       });
       console.log('[Sidebar] ✅ Pjax 钩子已注册');
@@ -649,4 +759,55 @@
 
   // 延迟注册，确保 Pjax 已完全初始化
   setTimeout(registerPjaxHook, 500);
+
+  // ==================== 全局健康监控（可选） ====================
+
+  let healthCheckInterval = null;
+
+  /**
+   * 启动全局健康监控
+   * 每30秒检查一次事件绑定状态，自动修复检测到的问题
+   */
+  function startHealthMonitoring() {
+    // 防止重复启动
+    if (healthCheckInterval) {
+      console.log('[Sidebar] 健康监控已在运行');
+      return;
+    }
+
+    console.log('[Sidebar] 启动全局健康监控（每30秒检查一次）');
+
+    healthCheckInterval = setInterval(() => {
+      const containers = [
+        document.getElementById('sidebar-content'),
+        document.getElementById('sidebar-content-mobile')
+      ].filter(c => c);
+
+      containers.forEach(container => {
+        if (!isEventBindingHealthy(container)) {
+          console.warn('[Sidebar] 健康监控检测到问题，自动修复');
+          bindToggleEvents(container, true);
+        }
+      });
+    }, 30000); // 30秒检查一次
+  }
+
+  /**
+   * 停止全局健康监控
+   */
+  function stopHealthMonitoring() {
+    if (healthCheckInterval) {
+      clearInterval(healthCheckInterval);
+      healthCheckInterval = null;
+      console.log('[Sidebar] 停止全局健康监控');
+    }
+  }
+
+  // 在页面加载完成后延迟启动监控
+  if (typeof window !== 'undefined') {
+    window.addEventListener('load', () => {
+      // 延迟5秒启动，避免影响初始加载性能
+      setTimeout(startHealthMonitoring, 5000);
+    });
+  }
 })();
