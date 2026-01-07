@@ -11,7 +11,7 @@ import { ref, onMounted, onUnmounted, watch } from 'vue'
 import Vditor from 'vditor'
 import 'vditor/dist/index.css'
 import WechatUnlockModal from './WechatUnlockModal.vue'
-import './MarkdownEditor.scss'
+import './styles/index.scss'
 
 const props = defineProps({
   modelValue: {
@@ -206,6 +206,8 @@ const initEditor = () => {
     theme: 'classic',
     value: props.modelValue,
     toolbar: getToolbarConfig(),
+    // 使用国内CDN镜像，解决unpkg.com访问慢的问题
+    cdn: 'https://cdn.jsdelivr.net/npm/vditor@3.10.0',
     upload: {
       url: props.uploadUrl,
       max: 5 * 1024 * 1024, // 5MB

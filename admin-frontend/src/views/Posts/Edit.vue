@@ -35,7 +35,7 @@
 
     <!-- 移动端全屏模式：纯编辑器 -->
     <template #fullscreen>
-      <MarkdownEditor
+      <MdEditorV3
         v-model="form.content"
         @fullscreen-change="handleFullscreenChange"
       />
@@ -44,12 +44,20 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, defineAsyncComponent } from 'vue'
 import PostEditorLayout from '@/components/PostEditor/PostEditorLayout.vue'
 import PostMetadataForm from '@/components/PostEditor/PostMetadataForm.vue'
 import PostContentEditor from '@/components/PostEditor/PostContentEditor.vue'
-import MarkdownEditor from '@/components/Editor/MarkdownEditor.vue'
+import MarkdownEditorSkeleton from '@/components/Editor/MarkdownEditorSkeleton.vue'
 import { usePostEditor } from '@/composables/usePostEditor'
+
+// 懒加载MdEditorV3 - 移动端全屏模式使用
+const MdEditorV3 = defineAsyncComponent({
+  loader: () => import('@/components/Editor/MdEditorV3.vue'),
+  loadingComponent: MarkdownEditorSkeleton,
+  delay: 200,
+  timeout: 10000
+})
 
 // 使用编辑器 composable
 const {
