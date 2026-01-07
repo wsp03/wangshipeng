@@ -335,7 +335,7 @@
     }
 
     container.addEventListener('click', (e) => {
-      // 🎯 更轻便的选择器，捕获更多点击目标
+      // 🎯 简化选择器，提高响应速度
       const button = e.target.closest('.item[role="button"], .VPSidebarItem.collapsible > .item');
       if (!button) return;
 
@@ -360,17 +360,6 @@
         section.classList.add('collapsed');
         section.classList.remove('expanded');
         button.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    // 🎯 添加 mousedown 事件，提前准备状态
-    container.addEventListener('mousedown', (e) => {
-      const button = e.target.closest('.item[role="button"], .VPSidebarItem.collapsible > .item');
-      if (!button) return;
-      
-      const section = button.parentElement;
-      if (section.classList.contains('collapsible')) {
-        section.classList.add('shiroki-click-prepared'); // ◀️ 添加准备状态类
       }
     });
 
