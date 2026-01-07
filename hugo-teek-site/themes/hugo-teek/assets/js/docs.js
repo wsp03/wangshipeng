@@ -1,4 +1,28 @@
 (function () {
+  // ============================================================
+  // CSS变量缓存 (性能优化)
+  // ============================================================
+  const CSSVariableCache = {
+    navHeight: 64,
+    layoutTopHeight: 0,
+
+    init() {
+      const style = getComputedStyle(document.documentElement);
+      this.navHeight = parseInt(style.getPropertyValue('--vp-nav-height')) || 64;
+      this.layoutTopHeight = parseInt(style.getPropertyValue('--vp-layout-top-height')) || 0;
+    },
+
+    getOffset() {
+      return this.navHeight + this.layoutTopHeight + 80;
+    }
+  };
+
+  // 初始化缓存
+  CSSVariableCache.init();
+
+  // 窗口大小变化时更新
+  window.addEventListener('resize', () => CSSVariableCache.init());
+
   // 全局变量存储侧边栏数据
   window.sidebarData = null;
 
@@ -1025,10 +1049,8 @@
                   behavior: 'smooth'
                 });
 
-                // 使用 requestAnimationFrame 来同步更新 marker，而不是延迟
-                requestAnimationFrame(() => {
-                  requestAnimationFrame(() => updateMarker(link));
-                });
+                // 使用单层 requestAnimationFrame 更新 marker（性能优化）
+                requestAnimationFrame(() => updateMarker(link));
                 return;
               }
             }
@@ -1169,16 +1191,14 @@
         if (!hash) return;
         const heading = document.getElementById(hash);
         if (heading) {
-          // 计算导航栏高度和额外偏移量
-          const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-nav-height')) || 64;
-          const layoutTopHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-layout-top-height')) || 0;
-          const offset = navHeight + layoutTopHeight + 120; // 额外120px间距，确保标题有足够呼吸空间
+          // 使用缓存的导航栏高度（性能优化）+ 40px额外偏移
+          const offset = CSSVariableCache.getOffset() + 40;
 
           const targetPosition = heading.getBoundingClientRect().top + window.pageYOffset - offset;
 
           window.scrollTo({
             top: targetPosition,
-            behavior: 'smooth'
+            behavior: 'instant'
           });
 
           history.replaceState(null, '', `#${hash}`);

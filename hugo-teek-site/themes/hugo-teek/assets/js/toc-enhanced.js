@@ -9,6 +9,30 @@
   'use strict';
 
   // ============================================================
+  // 0. CSS变量缓存 (性能优化)
+  // ============================================================
+  const CSSVariableCache = {
+    navHeight: 64,
+    layoutTopHeight: 0,
+
+    init() {
+      const style = getComputedStyle(document.documentElement);
+      this.navHeight = parseInt(style.getPropertyValue('--vp-nav-height')) || 64;
+      this.layoutTopHeight = parseInt(style.getPropertyValue('--vp-layout-top-height')) || 0;
+    },
+
+    getOffset() {
+      return this.navHeight + this.layoutTopHeight + 80;
+    }
+  };
+
+  // 初始化缓存
+  CSSVariableCache.init();
+
+  // 窗口大小变化时更新
+  window.addEventListener('resize', () => CSSVariableCache.init());
+
+  // ============================================================
   // 1. 全局 TOC 状态管理 (发布-订阅模式)
   // ============================================================
   const TOCState = {
@@ -335,17 +359,15 @@
           
           const heading = document.getElementById(hash);
           if (heading) {
-            // 计算导航栏高度和偏移量
-            const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-nav-height')) || 64;
-            const layoutTopHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-layout-top-height')) || 0;
-            const offset = navHeight + layoutTopHeight + 80; // 调整偏移量，确保标题显示在合适位置
-            
+            // 使用缓存的导航栏高度（性能优化）
+            const offset = CSSVariableCache.getOffset();
+
             const targetPosition = heading.getBoundingClientRect().top + window.pageYOffset - offset;
             
-            // 平滑滚动到目标位置
+            // 瞬间跳转到目标位置（性能优化）
             window.scrollTo({
               top: targetPosition,
-              behavior: 'smooth'
+              behavior: 'instant'
             });
             
             // 更新 URL 哈希值
@@ -615,23 +637,20 @@
     controller.init();
   }
 
-  // DOM 加载完成后初始化，使用更可靠的方式
+  // DOM 加载完成后立即初始化（性能优化：移除延迟）
   function safeInit() {
     // 检查是否已经初始化
     if (window._tocEnhancedInitialized) return;
     window._tocEnhancedInitialized = true;
-    
-    // 延迟初始化，确保 DOM 完全加载
-    setTimeout(() => {
-      initTOCEnhanced();
-    }, 300);
+
+    // 立即初始化，0延迟
+    initTOCEnhanced();
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', safeInit);
-    // 同时监听 load 事件，确保万无一失
-    window.addEventListener('load', safeInit);
   } else {
+    // 已加载完成，直接执行
     safeInit();
   }
 
@@ -642,17 +661,17 @@
         console.log('[TOC] 🔄 Pjax 页面切换，重新初始化...');
         // 重置初始化标记
         window._tocEnhancedInitialized = false;
-        setTimeout(initTOCEnhanced, 100);
+        initTOCEnhanced();
       });
       console.log('[TOC] ✅ Pjax 钩子已注册');
     } else {
-      // Pjax 还未初始化，延迟注册
-      setTimeout(registerPjaxHook, 200);
+      // Pjax 还未初始化，延迟100ms重试
+      setTimeout(registerPjaxHook, 100);
     }
   }
 
-  // 延迟注册，确保 Pjax 已完全初始化
-  setTimeout(registerPjaxHook, 500);
+  // 立即注册Pjax钩子（移除延迟）
+  registerPjaxHook();
 
   // 暴露 API
   window.TOCEnhanced = {

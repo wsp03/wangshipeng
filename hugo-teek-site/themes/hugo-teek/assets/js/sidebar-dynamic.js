@@ -294,36 +294,30 @@
       return;
     }
 
-    // 🎯 延迟滚动，等待DOM完全准备好
-    // 使用 requestAnimationFrame 确保在下一帧执行
+    // 立即滚动到激活项（性能优化：移除延迟）
     requestAnimationFrame(() => {
-      // 再次延迟，确保所有展开动画完成
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          try {
-            // 🎯 方法1：使用 scrollIntoView（最简单可靠）
-            activeItem.scrollIntoView({
-              block: 'center',
-              behavior: 'smooth',
-              inline: 'nearest'
-            });
-          } catch (error) {
-            console.error('[Sidebar] 滚动失败:', error);
-            // 降级方案：直接设置 scrollTop
-            try {
-              const itemRect = activeItem.getBoundingClientRect();
-              const containerRect = scrollContainer.getBoundingClientRect();
-              const relativeTop = itemRect.top - containerRect.top + scrollContainer.scrollTop;
-              const containerHeight = containerRect.height;
-              const targetScrollTop = relativeTop - (containerHeight * 0.3);
-              
-              scrollContainer.scrollTop = Math.max(0, targetScrollTop);
-            } catch (fallbackError) {
-              console.error('[Sidebar] 降级滚动也失败:', fallbackError);
-            }
-          }
-        }, 100); // 100ms 延迟，确保展开动画完成
-      });
+      try {
+        // 使用 scrollIntoView 瞬间跳转
+        activeItem.scrollIntoView({
+          block: 'center',
+          behavior: 'instant',
+          inline: 'nearest'
+        });
+      } catch (error) {
+        console.error('[Sidebar] 滚动失败:', error);
+        // 降级方案：直接设置 scrollTop
+        try {
+          const itemRect = activeItem.getBoundingClientRect();
+          const containerRect = scrollContainer.getBoundingClientRect();
+          const relativeTop = itemRect.top - containerRect.top + scrollContainer.scrollTop;
+          const containerHeight = containerRect.height;
+          const targetScrollTop = relativeTop - (containerHeight * 0.3);
+
+          scrollContainer.scrollTop = Math.max(0, targetScrollTop);
+        } catch (fallbackError) {
+          console.error('[Sidebar] 降级滚动也失败:', fallbackError);
+        }
+      }
     });
   }
 
