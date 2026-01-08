@@ -37,7 +37,9 @@ div[class*="language-"] {
   margin: 16px 0;
   background: #F4F1FF !important;  // 淡紫色背景（编辑器风格）- 强制覆盖
   border-radius: 8px;
-  overflow: hidden;
+  overflow-y: hidden;  // 禁止垂直滚动（折叠时隐藏超出内容）
+  overflow-x: auto;    // 保持水平滚动（用于长代码行）
+  touch-action: pan-x;  // 只允许横向滑动手势，覆盖全局 pan-y
   // 性能优化：使用 max-height 代替 height，减少重排
   // 使用更快的缓动曲线 easeInOutCubic 提升流畅度
   transition: max-height 0.5s cubic-bezier(0.65, 0, 0.35, 1), background-color 0.3s;
@@ -48,6 +50,26 @@ div[class*="language-"] {
   transform: translateZ(0);
   backface-visibility: hidden;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);  // 浅色阴影，适配亮色背景
+
+  // 🆕 初始化时禁用动画，避免刷新时看到折叠动画
+  &.initializing {
+    transition: none !important;
+
+    .code-block-overlay {
+      transition: none !important;
+    }
+  }
+
+  // 🆕 移动端增加底部间距，确保"查看更多"按钮完全可见
+  @media (max-width: 960px) {
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+  }
+
+  @media (max-width: 640px) {
+    margin-bottom: 28px;
+    padding-bottom: 10px;
+  }
 
   // 代码内容区域需要上边距，为三个圆点和语言标签留出空间
   pre,
@@ -206,6 +228,16 @@ div[class*="language-"] {
     left: 0;
     right: 0;
     height: 70px;
+
+    // 🆕 移动端增加高度，更易看到和点击
+    @media (max-width: 960px) {
+      height: 80px;
+    }
+
+    @media (max-width: 640px) {
+      height: 90px;
+    }
+
     background: linear-gradient(rgba(10, 10, 10, 0), rgba(10, 10, 10, 0.95));
     z-index: 10;
     display: flex; // 始终保持flex布局
@@ -518,7 +550,9 @@ pre.chroma,
     width: 100% !important;
     min-width: 0 !important;
     // 容器不滚动，完全隐藏溢出（修复移动端下拉空白问题）
-    overflow: hidden !important;
+    overflow-y: hidden !important;  // 禁止垂直滚动
+    overflow-x: auto !important;    // 保持水平滚动
+    touch-action: pan-x !important;  // 移动端强制横向滑动，覆盖全局 pan-y
     box-sizing: border-box !important;
     position: relative !important;
 
@@ -544,7 +578,7 @@ pre.chroma,
       // 内容区域可以横向滚动
       overflow-x: auto !important;
       overflow-y: hidden !important;
-      -webkit-overflow-scrolling: touch;
+      // -webkit-overflow-scrolling: touch;  // 移除：导致移动端折叠代码块仍可垂直滚动
       box-sizing: border-box !important;
 
       code {

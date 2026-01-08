@@ -386,11 +386,17 @@
   }
 
   /**
-   * 添加折叠/展开功能（批量读写分离优化）
+   * 添加折叠/展开功能（批量读写分离优化 + localStorage状态持久化）
    */
   function addToggleFeature(block) {
     // 如果已经有箭头，跳过
     if (block.querySelector('.code-arrow')) return;
+
+    // 🆕 生成代码块唯一ID（基于DOM位置）
+    if (!block.dataset.blockId) {
+      block.dataset.blockId = `code-block-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    }
+    const blockId = block.dataset.blockId;
 
     // 预先创建箭头和遮罩层元素（减少DOM操作）
     const arrow = document.createElement('div');
@@ -414,16 +420,24 @@
       // 批量写入阶段（第二个 rAF）
       requestAnimationFrame(() => {
         if (needsCollapse) {
+          // 🆕 添加 .initializing 类，禁用初始动画
+          block.classList.add('initializing');
+
           // 添加遮罩层
           if (overlay) {
             block.appendChild(overlay);
           }
 
-          // 添加点击事件
-          setupToggle(arrow, block, originalHeight);
+          // 🆕 修改：传入blockId以支持localStorage
+          setupToggle(arrow, block, originalHeight, blockId);
 
           // 添加箭头
           block.appendChild(arrow);
+
+          // 🆕 下一帧移除 .initializing 类，恢复动画
+          requestAnimationFrame(() => {
+            block.classList.remove('initializing');
+          });
         } else {
           // 不需要折叠功能，清理预创建的元素
           arrow.remove();
@@ -450,9 +464,9 @@
   }
 
   /**
-   * 设置折叠/展开功能（优化版：使用 max-height 提升性能 + 批量读写分离）
+   * 设置折叠/展开功能（优化版：使用 max-height 提升性能 + 批量读写分离 + localStorage状态持久化）
    */
-  function setupToggle(arrow, block, originalHeight) {
+  function setupToggle(arrow, block, originalHeight, blockId) {
     // 获取响应式配置
     const responsiveConfig = getResponsiveConfig();
     const { collapseHeight, overlayHeight } = responsiveConfig;
@@ -464,7 +478,10 @@
     const overlay = block.querySelector('.code-block-overlay');
     const foldedHeight = config.overlay ? overlayHeight : config.foldHeight;
 
-    // 切换函数（优化版：使用 max-height + requestAnimationFrame）
+    // 🆕 读取保存的状态
+    const savedState = localStorage.getItem(`code-fold-${blockId}`);
+
+    // 切换函数（优化版：使用 max-height + requestAnimationFrame + localStorage）
     const toggle = () => {
       const isFolded = arrow.classList.contains('fold');
 
@@ -483,16 +500,31 @@
           overlay.classList.toggle('visible', !isFolded);
         }
       });
+
+      // 🆕 保存状态到localStorage
+      const newState = isFolded ? 'expanded' : 'folded';
+      localStorage.setItem(`code-fold-${blockId}`, newState);
     };
 
     // 绑定点击事件
     arrow.addEventListener('click', toggle);
 
-    // 判断是否需要自动折叠（使用响应式阈值）
+    // 🆕 修改：根据localStorage状态决定初始状态
     const shouldCollapse = originalHeight > collapseHeight;
 
     if (shouldCollapse) {
-      toggle(); // 自动折叠
+      // 默认折叠，除非用户之前展开过
+      const shouldFold = savedState !== 'expanded';
+
+      if (shouldFold) {
+        // 直接应用折叠状态，无动画
+        block.style.maxHeight = `${foldedHeight}px`;
+        arrow.classList.add('fold');
+        if (overlay) {
+          overlay.classList.add('visible');
+        }
+      }
+      // 如果savedState === 'expanded'，保持展开状态，无需额外操作
     }
   }
 
