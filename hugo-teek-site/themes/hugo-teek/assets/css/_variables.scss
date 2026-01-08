@@ -30,7 +30,7 @@
   --vp-c-text-1: #1f2937;
   --vp-c-text-2: #6b7280;
   --vp-sidebar-width: 280px;
-  --vp-sidebar-bg-color: rgba(255, 255, 255, 0.88);
+  --vp-sidebar-bg-color: transparent;
 
   // Teek theme variable aliases (tk- prefix for VitePress Teek compatibility)
   --tk-bg-color: var(--bg-color);
@@ -100,7 +100,7 @@
   --tk-layout-page-max-width: 100%; // 默认页面最大宽度
   --tk-layout-doc-max-width: 100%; // 默认文档内容最大宽度（保持良好阅读体验）
   --tk-sidebar-trigger-doc-offset: 0px;
-  --vp-sidebar-bg-color: rgba(15, 24, 42, 0.92);
+  --vp-sidebar-bg-color: transparent;
   --vp-c-brand-1: #22d3ee;
   --vp-c-brand-2: #38bdf8;
   --vp-c-border: rgba(56, 189, 248, 0.35);
