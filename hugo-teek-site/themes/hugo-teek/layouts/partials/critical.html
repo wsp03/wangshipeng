@@ -248,4 +248,59 @@ body,
 .home-content-section {
   transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
+
+/* ========================================
+   9. Simple Sidebar 关键样式 - 防止FOUC
+   ======================================== */
+
+.simple-sidebar {
+  width: 280px;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--vp-sidebar-bg-color, #fff);
+  transition: width 0.25s ease;
+}
+
+/* 子节点默认隐藏 */
+.simple-sidebar__children {
+  display: none;
+  padding-left: 16px;
+}
+
+/* 展开时显示子节点 */
+.simple-sidebar__item.is-expanded > .simple-sidebar__children {
+  display: block;
+}
+
+/* 箭头旋转动画 */
+.simple-sidebar__chevron {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  margin-right: 4px;
+}
+
+.simple-sidebar__item.is-expanded > .simple-sidebar__item-inner .simple-sidebar__chevron {
+  transform: rotate(90deg);
+}
+
+/* 激活状态样式 */
+.simple-sidebar__item.is-active > .simple-sidebar__item-inner {
+  background-color: var(--vp-c-brand-soft, rgba(100, 108, 255, 0.14));
+  color: var(--vp-c-brand, #646cff);
+  font-weight: 600;
+}
+
+/* Item基础布局 */
+.simple-sidebar__item-inner {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* 暗黑模式支持 */
+.dark-mode .simple-sidebar {
+  background: var(--vp-sidebar-bg-color, #1e1e20);
+}
 </style>

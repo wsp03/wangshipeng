@@ -70,7 +70,29 @@ class PjaxLite {
     // 特殊路径
     if (href.includes('admin-center')) return false;
 
+    // 🆕 检测跨分类导航：强制完整刷新
+    const currentCategory = this.extractCategory(location.pathname);
+    const targetCategory = this.extractCategory(href);
+
+    if (currentCategory && targetCategory && currentCategory !== targetCategory) {
+      console.log('[PjaxLite] 跨分类导航，使用完整刷新:', currentCategory, '→', targetCategory);
+      return false;
+    }
+
     return true;
+  }
+
+  /**
+   * 🆕 提取URL的第一级分类
+   * 例如: /docs/linux/... → "docs"
+   *       /topic/blog/... → "topic"
+   */
+  extractCategory(path) {
+    // 移除query和hash
+    const cleanPath = path.split('?')[0].split('#')[0];
+    // 提取第一级路径
+    const match = cleanPath.match(/^\/([^\/]+)/);
+    return match ? match[1] : '';
   }
 
   /**

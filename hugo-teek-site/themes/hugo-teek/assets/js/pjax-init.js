@@ -56,6 +56,12 @@
 
       // === 优先级1：立即执行 - 关键路径脚本 ===
 
+      // 🆕 Simple Sidebar重新初始化（同分类内切换）
+      if (window.simpleSidebarReinit) {
+        console.log('[Pjax] 📂 重新初始化sidebar激活状态');
+        window.simpleSidebarReinit();
+      }
+
       // 侧边栏折叠交互
       // 注释掉：sidebar-dynamic.js 已经有完整的 Pjax 钩子和事件绑定
       // if (window.initSidebarToggle) {

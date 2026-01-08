@@ -15,13 +15,24 @@
   // ========================================
 
   function initActivePath() {
-    const currentPath = sidebar.dataset.currentPath;
-    if (!currentPath) return;
+    // 🔥 直接从URL读取，无需依赖data-current-path
+    let currentPath = window.location.pathname;
 
-    const activeItem = sidebar.querySelector(`[data-path="${currentPath}"]`);
+    // 🔥 标准化路径：移除尾部斜杠（统一格式）
+    currentPath = currentPath.replace(/\/$/, '');
+
+    console.log('[SimpleSidebar] 当前路径:', currentPath);
+
+    // 🔥 尝试精确匹配
+    let activeItem = sidebar.querySelector(`[data-path="${currentPath}"]`);
+
+    // 🔥 如果没找到，尝试带尾部斜杠的版本
+    if (!activeItem) {
+      activeItem = sidebar.querySelector(`[data-path="${currentPath}/"]`);
+    }
 
     if (activeItem) {
-      console.log('[SimpleSidebar] 找到激活项:', currentPath);
+      console.log('[SimpleSidebar] 找到激活项:', activeItem.dataset.path);
       activeItem.classList.add('is-active');
 
       // 展开所有父级
@@ -37,6 +48,8 @@
         }
         parent = parent.parentElement;
       }
+    } else {
+      console.warn('[SimpleSidebar] 未找到匹配项:', currentPath);
     }
   }
 
@@ -103,5 +116,24 @@
   bindLinkEvents();
 
   console.log('[SimpleSidebar] 初始化完成');
+
+  // ========================================
+  // 4. Pjax支持：页面切换后重新初始化
+  // ========================================
+
+  function reinitAfterPjax() {
+    console.log('[SimpleSidebar] Pjax导航，重新初始化激活状态');
+
+    // 清除旧的激活状态
+    sidebar.querySelectorAll('.is-active').forEach(el => {
+      el.classList.remove('is-active');
+    });
+
+    // 重新初始化激活路径
+    initActivePath();
+  }
+
+  // 暴露给Pjax钩子使用
+  window.simpleSidebarReinit = reinitAfterPjax;
 
 })();
