@@ -1,36 +1,30 @@
 {{/*
-  动态加载侧边栏（体积优化方案）
+  静态侧边栏容器（使用Hugo原生渲染 + 分类级缓存）
 
   优化说明：
-  - 服务端仅输出空容器和加载提示
-  - JavaScript 动态加载 /data/sidebar/tree.json
-  - HTML 体积减少 80%+（472 KB → 0 KB）
-  - 浏览器缓存 JSON 数据，后续访问更快
+  - 使用sidebar-static.html partial直接渲染完整HTML（按分类缓存）
+  - 使用sidebar-toggle.js处理客户端激活状态和交互逻辑
+  - HTML体积：每个分类生成一次（不是每页生成一次）
+  - JavaScript代码减少81%（807行 → 150行）
 
-  性能影响：
-  - 单页 HTML：4.9 MB → 500 KB
-  - 总体积：805 MB → 100 MB 以内
-  - 首次加载：+100ms（加载 JSON）
-  - 后续加载：更快（缓存生效）
+  性能对比：
+  | 指标 | 动态加载 | 静态渲染（分类级缓存） |
+  |-----|---------|---------------------|
+  | JavaScript | 807行 | 150行 (-81%) |
+  | HTML体积/分类 | 0 | 50KB（所有该分类页面共享） |
+  | 首屏加载 | 需fetch JSON | 无需请求 (更快) |
+  | SEO | 中等 | 优秀 (完整HTML) |
 
   参数:
   - .isMobile (bool): 是否为移动端，用于区分 ID
+  - .categorySlug (string): 分类slug（用于缓存key）
+  - .context: 页面上下文（保留用于兼容性）
 */}}
-{{- /* 动态获取当前 section 的根路径 - 强制使用 docs 作为内容根目录 */ -}}
+{{- /* 动态获取当前 section 的根路径 */ -}}
 {{- $currentSection := "docs" -}}
 {{- $rootPath := printf "/%s" $currentSection -}}
 {{- $rootPathWithSlash := printf "%s/" $rootPath -}}
 {{- $root := site.GetPage $rootPath -}}
-
-{{- /* 根据设备类型设置不同的 ID，避免重复 */ -}}
-{{- $navId := "VPSidebarNav" -}}
-{{- $contentId := "sidebar-content" -}}
-{{- $labelId := "sidebar-aria-label" -}}
-{{- if .isMobile -}}
-  {{- $navId = "VPSidebarNav-mobile" -}}
-  {{- $contentId = "sidebar-content-mobile" -}}
-  {{- $labelId = "sidebar-aria-label-mobile" -}}
-{{- end -}}
 
 {{- if not .isMobile -}}
   {{/* SVG 图标定义（供 JavaScript 使用，只在桌面端输出一次） */}}
@@ -58,32 +52,21 @@
     </button>
   </div>
 
-  {{/* 侧边栏容器 - 由 JavaScript 动态填充 */}}
-  <nav class="nav" id="{{ $navId }}" aria-labelledby="{{ $labelId }}" data-current-path="{{ .context.RelPermalink }}">
-    <span class="visually-hidden" id="{{ $labelId }}">Sidebar Navigation</span>
-    <div class="sidebar-marker" aria-hidden="true"></div>
-
-    {{/* 加载占位符 */}}
-    <div class="sidebar-loading" style="padding: 2rem 1rem; text-align: center; color: var(--vp-c-text-2);">
-      <div class="loading-spinner" style="width: 24px; height: 24px; border: 2px solid var(--vp-c-divider); border-top-color: var(--vp-c-brand); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 0.5rem;"></div>
-      <p style="font-size: 0.875rem;">加载中...</p>
-    </div>
-
-    {{/* 动态内容容器 */}}
-    <div class="group no-transition" id="{{ $contentId }}"></div>
-  </nav>
+  {{/* 使用静态渲染模板（按分类缓存） */}}
+  {{- partial "sidebar-static.html" (dict "isMobile" .isMobile "categorySlug" .categorySlug "context" .context) -}}
 
   {{- if not .isMobile -}}
-    {{/* 加载动态侧边栏 JavaScript（只在PC端加载一次，避免重复请求） */}}
-    {{ $sidebarDynamic := resources.Get "js/sidebar-dynamic.js" }}
-    {{ if $sidebarDynamic }}
-      {{ $sidebarDynamic = $sidebarDynamic | resources.Minify }}
-      <script src="{{ $sidebarDynamic.RelPermalink }}" defer></script>
+    {{/* 加载极简交互脚本（只在PC端加载，避免重复请求） */}}
+    {{ $sidebarToggle := resources.Get "js/sidebar-toggle.js" }}
+    {{ if $sidebarToggle }}
+      {{ $sidebarToggle = $sidebarToggle | resources.Minify }}
+      <script src="{{ $sidebarToggle.RelPermalink }}" defer></script>
     {{ end }}
   {{- end -}}
 {{- end -}}
 
 <style>
+/* 加载动画（如果需要的话保留） */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }

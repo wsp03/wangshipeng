@@ -23,7 +23,17 @@
           {{- end -}}
         {{- end -}}
       {{- end -}}
-      {{ partialCached "docs-sidebar-tree.html" (dict "context" $topSection "isMobile" false) $topSection.RelPermalink }}
+      {{- /* 推断分类slug用于缓存key（按分类缓存而非按页面） */}}
+      {{- $categorySlug := .CurrentSection.Params.category | default "" -}}
+      {{- if not $categorySlug -}}
+        {{- $pathParts := split .RelPermalink "/" -}}
+        {{- range $pathParts -}}
+          {{- if and . (not $categorySlug) -}}
+            {{- $categorySlug = . -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+      {{ partialCached "docs-sidebar-tree.html" (dict "context" $topSection "categorySlug" $categorySlug "isMobile" false) $categorySlug "mobile" false }}
     </aside>
 
     <div id="swup" class="transition-fade">
@@ -76,7 +86,7 @@
     </div>
   </div>
 
-  {{/* 移动端侧边栏抽屉 */}}
-  {{ partialCached "mobile-sidebar-drawer.html" $topSection $topSection.RelPermalink }}
+  {{/* 移动端侧边栏抽屉 - 按分类缓存 */}}
+  {{ partialCached "mobile-sidebar-drawer.html" (dict "context" $topSection "categorySlug" $categorySlug) $categorySlug "mobile" true }}
 </div>
 {{ end }}

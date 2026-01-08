@@ -1,6 +1,6 @@
 hugo-teek-site/public/
 hugo-teek-site/resources/
-!/*.md
+*.md
 !/README.md
 .gocache/
 vitepress-theme-teek-1.5.1/
