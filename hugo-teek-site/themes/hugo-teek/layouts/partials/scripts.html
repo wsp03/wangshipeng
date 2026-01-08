@@ -351,13 +351,6 @@
     <script defer src="{{ $tocResizeJs.RelPermalink }}"></script>
   {{ end }}
 
-  <!-- Sidebar Resize (侧边栏宽度拖拽调整) -->
-  {{ $sidebarResizeJs := resources.Get "js/sidebar-resize.js" }}
-  {{ if $sidebarResizeJs }}
-    {{ $sidebarResizeJs = $sidebarResizeJs | resources.Fingerprint }}
-    <script defer src="{{ $sidebarResizeJs.RelPermalink }}"></script>
-  {{ end }}
-
   <!-- Appreciation Component (docs pages) -->
   {{ if .Site.Params.appreciation.enabled }}
     {{ $appreciationJs := resources.Get "js/appreciation.js" }}

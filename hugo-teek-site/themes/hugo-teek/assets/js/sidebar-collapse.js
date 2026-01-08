@@ -37,11 +37,11 @@
       // 折叠时：将sidebar宽度CSS变量改为60px
       const currentWidth = localStorage.getItem('simple-sidebar-width') || '280';
       localStorage.setItem('simple-sidebar-width-before-collapse', currentWidth);
-      document.documentElement.style.setProperty('--simple-sidebar-width', COLLAPSED_WIDTH + 'px');
+      document.documentElement.style.setProperty('--sidebar-width', COLLAPSED_WIDTH + 'px');
     } else {
       // 展开时：恢复之前的宽度
       const savedWidth = localStorage.getItem('simple-sidebar-width-before-collapse') || '280';
-      document.documentElement.style.setProperty('--simple-sidebar-width', savedWidth + 'px');
+      document.documentElement.style.setProperty('--sidebar-width', savedWidth + 'px');
     }
 
     // 更新按钮状态
@@ -63,7 +63,7 @@
     if (savedState === 'true') {
       // 恢复折叠状态
       document.body.classList.add(COLLAPSED_CLASS);
-      document.documentElement.style.setProperty('--simple-sidebar-width', COLLAPSED_WIDTH + 'px');
+      document.documentElement.style.setProperty('--sidebar-width', COLLAPSED_WIDTH + 'px');
       collapseBtn.setAttribute('aria-expanded', 'false');
       collapseBtn.title = '展开侧边栏';
       console.log('[SidebarCollapse] 恢复折叠状态');

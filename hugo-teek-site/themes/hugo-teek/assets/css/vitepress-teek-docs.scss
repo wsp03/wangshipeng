@@ -664,6 +664,7 @@ body.sidebar-collapsed {
   display: flex !important;  // 确保flex布局
   flex-direction: row !important;  // 确保横向排列
   width: 100% !important;
+  overflow-x: hidden !important;  // 防止横向滚动条
   // 移除最大宽度限制，让容器充满整个视口
   // max-width: 1440px;
   // 移除居中对齐，让容器贴近左侧
@@ -679,6 +680,7 @@ body.sidebar-collapsed {
   width: var(--sidebar-width, 300px);
   flex-shrink: 0;  // 防止被压缩
   align-self: flex-start;  // 顶部对齐
+  overflow-x: hidden;  // 防止sidebar内容横向溢出
   z-index: 10;
 }
 

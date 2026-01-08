@@ -18,7 +18,7 @@
   // 元素引用
   // ========================================
 
-  const sidebar = document.querySelector('.docs-sidebar');
+  const sidebar = document.querySelector('.VPSidebar');
   const handle = document.querySelector('.simple-sidebar__resize-handle');
 
   if (!sidebar || !handle) {
@@ -45,7 +45,7 @@
     width = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, width));
 
     // 使用CSS变量统一控制宽度
-    document.documentElement.style.setProperty('--simple-sidebar-width', width + 'px');
+    document.documentElement.style.setProperty('--sidebar-width', width + 'px');
 
     return width;
   }
