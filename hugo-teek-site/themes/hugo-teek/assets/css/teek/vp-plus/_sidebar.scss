@@ -4,11 +4,13 @@
 
 .VPSidebar .nav .item p.text {
   font-size: 15px;
-  transition: transform 0.2s ease;
+  transition: padding-left 0.2s ease;
 }
 
 .VPSidebar .nav .item p.text:hover {
-  transform: translateX(4px);
+  /* 彻底禁用hover位移效果 */
+  padding-left: 0 !important;
+  transform: none !important;
 }
 
 .VPSidebar .VPSidebarItem.level-0 > .items {

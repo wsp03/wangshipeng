@@ -144,12 +144,13 @@
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 {{ end }}
 
-<!-- 文档库专用样式 - VitePress Teek Theme（异步加载）-->
+<!-- 文档库专用样式 - VitePress Teek Theme + Simple Sidebar（异步加载）-->
 {{ $isDocs := .Scratch.Get "isDocs" | default false }}
 {{ if $isDocs }}
   {{ $base := resources.Get "css/teek/style.css" }}
   {{ $custom := resources.Get "css/vitepress-teek-docs.scss" | css.Sass | resources.Minify }}
-  {{ $docsStyle := slice $base $custom | resources.Concat "css/vitepress-teek-docs.css" | resources.Minify | resources.Fingerprint }}
+  {{ $simpleSidebar := resources.Get "css/simple-sidebar.scss" | css.Sass | resources.Minify }}
+  {{ $docsStyle := slice $base $custom $simpleSidebar | resources.Concat "css/vitepress-teek-docs.css" | resources.Minify | resources.Fingerprint }}
   <link rel="preload" href="{{ $docsStyle.RelPermalink }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="{{ $docsStyle.RelPermalink }}"></noscript>
 {{ end }}

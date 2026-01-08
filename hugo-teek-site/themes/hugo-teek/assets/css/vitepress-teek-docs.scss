@@ -991,7 +991,7 @@ body.sidebar-collapsed {
 .VPSidebarItem .item:hover {
   background: rgba(66, 133, 244, 0.1);
   color: var(--vp-c-text-1);
-  transform: translateX(3px);
+  /* transform 已移除 - 只保留背景色和阴影效果，避免点击后元素向右移动 */
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
@@ -1014,6 +1014,16 @@ body.sidebar-collapsed {
 .VPSidebarItem.is-link .item.is-active {
   color: var(--vp-c-text-1);
   font-weight: 600;
+}
+
+/* 🔧 增强修复：彻底禁止text元素位移效果（同时覆盖is-active和hover状态） */
+.VPSidebarItem.is-link .item.is-active .text,
+.VPSidebarItem .item.is-active .text,
+.VPSidebarItem.is-link .item:hover .text,
+.VPSidebarItem.is-link .item.is-active:hover .text {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  transform: none !important;
 }
 
 /* 激活文章的左侧蓝色指示条 - 已禁用 */
@@ -1078,12 +1088,11 @@ body.sidebar-collapsed {
   line-height: 1.5;
   margin: 0;
   padding: 0;
-  transition: transform 0.2s ease-in-out;
+  /* transition 已移除 - 避免与 _sidebar.scss 中的 padding-left transition 冲突 */
 }
 
-.VPSidebar .nav .item p.text:hover {
-  transform: translate(4px);
-}
+/* 已移除 .text:hover 的 transform 样式，避免文本向右移动
+   如需hover效果，使用 _sidebar.scss 中的 padding-left 实现 */
 
 /* 确保所有子级标题不会太大 */
 .VPSidebarItem h2,
@@ -1302,13 +1311,10 @@ body.sidebar-collapsed {
   background: linear-gradient(180deg, rgba(66, 133, 244, 0.8), rgba(66, 133, 244, 0.45));
 }
 
-.VPSidebarItem.is-link .item:hover p.text {
-  transform: translateX(2px);
-}
+/* 已删除: .VPSidebarItem.is-link .item:hover p.text 的 transform 规则，避免hover时文本向右移动 */
 
-.VPSidebarItem .item p.text {
-  transition: transform 0.2s ease;
-}
+/* 已删除: .VPSidebarItem .item p.text 的 transition 定义，避免transform过渡动画 */
+
 
 .dark-mode .VPSidebarItem .item {
   color: rgba(226, 232, 240, 0.75);
