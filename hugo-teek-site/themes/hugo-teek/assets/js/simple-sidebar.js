@@ -29,6 +29,11 @@
       while (parent && parent !== sidebar) {
         if (parent.classList.contains('simple-sidebar__item')) {
           parent.classList.add('is-expanded');
+          // 同时更新aria-expanded属性
+          const itemInner = parent.querySelector(':scope > .simple-sidebar__item-inner');
+          if (itemInner) {
+            itemInner.setAttribute('aria-expanded', 'true');
+          }
         }
         parent = parent.parentElement;
       }

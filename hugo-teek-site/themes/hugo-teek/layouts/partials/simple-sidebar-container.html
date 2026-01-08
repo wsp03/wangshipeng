@@ -19,12 +19,33 @@
   {{- if and $sidebarData $sidebarData.tree -}}
     {{- /* 渲染sidebar容器 */ -}}
     <div class="simple-sidebar" data-current-path="{{ $currentPath }}">
+      {{- /* 新增：Collapse按钮 */ -}}
+      <div class="simple-sidebar__header">
+        <button class="simple-sidebar__collapse-btn"
+                id="sidebar-collapse"
+                title="折叠侧边栏"
+                aria-label="折叠/展开侧边栏"
+                aria-expanded="true">
+          <svg class="simple-sidebar__collapse-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2"></line>
+            <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2"></line>
+            <line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2"></line>
+          </svg>
+        </button>
+      </div>
+
       <nav class="simple-sidebar__nav" id="VPSidebarNav" aria-label="文档导航">
         <ul class="simple-sidebar__tree">
           {{- range $sidebarData.tree -}}
             {{- partial "sidebar-node.html" (dict "node" . "currentPath" $currentPath) -}}
           {{- end -}}
         </ul>
+
+        {{- /* 新增：Resize Handle */ -}}
+        <div class="simple-sidebar__resize-handle"
+             aria-label="拖拽调整侧边栏宽度"
+             role="separator"
+             aria-orientation="vertical"></div>
       </nav>
     </div>
   {{- else -}}

@@ -10,7 +10,8 @@
 }
 
 .simple-sidebar__nav {
-  /* 导航容器 */
+  width: 100%;
+  position: relative;  /* 为resize-handle提供定位上下文 */
 }
 
 .simple-sidebar__tree,
@@ -146,6 +147,136 @@
 
 .dark-mode .simple-sidebar__empty-message {
   color: rgba(255, 255, 255, 0.5);
+}
+
+// ========================================
+// Sidebar Header (collapse按钮容器)
+// ========================================
+
+.simple-sidebar__header {
+  position: relative;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  margin-bottom: 8px;
+}
+
+.dark-mode .simple-sidebar__header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+// ========================================
+// Collapse按钮
+// ========================================
+
+.simple-sidebar__collapse-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--vp-c-text-2);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background: var(--vp-c-brand-soft, rgba(66, 133, 244, 0.1));
+    color: var(--vp-c-brand-1, #4285f4);
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.dark-mode .simple-sidebar__collapse-btn {
+  &:hover {
+    background: var(--vp-c-brand-soft, rgba(96, 165, 250, 0.15));
+    color: var(--vp-c-brand-1, #60a5fa);
+  }
+}
+
+// ========================================
+// Resize Handle
+// ========================================
+
+.simple-sidebar__resize-handle {
+  position: absolute;
+  right: -4px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  cursor: col-resize;
+  background: transparent;
+  transition: background 0.2s ease;
+  z-index: 100;
+
+  &:hover {
+    background: var(--vp-c-brand-1, #4285f4);
+  }
+
+  &.is-dragging {
+    background: var(--vp-c-brand-1, #4285f4);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: 0;
+    bottom: 0;
+    width: 12px;
+    cursor: col-resize;
+  }
+}
+
+.dark-mode .simple-sidebar__resize-handle {
+  &:hover,
+  &.is-dragging {
+    background: var(--vp-c-brand-1, #60a5fa);
+  }
+}
+
+// ========================================
+// Collapsed状态（整个sidebar收起）
+// ========================================
+
+body.simple-sidebar-collapsed {
+  // 只需要隐藏sidebar内容，宽度由CSS变量控制
+  .simple-sidebar__nav {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .simple-sidebar__header {
+    opacity: 1;
+    pointer-events: all;
+    // 居中显示按钮
+    justify-content: center;
+  }
+
+  // 隐藏resize handle（折叠状态不需要调整宽度）
+  .simple-sidebar__resize-handle {
+    display: none;
+  }
+
+  // 限制sidebar最小宽度为60px
+  .docs-sidebar {
+    min-width: 60px;
+    max-width: 60px;
+  }
 }
 
 // ========================================

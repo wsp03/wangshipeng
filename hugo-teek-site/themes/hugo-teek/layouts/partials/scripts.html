@@ -308,6 +308,20 @@
     <script defer src="{{ $simpleSidebarJs.RelPermalink }}"></script>
   {{ end }}
 
+  <!-- Sidebar Resize功能 -->
+  {{ $sidebarResizeJs := resources.Get "js/sidebar-resize.js" }}
+  {{ if $sidebarResizeJs }}
+    {{ $sidebarResizeJs = $sidebarResizeJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $sidebarResizeJs.RelPermalink }}"></script>
+  {{ end }}
+
+  <!-- Sidebar Collapse功能 -->
+  {{ $sidebarCollapseJs := resources.Get "js/sidebar-collapse.js" }}
+  {{ if $sidebarCollapseJs }}
+    {{ $sidebarCollapseJs = $sidebarCollapseJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $sidebarCollapseJs.RelPermalink }}"></script>
+  {{ end }}
+
   {{/* 旧版sidebar-dynamic.js已被simple-sidebar.js替代
   {{ $sidebarDynamicJs := resources.Get "js/sidebar-dynamic.js" }}
   {{ if $sidebarDynamicJs }}
