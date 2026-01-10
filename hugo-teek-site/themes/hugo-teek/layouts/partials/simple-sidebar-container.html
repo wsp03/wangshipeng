@@ -1,5 +1,6 @@
 {{- $currentPath := .context.RelPermalink -}}
 {{- $categorySlug := .categorySlug | default "" -}}
+{{- $isMobile := .isMobile | default false -}}
 
 {{- /* 读取categories.json，确定当前页面所属分类 */ -}}
 {{- $categoriesData := .context.Site.Data.sidebar.categories -}}
@@ -18,8 +19,9 @@
 
   {{- if and $sidebarData $sidebarData.tree -}}
     {{- /* 渲染sidebar容器 */ -}}
-    <div class="simple-sidebar">
-      {{- /* 新增：Collapse按钮 */ -}}
+    <div class="simple-sidebar{{ if $isMobile }} simple-sidebar--mobile{{ end }}">
+      {{- /* Collapse按钮（仅PC端） */ -}}
+      {{- if not $isMobile -}}
       <div class="simple-sidebar__header">
         <button class="simple-sidebar__collapse-btn"
                 id="sidebar-collapse"
@@ -33,6 +35,7 @@
           </svg>
         </button>
       </div>
+      {{- end -}}
 
       <nav class="simple-sidebar__nav" id="VPSidebarNav" aria-label="文档导航">
         <ul class="simple-sidebar__tree">
@@ -41,11 +44,13 @@
           {{- end -}}
         </ul>
 
-        {{- /* 新增：Resize Handle */ -}}
+        {{- /* Resize Handle（仅PC端） */ -}}
+        {{- if not $isMobile -}}
         <div class="simple-sidebar__resize-handle"
              aria-label="拖拽调整侧边栏宽度"
              role="separator"
              aria-orientation="vertical"></div>
+        {{- end -}}
       </nav>
     </div>
   {{- else -}}

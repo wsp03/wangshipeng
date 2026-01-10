@@ -62,17 +62,6 @@
 }
 
 // ========================================
-// Emoji 图标样式
-// ========================================
-
-.simple-sidebar__icon {
-  font-size: 16px;
-  line-height: 1;
-  flex-shrink: 0;
-  /* Emoji原生显示，无需颜色控制 */
-}
-
-// ========================================
 // 折叠箭头（Unicode字符）
 // ========================================
 
@@ -81,13 +70,28 @@
   line-height: 1;
   flex-shrink: 0;
   color: rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, color 0.2s ease;
   display: inline-block;
+  margin-left: 4px;  // 左侧间距，让箭头与文字分隔
 }
 
 /* 🔥 关键：只旋转箭头，不影响其他元素 */
 .simple-sidebar__item.is-expanded > .simple-sidebar__item-inner .simple-sidebar__chevron {
   transform: rotate(90deg);
+}
+
+/* Hover效果 - 箭头颜色加深 */
+.simple-sidebar__item-inner:hover .simple-sidebar__chevron {
+  color: rgba(0, 0, 0, 0.8);
+}
+
+/* 暗色模式支持 */
+.dark-mode .simple-sidebar__chevron {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.dark-mode .simple-sidebar__item-inner:hover .simple-sidebar__chevron {
+  color: rgba(255, 255, 255, 0.8);
 }
 
 // ========================================

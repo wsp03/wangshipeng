@@ -120,54 +120,34 @@
     border-radius: 2px;
   }
 
-  // 内部的侧边栏内容需要去掉原有的样式
-  .nav {
-    position: static !important;
-    width: 100% !important;
-    height: auto !important;
-    padding: 0 !important;
-    overflow: visible !important;
+  // 移动端simple-sidebar优化
+  .simple-sidebar {
+    padding: 0;  // 移动端无需额外padding
   }
 
-  .sidebar-header {
-    display: none !important;  // 隐藏折叠按钮
+  .simple-sidebar__header {
+    display: none;  // 移动端隐藏折叠按钮
   }
 
-  // 修复移动端图标容器过大的问题
-  .sidebar-icon {
-    width: 16px !important;
-    height: 16px !important;
-    min-width: 16px !important;
-    min-height: 16px !important;
-    max-width: 16px !important;
-    max-height: 16px !important;
+  .simple-sidebar__resize-handle {
+    display: none;  // 移动端隐藏拖拽手柄
   }
 
-  .sidebar-icon--folder {
-    width: 16px !important;
-    height: 16px !important;
+  // 增加触摸目标大小（适合移动端）
+  .simple-sidebar__item-inner {
+    padding: 10px 12px;  // 比PC端稍大，适合触摸
+    min-height: 44px;    // iOS推荐的最小触摸目标
   }
 
-  .sidebar-icon--doc {
-    width: 15px !important;
-    height: 15px !important;
+  // 字体大小微调
+  .simple-sidebar__title,
+  .simple-sidebar__link {
+    font-size: 15px;  // 比PC端稍大
   }
 
-  // 确保图标SVG不会被放大
-  .sidebar-icon svg {
-    width: 100% !important;
-    height: 100% !important;
-    display: block !important;
-  }
-
-  // 优化侧边栏项的间距和图标大小
-  .VPSidebarItem .item {
-    gap: 8px !important;
-    padding: 8px 10px !important;
-  }
-
-  .VPSidebarItem.level-0 > .item {
-    padding: 10px 12px !important;
+  // 箭头大小微调
+  .simple-sidebar__chevron {
+    font-size: 11px;  // 比PC端稍大
   }
 }
 

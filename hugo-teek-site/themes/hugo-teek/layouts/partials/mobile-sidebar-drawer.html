@@ -12,9 +12,9 @@
       </button>
     </div>
 
-    {{/* 侧边栏内容 */}}
+    {{/* 侧边栏内容（使用simple-sidebar系统） */}}
     <div class="mobile-sidebar-drawer__content">
-      {{ partial "docs-sidebar-tree.html" (dict "context" .context "categorySlug" .categorySlug "isMobile" true) }}
+      {{ partial "simple-sidebar-container.html" (dict "context" .context "categorySlug" .categorySlug "isMobile" true) }}
     </div>
   </div>
 </div>

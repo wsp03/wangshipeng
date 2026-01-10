@@ -9,25 +9,16 @@
   {{- /* 链接或文件夹标题 */ -}}
   <div class="simple-sidebar__item-inner"{{ if $hasChildren }} role="button" aria-expanded="false"{{ end }}>
 
-    {{- /* Emoji图标：文件夹或文件 */ -}}
-    <span class="simple-sidebar__icon">
-      {{- if $node.isFolder -}}
-        📁
-      {{- else -}}
-        📃
-      {{- end -}}
-    </span>
-
-    {{- /* 折叠箭头（仅文件夹，用于视觉提示） */ -}}
-    {{- if $hasChildren -}}
-      <span class="simple-sidebar__chevron" aria-hidden="true">▶</span>
-    {{- end -}}
-
     {{- /* 标题/链接 */ -}}
     {{- if $node.isFolder -}}
       <span class="simple-sidebar__title">{{ $node.title }}</span>
     {{- else -}}
       <a href="{{ $node.relPermalink }}" class="simple-sidebar__link">{{ $node.title }}</a>
+    {{- end -}}
+
+    {{- /* 折叠箭头（仅文件夹，紧贴文字右侧） */ -}}
+    {{- if $hasChildren -}}
+      <span class="simple-sidebar__chevron" aria-hidden="true">▶</span>
     {{- end -}}
   </div>
 

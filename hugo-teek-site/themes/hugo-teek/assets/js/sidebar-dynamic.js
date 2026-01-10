@@ -216,69 +216,89 @@
     return section;
   }
 
-  // 展开包含当前页面的路径
+  // 展开包含当前页面的路径（支持新旧两种系统）
   function expandActivePath(container, currentPath) {
     // 🎯 标准化当前路径
     const normalizedCurrentPath = currentPath.replace(/\/$/, '');
-    
+
     // 查找匹配的激活项（使用 data-path 属性）
     const activeItems = container.querySelectorAll(`[data-path]`);
     let foundCount = 0;
-    
+
     activeItems.forEach(item => {
       const itemPath = item.getAttribute('data-path');
       if (itemPath) {
         const normalizedItemPath = itemPath.replace(/\/$/, '');
         if (normalizedItemPath === normalizedCurrentPath) {
           foundCount++;
-          
-          // 向上查找所有父节点并展开
-          let parent = item.closest('.VPSidebarItem.collapsible');
-          let expandCount = 0;
 
-          while (parent) {
-            parent.classList.remove('collapsed');
-            parent.classList.add('expanded');
-            const button = parent.querySelector('.item[role="button"]');
-            if (button) {
-              button.setAttribute('aria-expanded', 'true');
+          // 🎯 检测是新系统还是旧系统
+          const isSimpleSidebar = item.classList.contains('simple-sidebar__item');
+
+          if (isSimpleSidebar) {
+            // 新的simple-sidebar系统
+            // 向上查找所有父节点并展开
+            let parent = item.closest('.simple-sidebar__item.has-children');
+            let expandCount = 0;
+
+            while (parent) {
+              parent.classList.add('is-expanded');
+              const button = parent.querySelector('.simple-sidebar__item-inner[role="button"]');
+              if (button) {
+                button.setAttribute('aria-expanded', 'true');
+              }
+
+              expandCount++;
+              // 继续向上查找父节点
+              parent = parent.parentElement.closest('.simple-sidebar__item.has-children');
             }
 
-            // 确保子容器展开（由 CSS 类 .expanded 控制，无需手动设置 maxHeight）
-            // const itemsContainer = parent.querySelector('.items');
-            // if (itemsContainer) {
-            //   itemsContainer.style.maxHeight = '9999px';
-            // }
+            // 标记为活动状态
+            item.classList.add('is-active');
+          } else {
+            // 旧的VP系统
+            // 向上查找所有父节点并展开
+            let parent = item.closest('.VPSidebarItem.collapsible');
+            let expandCount = 0;
 
-            expandCount++;
-            parent = parent.parentElement.closest('.VPSidebarItem.collapsible');
-          }
+            while (parent) {
+              parent.classList.remove('collapsed');
+              parent.classList.add('expanded');
+              const button = parent.querySelector('.item[role="button"]');
+              if (button) {
+                button.setAttribute('aria-expanded', 'true');
+              }
 
-          // 标记为活动状态（统一使用 is-active 类）
-          item.classList.add('is-active');
-          const itemElement = item.querySelector('.item');
-          if (itemElement) {
-            itemElement.classList.add('is-active');
+              expandCount++;
+              parent = parent.parentElement.closest('.VPSidebarItem.collapsible');
+            }
+
+            // 标记为活动状态（统一使用 is-active 类）
+            item.classList.add('is-active');
+            const itemElement = item.querySelector('.item');
+            if (itemElement) {
+              itemElement.classList.add('is-active');
+            }
           }
         }
       }
     });
   }
 
-  // 滚动到当前激活的侧边栏项
+  // 滚动到当前激活的侧边栏项（支持新旧两种系统）
   function scrollToActiveItem(container) {
-    // 查找当前激活的项（可能是链接或父容器）
-    const activeItem = container.querySelector('.VPSidebarItem.is-active');
+    // 查找当前激活的项（支持新旧两种系统）
+    const activeItem = container.querySelector('.simple-sidebar__item.is-active, .VPSidebarItem.is-active');
 
     if (!activeItem) {
       return;
     }
 
-    // 🎯 查找滚动容器 - 优先选择 .VPSidebar .nav
+    // 🎯 查找滚动容器
     let scrollContainer = null;
 
-    // 1. PC端：直接选择 .VPSidebar .nav（这是真正的滚动容器）
-    scrollContainer = document.querySelector('.VPSidebar .nav');
+    // 1. PC端：直接选择 .VPSidebar .nav 或 .simple-sidebar__nav
+    scrollContainer = document.querySelector('.VPSidebar .nav, .simple-sidebar__nav');
 
     // 2. 移动端：查找 .mobile-sidebar-drawer__content
     if (!scrollContainer) {
@@ -368,14 +388,14 @@
       console.log('[Sidebar] 清理旧的事件监听器');
     }
 
-    // 创建新的事件处理器
+    // 创建新的事件处理器（支持新旧两种系统）
     const clickHandler = (e) => {
-      // 🎯 简化选择器，提高响应速度
-      const button = e.target.closest('.item[role="button"], .VPSidebarItem.collapsible > .item');
-      if (!button) return;
+      // 🎯 支持新的simple-sidebar系统和旧的VP系统
+      const simpleSidebarButton = e.target.closest('.simple-sidebar__item-inner[role="button"]');
+      const vpSidebarButton = e.target.closest('.item[role="button"], .VPSidebarItem.collapsible > .item');
 
-      const section = button.parentElement;
-      if (!section.classList.contains('collapsible')) return;
+      const button = simpleSidebarButton || vpSidebarButton;
+      if (!button) return;
 
       // 🎯 只在必要时阻止默认行为，避免干扰正常链接点击
       if (e.target.closest('a')) {
@@ -385,16 +405,35 @@
       e.preventDefault();
       e.stopPropagation();
 
-      // 🎯 立即切换状态，确保响应性
-      const isCollapsed = section.classList.contains('collapsed');
-      if (isCollapsed) {
-        section.classList.remove('collapsed');
-        section.classList.add('expanded');
-        button.setAttribute('aria-expanded', 'true');
+      // 🎯 根据不同系统使用不同的处理逻辑
+      if (simpleSidebarButton) {
+        // 新的simple-sidebar系统
+        const item = button.parentElement; // .simple-sidebar__item
+        if (!item.classList.contains('has-children')) return;
+
+        const isExpanded = item.classList.contains('is-expanded');
+        if (isExpanded) {
+          item.classList.remove('is-expanded');
+          button.setAttribute('aria-expanded', 'false');
+        } else {
+          item.classList.add('is-expanded');
+          button.setAttribute('aria-expanded', 'true');
+        }
       } else {
-        section.classList.add('collapsed');
-        section.classList.remove('expanded');
-        button.setAttribute('aria-expanded', 'false');
+        // 旧的VP系统
+        const section = button.parentElement;
+        if (!section.classList.contains('collapsible')) return;
+
+        const isCollapsed = section.classList.contains('collapsed');
+        if (isCollapsed) {
+          section.classList.remove('collapsed');
+          section.classList.add('expanded');
+          button.setAttribute('aria-expanded', 'true');
+        } else {
+          section.classList.add('collapsed');
+          section.classList.remove('expanded');
+          button.setAttribute('aria-expanded', 'false');
+        }
       }
     };
 
@@ -441,23 +480,27 @@
     [desktopContent, mobileContent].forEach(container => {
       if (!container) return;
 
-      // 1. 移除所有旧的激活状态
-      const activeItems = container.querySelectorAll('.VPSidebarItem.is-active, .item.is-active');
+      // 1. 移除所有旧的激活状态（支持新旧两种系统）
+      const activeItems = container.querySelectorAll('.simple-sidebar__item.is-active, .VPSidebarItem.is-active, .item.is-active');
       activeItems.forEach(item => {
         item.classList.remove('is-active');
       });
 
-      // 2. 为新页面添加激活状态
-      const items = container.querySelectorAll('.VPSidebarItem[data-path]');
+      // 2. 为新页面添加激活状态（支持新旧两种系统）
+      const items = container.querySelectorAll('.simple-sidebar__item[data-path], .VPSidebarItem[data-path]');
       let foundCount = 0;
 
       items.forEach(item => {
         const itemPath = item.getAttribute('data-path');
         if (itemPath && itemPath.replace(/\/$/, '') === normalizedPath) {
           item.classList.add('is-active');
-          const itemElement = item.querySelector('.item');
-          if (itemElement) {
-            itemElement.classList.add('is-active');
+
+          // 旧系统需要额外标记 .item 元素
+          if (item.classList.contains('VPSidebarItem')) {
+            const itemElement = item.querySelector('.item');
+            if (itemElement) {
+              itemElement.classList.add('is-active');
+            }
           }
           foundCount++;
         }
