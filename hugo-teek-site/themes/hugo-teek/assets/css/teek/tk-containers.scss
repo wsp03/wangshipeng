@@ -107,6 +107,28 @@
   margin-bottom: 0;
 }
 
+// 确保容器内各类元素有正常间距
+.custom-block > ul,
+.custom-block > ol,
+.custom-block > pre,
+.custom-block > blockquote {
+  margin: 12px 0;
+}
+
+.custom-block > ul:first-child,
+.custom-block > ol:first-child,
+.custom-block > pre:first-child,
+.custom-block > blockquote:first-child {
+  margin-top: 0;
+}
+
+.custom-block > ul:last-child,
+.custom-block > ol:last-child,
+.custom-block > pre:last-child,
+.custom-block > blockquote:last-child {
+  margin-bottom: 0;
+}
+
 .custom-block .custom-block-title::before {
   content: "";
   width: 20px;
@@ -247,7 +269,21 @@
   margin: 0 !important;
   padding: 0;
   line-height: 0;
-  transition: margin 0.25s ease, line-height 0.25s ease;
+  max-height: 0;
+  transition: margin 0.25s ease,
+              line-height 0.25s ease,
+              max-height 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// 折叠状态下的图片和媒体元素特殊处理
+.custom-block.details .custom-block-content > * img,
+.custom-block.details .custom-block-content > * figure,
+.custom-block.details .custom-block-content > * video,
+.custom-block.details .custom-block-content > * iframe {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.25s ease, opacity 0.2s ease;
 }
 
 .custom-block.details.expanded .custom-block-content {
@@ -258,6 +294,7 @@
 .custom-block.details.expanded .custom-block-content > * {
   margin: 8px 0 !important;
   line-height: 1.6;
+  max-height: none;
 }
 
 .custom-block.details.expanded .custom-block-content > *:first-child {
@@ -266,5 +303,14 @@
 
 .custom-block.details.expanded .custom-block-content > *:last-child {
   margin-bottom: 0 !important;
+}
+
+// 展开状态下图片和媒体元素恢复显示
+.custom-block.details.expanded .custom-block-content > * img,
+.custom-block.details.expanded .custom-block-content > * figure,
+.custom-block.details.expanded .custom-block-content > * video,
+.custom-block.details.expanded .custom-block-content > * iframe {
+  max-height: none;
+  opacity: 1;
 }
 
