@@ -22,8 +22,16 @@
 <div class="custom-block {{ $type }}" {{ if eq $type "details" }}data-collapsed="{{ $collapsed }}"{{ end }}>
   <p class="title custom-block-title">{{ $displayTitle }}</p>
   {{- if eq $type "details" -}}
-    <div class="custom-block-content">{{ .Inner | markdownify }}</div>
+    <div class="custom-block-content">
+      {{- $inner := .Inner -}}
+      {{- /* 将单个换行转换为 Markdown 硬换行（行尾两个空格） */ -}}
+      {{- $inner = replaceRE "([^\n])\n([^\n])" "$1  \n$2" $inner -}}
+      {{- $inner | markdownify -}}
+    </div>
   {{- else -}}
-    {{ .Inner | markdownify }}
+    {{- $inner := .Inner -}}
+    {{- /* 将单个换行转换为 Markdown 硬换行（行尾两个空格） */ -}}
+    {{- $inner = replaceRE "([^\n])\n([^\n])" "$1  \n$2" $inner -}}
+    {{- $inner | markdownify -}}
   {{- end -}}
 </div>

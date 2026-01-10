@@ -107,6 +107,39 @@
   margin-bottom: 0;
 }
 
+// 优化 custom-block 中的换行和列表显示
+.custom-block ol,
+.custom-block ul {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+.custom-block li {
+  line-height: 1.8;  // 增加行高，使换行更明显
+  margin: 6px 0;
+}
+
+.custom-block li p {
+  margin: 4px 0;
+}
+
+// 为 <br> 元素添加适当的视觉间距
+.custom-block br {
+  display: block;
+  content: "";
+  margin: 4px 0;
+}
+
+// 引用块内的列表项
+.custom-block blockquote ol,
+.custom-block blockquote ul {
+  margin-top: 8px;
+}
+
+.custom-block blockquote li {
+  margin: 4px 0;
+}
+
 // 确保容器内各类元素有正常间距
 .custom-block > ul,
 .custom-block > ol,
