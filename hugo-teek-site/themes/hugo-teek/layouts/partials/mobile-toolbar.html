@@ -11,17 +11,13 @@
       <span class="toolbar-label">菜单</span>
     </button>
 
-    {{/* 右侧本页导航按钮 - 仅当有TOC时显示 */}}
-    {{- with .TableOfContents }}
-      {{- if in . "<li" }}
-      <button class="mobile-toolbar__btn mobile-toolbar__btn--toc" id="mobile-toolbar-toc-btn" aria-label="打开本页导航" title="本页导航">
-        <span class="toolbar-label">本页导航</span>
-        <svg class="toolbar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
-      {{- end }}
-    {{- end }}
+    {{/* 右侧本页导航按钮 - 始终显示 */}}
+    <button class="mobile-toolbar__btn mobile-toolbar__btn--toc" id="mobile-toolbar-toc-btn" aria-label="打开本页导航" title="本页导航">
+      <span class="toolbar-label">本页导航</span>
+      <svg class="toolbar-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
   </div>
 
   {{/* 遮罩层 - 点击关闭弹层 */}}

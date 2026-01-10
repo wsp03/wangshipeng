@@ -1,4 +1,7 @@
 {{ define "main" }}
+{{/* 移动端工具栏 */}}
+{{ partial "mobile-toolbar.html" . }}
+
 {{/* 从 docAnalysis.json 获取字数统计 */}}
 {{- $wordCount := 0 -}}
 {{- $readingTime := 0 -}}
@@ -121,4 +124,7 @@
     {{ end }}
   </footer>
 </article>
+
+{{/* 移动端TOC抽屉 */}}
+{{ partial "mobile-toc-drawer.html" . }}
 {{ end }}

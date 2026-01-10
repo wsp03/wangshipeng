@@ -31,7 +31,11 @@
         document.body.classList.remove('mobile-drawer-open');
 
         const overlay = document.getElementById('mobile-toolbar-overlay');
-        if (overlay) overlay.classList.remove('active');
+        if (overlay) {
+          overlay.classList.remove('active');
+          // 清除初始化标记，允许重新初始化
+          delete overlay.dataset.mobileToolbarInitialized;
+        }
 
         isMobileInitialized = false;
       }
@@ -39,6 +43,8 @@
   });
 
   function initMobileToolbar() {
+    console.log('[MobileToolbar] 开始初始化...');
+
     // 获取DOM元素
     const menuBtn = document.getElementById('mobile-toolbar-menu-btn');
     const tocBtn = document.getElementById('mobile-toolbar-toc-btn');
@@ -48,7 +54,26 @@
     const tocDrawer = document.getElementById('mobile-toc-drawer');
     const tocCloseBtn = document.getElementById('mobile-toc-close');
 
-    if (!overlay) return;
+    console.log('[MobileToolbar] DOM元素:', {
+      menuBtn: !!menuBtn,
+      tocBtn: !!tocBtn,
+      overlay: !!overlay,
+      sidebar: !!sidebar,
+      tocDrawer: !!tocDrawer
+    });
+
+    if (!overlay) {
+      console.warn('[MobileToolbar] overlay不存在，初始化中止');
+      return;
+    }
+
+    // 防止重复初始化
+    if (overlay.dataset.mobileToolbarInitialized === 'true') {
+      console.log('[MobileToolbar] 已初始化，跳过重复绑定');
+      return;
+    }
+    overlay.dataset.mobileToolbarInitialized = 'true';
+    console.log('[MobileToolbar] 初始化完成，事件已绑定');
 
     // 导出清理函数到全局，供 Swup 在页面切换时调用
     window.closeMobileDrawers = function() {
