@@ -544,14 +544,44 @@
       return;
     }
 
+    // 🎯 直接使用当前页面的路径，而不是依赖 data-current-path 属性
+    const currentPath = window.location.pathname;
+
+    // ✅ 检测静态渲染标记（Hugo 静态生成的 HTML）
+    const isStaticRendered = sidebarContent.dataset.staticRendered === 'true';
+
+    if (isStaticRendered) {
+      // ✅ 静态HTML已存在，只需绑定事件
+      console.log('[Sidebar] 检测到静态渲染HTML，跳过动态加载');
+
+      requestAnimationFrame(() => {
+        try {
+          bindToggleEvents(sidebarContent);
+          console.log('[Sidebar] 事件绑定完成');
+
+          setTimeout(() => {
+            try {
+              expandActivePath(sidebarContent, currentPath);
+              scrollToActiveItem(sidebarContent);
+            } catch (error) {
+              console.error('[Sidebar] 展开/滚动失败:', error);
+            }
+          }, 50);
+        } catch (error) {
+          console.error('[Sidebar] 事件绑定失败:', error);
+        }
+      });
+
+      return;  // 提前返回，跳过动态渲染逻辑
+    }
+
+    // 🔄 以下是原有的动态渲染逻辑（保留，用于旧系统兼容）
+
     // 立即显示加载提示
     const sidebarLoading = sidebarNav.querySelector('.sidebar-loading');
     if (sidebarLoading) {
       sidebarLoading.style.display = 'block';
     }
-
-    // 🎯 直接使用当前页面的路径，而不是依赖 data-current-path 属性
-    const currentPath = window.location.pathname;
 
     try {
       // 加载当前大类的数据（按需加载）

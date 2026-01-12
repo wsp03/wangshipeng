@@ -123,7 +123,7 @@
   // PC端：立即初始化
   // ========================================
 
-  const desktopSidebar = document.querySelector('.docs-sidebar .simple-sidebar');
+  const desktopSidebar = document.querySelector('.VPSidebar .simple-sidebar');
   if (desktopSidebar) {
     console.log('[SimpleSidebar] 初始化PC端sidebar');
     initSidebarInstance(desktopSidebar);

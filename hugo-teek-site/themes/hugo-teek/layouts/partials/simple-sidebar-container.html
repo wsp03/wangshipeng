@@ -37,12 +37,15 @@
       </div>
       {{- end -}}
 
-      <nav class="simple-sidebar__nav" id="VPSidebarNav" aria-label="文档导航">
-        <ul class="simple-sidebar__tree">
-          {{- range $sidebarData.tree -}}
-            {{- partial "sidebar-node.html" (dict "node" . "currentPath" $currentPath) -}}
-          {{- end -}}
-        </ul>
+      <nav class="simple-sidebar__nav" id="{{ if $isMobile }}VPSidebarNav-mobile{{ else }}VPSidebarNav{{ end }}" aria-label="文档导航">
+        {{- /* 添加 sidebar-content 容器供 JavaScript 查找和绑定事件 */ -}}
+        <div id="{{ if $isMobile }}sidebar-content-mobile{{ else }}sidebar-content{{ end }}" data-static-rendered="true">
+          <ul class="simple-sidebar__tree">
+            {{- range $sidebarData.tree -}}
+              {{- partial "sidebar-node.html" (dict "node" . "currentPath" $currentPath) -}}
+            {{- end -}}
+          </ul>
+        </div>
 
         {{- /* Resize Handle（仅PC端） */ -}}
         {{- if not $isMobile -}}
