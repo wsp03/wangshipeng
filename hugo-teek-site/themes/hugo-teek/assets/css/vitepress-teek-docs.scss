@@ -925,7 +925,8 @@ body.sidebar-collapsed {
   }
 
   // 导航容器：position: fixed（镜像右侧 .aside-container 的实现）
-  .VPSidebar .nav {
+  .VPSidebar .nav,
+  .VPSidebar .simple-sidebar {
     position: fixed !important;  // 强制固定在视口，实现滚动时固定效果
     top: var(--vp-nav-height) !important;  // 从导航栏底部开始
     left: 0 !important;  // 硬编码，依赖容器左padding为0（右侧TOC同样不动态设置right）
@@ -938,7 +939,8 @@ body.sidebar-collapsed {
     background: transparent;  // 透明背景
   }
 
-  .VPSidebar .nav::-webkit-scrollbar {
+  .VPSidebar .nav::-webkit-scrollbar,
+  .VPSidebar .simple-sidebar::-webkit-scrollbar {
     display: none;  // 隐藏webkit滚动条
   }
 }

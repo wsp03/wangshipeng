@@ -94,10 +94,13 @@
           margin-bottom: 0.75rem;
 
           img {
-            width: 180px;
-            height: 180px;
+            width: 180px !important;
+            height: 180px !important;
+            max-width: 180px !important;
+            max-height: 180px !important;
             display: block;
             margin: 0 auto;
+            object-fit: contain;
           }
         }
 
@@ -140,8 +143,10 @@
           padding: 1.2rem;
 
           .qrcode-image img {
-            width: 160px;
-            height: 160px;
+            width: 160px !important;
+            height: 160px !important;
+            max-width: 160px !important;
+            max-height: 160px !important;
           }
         }
       }
