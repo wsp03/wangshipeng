@@ -6,6 +6,52 @@
   'use strict';
 
   // ========================================
+  // 滚动到激活项（智能判断是否需要滚动）
+  // ========================================
+
+  function scrollToActiveItem(sidebar, activeItem) {
+    if (!activeItem) return;
+
+    // 滚动容器就是 sidebar 自身（.simple-sidebar 有 overflow: auto）
+    // 或者查找最近的可滚动父级
+    let scrollContainer = sidebar;
+
+    // 如果 sidebar 自身不可滚动，尝试查找父级
+    if (sidebar.scrollHeight <= sidebar.clientHeight) {
+      scrollContainer = sidebar.closest('.VPSidebar') ||
+                       sidebar.closest('.nav') ||
+                       sidebar.closest('.mobile-sidebar-drawer__content');
+    }
+
+    if (!scrollContainer) {
+      console.log('[SimpleSidebar] 未找到滚动容器，跳过滚动');
+      return;
+    }
+
+    // 检查激活项是否已在可视区内（10%-90%区间）
+    const itemRect = activeItem.getBoundingClientRect();
+    const containerRect = scrollContainer.getBoundingClientRect();
+    const relativeTop = itemRect.top - containerRect.top;
+    const containerHeight = containerRect.height;
+    const isVisible = relativeTop > containerHeight * 0.1 && relativeTop < containerHeight * 0.9;
+
+    // 只有不在可视区内时才滚动
+    if (isVisible) {
+      console.log('[SimpleSidebar] 激活项已在可视区内，跳过滚动');
+      return;
+    }
+
+    // 延迟滚动，确保展开动画完成
+    setTimeout(() => {
+      activeItem.scrollIntoView({
+        block: 'center',
+        behavior: 'instant'
+      });
+      console.log('[SimpleSidebar] 已滚动到激活项');
+    }, 100);
+  }
+
+  // ========================================
   // 核心逻辑（可复用）
   // ========================================
 
@@ -55,6 +101,9 @@
           }
           parent = parent.parentElement;
         }
+
+        // 滚动到激活项
+        scrollToActiveItem(sidebar, activeItem);
       } else {
         console.warn('[SimpleSidebar] 未找到匹配项:', currentPath);
       }
@@ -207,6 +256,9 @@
           }
           parent = parent.parentElement;
         }
+
+        // 滚动到激活项
+        scrollToActiveItem(sidebar, activeItem);
       }
     });
   }
