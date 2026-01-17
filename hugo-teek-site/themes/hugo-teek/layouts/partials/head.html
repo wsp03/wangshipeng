@@ -161,10 +161,9 @@
 {{ end }}
 
 <!-- Lunar Calendar Library (for calendar widget) -->
-<!-- 性能优化：改为按需加载（在 sidebar-lazy-load.js 或 calendar.js 中动态加载） -->
-<!-- {{ if .IsHome }}
+{{ if .IsHome }}
 <script src="/libs/lunar.min.js" defer></script>
-{{ end }} -->
+{{ end }}
 
 <!-- Friend Links Page Icon Font -->
 {{ if eq .Type "friends" }}
