@@ -124,6 +124,27 @@
   text-indent: 0 !important;
 }
 
+// ========================================
+// 一级菜单特殊样式（与老版本保持一致）
+// ========================================
+
+.simple-sidebar__tree > .simple-sidebar__item > .simple-sidebar__item-inner {
+  .simple-sidebar__title,
+  .simple-sidebar__link {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--vp-c-text-1, #1f2937);  // 使用VitePress文字主色
+  }
+}
+
+// 暗色模式下的一级菜单颜色
+.dark-mode .simple-sidebar__tree > .simple-sidebar__item > .simple-sidebar__item-inner {
+  .simple-sidebar__title,
+  .simple-sidebar__link {
+    color: var(--vp-c-text-1, #e5f0ff);
+  }
+}
+
 .simple-sidebar__link:hover {
   text-decoration: underline;
 }
