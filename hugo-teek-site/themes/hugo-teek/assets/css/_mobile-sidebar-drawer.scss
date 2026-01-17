@@ -145,9 +145,15 @@
     font-size: 15px;  // 比PC端稍大
   }
 
-  // 箭头大小微调
+  // 箭头大小微调（移动端稍大）
   .simple-sidebar__chevron {
-    font-size: 11px;  // 比PC端稍大
+    width: 22px;
+    height: 22px;
+
+    &::before {
+      width: 7px;
+      height: 7px;
+    }
   }
 }
 

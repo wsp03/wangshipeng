@@ -62,36 +62,48 @@
 }
 
 // ========================================
-// 折叠箭头（Unicode字符）
+// 折叠箭头（CSS border chevron - Docusaurus 风格）
 // ========================================
 
 .simple-sidebar__chevron {
-  font-size: 10px;
-  line-height: 1;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
-  color: rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s ease, color 0.2s ease;
-  display: inline-block;
-  margin-left: 4px;  // 左侧间距，让箭头与文字分隔
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 4px;
+  transition: transform 0.2s ease;
+
+  // 使用 ::before 伪元素绘制 chevron 箭头
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid rgba(0, 0, 0, 0.5);
+    border-bottom: 1.5px solid rgba(0, 0, 0, 0.5);
+    transform: rotate(-45deg);  // 指向右边
+    transition: border-color 0.2s ease;
+  }
 }
 
-/* 🔥 关键：只旋转箭头，不影响其他元素 */
+/* 展开时旋转 */
 .simple-sidebar__item.is-expanded > .simple-sidebar__item-inner .simple-sidebar__chevron {
   transform: rotate(90deg);
 }
 
 /* Hover效果 - 箭头颜色加深 */
-.simple-sidebar__item-inner:hover .simple-sidebar__chevron {
-  color: rgba(0, 0, 0, 0.8);
+.simple-sidebar__item-inner:hover .simple-sidebar__chevron::before {
+  border-color: rgba(0, 0, 0, 0.8);
 }
 
 /* 暗色模式支持 */
-.dark-mode .simple-sidebar__chevron {
-  color: rgba(255, 255, 255, 0.5);
+.dark-mode .simple-sidebar__chevron::before {
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
-.dark-mode .simple-sidebar__item-inner:hover .simple-sidebar__chevron {
-  color: rgba(255, 255, 255, 0.8);
+.dark-mode .simple-sidebar__item-inner:hover .simple-sidebar__chevron::before {
+  border-color: rgba(255, 255, 255, 0.8);
 }
 
 // ========================================
@@ -127,10 +139,6 @@
 .dark-mode .simple-sidebar__item.is-active > .simple-sidebar__item-inner {
   color: var(--vp-c-brand-1, #60a5fa);
   background-color: rgba(96, 165, 250, 0.15);
-}
-
-.dark-mode .simple-sidebar__chevron {
-  color: rgba(255, 255, 255, 0.5);
 }
 
 // ========================================
