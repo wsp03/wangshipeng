@@ -402,7 +402,7 @@
 .VPSidebar {
   position: relative;
   background: var(--vp-c-bg);
-  border-right: 1px solid rgba(108, 122, 146, 0.08);
+  // border-right 已移除，视觉更简洁
   padding: 24px 12px 40px 16px;
   overflow-y: auto;
   overflow-x: visible;  // 改为 visible，让拖拽手柄可以显示在右侧边框外
@@ -844,7 +844,7 @@ body.sidebar-collapsed {
 
 .dark-mode .VPSidebar {
   background: var(--vp-c-bg);
-  border-right: 1px solid rgba(148, 163, 184, 0.15);
+  // border-right 已移除，视觉更简洁
   // 继承主题切换过渡
 }
 
