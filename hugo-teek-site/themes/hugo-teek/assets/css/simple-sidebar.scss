@@ -133,17 +133,15 @@
   .simple-sidebar__link {
     font-size: 18px;
     font-weight: 600;
-    color: var(--vp-c-text-1, #1f2937);  // 使用VitePress文字主色
+    // 紫红渐变色（与文章标题保持一致） 左侧TOC的一级菜单颜色控制的CSS
+    background: linear-gradient(10deg, #bd34fe 5%, #e43498 15%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 }
 
-// 暗色模式下的一级菜单颜色
-.dark-mode .simple-sidebar__tree > .simple-sidebar__item > .simple-sidebar__item-inner {
-  .simple-sidebar__title,
-  .simple-sidebar__link {
-    color: var(--vp-c-text-1, #e5f0ff);
-  }
-}
+// 暗色模式下的一级菜单颜色（渐变色在暗色模式下同样适用）
 
 .simple-sidebar__link:hover {
   text-decoration: underline;
