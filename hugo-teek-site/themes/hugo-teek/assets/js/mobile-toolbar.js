@@ -99,10 +99,15 @@
       }
     }
 
-    // 左按钮 - 打开/关闭文档树
-    if (menuBtn && sidebar) {
+    // 左按钮 - 打开/关闭文档树（只绑定一次，内部动态获取DOM）
+    if (menuBtn && !menuBtn.dataset.eventBound) {
+      menuBtn.dataset.eventBound = 'true';
       menuBtn.addEventListener('click', function () {
-        const isOpen = sidebar.classList.contains('open');
+        // 动态获取最新的 sidebar 元素
+        const currentSidebar = document.getElementById('mobile-sidebar-drawer');
+        if (!currentSidebar) return;
+
+        const isOpen = currentSidebar.classList.contains('open');
 
         if (isOpen) {
           closeSidebar();
@@ -114,10 +119,15 @@
       });
     }
 
-    // 右按钮 - 打开/关闭TOC抽屉
-    if (tocBtn && tocDrawer) {
+    // 右按钮 - 打开/关闭TOC抽屉（只绑定一次，内部动态获取DOM）
+    if (tocBtn && !tocBtn.dataset.eventBound) {
+      tocBtn.dataset.eventBound = 'true';
       tocBtn.addEventListener('click', function () {
-        const isOpen = tocDrawer.classList.contains('open');
+        // 动态获取最新的 tocDrawer 元素
+        const currentTocDrawer = document.getElementById('mobile-toc-drawer');
+        if (!currentTocDrawer) return;
+
+        const isOpen = currentTocDrawer.classList.contains('open');
 
         if (isOpen) {
           closeTocDrawer();
@@ -196,33 +206,40 @@
       });
     }
 
-    // 打开sidebar
+    // 打开sidebar（动态获取DOM元素）
     function openSidebar() {
+      const currentTocDrawer = document.getElementById('mobile-toc-drawer');
+      const currentSidebar = document.getElementById('mobile-sidebar-drawer');
+      const currentOverlay = document.getElementById('mobile-toolbar-overlay');
+
       // 先关闭TOC抽屉（互斥）
-      if (tocDrawer && tocDrawer.classList.contains('open')) {
-        tocDrawer.classList.remove('open');
+      if (currentTocDrawer && currentTocDrawer.classList.contains('open')) {
+        currentTocDrawer.classList.remove('open');
       }
       deactivateButton(tocBtn);
 
-      if (sidebar) {
+      if (currentSidebar) {
         // 保存当前滚动位置并锁定页面
         const scrollY = window.scrollY || window.pageYOffset;
         document.body.style.top = `-${scrollY}px`;
         document.body.setAttribute('data-scroll-y', scrollY);
 
         // 批量DOM操作
-        sidebar.classList.add('open');
-        overlay.classList.add('active');
+        currentSidebar.classList.add('open');
+        if (currentOverlay) currentOverlay.classList.add('active');
         document.body.classList.add('mobile-drawer-open');
       }
     }
 
-    // 关闭sidebar
+    // 关闭sidebar（动态获取DOM元素）
     function closeSidebar() {
-      if (sidebar && sidebar.classList.contains('open')) {
+      const currentSidebar = document.getElementById('mobile-sidebar-drawer');
+      const currentOverlay = document.getElementById('mobile-toolbar-overlay');
+
+      if (currentSidebar && currentSidebar.classList.contains('open')) {
         // 批量DOM操作
-        sidebar.classList.remove('open');
-        overlay.classList.remove('active');
+        currentSidebar.classList.remove('open');
+        if (currentOverlay) currentOverlay.classList.remove('active');
         document.body.classList.remove('mobile-drawer-open');
 
         // 恢复滚动位置
@@ -235,33 +252,40 @@
       }
     }
 
-    // 打开TOC抽屉
+    // 打开TOC抽屉（动态获取DOM元素）
     function openTocDrawer() {
+      const currentTocDrawer = document.getElementById('mobile-toc-drawer');
+      const currentSidebar = document.getElementById('mobile-sidebar-drawer');
+      const currentOverlay = document.getElementById('mobile-toolbar-overlay');
+
       // 先关闭侧边栏（互斥）
-      if (sidebar && sidebar.classList.contains('open')) {
-        sidebar.classList.remove('open');
+      if (currentSidebar && currentSidebar.classList.contains('open')) {
+        currentSidebar.classList.remove('open');
       }
       deactivateButton(menuBtn);
 
-      if (tocDrawer) {
+      if (currentTocDrawer) {
         // 保存当前滚动位置并锁定页面
         const scrollY = window.scrollY || window.pageYOffset;
         document.body.style.top = `-${scrollY}px`;
         document.body.setAttribute('data-scroll-y', scrollY);
 
         // 批量DOM操作
-        tocDrawer.classList.add('open');
-        overlay.classList.add('active');
+        currentTocDrawer.classList.add('open');
+        if (currentOverlay) currentOverlay.classList.add('active');
         document.body.classList.add('mobile-drawer-open');
       }
     }
 
-    // 关闭TOC抽屉
+    // 关闭TOC抽屉（动态获取DOM元素）
     function closeTocDrawer() {
-      if (tocDrawer && tocDrawer.classList.contains('open')) {
+      const currentTocDrawer = document.getElementById('mobile-toc-drawer');
+      const currentOverlay = document.getElementById('mobile-toolbar-overlay');
+
+      if (currentTocDrawer && currentTocDrawer.classList.contains('open')) {
         // 批量DOM操作
-        tocDrawer.classList.remove('open');
-        overlay.classList.remove('active');
+        currentTocDrawer.classList.remove('open');
+        if (currentOverlay) currentOverlay.classList.remove('active');
         document.body.classList.remove('mobile-drawer-open');
 
         // 恢复滚动位置
@@ -401,9 +425,15 @@
     }, 100);
   }
 
-  // 导出到全局，供 Swup 调用
+  // 导出到全局，供 Swup/Pjax 调用
   window.initMobileToolbar = function() {
     if (window.innerWidth <= 960) {
+      // 清除初始化标记，允许重新绑定事件到新的 DOM 元素
+      // 这是因为 mobile-toc-drawer 在 pjax 替换区域内，会被替换为新元素
+      const overlay = document.getElementById('mobile-toolbar-overlay');
+      if (overlay) {
+        delete overlay.dataset.mobileToolbarInitialized;
+      }
       initMobileToolbar();
       initMobileTocHighlight();
     }

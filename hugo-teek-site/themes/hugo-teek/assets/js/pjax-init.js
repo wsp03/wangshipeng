@@ -113,6 +113,7 @@
         () => window.initLazyLoad && window.initLazyLoad(),
         () => window.initSearch && window.initSearch(),
         () => window.initMobileFab && window.initMobileFab(),
+        () => window.initMobileToolbar && window.initMobileToolbar(),
         () => window.initCodeBlocksVitePress && window.initCodeBlocksVitePress(),
         () => window.initTocTooltip && window.initTocTooltip(),
         () => window.initTocResize && window.initTocResize(),
