@@ -237,7 +237,8 @@
     }
 
     // 查找当前激活的标题
-    findActiveHeader(headers) {
+    // validIds: 可选的有效ID集合，只返回在此集合中存在的ID
+    findActiveHeader(headers, validIds = null) {
       if (!headers.length) return null;
 
       const offsets = this.calculateOffsets(headers);
@@ -249,9 +250,14 @@
       let minDistance = Infinity;
 
       offsets.forEach(offset => {
+        // 如果提供了 validIds，只考虑有效的 ID（跳过自动生成的ID）
+        if (validIds && !validIds.has(offset.id)) {
+          return;
+        }
+
         // 计算标题顶部到滚动位置的距离
         const distance = Math.abs(offset.top - scrollTop);
-        
+
         // 如果标题在视口内或已滚动过，且距离更近
         if (offset.top < scrollTop + viewportOffset && distance < minDistance) {
           minDistance = distance;
@@ -259,7 +265,15 @@
         }
       });
 
-      // 如果没有找到，返回第一个标题
+      // 如果没有找到，返回第一个有效标题
+      if (!activeId && validIds) {
+        for (const header of headers) {
+          if (validIds.has(header.id)) {
+            return header.id;
+          }
+        }
+      }
+
       return activeId || headers[0].id;
     }
 
@@ -498,6 +512,7 @@
       this.extractor = null;
       this.scrollManager = null;
       this.uiManager = null;
+      this.validIds = null;  // 有效的TOC链接ID集合
       this.cleanup = [];
       this.isInitialized = false;
     }
@@ -524,6 +539,17 @@
       this.scrollManager = new ScrollHighlightManager();
       this.uiManager = new TOCUIManager(tocContainer);
 
+      // 🔥 关键修复：提取 TOC 链接中的有效 ID（避免自动生成ID的匹配问题）
+      this.validIds = new Set();
+      const tocLinks = tocContainer.querySelectorAll('.outline-link, .VPDocOutlineLink, .toc-link');
+      tocLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          this.validIds.add(decodeURIComponent(href.slice(1)));
+        }
+      });
+      console.log(`[TOC] 📋 提取到 ${this.validIds.size} 个有效TOC链接ID`);
+
       // 提取标题
       const headers = this.extractor.extract();
       TOCState.updateHeaders(headers);
@@ -537,11 +563,15 @@
         this.scrollManager.clearCache();
       });
 
-      // 启动滚动监听
+      // 启动滚动监听（传入有效ID集合）
+      let lastActiveId = null;  // 记录上次的activeId，避免重复更新
       const cleanupScroll = this.scrollManager.start(() => {
-        const activeId = this.scrollManager.findActiveHeader(TOCState.headers);
-        if (activeId) {
+        const activeId = this.scrollManager.findActiveHeader(TOCState.headers, this.validIds);
+        if (activeId && activeId !== lastActiveId) {
+          lastActiveId = activeId;
           TOCState.updateActive(activeId);
+          // 🔥 滚动时更新URL锚点，方便分享
+          history.replaceState(null, '', `#${activeId}`);
         }
       });
       this.cleanup.push(cleanupScroll);
@@ -554,8 +584,8 @@
       });
       this.cleanup.push(unsubscribe);
 
-      // 初始化激活项
-      const initialActive = this.scrollManager.findActiveHeader(headers);
+      // 初始化激活项（传入有效ID集合）
+      const initialActive = this.scrollManager.findActiveHeader(headers, this.validIds);
       if (initialActive) {
         TOCState.updateActive(initialActive);
       } else {
@@ -591,7 +621,7 @@
       // 添加窗口大小变化监听，重新计算位置
       const handleResize = () => {
         this.scrollManager.clearCache();
-        const activeId = this.scrollManager.findActiveHeader(TOCState.headers);
+        const activeId = this.scrollManager.findActiveHeader(TOCState.headers, this.validIds);
         if (activeId) {
           TOCState.updateActive(activeId);
         }

@@ -31,6 +31,19 @@
   --tk-custom-block-details-bg: #2c2c2c;
 }
 
+// 暗色模式下 custom-block 文字颜色修复 - 使用高优先级选择器
+html.dark-mode .custom-block,
+.dark-mode .vp-doc .custom-block,
+.dark-mode .tk-doc-content .custom-block {
+  color: #f3f4f6 !important;
+}
+
+html.dark-mode .custom-block .custom-block-title,
+.dark-mode .vp-doc .custom-block .custom-block-title,
+.dark-mode .tk-doc-content .custom-block .custom-block-title {
+  color: #f3f4f6 !important;
+}
+
 .tk-center-container,
 .tk-right-container,
 .tk-container {
