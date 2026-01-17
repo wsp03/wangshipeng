@@ -39,24 +39,25 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 4px;
+  width: 1px;
   cursor: col-resize;
-  background: transparent;
-  transition: background 0.2s ease;
+  background: var(--vp-c-divider, rgba(60, 60, 67, 0.12));  // 默认显示细分割线
+  transition: background 0.2s ease, width 0.2s ease;
   z-index: 10;
 
   &:hover,
   &.dragging {
+    width: 4px;
     background: var(--vp-c-brand-1, var(--primary-color));
   }
 
   &::before {
     content: '';
     position: absolute;
-    left: -2px;
+    left: -4px;
     top: 0;
     bottom: 0;
-    width: 8px;
+    width: 12px;
   }
 }
 
