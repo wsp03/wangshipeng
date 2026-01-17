@@ -930,7 +930,7 @@ body.sidebar-collapsed {
     position: fixed !important;  // 强制固定在视口，实现滚动时固定效果
     top: var(--vp-nav-height) !important;  // 从导航栏底部开始
     left: 0 !important;  // 硬编码，依赖容器左padding为0（右侧TOC同样不动态设置right）
-    padding-top: calc(24px + 60px);  // 顶部间距 + 折叠按钮高度
+    padding-top: 12px;  // 顶部间距（simple-sidebar__header 已有自己的高度）
     height: calc(100vh - var(--vp-nav-height)) !important;  // 占满导航栏以下的视口高度
     width: calc(var(--sidebar-width, 300px) - 28px) !important;  // 减去左右padding (12px + 16px)
     overflow-y: auto;  // 允许内容滚动
