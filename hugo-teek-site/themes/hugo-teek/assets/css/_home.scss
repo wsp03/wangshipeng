@@ -30,7 +30,7 @@
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
 
     // 双层背景实现交叉淡入淡出
-    // 背景层1 - 清晰背景 + 呼吸动画
+    // 背景层1 - 清晰背景 + 呼吸动画  首页默认背景图片的设计
     &::before {
       content: '';
       position: absolute;
@@ -38,7 +38,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background-image: var(--hero-bg-image-1, url('https://img.xxdevops.cn/blog/article_cover/photo-1618005198919-d3d4b5a92ead.avif'));
+      background-image: var(--hero-bg-image-1, none); // 默认为空，等待 JS 加载真实壁纸，避免闪烁
       background-size: cover;
       background-position: center;
       opacity: var(--hero-bg-opacity-1, 1);

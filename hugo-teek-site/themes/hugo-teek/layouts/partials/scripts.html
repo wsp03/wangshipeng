@@ -97,6 +97,14 @@
             var script = document.createElement('script');
             script.src = '{{ $twikoo.RelPermalink }}';
             script.defer = true;
+            // 脚本加载完成后触发事件，通知 comment.html 初始化
+            script.onload = function() {
+              console.log('[Twikoo] 库加载完成');
+              window.dispatchEvent(new CustomEvent('twikoo-loaded'));
+            };
+            script.onerror = function() {
+              console.error('[Twikoo] 库加载失败');
+            };
             document.body.appendChild(script);
           }, 500);
         });

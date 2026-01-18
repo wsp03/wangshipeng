@@ -2,7 +2,7 @@
 <div class="tk-doc-comment">
   <div id="tcomment"></div>
 </div>
-{{/* Twikoo library loaded directly in scripts.html for article pages */}}
+{{/* Twikoo library loaded via scripts.html, init triggered by 'twikoo-loaded' event */}}
 <script>
   (function() {
     let twikooInstance = null; // 保存 Twikoo 实例，防止重复初始化
@@ -11,15 +11,13 @@
       // 检查容器是否存在
       const container = document.getElementById('tcomment');
       if (!container) {
-        console.warn('[Twikoo] 容器 #tcomment 不存在，延迟重试');
-        setTimeout(initTwikoo, 50);
+        console.warn('[Twikoo] 容器 #tcomment 不存在');
         return;
       }
 
       // 检查 Twikoo 库是否加载
       if (typeof twikoo === 'undefined') {
-        console.warn('[Twikoo] 库未加载，延迟重试');
-        setTimeout(initTwikoo, 100);
+        console.warn('[Twikoo] 库未加载，等待 twikoo-loaded 事件');
         return;
       }
 
@@ -56,12 +54,20 @@
     // 导出到全局，供 Swup 调用
     window.initTwikoo = initTwikoo;
 
-    // 首次加载时初始化
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initTwikoo);
-    } else {
-      // DOM 已就绪，延迟一点确保容器完全渲染
-      setTimeout(initTwikoo, 100);
+    // 监听 twikoo-loaded 事件（由 scripts.html 触发）
+    window.addEventListener('twikoo-loaded', function() {
+      console.log('[Twikoo] 收到库加载完成事件，开始初始化');
+      initTwikoo();
+    });
+
+    // 如果 Twikoo 库已经加载（缓存命中或页面切换），直接初始化
+    if (typeof twikoo !== 'undefined') {
+      console.log('[Twikoo] 库已存在，直接初始化');
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTwikoo);
+      } else {
+        setTimeout(initTwikoo, 50);
+      }
     }
   })();
 </script>
