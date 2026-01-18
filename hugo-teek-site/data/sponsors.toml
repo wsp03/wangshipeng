@@ -3,6 +3,12 @@
 
 [[sponsors]]
   name = "One"
+  amount = "50"
+  date = "2026/01/18"
+  message = "余温大佬辛苦,hugo-teek is yyds.😝"
+
+[[sponsors]]
+  name = "One"
   amount = "10"
   date = "2025/12/25"
   message = "小小心意，群主开发辛苦了，期待配置中心的问世😄"
