@@ -787,7 +787,7 @@
         font-weight: 500;
         font-family: var(--vp-font-family-mono, 'Monaco', 'Menlo', 'Consolas', monospace);
         letter-spacing: 0;
-        color: var(--vp-c-text-2, var(--text-secondary));
+        color: var(--vp-c-text-1, var(--text-primary)); // 使用主文本色提高对比度
         contain: content; // 隔离渲染
         transition: color 0.25s;
 
