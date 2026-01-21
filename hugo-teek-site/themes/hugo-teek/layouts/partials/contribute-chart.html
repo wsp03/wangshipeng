@@ -48,6 +48,8 @@
   // ECharts 配置
   const getOption = () => {
     const dark = isDarkMode();
+    const isMobile = window.innerWidth <= 768;
+    const isSmallMobile = window.innerWidth <= 480;
 
     return {
       tooltip: {
@@ -75,11 +77,11 @@
         ]
       },
       calendar: {
-        top: 40,
-        left: 70,
-        right: 70,
-        bottom: 10,
-        cellSize: ['auto', 15],
+        top: isMobile ? 30 : 40,
+        left: isSmallMobile ? 30 : isMobile ? 50 : 70,
+        right: isSmallMobile ? 30 : isMobile ? 50 : 70,
+        bottom: isMobile ? 5 : 10,
+        cellSize: isSmallMobile ? ['auto', 10] : isMobile ? ['auto', 12] : ['auto', 15],
         range: [formatDate(oneYearAgo), formatDate(today)],
         itemStyle: {
           color: dark ? '#161b22' : '#ebedf0',
@@ -98,18 +100,18 @@
           firstDay: 7,
           nameMap: 'ZH',
           color: dark ? '#8b949e' : '#3c3c43',
-          fontSize: 12
+          fontSize: isMobile ? 10 : 12
         },
         monthLabel: {
           nameMap: 'ZH',
           color: dark ? '#8b949e' : '#3c3c43',
-          fontSize: 12
+          fontSize: isMobile ? 10 : 12
         },
         yearLabel: {
           show: true,
           position: 'right',
           color: dark ? '#8b949e' : '#3c3c43',
-          fontSize: 14
+          fontSize: isMobile ? 12 : 14
         }
       },
       series: {
@@ -136,6 +138,7 @@
 
     // 响应式
     window.addEventListener('resize', () => {
+      chart.setOption(getOption());
       chart.resize();
     });
   };
@@ -191,6 +194,13 @@
     padding: 16px;
   }
 
+  .contribute-chart {
+    height: 180px;
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
   .contribute-chart {
     height: 160px;
     min-height: 160px;
