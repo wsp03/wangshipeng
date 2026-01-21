@@ -80,11 +80,13 @@
       margin: 24px 0 16px;
     }
 
-    h2 {
+    h2,
+    .docs-article__body h2 {
       font-size: 22px !important;
       line-height: 1.4;
-      margin: 32px 0 12px;
-      padding-top: 16px;
+      margin: 16px 0 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--vp-c-divider);
     }
 
     h3 {

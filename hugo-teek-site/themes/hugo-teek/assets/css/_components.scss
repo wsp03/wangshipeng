@@ -1398,8 +1398,9 @@
 
 // 响应式
 @media (max-width: 768px) {
+  // 控制标题下的最后更新于时间样式
   .article-last-updated {
-    margin: 0.5rem 0 0.5rem; // ◀️ 减少移动端上下边距
+    margin: 0 0 0; // ◀️ 移动端上下边距，设置为0，直接干掉间距
 
     .last-updated-text {
       font-size: 0.8125rem;
