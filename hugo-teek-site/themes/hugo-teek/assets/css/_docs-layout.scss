@@ -1137,20 +1137,53 @@
   background-color: var(--vp-c-brand-soft);
   border-color: var(--vp-c-brand-1);
 }
-
+// 🔽 警告容器样式
 .docs-article__body .custom-block.warning {
   background-color: rgba(234, 179, 8, 0.14);
   border-color: #f59e0b;
+  border-radius: 20px;
 }
 
+// 🔽 危险容器样式
 .docs-article__body .custom-block.danger {
   background-color: rgba(244, 63, 94, 0.14);
   border-color: #f43f5e;
+  border-radius: 20px;
 }
 
+// 🔽 注意容器样式
+.docs-article__body .custom-block.caution {
+  background-color: rgba(244, 63, 94, 0.14);
+  border-color: #f43f5e;
+  border-radius: 20px;
+}
+
+// 🔽 信息容器样式
 .docs-article__body .custom-block.info {
   background-color: rgba(100, 108, 255, 0.14);
   border-color: #3b82f6;
+  border-radius: 20px;
+}
+
+// 🔽 NOTE容器样式
+.docs-article__body .custom-block.note {
+  background-color: rgba(56, 189, 248, 0.14);
+  border-color: #3b82f6;
+  border-radius: 20px;
+}
+
+// 🔽 提示容器样式
+.docs-article__body .custom-block.tip {
+  background-color: rgba(34, 197, 94, 0.14);
+  border-color: #10b981;
+  border-radius: 20px;
+}
+
+// 🔽 点击展开容器
+.docs-article__body .custom-block.details {
+  background-color: rgba(156, 163, 175, 0.14);
+  border-color: #9ca3af;
+  border-radius: 20px;
 }
 
 .docs-article__body .custom-block-title {

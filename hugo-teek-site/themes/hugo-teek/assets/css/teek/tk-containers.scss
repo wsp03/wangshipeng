@@ -175,6 +175,25 @@ html.dark-mode .custom-block .custom-block-title,
   margin-bottom: 0;
 }
 
+// 📱 所有警告容器 - 移动端样式优化
+@media (max-width: 768px) {
+  .custom-block {
+    border-radius: 16px; // ◀️ 圆角
+    padding: 14px 16px; // ◀️ 内边距
+  }
+  
+  // 确保所有警告容器类型统一圆角风格
+  .custom-block.warning,
+  .custom-block.caution,
+  .custom-block.danger,
+  .custom-block.info,
+  .custom-block.note,
+  .custom-block.tip,
+  .custom-block.details {
+    border-radius: 16px; // ◀️ 圆角
+  }
+}
+
 .custom-block .custom-block-title::before {
   content: "";
   width: 20px;
