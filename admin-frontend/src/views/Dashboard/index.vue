@@ -238,17 +238,17 @@ onMounted(() => {
 }
 
 // ============================================
-// 统计卡片 (Soft UI 风格)
+// 统计卡片 (简化风格)
 // ============================================
 
 :deep(.el-card) {
   @include card-soft;
-  transition: $transition-all;
+  transition: all 150ms ease-out;
   cursor: pointer;
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: $shadow-soft-hover;
+    box-shadow: $shadow-lg;        // 仅阴影变化
+    // ❌ 移除 transform: translateY(-4px)
   }
 }
 
@@ -263,36 +263,29 @@ onMounted(() => {
     @include flex-center;
     width: 48px;
     height: 48px;
-    border-radius: $radius-lg;
-    @include gradient-primary;
+    border-radius: $radius-lg;     // 8px
+    background: $primary;          // ✅ 纯色替代渐变
     color: white;
     font-size: $text-2xl;
-    box-shadow: $shadow-soft;
-  }
-
-  // 不同统计卡片的图标渐变
-  &:has(.el-icon:first-child) {
-    .el-icon {
-      @include gradient-primary;
-    }
+    // ❌ 移除 box-shadow
   }
 }
 
-// 为不同卡片设置不同渐变色
+// 为不同卡片设置不同纯色 (无渐变)
 :deep(.el-col:nth-child(1)) .card-header .el-icon {
-  @include gradient-primary;
+  background: $primary;            // 浅蓝
 }
 
 :deep(.el-col:nth-child(2)) .card-header .el-icon {
-  @include gradient-success;
+  background: $accent;             // 薄荷绿
 }
 
 :deep(.el-col:nth-child(3)) .card-header .el-icon {
-  background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+  background: #A78BFA;             // 浅紫 (纯色)
 }
 
 :deep(.el-col:nth-child(4)) .card-header .el-icon {
-  @include gradient-accent;
+  background: #FBBF24;             // 浅黄 (纯色)
 }
 
 .stat-value {
@@ -307,7 +300,7 @@ onMounted(() => {
 }
 
 // ============================================
-// 最近文章列表 (Card-in-Card 风格)
+// 最近文章列表 (简化风格)
 // ============================================
 
 .post-item {
@@ -315,13 +308,13 @@ onMounted(() => {
   border-radius: $radius-md;
   margin-bottom: $spacing-3;
   cursor: pointer;
-  transition: $transition-all;
+  transition: all 150ms ease-out;
   border: 1px solid transparent;
 
   &:hover {
     background: rgba($primary, 0.04);
     border-color: rgba($primary, 0.12);
-    transform: translateX(4px);
+    // ❌ 移除 transform: translateX(4px)
   }
 
   &:last-child {

@@ -79,27 +79,28 @@
 }
 
 // ============================================
-// Button 组件增强
+// Button 组件简化
 // ============================================
 
 .el-button {
-  @include button-lift;
+  @include button-base;          // 统一过渡，无 lift 效果
   font-weight: $font-medium;
-  border-radius: $radius-md;
+  border-radius: $radius-md;     // 6px
 
-  // Primary 按钮
+  // Primary 按钮 - 纯色
   &--primary {
-    @include gradient-primary;
+    background: $primary;        // ✅ 纯色
     border: none;
 
     &:hover {
-      background: linear-gradient(135deg, darken($primary, 5%) 0%, $primary 100%);
+      background: $primary-dark; // 简单加深
+      // ❌ 移除渐变
     }
   }
 
-  // Success 按钮
+  // Success 按钮 - 纯色
   &--success {
-    @include gradient-success;
+    background: $accent;         // ✅ 纯色
     border: none;
   }
 
@@ -109,8 +110,8 @@
     background: transparent;
 
     &:hover {
-      transform: translateY(-2px);
       background: $bg-secondary;
+      // ❌ 移除 transform: translateY(-2px)
     }
   }
 
@@ -121,21 +122,11 @@
     }
   }
 
-  // 图标按钮
-  &.is-circle,
-  &.is-round {
-    @include button-lift;
-  }
-
   // Disabled 状态
   &.is-disabled,
   &:disabled {
     cursor: not-allowed;
     opacity: 0.5;
-
-    &:hover {
-      transform: none;
-    }
   }
 }
 
@@ -370,7 +361,7 @@
 
 .el-dialog {
   border-radius: $radius-2xl;
-  box-shadow: $shadow-2xl;
+  box-shadow: $shadow-lg;  // 简化阴影
 
   // 头部
   .el-dialog__header {
@@ -499,7 +490,7 @@
 .el-message,
 .el-notification {
   border-radius: $radius-lg;
-  box-shadow: $shadow-xl;
+  box-shadow: $shadow-lg;  // 简化阴影
   border: 1px solid $border-light;
 
   &.el-message--success,

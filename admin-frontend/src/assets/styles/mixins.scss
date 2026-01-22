@@ -126,38 +126,28 @@
 }
 
 // ============================================
-// 卡片样式 (Soft UI)
+// 卡片样式 (简化版)
 // ============================================
 
 @mixin card-soft {
   background: $bg-card;
-  border-radius: $radius-xl;
-  box-shadow: $shadow-md;
-  transition: $transition-all;
+  border-radius: $radius-xl;      // 12px (从 16px 减少)
+  box-shadow: $shadow-md;         // 简化阴影
+  transition: all 150ms ease-out; // 统一快速过渡
 }
 
 @mixin card-soft-hover {
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: $shadow-soft-hover;
+    box-shadow: $shadow-lg;       // 仅阴影变化，移除位移
   }
 }
 
 // ============================================
-// 按钮 Hover Lift 效果
+// 按钮样式 (简化版)
 // ============================================
 
-@mixin button-lift {
-  transition: $transition-all;
-
-  &:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: $shadow-md;
-  }
-
-  &:active:not(:disabled) {
-    transform: translateY(0);
-  }
+@mixin button-base {
+  transition: all 150ms ease-out;  // 统一快速过渡
 }
 
 // ============================================
@@ -167,33 +157,6 @@
 @mixin focus-visible {
   outline: 2px solid $primary;
   outline-offset: 2px;
-}
-
-// ============================================
-// 渐变背景
-// ============================================
-
-@mixin gradient-primary {
-  background: linear-gradient(135deg, $primary 0%, $primary-light 100%);
-}
-
-@mixin gradient-accent {
-  background: linear-gradient(135deg, $accent 0%, $accent-light 100%);
-}
-
-@mixin gradient-success {
-  background: linear-gradient(135deg, $success 0%, $success-light 100%);
-}
-
-// ============================================
-// 玻璃态 (Glassmorphism)
-// ============================================
-
-@mixin glass($opacity: 0.7, $blur: 10px) {
-  background: rgba(255, 255, 255, $opacity);
-  backdrop-filter: blur($blur);
-  -webkit-backdrop-filter: blur($blur);
-  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 // ============================================

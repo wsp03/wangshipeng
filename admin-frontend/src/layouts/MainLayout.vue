@@ -179,7 +179,7 @@ onUnmounted(() => {
   @include scrollbar(6px, $border-default, transparent);
 }
 
-/* 移动端侧边栏 (Glassmorphism) */
+/* 移动端侧边栏 (纯白简化) */
 .sidebar-mobile {
   position: fixed;
   left: 0;
@@ -187,8 +187,9 @@ onUnmounted(() => {
   bottom: 0;
   z-index: calc(#{$z-fixed} + 2);
 
-  @include glass(0.95, 10px);
-  box-shadow: $shadow-xl;
+  background: $bg-card;      // ✅ 纯白替代玻璃态
+  box-shadow: $shadow-lg;    // 简化阴影
+  // ❌ 移除 @include glass(0.95, 10px)
 }
 
 .sidebar-hidden {
@@ -214,18 +215,17 @@ onUnmounted(() => {
   }
 }
 
-// Logo 区域 (渐变背景)
+// Logo 区域 (纯色简化)
 .logo {
-  height: 80px;
+  height: 72px;
   @include flex-column;
   @include flex-center;
-  @include gradient-primary;
+  background: $primary;            // ✅ 纯色替代渐变
   color: white;
-  border-radius: 0 0 $radius-2xl $radius-2xl;
+  border-radius: 0 0 $radius-2xl $radius-2xl;  // 16px（已在 variables 中减少）
   margin: $spacing-4;
   padding: $spacing-4;
-  box-shadow: $shadow-soft;
-  transition: all $transition-slow $ease-in-out;
+  transition: all 150ms ease-out;  // 统一过渡
 
   h2 {
     margin: 0;
@@ -269,18 +269,18 @@ onUnmounted(() => {
 // 菜单项和子菜单标题
 :deep(.el-menu-item),
 :deep(.el-sub-menu__title) {
-  border-radius: $radius-md;
+  border-radius: $radius-md;       // 6px
   margin: $spacing-2 0;
   height: 48px;
   line-height: 48px;
   color: $text-secondary;
-  transition: $transition-all;
+  transition: all 150ms ease-out;  // 统一过渡
   font-weight: $font-medium;
 
   &:hover {
     background-color: rgba($primary, 0.08) !important;
     color: $primary !important;
-    transform: translateX(4px);
+    // ❌ 移除 transform: translateX(4px)
   }
 
   .el-icon {
@@ -288,7 +288,7 @@ onUnmounted(() => {
   }
 }
 
-// Active 菜单项 (Soft UI + Accent Bar)
+// Active 菜单项 (简化 Accent Bar)
 :deep(.el-menu-item.is-active) {
   background-color: rgba($primary, 0.12) !important;
   color: $primary !important;
@@ -305,7 +305,7 @@ onUnmounted(() => {
     height: 60%;
     background: $accent;
     border-radius: 0 $radius-sm $radius-sm 0;
-    box-shadow: 0 0 8px rgba($accent, 0.4);
+    // ❌ 移除 box-shadow: 0 0 8px rgba($accent, 0.4);
   }
 }
 
@@ -388,28 +388,23 @@ onUnmounted(() => {
 }
 
 // ============================================
-// 页面过渡动画 (Fade + Slide)
+// 页面过渡动画 (仅 Opacity)
 // ============================================
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity $transition-base $ease-out,
-              transform $transition-base $ease-out;
+  transition: opacity 150ms ease-out;  // 仅透明度过渡
+  // ❌ 移除 transform 过渡
 
   @include reduced-motion {
-    transition: opacity $transition-base $ease-out;
-    transform: none !important;
+    transition: opacity 150ms ease-out;
   }
 }
 
-.fade-enter-from {
-  opacity: 0;
-  transform: translateX(20px);
-}
-
+.fade-enter-from,
 .fade-leave-to {
   opacity: 0;
-  transform: translateX(-20px);
+  // ❌ 移除 transform: translateX(20px)
 }
 
 // ============================================

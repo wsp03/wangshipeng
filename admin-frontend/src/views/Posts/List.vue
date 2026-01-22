@@ -927,16 +927,14 @@ onMounted(() => {
   padding: $spacing-5;
   margin-bottom: $spacing-4;
   cursor: pointer;
-  transition: $transition-all;
+  transition: all 150ms ease-out;  // 统一过渡
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: $shadow-soft;
+    box-shadow: $shadow-lg;        // 仅阴影变化
+    // ❌ 移除 transform: translateY(-2px)
   }
 
-  &:active {
-    transform: translateY(0) scale(0.98);
-  }
+  // ❌ 移除 :active 动画
 }
 
 .post-card-header {
@@ -960,10 +958,11 @@ onMounted(() => {
   margin-left: $spacing-2;
   color: $text-muted;
   font-size: $text-lg;
-  transition: $transition-transform;
+  transition: color 150ms ease-out;  // 仅颜色过渡
 
   .post-card:hover & {
-    transform: translateX(4px);
+    color: $primary;  // 变为主题色
+    // ❌ 移除 transform: translateX(4px)
   }
 }
 

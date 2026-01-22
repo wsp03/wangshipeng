@@ -1,42 +1,42 @@
 /**
- * Hugo Teek Admin - ECharts Theme
- * Based on UI/UX Pro Max Design System
+ * Hugo Teek Admin - ECharts Theme (Fresh & Simple)
+ * Based on Sky Blue + Mint Green Color Palette
  */
 
 export const hugoTeekTheme = {
-  // 配色方案
+  // 配色方案 (清新柔和)
   color: [
-    '#2563EB', // primary
-    '#F97316', // accent
-    '#10B981', // success
-    '#F59E0B', // warning
-    '#3B82F6', // primary-light
-    '#64748B', // slate-500
-    '#8B5CF6', // purple
-    '#EC4899', // pink
-    '#14B8A6', // teal
-    '#F43F5E', // rose
+    '#60A5FA', // primary - 浅蓝
+    '#34D399', // accent - 薄荷绿
+    '#A78BFA', // 浅紫
+    '#FBBF24', // 浅黄
+    '#F87171', // 浅红
+    '#93C5FD', // 更浅蓝
+    '#6EE7B7', // 更浅绿
+    '#F9A8D4', // 浅粉
+    '#34D399', // 重复薄荷绿
+    '#F87171', // 重复浅红
   ],
 
   // 背景色
   backgroundColor: 'transparent',
 
-  // 全局文本样式
+  // 全局文本样式 (柔和灰色)
   textStyle: {
     fontFamily: 'Fira Sans, -apple-system, BlinkMacSystemFont, sans-serif',
     fontSize: 14,
-    color: '#1E293B', // text-primary
+    color: '#374151', // text-primary (gray-700)
   },
 
   // 标题样式
   title: {
     textStyle: {
-      color: '#1E293B',
+      color: '#374151', // gray-700
       fontSize: 18,
       fontWeight: 600,
     },
     subtextStyle: {
-      color: '#64748B',
+      color: '#9CA3AF', // text-muted (gray-400)
       fontSize: 14,
     },
   },
@@ -82,20 +82,20 @@ export const hugoTeekTheme = {
       borderWidth: 2,
     },
     label: {
-      color: '#1E293B',
+      color: '#374151', // gray-700
       fontSize: 12,
       fontWeight: 500,
     },
     labelLine: {
       lineStyle: {
-        color: '#CBD5E1',
+        color: '#D1D5DB', // border-default (gray-300)
       },
     },
     emphasis: {
       itemStyle: {
         shadowBlur: 20,
         shadowOffsetX: 0,
-        shadowColor: 'rgba(37, 99, 235, 0.15)',
+        shadowColor: 'rgba(96, 165, 250, 0.15)', // Sky Blue
       },
       label: {
         fontSize: 14,
@@ -126,21 +126,21 @@ export const hugoTeekTheme = {
   radar: {
     axisLine: {
       lineStyle: {
-        color: '#CBD5E1',
+        color: '#D1D5DB', // gray-300
       },
     },
     splitLine: {
       lineStyle: {
-        color: '#E2E8F0',
+        color: '#E5E7EB', // gray-200
       },
     },
     splitArea: {
       areaStyle: {
-        color: ['rgba(255,255,255,0)', 'rgba(241,245,249,0.5)'],
+        color: ['rgba(255,255,255,0)', 'rgba(245,245,245,0.5)'], // gray-100
       },
     },
     axisLabel: {
-      color: '#64748B',
+      color: '#9CA3AF', // gray-400
       fontSize: 12,
     },
   },
@@ -148,18 +148,18 @@ export const hugoTeekTheme = {
   // 地图
   map: {
     itemStyle: {
-      areaColor: '#F1F5F9',
-      borderColor: '#CBD5E1',
+      areaColor: '#F5F5F5', // gray-100
+      borderColor: '#D1D5DB', // gray-300
       borderWidth: 1,
     },
     label: {
-      color: '#1E293B',
+      color: '#374151', // gray-700
       fontSize: 12,
     },
     emphasis: {
       itemStyle: {
-        areaColor: '#3B82F6',
-        borderColor: '#2563EB',
+        areaColor: '#60A5FA', // Sky Blue
+        borderColor: '#3B82F6', // primary-dark
       },
       label: {
         color: '#FFFFFF',
@@ -172,7 +172,7 @@ export const hugoTeekTheme = {
     axisLine: {
       show: true,
       lineStyle: {
-        color: '#E2E8F0',
+        color: '#E5E7EB', // gray-200
         width: 1,
       },
     },
@@ -180,14 +180,14 @@ export const hugoTeekTheme = {
       show: false,
     },
     axisLabel: {
-      color: '#64748B',
+      color: '#9CA3AF', // gray-400
       fontSize: 12,
       margin: 12,
     },
     splitLine: {
       show: false,
       lineStyle: {
-        color: '#F1F5F9',
+        color: '#F5F5F5', // gray-100
       },
     },
   },
@@ -200,14 +200,14 @@ export const hugoTeekTheme = {
       show: false,
     },
     axisLabel: {
-      color: '#64748B',
+      color: '#9CA3AF', // gray-400
       fontSize: 12,
       margin: 12,
     },
     splitLine: {
       show: true,
       lineStyle: {
-        color: '#F1F5F9',
+        color: '#F5F5F5', // gray-100
         type: 'dashed',
       },
     },
@@ -217,14 +217,14 @@ export const hugoTeekTheme = {
   timeAxis: {
     axisLine: {
       lineStyle: {
-        color: '#E2E8F0',
+        color: '#E5E7EB', // gray-200
       },
     },
     axisTick: {
       show: false,
     },
     axisLabel: {
-      color: '#64748B',
+      color: '#9CA3AF', // gray-400
       fontSize: 12,
     },
     splitLine: {
@@ -235,11 +235,11 @@ export const hugoTeekTheme = {
   // 工具箱
   toolbox: {
     iconStyle: {
-      borderColor: '#64748B',
+      borderColor: '#9CA3AF', // gray-400
     },
     emphasis: {
       iconStyle: {
-        borderColor: '#2563EB',
+        borderColor: '#60A5FA', // Sky Blue
       },
     },
   },
@@ -247,7 +247,7 @@ export const hugoTeekTheme = {
   // 图例
   legend: {
     textStyle: {
-      color: '#1E293B',
+      color: '#374151', // gray-700
       fontSize: 14,
     },
     itemWidth: 14,
@@ -259,47 +259,47 @@ export const hugoTeekTheme = {
   // 提示框
   tooltip: {
     backgroundColor: 'rgba(255, 255, 255, 0.95)',
-    borderColor: '#E2E8F0',
+    borderColor: '#E5E7EB', // gray-200
     borderWidth: 1,
     textStyle: {
-      color: '#1E293B',
+      color: '#374151', // gray-700
       fontSize: 13,
     },
-    extraCssText: 'border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); padding: 12px;',
+    extraCssText: 'border-radius: 8px; box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08); padding: 12px;',
   },
 
   // 时间轴组件
   timeline: {
     lineStyle: {
-      color: '#CBD5E1',
+      color: '#D1D5DB', // gray-300
       width: 2,
     },
     itemStyle: {
-      color: '#CBD5E1',
+      color: '#D1D5DB', // gray-300
       borderWidth: 1,
     },
     controlStyle: {
-      color: '#2563EB',
-      borderColor: '#2563EB',
+      color: '#60A5FA', // Sky Blue
+      borderColor: '#60A5FA',
       borderWidth: 1,
     },
     checkpointStyle: {
-      color: '#2563EB',
+      color: '#60A5FA', // Sky Blue
       borderColor: '#FFFFFF',
     },
     label: {
-      color: '#64748B',
+      color: '#9CA3AF', // gray-400
     },
     emphasis: {
       itemStyle: {
-        color: '#2563EB',
+        color: '#60A5FA', // Sky Blue
       },
       controlStyle: {
-        color: '#2563EB',
-        borderColor: '#2563EB',
+        color: '#60A5FA',
+        borderColor: '#60A5FA',
       },
       label: {
-        color: '#1E293B',
+        color: '#374151', // gray-700
       },
     },
   },
@@ -307,7 +307,7 @@ export const hugoTeekTheme = {
   // 视觉映射组件
   visualMap: {
     textStyle: {
-      color: '#1E293B',
+      color: '#374151', // gray-700
       fontSize: 12,
     },
     inRange: {
@@ -317,13 +317,13 @@ export const hugoTeekTheme = {
 
   // 数据区域缩放组件
   dataZoom: {
-    backgroundColor: 'rgba(241, 245, 249, 0.5)',
-    dataBackgroundColor: 'rgba(203, 213, 225, 0.3)',
-    fillerColor: 'rgba(37, 99, 235, 0.15)',
-    handleColor: '#2563EB',
+    backgroundColor: 'rgba(245, 245, 245, 0.5)', // gray-100
+    dataBackgroundColor: 'rgba(209, 213, 219, 0.3)', // gray-300
+    fillerColor: 'rgba(96, 165, 250, 0.15)', // Sky Blue
+    handleColor: '#60A5FA', // Sky Blue
     handleSize: '100%',
     textStyle: {
-      color: '#64748B',
+      color: '#9CA3AF', // gray-400
     },
   },
 
