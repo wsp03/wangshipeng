@@ -11,10 +11,12 @@
       :width="isCollapse ? '64px' : '200px'"
       :class="['sidebar', { 'sidebar-mobile': isMobile, 'sidebar-hidden': isMobile && isCollapse }]"
     >
-      <div class="logo">
-        <h2 v-show="!isCollapse">Hugo Teek</h2>
-        <span v-show="!isCollapse">Admin</span>
-        <el-icon v-show="isCollapse" :size="24"><Reading /></el-icon>
+      <div class="logo" :class="{ collapsed: isCollapse }">
+        <template v-if="!isCollapse">
+          <h2>Hugo Teek</h2>
+          <span>Admin</span>
+        </template>
+        <el-icon v-else :size="28"><Reading /></el-icon>
       </div>
       <el-menu
         :default-active="activeMenu"
@@ -148,44 +150,59 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+@import '@/assets/styles/variables.scss';
+@import '@/assets/styles/mixins.scss';
+
+// ============================================
+// 主布局容器
+// ============================================
+
 .main-layout {
   height: 100vh;
   overflow: hidden;
 }
 
+// ============================================
+// 侧边栏 (现代化白色风格)
+// ============================================
+
 .sidebar {
-  background-color: #001529;
-  color: white;
+  background-color: $bg-card;
+  border-right: 1px solid $border-light;
+  box-shadow: $shadow-sm;
   overflow-y: auto;
-  transition: width 0.3s;
+  transition: width $transition-slow $ease-in-out;
   position: relative;
-  z-index: 1001;
+  z-index: $z-fixed;
+
+  @include scrollbar(6px, $border-default, transparent);
 }
 
-/* 移动端侧边栏 */
+/* 移动端侧边栏 (Glassmorphism) */
 .sidebar-mobile {
   position: fixed;
   left: 0;
   top: 0;
   bottom: 0;
-  z-index: 1002;
+  z-index: calc(#{$z-fixed} + 2);
+
+  @include glass(0.95, 10px);
+  box-shadow: $shadow-xl;
 }
 
 .sidebar-hidden {
   transform: translateX(-100%);
 }
 
-/* 移动端遮罩 */
+/* 移动端遮罩 (背景模糊) */
 .sidebar-mask {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 1000;
-  animation: fadeIn 0.3s;
+  @include absolute-cover;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: calc(#{$z-fixed} + 1);
+  animation: fadeIn $transition-slow $ease-out;
 }
 
 @keyframes fadeIn {
@@ -197,122 +214,230 @@ onUnmounted(() => {
   }
 }
 
+// Logo 区域 (渐变背景)
 .logo {
-  height: 64px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s;
+  height: 80px;
+  @include flex-column;
+  @include flex-center;
+  @include gradient-primary;
+  color: white;
+  border-radius: 0 0 $radius-2xl $radius-2xl;
+  margin: $spacing-4;
+  padding: $spacing-4;
+  box-shadow: $shadow-soft;
+  transition: all $transition-slow $ease-in-out;
+
+  h2 {
+    margin: 0;
+    font-size: $text-2xl;
+    font-weight: $font-bold;
+    letter-spacing: -0.5px;
+  }
+
+  span {
+    font-size: $text-xs;
+    font-weight: $font-medium;
+    color: rgba(255, 255, 255, 0.85);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: $spacing-1;
+  }
+
+  // Collapse 模式
+  &.collapsed {
+    height: 64px;
+    margin: $spacing-3;
+    border-radius: $radius-xl;
+
+    .el-icon {
+      font-size: $text-3xl;
+    }
+  }
 }
 
-.logo h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.logo span {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.65);
-}
-
+// 菜单容器
 .el-menu-vertical {
   border: none;
-  background-color: #001529;
+  background-color: transparent;
+  padding: 0 $spacing-2;
+
+  &:not(.el-menu--collapse) {
+    width: 200px;
+  }
 }
 
-.el-menu-vertical:not(.el-menu--collapse) {
-  width: 200px;
-}
-
+// 菜单项和子菜单标题
 :deep(.el-menu-item),
 :deep(.el-sub-menu__title) {
-  color: rgba(255, 255, 255, 0.65);
+  border-radius: $radius-md;
+  margin: $spacing-2 0;
+  height: 48px;
+  line-height: 48px;
+  color: $text-secondary;
+  transition: $transition-all;
+  font-weight: $font-medium;
+
+  &:hover {
+    background-color: rgba($primary, 0.08) !important;
+    color: $primary !important;
+    transform: translateX(4px);
+  }
+
+  .el-icon {
+    font-size: $text-lg;
+  }
 }
 
-:deep(.el-menu-item:hover),
-:deep(.el-sub-menu__title:hover) {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: white !important;
-}
-
+// Active 菜单项 (Soft UI + Accent Bar)
 :deep(.el-menu-item.is-active) {
-  background-color: #1890ff !important;
-  color: white !important;
+  background-color: rgba($primary, 0.12) !important;
+  color: $primary !important;
+  font-weight: $font-semibold;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 60%;
+    background: $accent;
+    border-radius: 0 $radius-sm $radius-sm 0;
+    box-shadow: 0 0 8px rgba($accent, 0.4);
+  }
 }
 
 /* 子菜单样式 */
-:deep(.el-sub-menu .el-menu) {
-  background-color: #000c17 !important;
+:deep(.el-sub-menu) {
+  .el-menu {
+    background-color: transparent !important;
+  }
+
+  .el-menu-item {
+    background-color: transparent !important;
+    color: $text-secondary !important;
+    padding-left: calc(var(--el-menu-level) * 20px + 40px) !important;
+
+    &:hover {
+      background-color: rgba($primary, 0.08) !important;
+      color: $primary !important;
+    }
+
+    &.is-active {
+      background-color: rgba($primary, 0.12) !important;
+      color: $primary !important;
+    }
+  }
 }
 
-:deep(.el-sub-menu .el-menu-item) {
-  background-color: #000c17 !important;
-  color: rgba(255, 255, 255, 0.65) !important;
+// Collapse 模式
+:deep(.el-menu--collapse) {
+  .el-menu-item,
+  .el-sub-menu__title {
+    margin: $spacing-2 0;
+    justify-content: center;
+  }
 }
 
-:deep(.el-sub-menu .el-menu-item:hover) {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: white !important;
-}
-
-:deep(.el-sub-menu .el-menu-item.is-active) {
-  background-color: #1890ff !important;
-  color: white !important;
-}
+// ============================================
+// 顶部导航栏 (优化)
+// ============================================
 
 .header {
-  background: white;
-  border-bottom: 1px solid #f0f0f0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
+  background: $bg-card;
+  border-bottom: 1px solid $border-light;
+  box-shadow: $shadow-sm;
+  @include flex-between;
+  padding: 0 $spacing-8;
+  height: $header-height;
 }
 
 .header-left {
   flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  @include flex-start;
+  gap: $spacing-6;
 }
 
 .collapse-btn {
-  padding: 8px;
+  padding: $spacing-2;
+  border-radius: $radius-md;
+  transition: $transition-colors;
+
+  &:hover {
+    background-color: rgba($primary, 0.08);
+  }
 }
 
 .header-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  @include flex-center;
+  gap: $spacing-4;
 }
 
+// ============================================
+// 内容区域
+// ============================================
+
 .main-content {
-  background: #f0f2f5;
-  padding: 24px;
+  background: $bg-primary;
+  padding: $spacing-8;
   overflow-y: auto;
+
+  @include scrollbar(8px, $border-default, transparent);
 }
+
+// ============================================
+// 页面过渡动画 (Fade + Slide)
+// ============================================
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.2s;
+  transition: opacity $transition-base $ease-out,
+              transform $transition-base $ease-out;
+
+  @include reduced-motion {
+    transition: opacity $transition-base $ease-out;
+    transform: none !important;
+  }
 }
 
-.fade-enter-from,
+.fade-enter-from {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
 .fade-leave-to {
   opacity: 0;
+  transform: translateX(-20px);
 }
 
-/* 响应式设计 */
-@media screen and (max-width: 768px) {
+// ============================================
+// 响应式设计 (Mobile-First)
+// ============================================
+
+@include md {
   .header {
-    padding: 0 16px;
+    padding: 0 $spacing-6;
   }
 
   .header-left {
-    gap: 8px;
+    gap: $spacing-4;
+  }
+
+  .main-content {
+    padding: $spacing-6;
+  }
+}
+
+// 平板和小屏幕
+@media screen and (max-width: 768px) {
+  .header {
+    padding: 0 $spacing-4;
+  }
+
+  .header-left {
+    gap: $spacing-3;
   }
 
   .btn-text {
@@ -320,17 +445,22 @@ onUnmounted(() => {
   }
 
   .main-content {
-    padding: 16px;
+    padding: $spacing-4;
   }
 
   :deep(.el-breadcrumb) {
-    font-size: 12px;
+    font-size: $text-sm;
   }
 }
 
+// 手机竖屏
 @media screen and (max-width: 480px) {
   .main-content {
-    padding: 12px;
+    padding: $spacing-3;
+  }
+
+  .logo {
+    margin: $spacing-3;
   }
 }
 </style>

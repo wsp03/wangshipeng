@@ -2,8 +2,12 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
-import './assets/styles/global.css'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+
+// Hugo Teek Design System
+import './assets/styles/global.scss'
+import './assets/styles/element-override.scss'
+
 import App from './App.vue'
 import router from './router'
 

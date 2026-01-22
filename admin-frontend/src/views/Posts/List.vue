@@ -758,166 +758,219 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+
+<style scoped lang="scss">
+@import '@/assets/styles/variables.scss';
+@import '@/assets/styles/mixins.scss';
+
+// ============================================
+// 主布局容器
+// ============================================
+
 .posts-list {
   height: 100%;
-  overflow: hidden;
 }
 
 .posts-layout {
   display: flex;
+  gap: $spacing-6;
   height: 100%;
-  gap: 16px;
 }
 
-/* 左侧目录树 */
+// ============================================
+// 左侧目录树 (Soft UI 风格)
+// ============================================
+
 .directory-sidebar {
   width: 250px;
   flex-shrink: 0;
-  background: white;
-  border-radius: 4px;
-  border: 1px solid #e4e7ed;
+  background: $bg-card;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-md;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
 .sidebar-header {
-  padding: 16px;
-  border-bottom: 1px solid #e4e7ed;
-  background: #fafafa;
-}
+  padding: $spacing-5;
+  border-bottom: 1px solid $border-light;
+  background: $bg-secondary;
 
-.sidebar-header h3 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 500;
-  color: #303133;
+  h3 {
+    margin: 0;
+    font-size: $text-lg;
+    font-weight: $font-semibold;
+    color: $text-primary;
+  }
 }
 
 .directory-sidebar :deep(.directory-tree) {
   flex: 1;
   overflow-y: auto;
-  padding: 8px;
+  padding: $spacing-3;
+
+  @include scrollbar(6px, $border-default, transparent);
 }
 
-/* 右侧内容区域 */
+// ============================================
+// 右侧内容区域
+// ============================================
+
 .content-area {
   flex: 1;
   min-width: 0;
   overflow: auto;
 }
 
+// ============================================
+// 列表头部
+// ============================================
+
 .list-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  @include flex-between;
 }
 
 .header-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  @include flex-start;
+  gap: $spacing-4;
+
+  span {
+    font-size: $text-lg;
+    font-weight: $font-semibold;
+    color: $text-primary;
+  }
 }
 
 .mobile-directory-btn {
   display: none;
 }
 
+// ============================================
+// 面包屑导航栏
+// ============================================
+
 .breadcrumb-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #e4e7ed;
+  @include flex-between;
+  margin-bottom: $spacing-4;
+  padding-bottom: $spacing-3;
+  border-bottom: 1px solid $border-light;
 }
 
 .clear-filter-btn {
   flex-shrink: 0;
-  margin-left: 12px;
+  margin-left: $spacing-3;
 }
+
+// ============================================
+// 筛选栏 (现代化)
+// ============================================
 
 .filter-bar {
   display: flex;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: $spacing-4;
+  margin-bottom: $spacing-4;
+  flex-wrap: wrap;
+
+  :deep(.el-input),
+  :deep(.el-select) {
+    transition: $transition-all;
+
+    &:focus-within {
+      transform: translateY(-2px);
+    }
+  }
 }
+
+// ============================================
+// 表格优化
+// ============================================
 
 .no-weight {
-  color: #8c8c8c;
+  color: $text-muted;
   cursor: pointer;
-  font-size: 14px;
-}
+  font-size: $text-sm;
+  transition: $transition-colors;
 
-.no-weight:hover {
-  color: #1890ff;
+  &:hover {
+    color: $primary;
+  }
 }
 
 .no-directory {
-  color: #c0c4cc;
-  font-size: 12px;
+  color: $text-muted;
+  font-size: $text-sm;
 }
 
 .post-title-link {
-  color: #1890ff;
+  color: $primary;
   cursor: pointer;
+  font-weight: $font-medium;
+  transition: $transition-colors;
+
+  &:hover {
+    color: $primary-dark;
+    text-decoration: underline;
+  }
 }
 
-.post-title-link:hover {
-  text-decoration: underline;
-}
+// ============================================
+// 移动端卡片列表 (Soft UI 风格)
+// ============================================
 
-/* 默认隐藏移动端视图 */
 .mobile-card-list {
   display: none;
 }
 
-/* 移动端卡片列表 */
 .post-card {
-  background: white;
-  border: 1px solid #e4e7ed;
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 12px;
+  @include card-soft;
+  padding: $spacing-5;
+  margin-bottom: $spacing-4;
   cursor: pointer;
-  transition: all 0.3s;
-}
+  transition: $transition-all;
 
-.post-card:active {
-  background: #f5f7fa;
-  transform: scale(0.98);
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-soft;
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
 }
 
 .post-card-header {
-  display: flex;
+  @include flex-between;
   align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: $spacing-3;
 }
 
 .post-card-title {
   flex: 1;
   margin: 0;
-  font-size: 16px;
-  font-weight: 500;
-  color: #303133;
-  line-height: 1.5;
+  font-size: $text-lg;
+  font-weight: $font-medium;
+  color: $text-primary;
+  line-height: $leading-snug;
   word-break: break-word;
 }
 
 .post-card-arrow {
   flex-shrink: 0;
-  margin-left: 8px;
-  color: #909399;
-  font-size: 16px;
+  margin-left: $spacing-2;
+  color: $text-muted;
+  font-size: $text-lg;
+  transition: $transition-transform;
+
+  .post-card:hover & {
+    transform: translateX(4px);
+  }
 }
 
 .post-card-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 8px;
+  @include flex-start;
+  gap: $spacing-3;
+  margin-bottom: $spacing-2;
 }
 
 .meta-tag {
@@ -925,29 +978,58 @@ onMounted(() => {
 }
 
 .post-card-date {
-  font-size: 13px;
-  color: #909399;
+  font-size: $text-sm;
+  color: $text-muted;
 }
 
 .post-card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 8px;
+  gap: $spacing-2;
+  margin-bottom: $spacing-2;
 }
 
 .tag-item {
-  font-size: 12px;
+  font-size: $text-xs;
 }
 
 .post-card-actions {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 8px;
-  border-top: 1px solid #f0f0f0;
+  @include flex-end;
+  padding-top: $spacing-2;
+  border-top: 1px solid $border-light;
 }
 
-/* 响应式设计 */
+// ============================================
+// 批量操作工具栏
+// ============================================
+
+.batch-toolbar {
+  @include flex-start;
+  gap: $spacing-3;
+  margin-bottom: $spacing-4;
+  padding: $spacing-4;
+  background: rgba($info, 0.06);
+  border-radius: $radius-lg;
+  border: 1px solid rgba($info, 0.12);
+}
+
+.batch-count {
+  font-size: $text-base;
+  color: $text-primary;
+  font-weight: $font-medium;
+}
+
+.form-hint {
+  margin-top: $spacing-1;
+  font-size: $text-sm;
+  color: $text-muted;
+  line-height: $leading-relaxed;
+}
+
+// ============================================
+// 响应式设计 (Mobile-First)
+// ============================================
+
 .desktop-only {
   display: block;
 }
@@ -956,17 +1038,19 @@ onMounted(() => {
   display: none;
 }
 
+// 平板和移动端
 @media screen and (max-width: 768px) {
   .posts-layout {
     flex-direction: column;
+    gap: 0;
   }
 
-  /* 隐藏桌面目录树 */
+  // 隐藏桌面目录树
   .desktop-only {
     display: none;
   }
 
-  /* 显示移动端元素 */
+  // 显示移动端元素
   .mobile-only {
     display: block;
   }
@@ -975,23 +1059,23 @@ onMounted(() => {
     display: inline-flex;
   }
 
-  /* 隐藏桌面表格 */
+  // 隐藏桌面表格
   .desktop-table {
     display: none;
   }
 
-  /* 显示移动端卡片 */
+  // 显示移动端卡片
   .mobile-card-list {
     display: block;
   }
 
   .filter-bar {
     flex-direction: column;
-  }
 
-  .filter-bar .el-input,
-  .filter-bar .el-select {
-    width: 100% !important;
+    :deep(.el-input),
+    :deep(.el-select) {
+      width: 100% !important;
+    }
   }
 
   .btn-text {
@@ -999,47 +1083,31 @@ onMounted(() => {
   }
 
   .list-header span {
-    font-size: 16px;
+    font-size: $text-base;
+  }
+
+  .batch-toolbar {
+    flex-wrap: wrap;
   }
 }
 
+// 手机竖屏
 @media screen and (max-width: 480px) {
   .post-card {
-    padding: 14px;
-    border-radius: 6px;
+    padding: $spacing-4;
+    border-radius: $radius-lg;
   }
 
   .post-card-title {
-    font-size: 15px;
+    font-size: $text-base;
   }
 
   .post-card-date {
-    font-size: 12px;
+    font-size: $text-xs;
   }
-}
 
-/* 批量操作工具栏 */
-.batch-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding: 12px;
-  background: #f5f7fa;
-  border-radius: 4px;
-  border: 1px solid #e4e7ed;
-}
-
-.batch-count {
-  font-size: 14px;
-  color: #606266;
-  font-weight: 500;
-}
-
-.form-hint {
-  margin-top: 4px;
-  font-size: 12px;
-  color: #909399;
-  line-height: 1.5;
+  .batch-toolbar {
+    padding: $spacing-3;
+  }
 }
 </style>

@@ -98,10 +98,14 @@ import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
 import 'echarts-wordcloud'
 import { getDashboard } from '@/api/dashboard'
+import { registerHugoTeekTheme } from '@/assets/echarts-theme'
 
 const router = useRouter()
 const categoryChart = ref(null)
 const tagCloudChart = ref(null)
+
+// 注册 ECharts 主题
+registerHugoTeekTheme(echarts)
 
 const stats = ref({
   totalPosts: 0,
@@ -122,36 +126,49 @@ const loadDashboard = async () => {
     const data = await getDashboard()
     stats.value = data.data
 
-    // 渲染分类图表
+    // 渲染分类图表 (使用主题)
     if (categoryChart.value) {
-      const chart = echarts.init(categoryChart.value)
+      const chart = echarts.init(categoryChart.value, 'hugo-teek')
       chart.setOption({
         tooltip: {
-          trigger: 'item'
+          trigger: 'item',
+          formatter: '{b}: {c}篇 ({d}%)'
+        },
+        legend: {
+          bottom: '5%',
+          left: 'center'
         },
         series: [
           {
             type: 'pie',
-            radius: '50%',
+            radius: ['40%', '70%'],
+            avoidLabelOverlap: false,
+            label: {
+              show: true,
+              formatter: '{b}: {d}%'
+            },
+            emphasis: {
+              label: {
+                show: true,
+                fontSize: 16,
+                fontWeight: 'bold'
+              }
+            },
             data: stats.value.categoryStats.map(item => ({
               name: item.name,
               value: item.count
-            })),
-            emphasis: {
-              itemStyle: {
-                shadowBlur: 10,
-                shadowOffsetX: 0,
-                shadowColor: 'rgba(0, 0, 0, 0.5)'
-              }
-            }
+            }))
           }
         ]
       })
+
+      // 响应式调整
+      window.addEventListener('resize', () => chart.resize())
     }
 
-    // 渲染标签云
+    // 渲染标签云 (使用主题颜色)
     if (tagCloudChart.value && stats.value.tagCloud) {
-      const tagChart = echarts.init(tagCloudChart.value)
+      const tagChart = echarts.init(tagCloudChart.value, 'hugo-teek')
       const tagData = stats.value.tagCloud.map(item => ({
         name: item.name,
         value: item.count
@@ -171,12 +188,12 @@ const loadDashboard = async () => {
           gridSize: 8,
           drawOutOfBound: false,
           textStyle: {
-            fontFamily: 'sans-serif',
+            fontFamily: 'Fira Sans, sans-serif',
             fontWeight: 'normal',
             color: function() {
               const colors = [
-                '#1890ff', '#13c2c2', '#52c41a', '#faad14',
-                '#f5222d', '#eb2f96', '#722ed1', '#2f54eb'
+                '#2563EB', '#F97316', '#10B981', '#F59E0B',
+                '#3B82F6', '#8B5CF6', '#EC4899', '#14B8A6'
               ]
               return colors[Math.floor(Math.random() * colors.length)]
             }
@@ -191,6 +208,9 @@ const loadDashboard = async () => {
           data: tagData
         }]
       })
+
+      // 响应式调整
+      window.addEventListener('resize', () => tagChart.resize())
     }
   } catch (error) {
     console.error('加载仪表盘失败:', error)
@@ -209,51 +229,163 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
+@import '@/assets/styles/variables.scss';
+@import '@/assets/styles/mixins.scss';
+
 .dashboard {
   padding: 0;
 }
 
+// ============================================
+// 统计卡片 (Soft UI 风格)
+// ============================================
+
+:deep(.el-card) {
+  @include card-soft;
+  transition: $transition-all;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-soft-hover;
+  }
+}
+
 .card-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
+  @include flex-start;
+  gap: $spacing-3;
+  font-weight: $font-semibold;
+  font-size: $text-base;
+  color: $text-primary;
+
+  .el-icon {
+    @include flex-center;
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-lg;
+    @include gradient-primary;
+    color: white;
+    font-size: $text-2xl;
+    box-shadow: $shadow-soft;
+  }
+
+  // 不同统计卡片的图标渐变
+  &:has(.el-icon:first-child) {
+    .el-icon {
+      @include gradient-primary;
+    }
+  }
+}
+
+// 为不同卡片设置不同渐变色
+:deep(.el-col:nth-child(1)) .card-header .el-icon {
+  @include gradient-primary;
+}
+
+:deep(.el-col:nth-child(2)) .card-header .el-icon {
+  @include gradient-success;
+}
+
+:deep(.el-col:nth-child(3)) .card-header .el-icon {
+  background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+}
+
+:deep(.el-col:nth-child(4)) .card-header .el-icon {
+  @include gradient-accent;
 }
 
 .stat-value {
-  font-size: 32px;
-  font-weight: 600;
-  color: #1890ff;
+  font-family: $font-mono;
+  font-size: $text-4xl;
+  font-weight: $font-bold;
+  color: $primary;
   text-align: center;
-  padding: 20px 0;
+  padding: $spacing-6 0;
+  letter-spacing: -1px;
+  line-height: 1;
 }
+
+// ============================================
+// 最近文章列表 (Card-in-Card 风格)
+// ============================================
 
 .post-item {
-  padding: 12px;
-  border-bottom: 1px solid #f0f0f0;
+  padding: $spacing-4;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-3;
   cursor: pointer;
-  transition: background 0.2s;
-}
+  transition: $transition-all;
+  border: 1px solid transparent;
 
-.post-item:hover {
-  background: #f5f5f5;
-}
+  &:hover {
+    background: rgba($primary, 0.04);
+    border-color: rgba($primary, 0.12);
+    transform: translateX(4px);
+  }
 
-.post-item:last-child {
-  border-bottom: none;
+  &:last-child {
+    margin-bottom: 0;
+  }
 }
 
 .post-title {
-  font-weight: 500;
-  margin-bottom: 4px;
-  color: #333;
+  font-weight: $font-medium;
+  font-size: $text-base;
+  margin-bottom: $spacing-2;
+  color: $text-primary;
+  @include line-clamp(2);
 }
 
 .post-meta {
-  font-size: 12px;
-  color: #999;
-  display: flex;
-  gap: 12px;
+  font-size: $text-sm;
+  color: $text-muted;
+  @include flex-start;
+  gap: $spacing-4;
+
+  span {
+    @include flex-center;
+    gap: $spacing-1;
+
+    &:not(:last-child)::after {
+      content: '•';
+      margin-left: $spacing-4;
+      color: $border-default;
+    }
+  }
+}
+
+// ============================================
+// 图表容器响应式
+// ============================================
+
+:deep(.el-card__body) {
+  > div[ref] {
+    min-height: 300px;
+  }
+}
+
+// 移动端适配
+@media screen and (max-width: 768px) {
+  .stat-value {
+    font-size: $text-3xl;
+    padding: $spacing-4 0;
+  }
+
+  .card-header {
+    font-size: $text-sm;
+
+    .el-icon {
+      width: 40px;
+      height: 40px;
+      font-size: $text-xl;
+    }
+  }
+
+  :deep(.el-card__body) {
+    > div[ref] {
+      min-height: 250px;
+    }
+  }
 }
 </style>
