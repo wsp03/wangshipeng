@@ -123,7 +123,7 @@ body.tk-style-transitioning {
 }
 
 // 🎨 文章内容区域链接样式（排除目录）
-.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a) {
+.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-meta__categories a, .tk-article-meta__tags a, .tk-doc-tag, .meta-item.meta-category a, .card-tags-compact a, .tag-compact, .tag-mobile, .tk-tag-item a, .tk-category-item a) {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -134,7 +134,7 @@ body.tk-style-transitioning {
 }
 
 // 🎨 SVG图标样式（排除目录）
-.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a)::before {
+.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-meta__categories a, .tk-article-meta__tags a, .tk-doc-tag, .meta-item.meta-category a, .card-tags-compact a, .tag-compact, .tag-mobile, .tk-tag-item a, .tk-category-item a)::before {
   content: "";
   display: inline-flex;
   width: 16px;
@@ -148,20 +148,20 @@ body.tk-style-transitioning {
 }
 
 // 🎨 悬停效果（排除目录）
-.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a):hover {
+.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-meta__categories a, .tk-article-meta__tags a, .tk-doc-tag, .meta-item.meta-category a, .card-tags-compact a, .tag-compact, .tag-mobile, .tk-tag-item a, .tk-category-item a):hover {
   border-bottom-style: solid;
   border-bottom-width: 2px;
 }
 
-.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a):hover::before {
+.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-meta__categories a, .tk-article-meta__tags a, .tk-doc-tag, .meta-item.meta-category a, .card-tags-compact a, .tag-compact, .tag-mobile, .tk-tag-item a, .tk-category-item a):hover::before {
   transform: rotate(0deg); // ◀️ 悬停时恢复0度
 }
 
 // 🌆 暗色模式适配（排除目录）
-.dark-mode .VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a) {
+.dark-mode .VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-meta__categories a, .tk-article-meta__tags a, .tk-doc-tag, .meta-item.meta-category a, .card-tags-compact a, .tag-compact, .tag-mobile, .tk-tag-item a, .tk-category-item a) {
   border-bottom-color: var(--vp-c-brand-2);
 }
 
-.dark-mode .VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a):hover {
+.dark-mode .VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-meta__categories a, .tk-article-meta__tags a, .tk-doc-tag, .meta-item.meta-category a, .card-tags-compact a, .tag-compact, .tag-mobile, .tk-tag-item a, .tk-category-item a):hover {
   border-bottom-color: var(--vp-c-brand-1);
 }
