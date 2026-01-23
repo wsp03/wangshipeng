@@ -12,6 +12,13 @@
   <script defer src="{{ $js.RelPermalink }}"></script>
 {{ end }}
 
+<!-- URL Auto Link - Convert plain text URLs to clickable links -->
+{{ $urlAutoLinkJs := resources.Get "js/url-auto-link.js" }}
+{{ if $urlAutoLinkJs }}
+  {{ $urlAutoLinkJs = $urlAutoLinkJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $urlAutoLinkJs.RelPermalink }}"></script>
+{{ end }}
+
 {{ $scrollConfig := .Site.Params.scrollProgress | default dict }}
 {{ if ne (default true $scrollConfig.enabled) false }}
   {{ $scrollProgressJs := resources.Get "js/scroll-progress.js" }}

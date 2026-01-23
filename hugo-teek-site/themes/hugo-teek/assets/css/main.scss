@@ -490,6 +490,36 @@ textarea {
         padding: 0;
       }
     }
+
+    // 📎 自动生成的链接样式
+    .shiroki-auto-link {
+      color: var(--primary-color);
+      text-decoration: none;
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+      background: rgba(14, 116, 144, 0.1);
+      transition: all 0.3s ease;
+      font-weight: 500;
+
+      &:hover {
+        color: white;
+        background: var(--primary-color);
+        text-decoration: none;
+        box-shadow: 0 2px 8px rgba(14, 116, 144, 0.3);
+      }
+
+      // 确保在暗色模式下也有良好的显示效果
+      .dark-mode & {
+        background: rgba(34, 211, 238, 0.15);
+        color: var(--primary-color);
+
+        &:hover {
+          background: var(--primary-color);
+          color: var(--bg-color);
+          box-shadow: 0 2px 8px rgba(34, 211, 238, 0.3);
+        }
+      }
+    }
   }
 }
 
