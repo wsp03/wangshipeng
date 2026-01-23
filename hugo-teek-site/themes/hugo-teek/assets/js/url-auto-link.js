@@ -46,9 +46,8 @@
           // 🎨 添加自定义类名
           linkElement.className = 'shiroki-auto-link';
           
-          // 🔍 提取域名作为初始链接文本
-          const domain = extractDomain(url);
-          linkElement.textContent = domain;
+          // 🔍 使用完整URL作为链接文本
+          linkElement.textContent = url;
           
           // 📌 替换文本节点为包含链接的元素
           const tempElement = document.createElement('div');
