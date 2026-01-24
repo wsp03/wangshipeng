@@ -168,7 +168,7 @@ label {
 // ========================================
 .post-content {
   a {
-    text-decoration: none;
+    text-decoration: none; /* ◀️ 默认不显示下划线 */
     position: relative;
     color: var(--primary-color);
     transition: all 0.3s ease;
@@ -176,17 +176,21 @@ label {
     &::after {
       content: '';
       position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-      transition: width 0.3s ease;
+      bottom: 0; /* ◀️ 紧贴文本底部 */
+      left: 50%; /* ◀️ 初始位置在中间 */
+      right: 50%; /* ◀️ 初始位置在中间 */
+      width: 0; /* ◀️ 初始宽度为0 */
+      height: 2px; /* ◀️ 下划线厚度 */
+      background: var(--primary-color); /* ◀️ 实体颜色，不再使用渐变 */
+      border-radius: 1px; /* ◀️ 圆角效果 */
+      transition: left 0.3s ease, right 0.3s ease, width 0.3s ease; /* ◀️ 过渡效果包含左右位置和宽度 */
     }
 
     &:hover {
       &::after {
-        width: 100%;
+        left: 0; /* ◀️ hover时向左展开 */
+        right: 0; /* ◀️ hover时向右展开 */
+        width: 100%; /* ◀️ hover时宽度为100% */
       }
     }
   }

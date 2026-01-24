@@ -128,9 +128,22 @@ body.tk-style-transitioning {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  text-decoration: none;
-  border-bottom: 1px dashed var(--vp-c-brand-1);
+  text-decoration: none; /* ◀️ 默认不显示下划线 */
   transition: all 0.3s ease;
+}
+
+// 🎨 链接下划线伪元素
+.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-update a, .tk-article-update__content a, .hover-color, .tk-doc-pagination__item, .tk-doc-pagination__item a, .post-nav a)::after {
+  content: '';
+  position: absolute;
+  bottom: 0; /* ◀️ 紧贴文本底部 */
+  left: 50%; /* ◀️ 初始位置在中间 */
+  right: 50%; /* ◀️ 初始位置在中间 */
+  width: 0; /* ◀️ 初始宽度为0 */
+  height: 2px; /* ◀️ 下划线厚度 */
+  background: var(--vp-c-brand-1); /* ◀️ 实体颜色 */
+  border-radius: 1px; /* ◀️ 圆角效果 */
+  transition: left 0.3s ease, right 0.3s ease, width 0.3s ease; /* ◀️ 过渡效果包含左右位置和宽度 */
 }
 
 // // 🎨 SVG图标样式（排除）
@@ -148,9 +161,10 @@ body.tk-style-transitioning {
 // }
 
 // 🎨 悬停效果（排除）
-.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-update a, .tk-article-update__content a, .hover-color, .tk-doc-pagination__item, .tk-doc-pagination__item a, .post-nav a):hover {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
+.VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-update a, .tk-article-update__content a, .hover-color, .tk-doc-pagination__item, .tk-doc-pagination__item a, .post-nav a):hover::after {
+  left: 0; /* ◀️ hover时向左展开 */
+  right: 0; /* ◀️ hover时向右展开 */
+  width: 100%; /* ◀️ hover时宽度为100% */
 }
 
 .VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-update a, .tk-article-update__content a, .hover-color, .tk-doc-pagination__item, .tk-doc-pagination__item a, .post-nav a):hover::before {
@@ -158,10 +172,10 @@ body.tk-style-transitioning {
 }
 
 // 🌆 暗色模式适配（排除）
-.dark-mode .VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-update a, .tk-article-update__content a, .hover-color, .tk-doc-pagination__item, .tk-doc-pagination__item a, .post-nav a) {
-  border-bottom-color: var(--vp-c-brand-2);
+.dark-mode .VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-update a, .tk-article-update__content a, .hover-color, .tk-doc-pagination__item, .tk-doc-pagination__item a, .post-nav a)::after {
+  background: var(--vp-c-brand-2); /* ◀️ 暗色模式下的实体颜色 */
 }
 
-.dark-mode .VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-update a, .tk-article-update__content a, .hover-color, .tk-doc-pagination__item, .tk-doc-pagination__item a, .post-nav a):hover {
-  border-bottom-color: var(--vp-c-brand-1);
+.dark-mode .VPDoc .content-container a:not(.VPToc a, .aside a, .table-of-contents a, .toc a, .VPDocOutline a, .VPSidebar a, .VPDocAsideOutline a, .tk-aside-outline a, .outline-link, .mobile-toc-link, .inline-toc-link, .tk-toc-wrapper a, .tk-article-update a, .tk-article-update__content a, .hover-color, .tk-doc-pagination__item, .tk-doc-pagination__item a, .post-nav a):hover::after {
+  background: var(--vp-c-brand-1); /* ◀️ 暗色模式hover时改变下划线颜色 */
 }

@@ -554,13 +554,33 @@
 
 .docs-article__body a {
   color: var(--vp-c-brand-1);
-  text-decoration: none;
+  text-decoration: none; /* ◀️ 默认不显示下划线 */
   transition: color var(--tk-transition-duration);
+  position: relative; /* ◀️ 为伪元素定位 */
+}
+
+.docs-article__body a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; /* ◀️ 紧贴文本底部 */
+  left: 50%; /* ◀️ 初始位置在中间 */
+  right: 50%; /* ◀️ 初始位置在中间 */
+  width: 0; /* ◀️ 初始宽度为0 */
+  height: 2px; /* ◀️ 下划线厚度 */
+  background: var(--vp-c-brand-1); /* ◀️ 实体颜色 */
+  border-radius: 1px; /* ◀️ 圆角效果 */
+  transition: left var(--tk-transition-duration), right var(--tk-transition-duration), width var(--tk-transition-duration), background var(--tk-transition-duration); /* ◀️ 过渡效果包含左右位置、宽度和背景色 */
 }
 
 .docs-article__body a:hover {
   color: var(--vp-c-brand-2);
-  text-decoration: underline;
+}
+
+.docs-article__body a:hover::after {
+  left: 0; /* ◀️ hover时向左展开 */
+  right: 0; /* ◀️ hover时向右展开 */
+  width: 100%; /* ◀️ hover时宽度为100% */
+  background: var(--vp-c-brand-2); /* ◀️ hover时改变下划线颜色 */
 }
 
 /* Inline Code */
