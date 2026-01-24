@@ -2,8 +2,8 @@ master:
   push:
     - runner:
         cpus: 64
-      imports:	
-        - https://cnb.cool/yuwen-gueen/secrets/-/blob/main/wiki.yml        
+      # imports:	
+      #   - https://cnb.cool/yuwen-gueen/secrets/-/blob/main/wiki.yml        
       docker:
         image: docker.cnb.cool/yuwen-gueen/docker-images-chrom/hugo-teek-blog:latest
       env:
