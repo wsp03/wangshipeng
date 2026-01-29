@@ -27,9 +27,9 @@
     {{ end }}
     {{ end }}
 
-    {{ $style := resources.Get "css/style.css" }}
+    {{ $style := resources.Get "css/style.scss" }}
     {{ if $style }}
-      {{ $style = $style | resources.Minify }}
+      {{ $style = $style | css.Sass | resources.Minify }}
       <link rel="stylesheet" href="{{ $style.RelPermalink }}">
     {{ end }}
 
@@ -39,6 +39,16 @@
         const theme = localStorage.getItem('theme');
         if (theme) {
             document.documentElement.setAttribute('data-theme', theme);
+        }
+    })();
+    </script>
+
+    <!-- 配色方案防闪烁脚本 - 必须在 head 中执行 -->
+    <script>
+    (function() {
+        const colorScheme = localStorage.getItem('colorScheme');
+        if (colorScheme) {
+            document.documentElement.setAttribute('data-color-scheme', colorScheme);
         }
     })();
     </script>
@@ -57,6 +67,27 @@
     {{ if $main }}
       {{ $main = $main | resources.Minify }}
       <script src="{{ $main.RelPermalink }}"></script>
+    {{ end }}
+
+    <!-- 配色方案选择器 -->
+    {{ $colorSchemeJs := resources.Get "js/color-scheme-selector.js" }}
+    {{ if $colorSchemeJs }}
+      {{ $colorSchemeJs = $colorSchemeJs | resources.Minify }}
+      <script src="{{ $colorSchemeJs.RelPermalink }}"></script>
+    {{ end }}
+
+    <!-- 导航栏自定义器 -->
+    {{ $navbarCustomizerJs := resources.Get "js/navbar-customizer.js" }}
+    {{ if $navbarCustomizerJs }}
+      {{ $navbarCustomizerJs = $navbarCustomizerJs | resources.Minify }}
+      <script src="{{ $navbarCustomizerJs.RelPermalink }}"></script>
+    {{ end }}
+
+    <!-- 导航栏设置面板 -->
+    {{ $navbarSettingsPanelJs := resources.Get "js/navbar-settings-panel.js" }}
+    {{ if $navbarSettingsPanelJs }}
+      {{ $navbarSettingsPanelJs = $navbarSettingsPanelJs | resources.Minify }}
+      <script src="{{ $navbarSettingsPanelJs.RelPermalink }}"></script>
     {{ end }}
 
     <!-- 图片懒加载 - 使用 Intersection Observer API -->

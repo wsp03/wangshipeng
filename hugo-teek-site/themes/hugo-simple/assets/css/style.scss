@@ -480,11 +480,6 @@ a:hover {
     align-items: center;
     text-align: center;
 }
-    padding: 2rem;
-    border-radius: 12px;
-    max-width: 80%;
-    margin: 0 auto;
-}
 
 .card-title {
     font-size: 1.6rem;
@@ -1285,4 +1280,14 @@ a:hover {
 .custom-block.details.expanded .custom-block-content > *:last-child {
   margin-bottom: 0 !important;
 }
+
+/* ==================== 动态配色方案系统 ==================== */
+@import 'color-schemes/scheme-pure.scss';
+@import 'color-schemes/scheme-warm.scss';
+@import 'color-schemes/scheme-cool.scss';
+@import 'color-schemes/scheme-eye.scss';
+@import 'color-schemes/scheme-default.scss';
+
+/* ==================== 导航栏自定义系统 ==================== */
+@import 'navbar-custom.scss';
 
