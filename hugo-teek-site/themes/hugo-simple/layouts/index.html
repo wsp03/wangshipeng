@@ -23,8 +23,14 @@
                         <span class="meta-category">{{ index .Params.categories 0 }}</span>
                         {{ end }}
                     </div>
-                    {{ if .Summary }}
-                    <p class="article-excerpt">{{ .Summary | truncate 100 }}</p>
+                    {{ $description := "" }}
+                    {{ if .Description }}
+                      {{ $description = .Description }}
+                    {{ else if .Plain }}
+                      {{ $description = .Plain | truncate 100 }}
+                    {{ end }}
+                    {{ if $description }}
+                    <p class="article-excerpt">{{ $description }}</p>
                     {{ end }}
                     {{ if .Params.tags }}
                     <div class="article-tags">
