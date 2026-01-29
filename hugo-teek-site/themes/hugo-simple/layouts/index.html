@@ -8,10 +8,13 @@
 
         {{ range $index, $page := $paginator.Pages }}
         {{ $coverImg := .Params.coverImg | default "https://img.xxdevops.cn/blog/wallpaper/default.avif" }}
-        <article class="article-card {{ if gt $index 2 }}lazy-bg{{ end }}" {{ if le $index 2 }}style="background-image: url('{{ $coverImg }}');"{{ else }}data-bg="{{ $coverImg }}"{{ end }}>
+        <article class="article-card">
+            <img src="{{ $coverImg }}"
+                 alt="{{ .Title }}"
+                 class="article-image"
+                 {{ if gt $index 2 }}loading="lazy"{{ end }}>
             <a href="{{ .RelPermalink }}" class="card-link">
-                <div class="card-overlay"></div>
-                <div class="card-content">
+                <div class="article-content">
                     <h2 class="card-title">{{ .Title }}</h2>
                     <div class="card-meta">
                         <span class="meta-date">{{ .Date.Format "2006-01-02" }}</span>
@@ -20,6 +23,16 @@
                         <span class="meta-category">{{ index .Params.categories 0 }}</span>
                         {{ end }}
                     </div>
+                    {{ if .Summary }}
+                    <p class="article-excerpt">{{ .Summary | truncate 100 }}</p>
+                    {{ end }}
+                    {{ if .Params.tags }}
+                    <div class="article-tags">
+                        {{ range first 3 .Params.tags }}
+                        <span class="article-tag">{{ . }}</span>
+                        {{ end }}
+                    </div>
+                    {{ end }}
                 </div>
             </a>
         </article>

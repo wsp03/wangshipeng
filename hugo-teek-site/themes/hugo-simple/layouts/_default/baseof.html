@@ -32,6 +32,16 @@
       {{ $style = $style | resources.Minify }}
       <link rel="stylesheet" href="{{ $style.RelPermalink }}">
     {{ end }}
+
+    <!-- 暗黑模式防闪烁脚本 - 必须在 head 中执行 -->
+    <script>
+    (function() {
+        const theme = localStorage.getItem('theme');
+        if (theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+    })();
+    </script>
 </head>
 <body>
     {{ partial "header.html" . }}
@@ -42,6 +52,14 @@
 
     {{ partial "footer.html" . }}
 
+    <!-- Main JavaScript -->
+    {{ $main := resources.Get "js/main.js" }}
+    {{ if $main }}
+      {{ $main = $main | resources.Minify }}
+      <script src="{{ $main.RelPermalink }}"></script>
+    {{ end }}
+
+    <!-- 图片懒加载 - 使用 Intersection Observer API -->
     <script>
         // 图片懒加载 - 使用 Intersection Observer API
         (function() {
