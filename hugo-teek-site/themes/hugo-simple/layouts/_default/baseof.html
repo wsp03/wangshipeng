@@ -43,9 +43,37 @@
     })();
     </script>
 
-    <!-- 配色方案防闪烁脚本 - 必须在 head 中执行 -->
+    <!-- 统一设置防闪烁脚本 - 必须在 head 中执行 -->
     <script>
     (function() {
+        // 尝试新的统一格式
+        let settings = localStorage.getItem('unifiedSettings');
+        if (settings) {
+            try {
+                settings = JSON.parse(settings);
+                const root = document.documentElement;
+
+                // 应用配色方案
+                if (settings.colorScheme) {
+                    root.setAttribute('data-color-scheme', settings.colorScheme);
+                }
+
+                // 应用全局字体大小缩放
+                if (settings.fontSizeScale) {
+                    const scale = settings.fontSizeScale / 100;
+                    root.style.setProperty('--font-size-scale', scale);
+                }
+
+                // 应用字体类型
+                if (settings.fontFamily) {
+                    root.style.setProperty('--font-family-base', settings.fontFamily);
+                }
+
+                return;
+            } catch (e) {}
+        }
+
+        // 回退：兼容旧格式（仅配色方案）
         const colorScheme = localStorage.getItem('colorScheme');
         if (colorScheme) {
             document.documentElement.setAttribute('data-color-scheme', colorScheme);
@@ -69,26 +97,21 @@
       <script src="{{ $main.RelPermalink }}"></script>
     {{ end }}
 
-    <!-- 配色方案选择器 -->
-    {{ $colorSchemeJs := resources.Get "js/color-scheme-selector.js" }}
-    {{ if $colorSchemeJs }}
-      {{ $colorSchemeJs = $colorSchemeJs | resources.Minify }}
-      <script src="{{ $colorSchemeJs.RelPermalink }}"></script>
-    {{ end }}
-
-    <!-- 导航栏自定义器 -->
+    <!-- 导航栏自定义器（API） -->
     {{ $navbarCustomizerJs := resources.Get "js/navbar-customizer.js" }}
     {{ if $navbarCustomizerJs }}
       {{ $navbarCustomizerJs = $navbarCustomizerJs | resources.Minify }}
       <script src="{{ $navbarCustomizerJs.RelPermalink }}"></script>
     {{ end }}
 
-    <!-- 导航栏设置面板 -->
-    {{ $navbarSettingsPanelJs := resources.Get "js/navbar-settings-panel.js" }}
-    {{ if $navbarSettingsPanelJs }}
-      {{ $navbarSettingsPanelJs = $navbarSettingsPanelJs | resources.Minify }}
-      <script src="{{ $navbarSettingsPanelJs.RelPermalink }}"></script>
+    <!-- 统一设置面板（新） -->
+    {{ $unifiedSettingsJs := resources.Get "js/unified-settings-panel.js" }}
+    {{ if $unifiedSettingsJs }}
+      {{ $unifiedSettingsJs = $unifiedSettingsJs | resources.Minify }}
+      <script src="{{ $unifiedSettingsJs.RelPermalink }}"></script>
     {{ end }}
+
+    <!-- 弃用：color-scheme-selector.js, navbar-settings-panel.js -->
 
     <!-- 图片懒加载 - 使用 Intersection Observer API -->
     <script>

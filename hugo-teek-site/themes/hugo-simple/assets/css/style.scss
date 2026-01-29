@@ -5,7 +5,15 @@
     box-sizing: border-box;
 }
 
+/* 全局字体大小控制 - 通过缩放 HTML 根字体大小 */
+html {
+    font-size: calc(16px * var(--font-size-scale, 1));
+}
+
 :root {
+    /* 全局字体缩放（新增） */
+    --font-size-scale: 1; /* 1 = 100%, 0.5 = 50%, 1.5 = 150% */
+
     /* 主色调 */
     --primary-color: #3b82f6;
     --primary-hover: #2563eb;
@@ -1253,7 +1261,7 @@ a:hover {
 .custom-block.details .custom-block-content > * {
   min-height: 0;
   overflow: hidden;
-  margin: 0 !important;
+  margin: 0 ;
   padding: 0;
   line-height: 0;
   max-height: 0;
@@ -1268,17 +1276,17 @@ a:hover {
 }
 
 .custom-block.details.expanded .custom-block-content > * {
-  margin: 8px 0 !important;
+  margin: 8px 0 ;
   line-height: 1.6;
   max-height: none;
 }
 
 .custom-block.details.expanded .custom-block-content > *:first-child {
-  margin-top: 0 !important;
+  margin-top: 0 ;
 }
 
 .custom-block.details.expanded .custom-block-content > *:last-child {
-  margin-bottom: 0 !important;
+  margin-bottom: 0 ;
 }
 
 /* ==================== 动态配色方案系统 ==================== */
