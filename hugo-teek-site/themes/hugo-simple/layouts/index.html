@@ -7,7 +7,7 @@
         {{ $paginator := .Paginate (where .Site.RegularPages "Type" "in" (slice "docs" "posts")) 10 }}
 
         {{ range $index, $page := $paginator.Pages }}
-        {{ $coverImg := .Params.coverImg | default "https://img.xxdevops.cn/blog/wallpaper/default.avif" }}
+        {{ $coverImg := .Params.coverImg | default .Site.Params.defaultCoverImage }}
         <article class="article-card">
             <img src="{{ $coverImg }}"
                  alt="{{ .Title }}"

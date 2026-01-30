@@ -5,29 +5,21 @@
 [params]
   # 作者信息
   author = "admin"
-  description = "运维小弟 - 技术博客"
+  description = "余温Gueen - 技术博客"
+  
 
-  # 搜索功能配置（使用前端搜索，不依赖 FlexSearch）
-  [params.search]
-    enabled = false
 
   # Hero 区域配置
-  heroTitle = "blog.srebro.cn | 运维小弟"
+  heroTitle = "wiki.xxdevops.cn | 余温Gueen"
   heroSubtitle = "纵然世间晦暗，仍有一点星光。"
 
-  # 单张背景图（向后兼容）
-  heroBgImage = "/images/banner/indexVideoPoster.jpg"
-
-  # 随机轮播的 Banner 图片数组
-  heroBannerImages = [
-    "/images/banner/brand2-2.jpg",
-    "/images/banner/brand3-3.jpg",
-    "/images/banner/brand4-1.jpg",
-    "/images/banner/indexVideoPoster.jpg",
-    "/images/banner/slide4.jpg",
-    "/images/banner/slide6.jpg"
-  ]
+  # Hero 区域背景图
+  heroImage = "/images/banner/slide6.jpg"
 
   # 头像配置
   avatarImage = "https://img.xxdevops.cn/blog/avatar/yuwen_avatar.avif"
   avatarLink = "/about/"
+
+  # 搜索功能配置（使用前端搜索，不依赖 FlexSearch）
+  [params.search]
+    enabled = false

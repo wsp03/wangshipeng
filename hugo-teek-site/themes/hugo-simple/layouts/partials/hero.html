@@ -1,7 +1,4 @@
-{{ $heroImage := .Site.Params.heroBgImage }}
-{{ with .Site.Params.heroBannerImages }}
-  {{ $heroImage = index . 0 }}
-{{ end }}
+{{ $heroImage := .Site.Params.heroImage | default .Site.Params.heroImage }}
 
 <section class="hero" style="background-image: url('{{ $heroImage }}');">
     <div class="hero-overlay"></div>

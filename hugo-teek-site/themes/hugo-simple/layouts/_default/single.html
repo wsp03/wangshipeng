@@ -29,6 +29,40 @@
             {{ .Content }}
         </div>
 
+        {{- if .Site.Params.docCopyright.enabled -}}
+        <div class="doc-copyright">
+            <div class="copyright-title">版权声明</div>
+            <div class="copyright-content">
+                <p>
+                    <strong>本文作者：</strong>
+                    {{- if .Site.Params.docCopyright.authorUrl -}}
+                        <a href="{{ .Site.Params.docCopyright.authorUrl }}" target="_blank" rel="noopener">
+                            {{ .Site.Params.docCopyright.authorName | default .Site.Params.author }}
+                        </a>
+                    {{- else -}}
+                        {{ .Site.Params.docCopyright.authorName | default .Site.Params.author }}
+                    {{- end -}}
+                </p>
+                <p>
+                    <strong>本文链接：</strong>
+                    <a href="{{ .Permalink }}">{{ .Permalink }}</a>
+                </p>
+                <p>
+                    <strong>版权声明：</strong>
+                    本站所有文章除特别声明外，均采用
+                    {{- if .Site.Params.docCopyright.licenseUrl -}}
+                        <a href="{{ .Site.Params.docCopyright.licenseUrl }}" target="_blank" rel="noopener">
+                            {{ .Site.Params.docCopyright.licenseName | default "CC BY-NC-SA 4.0" }}
+                        </a>
+                    {{- else -}}
+                        {{ .Site.Params.docCopyright.licenseName | default "CC BY-NC-SA 4.0" }}
+                    {{- end -}}
+                    许可协议。转载请注明出处！
+                </p>
+            </div>
+        </div>
+        {{- end -}}
+
         {{ if .Params.tags }}
         <footer class="article-footer">
             <div class="article-tags">

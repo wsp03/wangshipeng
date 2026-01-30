@@ -7,6 +7,11 @@
     <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 
+    <!-- SEO Keywords -->
+    {{ with .Site.Params.keywords }}
+    <meta name="keywords" content="{{ delimit . ", " }}">
+    {{ end }}
+
     <!-- Content Security Policy - 防止 XSS 攻击 -->
     <!-- 注意: frame-ancestors 等指令需要通过 HTTP 响应头设置，详见 SECURITY.md -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://img.xxdevops.cn data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';">
