@@ -11,7 +11,7 @@
         initSearch();
         initNavigation();
         initCardHover();
-        initRandomBanner();
+        // initRandomBanner();  // 已禁用随机轮播，Hero 使用固定背景图
         initNavbarAutoHide();
         initCustomBlockDetails();
     });

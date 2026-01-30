@@ -119,6 +119,11 @@ html {
     --nav-height: 64px;
     --nav-height-mobile: 56px;
 
+    /* 导航栏文字颜色（新增） */
+    --navbar-brand-color: #ffffff;
+    --navbar-text-color: rgba(255, 255, 255, 0.9);
+    --navbar-text-hover: #ffffff;
+
     /* 卡片 */
     --card-padding: 1.5rem;
     --card-border-radius: 0.5rem;
@@ -260,7 +265,7 @@ a:hover {
 .site-brand {
     font-size: 1.3rem;
     font-weight: bold;
-    color: var(--text-primary);
+    color: var(--navbar-brand-color);
 }
 
 .site-nav {
@@ -270,13 +275,14 @@ a:hover {
 }
 
 .nav-link {
-    color: var(--text-secondary);
+    color: var(--navbar-text-color);
     font-size: 0.95rem;
     transition: color 0.3s ease;
 }
 
 .nav-link:hover {
-    color: var(--text-primary);
+    color: var(--navbar-text-hover);
+    text-decoration: none;
 }
 
 /* 下拉菜单 */
@@ -377,6 +383,7 @@ a:hover {
 .hero {
     position: relative;
     height: 400px;
+    background-color: #1a1a2e;  /* 添加深色背景作为后备 */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -462,7 +469,8 @@ a:hover {
     position: relative;
 }
 
-.article-content {
+/* 文章卡片内的内容样式 */
+.article-card .article-content {
     position: relative;
     z-index: 2;
     padding: 2rem;
@@ -489,7 +497,8 @@ a:hover {
     text-align: center;
 }
 
-.card-title {
+/* 文章卡片标题 */
+.article-card .card-title {
     font-size: 1.6rem;
     color: white;
     margin-bottom: 0.8rem;
@@ -498,7 +507,8 @@ a:hover {
     text-shadow: 0 2px 4px rgba(0,0,0,0.3);
 }
 
-.card-meta {
+/* 文章卡片元信息 */
+.article-card .card-meta {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -509,16 +519,16 @@ a:hover {
     text-shadow: 0 1px 2px rgba(0,0,0,0.3);
 }
 
-.meta-date,
-.meta-category {
+.article-card .meta-date,
+.article-card .meta-category {
     color: rgba(255, 255, 255, 0.9);
 }
 
-.meta-separator {
+.article-card .meta-separator {
     color: rgba(255, 255, 255, 0.6);
 }
 
-.article-excerpt {
+.article-card .article-excerpt {
     margin-bottom: 1.25rem;
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.8);
@@ -526,7 +536,8 @@ a:hover {
     font-size: 0.95rem;
 }
 
-.article-tags {
+/* 文章卡片标签 */
+.article-card .article-tags {
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
@@ -534,7 +545,7 @@ a:hover {
     margin-top: auto;
 }
 
-.article-tag {
+.article-card .article-tag {
     background: rgba(255, 255, 255, 0.2);
     color: white;
     padding: var(--tag-padding);
@@ -544,7 +555,7 @@ a:hover {
     transition: all var(--transition-fast);
 }
 
-.article-tag:hover {
+.article-card .article-tag:hover {
     background: rgba(255, 255, 255, 0.3);
 }
 

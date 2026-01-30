@@ -1,23 +1,12 @@
-{{ $bannerImages := slice }}
+{{ $heroImage := .Site.Params.heroBgImage }}
 {{ with .Site.Params.heroBannerImages }}
-  {{ $bannerImages = . }}
-{{ else }}
-  {{ $bannerImages = slice .Site.Params.heroBgImage }}
+  {{ $heroImage = index . 0 }}
 {{ end }}
 
-<section class="hero"
-         style="background-image: url('{{ index $bannerImages 0 }}');"
-         {{ if gt (len $bannerImages) 1 }}data-banner-images="{{ delimit $bannerImages "," }}"{{ end }}>
+<section class="hero" style="background-image: url('{{ $heroImage }}');">
     <div class="hero-overlay"></div>
     <div class="hero-content">
         <h1 class="hero-title">{{ .Site.Params.heroTitle | default .Site.Title }}</h1>
         <p class="hero-subtitle">{{ .Site.Params.heroSubtitle | default "欢迎来到我的博客" }}</p>
     </div>
 </section>
-
-{{ if gt (len $bannerImages) 1 }}
-<script>
-    // 将 Banner 图片数组传递给 JavaScript
-    window.heroBannerImages = {{ $bannerImages }};
-</script>
-{{ end }}
