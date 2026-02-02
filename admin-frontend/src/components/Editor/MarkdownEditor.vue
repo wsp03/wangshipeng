@@ -487,20 +487,20 @@ defineExpose({
 
 /* 预览模式下禁用自定义按钮 - 关键样式 */
 :deep(.vditor--preview .vp-toolbar-btn) {
-  opacity: 0.3 !important;
-  cursor: not-allowed !important;
-  pointer-events: none !important;
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 :deep(.vditor--preview .vditor-toolbar__item:has(.vp-toolbar-btn)) {
-  opacity: 0.3 !important;
-  pointer-events: none !important;
+  opacity: 0.3;
+  pointer-events: none;
 }
 
 :deep(.vditor--preview .vp-toolbar-btn:hover) {
-  background: transparent !important;
-  transform: none !important;
-  color: #586069 !important;
-  border-color: transparent !important;
+  background: transparent;
+  transform: none;
+  color: #586069;
+  border-color: transparent;
 }
 </style>

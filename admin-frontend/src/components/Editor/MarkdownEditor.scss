@@ -12,24 +12,24 @@
   /* 工具栏美化 */
   .vditor-toolbar {
     min-height: 48px;
-    display: flex !important;
-    justify-content: flex-start !important; /* 强制左对齐 */
-    flex-wrap: nowrap !important; /* 不换行 */
+    display: flex;
+    justify-content: flex-start; /* 强制左对齐 */
+    flex-wrap: nowrap; /* 不换行 */
     overflow-x: auto; /* 超出时滚动 */
     background: linear-gradient(to bottom, #fafbfc 0%, #f6f8fa 100%);
     border-bottom: 1px solid #e1e4e8;
-    padding: 8px 16px !important; /* 覆盖 Vditor 动态设置的 padding-left */
-    padding-left: 16px !important; /* 强制左边距为 16px */
-    padding-right: 16px !important;
+    padding: 8px 16px; /* 覆盖 Vditor 动态设置的 padding-left */
+    padding-left: 16px; /* 强制左边距为 16px */
+    padding-right: 16px;
     gap: 4px;
   }
 
   /* 预览模式下也强制左对齐并重置内边距 */
   .vditor--preview .vditor-toolbar {
-    justify-content: flex-start !important;
-    align-items: center !important;
-    padding-left: 16px !important; /* 覆盖动态计算的值 */
-    padding-right: 16px !important;
+    justify-content: flex-start;
+    align-items: center;
+    padding-left: 16px; /* 覆盖动态计算的值 */
+    padding-right: 16px;
   }
 
   /* 工具栏滚动条美化 */
@@ -77,40 +77,40 @@
 
   /* 工具栏提示框（tooltip）美化 - 更清晰可读 */
   .vditor-tooltipped::after {
-    background: #24292e !important;
-    color: #fff !important;
-    font-size: 12px !important;
-    font-weight: 500 !important;
-    padding: 6px 10px !important;
-    border-radius: 6px !important;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15) !important;
-    white-space: nowrap !important;
+    background: #24292e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
   }
 
   /* 统一所有 tooltip 都在下方显示 */
   .vditor-tooltipped::after {
-    top: 100% !important;
-    bottom: auto !important;
-    left: 50% !important;
-    right: auto !important;
-    margin-top: 8px !important;
-    margin-bottom: 0 !important;
-    transform: translateX(-50%) !important;
+    top: 100%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    margin-top: 8px;
+    margin-bottom: 0;
+    transform: translateX(-50%);
   }
 
   /* 统一箭头都指向上方（tooltip 在下方） */
   .vditor-tooltipped::before {
-    top: 100% !important;
-    bottom: auto !important;
-    left: 50% !important;
-    right: auto !important;
-    margin-top: 2px !important;
-    margin-bottom: 0 !important;
-    margin-left: -5px !important;
-    border-bottom-color: #24292e !important;
-    border-top-color: transparent !important;
-    border-left-color: transparent !important;
-    border-right-color: transparent !important;
+    top: 100%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    margin-top: 2px;
+    margin-bottom: 0;
+    margin-left: -5px;
+    border-bottom-color: #24292e;
+    border-top-color: transparent;
+    border-left-color: transparent;
+    border-right-color: transparent;
   }
 
   /* 移除所有方向特定的样式，统一使用下方 */
@@ -118,28 +118,28 @@
   .vditor-tooltipped--s::after,
   .vditor-tooltipped--e::after,
   .vditor-tooltipped--w::after {
-    top: 100% !important;
-    bottom: auto !important;
-    left: 50% !important;
-    right: auto !important;
-    margin-top: 8px !important;
-    transform: translateX(-50%) !important;
+    top: 100%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    margin-top: 8px;
+    transform: translateX(-50%);
   }
 
   .vditor-tooltipped--n::before,
   .vditor-tooltipped--s::before,
   .vditor-tooltipped--e::before,
   .vditor-tooltipped--w::before {
-    top: 100% !important;
-    bottom: auto !important;
-    left: 50% !important;
-    right: auto !important;
-    margin-top: 2px !important;
-    margin-left: -5px !important;
-    border-bottom-color: #24292e !important;
-    border-top-color: transparent !important;
-    border-left-color: transparent !important;
-    border-right-color: transparent !important;
+    top: 100%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    margin-top: 2px;
+    margin-left: -5px;
+    border-bottom-color: #24292e;
+    border-top-color: transparent;
+    border-left-color: transparent;
+    border-right-color: transparent;
   }
 
   /* 工具栏分隔线美化 */
@@ -152,18 +152,18 @@
 
   /* 预览模式下被禁用的按钮 */
   .vditor--preview .vditor-toolbar__item button[disabled] {
-    opacity: 0.3 !important;
-    cursor: not-allowed !important;
+    opacity: 0.3;
+    cursor: not-allowed;
   }
 
   /* 预览模式下保持所有按钮占位，避免布局跳动 */
   .vditor--preview .vditor-toolbar__item {
-    visibility: visible !important;
+    visibility: visible;
   }
 
   .vditor--preview .vditor-toolbar__item[style*="display: none"] {
-    display: flex !important;
-    visibility: hidden !important;
+    display: flex;
+    visibility: hidden;
     pointer-events: none;
   }
 
@@ -181,36 +181,36 @@
 
   /* 自定义按钮带 vditor-menu--disabled class 时的样式 */
   .vp-toolbar-btn.vditor-menu--disabled {
-    opacity: 0.3 !important;
-    cursor: not-allowed !important;
-    pointer-events: none !important;
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
   }
 
   .vp-toolbar-btn.vditor-menu--disabled:hover {
-    background: transparent !important;
-    transform: none !important;
-    color: #586069 !important;
-    border-color: transparent !important;
+    background: transparent;
+    transform: none;
+    color: #586069;
+    border-color: transparent;
   }
 
   /* 预览模式下禁用自定义按钮 - 匹配 Vditor 的 disabled 样式 */
   .vditor--preview .vp-toolbar-btn {
-    opacity: 0.3 !important;
-    cursor: not-allowed !important;
-    pointer-events: none !important;
+    opacity: 0.3;
+    cursor: not-allowed;
+    pointer-events: none;
   }
 
   /* 让自定义按钮在预览模式下的样式和原生 vditor-menu--disabled 一致 */
   .vditor--preview .vditor-toolbar__item:has(.vp-toolbar-btn) {
-    opacity: 0.3 !important;
-    pointer-events: none !important;
+    opacity: 0.3;
+    pointer-events: none;
   }
 
   .vditor--preview .vp-toolbar-btn:hover {
-    background: transparent !important;
-    transform: none !important;
-    color: #586069 !important;
-    border-color: transparent !important;
+    background: transparent;
+    transform: none;
+    color: #586069;
+    border-color: transparent;
   }
 
   /* 其他样式省略,保持不变... */

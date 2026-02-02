@@ -17,10 +17,10 @@
   /* ==================== 工具栏优化 ==================== */
   .vditor-toolbar {
     min-height: 44px; // 增加高度以适配触摸
-    padding: var(--editor-spacing-xs) var(--editor-spacing-sm) !important;
+    padding: var(--editor-spacing-xs) var(--editor-spacing-sm);
     overflow-x: auto;
     overflow-y: hidden;
-    flex-wrap: nowrap !important;
+    flex-wrap: nowrap;
     gap: 2px;
     -webkit-overflow-scrolling: touch; // iOS 平滑滚动
 
@@ -49,7 +49,7 @@
   /* VitePress 自定义按钮 */
   .vp-toolbar-btn {
     font-size: 11px;
-    padding: 0 6px !important;
+    padding: 0 6px;
     white-space: nowrap;
   }
 
@@ -261,8 +261,8 @@
 
   /* ==================== Tooltip 优化 ==================== */
   .vditor-tooltipped::after {
-    font-size: 11px !important;
-    padding: 4px 8px !important;
+    font-size: 11px;
+    padding: 4px 8px;
   }
 
   /* ==================== 下拉菜单优化 ==================== */
@@ -292,7 +292,7 @@
   /* VitePress 按钮文字缩短 */
   .vp-toolbar-btn {
     font-size: 10px;
-    padding: 0 4px !important;
+    padding: 0 4px;
   }
 
   /* 编辑区域 */
@@ -461,7 +461,7 @@
   /* 禁用 Tooltip（触摸设备不需要） */
   .vditor-tooltipped::after,
   .vditor-tooltipped::before {
-    display: none !important;
+    display: none;
   }
 }
 
@@ -539,8 +539,8 @@
 
     .vditor-ir,
     .vditor-preview__content {
-      height: calc(100vh - 44px) !important;
-      max-height: calc(100vh - 44px) !important;
+      height: calc(100vh - 44px);
+      max-height: calc(100vh - 44px);
     }
   }
 }
@@ -591,7 +591,7 @@
 
   /* 简化过渡效果 */
   * {
-    transition-duration: 0.15s !important;
+    transition-duration: 0.15s;
   }
 
   /* 禁用阴影动画 */
@@ -603,17 +603,17 @@
 /* ==================== 打印时移除移动端样式 ==================== */
 @media print {
   .vditor-toolbar {
-    overflow-x: visible !important;
+    overflow-x: visible;
   }
 
   .vditor-ir,
   .vditor-preview__content {
-    padding: 0 !important;
-    font-size: 12pt !important;
+    padding: 0;
+    font-size: 12pt;
   }
 
   table::after,
   pre::after {
-    display: none !important;
+    display: none;
   }
 }

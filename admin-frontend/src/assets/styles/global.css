@@ -13,23 +13,23 @@ body {
 
 /* 深色侧边栏子菜单弹出层样式 */
 .el-menu--popup.el-menu {
-  background-color: #001529 !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background-color: #001529;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .el-menu--popup .el-menu-item {
-  color: rgba(255, 255, 255, 0.65) !important;
-  background-color: #001529 !important;
+  color: rgba(255, 255, 255, 0.65);
+  background-color: #001529;
 }
 
 .el-menu--popup .el-menu-item:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: white !important;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: white;
 }
 
 .el-menu--popup .el-menu-item.is-active {
-  background-color: #1890ff !important;
-  color: white !important;
+  background-color: #1890ff;
+  color: white;
 }
 
 /* 下拉选择器优化 */

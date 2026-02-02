@@ -193,7 +193,7 @@
 .hljs-ln-line[data-highlighted] {
   background: rgba(255, 235, 59, 0.15);
   border-left: 3px solid #ffc107;
-  padding-left: calc(var(--editor-spacing-md) - 3px) !important;
+  padding-left: calc(var(--editor-spacing-md) - 3px);
 }
 
 /* ==================== 特定语言优化 ==================== */
@@ -429,13 +429,13 @@ pre code[data-line-numbers] .hljs-ln-line {
 /* ==================== 打印优化 ==================== */
 @media print {
   .hljs {
-    background: white !important;
-    color: black !important;
+    background: white;
+    color: black;
   }
 
   .hljs-ln-numbers {
-    border-right: 1px solid #ddd !important;
-    color: #666 !important;
+    border-right: 1px solid #ddd;
+    color: #666;
   }
 
   pre code {

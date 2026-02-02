@@ -309,14 +309,14 @@
     line-height: 48px;
 
     &:hover {
-      background-color: rgba($primary, 0.08) !important;
+      background-color: rgba($primary, 0.08);
       transform: translateX(4px);
     }
 
     // Active 状态
     &.is-active {
-      background-color: rgba($primary, 0.12) !important;
-      color: $primary !important;
+      background-color: rgba($primary, 0.12);
+      color: $primary;
       font-weight: $font-medium;
       position: relative;
 
@@ -341,7 +341,7 @@
     }
 
     .el-menu-item {
-      padding-left: calc(var(--el-menu-level) * 20px + 40px) !important;
+      padding-left: calc(var(--el-menu-level) * 20px + 40px);
     }
   }
 

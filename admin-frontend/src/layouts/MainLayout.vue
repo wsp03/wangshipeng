@@ -88,6 +88,10 @@
             <el-icon><Tools /></el-icon>
             <template #title>站点配置</template>
           </el-menu-item>
+          <el-menu-item index="/system/preview">
+            <el-icon><View /></el-icon>
+            <template #title>站点预览</template>
+          </el-menu-item>
           <el-menu-item index="/system/plugins">
             <el-icon><Box /></el-icon>
             <template #title>插件</template>
@@ -315,22 +319,26 @@ onUnmounted(() => {
   color: $text-secondary;
   transition: all 150ms ease-out;  // 统一过渡
   font-weight: $font-medium;
+  display: flex;
+  align-items: center;
 
   &:hover {
-    background-color: rgba($primary, 0.08) !important;
-    color: $primary !important;
-    // ❌ 移除 transform: translateX(4px)
+    background-color: rgba($primary, 0.08);
+    color: $primary;
   }
 
   .el-icon {
     font-size: $text-lg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
 // Active 菜单项 (简化 Accent Bar)
 :deep(.el-menu-item.is-active) {
-  background-color: rgba($primary, 0.12) !important;
-  color: $primary !important;
+  background-color: rgba($primary, 0.12);
+  color: $primary;
   font-weight: $font-semibold;
   position: relative;
 
@@ -344,39 +352,54 @@ onUnmounted(() => {
     height: 60%;
     background: $accent;
     border-radius: 0 $radius-sm $radius-sm 0;
-    // ❌ 移除 box-shadow: 0 0 8px rgba($accent, 0.4);
   }
 }
 
 /* 子菜单样式 */
 :deep(.el-sub-menu) {
   .el-menu {
-    background-color: transparent !important;
+    background-color: transparent;
   }
 
   .el-menu-item {
-    background-color: transparent !important;
-    color: $text-secondary !important;
-    padding-left: calc(var(--el-menu-level) * 20px + 40px) !important;
+    background-color: transparent;
+    color: $text-secondary;
+    padding-left: calc(var(--el-menu-level) * 20px + 40px);
 
     &:hover {
-      background-color: rgba($primary, 0.08) !important;
-      color: $primary !important;
+      background-color: rgba($primary, 0.08);
+      color: $primary;
     }
 
     &.is-active {
-      background-color: rgba($primary, 0.12) !important;
-      color: $primary !important;
+      background-color: rgba($primary, 0.12);
+      color: $primary;
     }
   }
 }
 
-// Collapse 模式
+// Collapse 模式 - 确保图标居中对齐
 :deep(.el-menu--collapse) {
   .el-menu-item,
   .el-sub-menu__title {
     margin: $spacing-2 0;
+    display: flex;
     justify-content: center;
+    align-items: center;
+    padding-left: 0;
+    padding-right: 0;
+
+    .el-icon {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  // 确保一级菜单项和子菜单标题对齐一致
+  > .el-menu-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 }
 

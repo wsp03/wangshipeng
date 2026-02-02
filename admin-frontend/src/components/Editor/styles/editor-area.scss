@@ -20,7 +20,7 @@
 
   // Placeholder样式
   &__preview::before {
-    color: var(--editor-placeholder) !important;
+    color: var(--editor-placeholder);
   }
 }
 

@@ -1073,7 +1073,7 @@ onMounted(() => {
 
     :deep(.el-input),
     :deep(.el-select) {
-      width: 100% !important;
+      width: 100%;
     }
   }
 

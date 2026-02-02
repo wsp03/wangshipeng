@@ -251,7 +251,7 @@ code {
 
   @include reduced-motion {
     transition: opacity $transition-base $ease-out;
-    transform: none !important;
+    transform: none;
   }
 }
 
@@ -342,8 +342,8 @@ code {
 
 @media print {
   * {
-    box-shadow: none !important;
-    text-shadow: none !important;
+    box-shadow: none;
+    text-shadow: none;
   }
 
   body {

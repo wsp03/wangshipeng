@@ -14,27 +14,27 @@
 /* ==================== 工具栏主体 ==================== */
 .vditor-toolbar {
   min-height: 48px;
-  display: flex !important;
-  justify-content: flex-start !important;
-  flex-wrap: nowrap !important;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
   overflow-x: auto;
 
   /* 现代简约：去渐变，纯色扁平 */
   background: var(--editor-toolbar-bg);
   border-bottom: 1px solid var(--editor-toolbar-border);
 
-  padding: var(--editor-spacing-sm) var(--editor-spacing-md) !important;
-  padding-left: var(--editor-spacing-md) !important;
-  padding-right: var(--editor-spacing-md) !important;
+  padding: var(--editor-spacing-sm) var(--editor-spacing-md);
+  padding-left: var(--editor-spacing-md);
+  padding-right: var(--editor-spacing-md);
   gap: var(--editor-spacing-xs);
 }
 
 /* 预览模式下强制左对齐 */
 .vditor--preview .vditor-toolbar {
-  justify-content: flex-start !important;
-  align-items: center !important;
-  padding-left: var(--editor-spacing-md) !important;
-  padding-right: var(--editor-spacing-md) !important;
+  justify-content: flex-start;
+  align-items: center;
+  padding-left: var(--editor-spacing-md);
+  padding-right: var(--editor-spacing-md);
 }
 
 /* ==================== 滚动条美化 ==================== */
@@ -94,14 +94,14 @@
 
 /* ==================== Tooltip 提示框 ==================== */
 .vditor-tooltipped::after {
-  background: var(--editor-text) !important;
-  color: var(--editor-bg) !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  padding: 6px 10px !important;
-  border-radius: var(--editor-radius-sm) !important;
-  box-shadow: var(--editor-shadow-lg) !important;
-  white-space: nowrap !important;
+  background: var(--editor-text);
+  color: var(--editor-bg);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: var(--editor-radius-sm);
+  box-shadow: var(--editor-shadow-lg);
+  white-space: nowrap;
 }
 
 /* 统一所有 tooltip 在下方显示 */
@@ -110,13 +110,13 @@
 .vditor-tooltipped--s::after,
 .vditor-tooltipped--e::after,
 .vditor-tooltipped--w::after {
-  top: 100% !important;
-  bottom: auto !important;
-  left: 50% !important;
-  right: auto !important;
-  margin-top: 8px !important;
-  margin-bottom: 0 !important;
-  transform: translateX(-50%) !important;
+  top: 100%;
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  margin-top: 8px;
+  margin-bottom: 0;
+  transform: translateX(-50%);
 }
 
 /* Tooltip 箭头 */
@@ -125,17 +125,17 @@
 .vditor-tooltipped--s::before,
 .vditor-tooltipped--e::before,
 .vditor-tooltipped--w::before {
-  top: 100% !important;
-  bottom: auto !important;
-  left: 50% !important;
-  right: auto !important;
-  margin-top: 2px !important;
-  margin-bottom: 0 !important;
-  margin-left: -5px !important;
-  border-bottom-color: var(--editor-text) !important;
-  border-top-color: transparent !important;
-  border-left-color: transparent !important;
-  border-right-color: transparent !important;
+  top: 100%;
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  margin-top: 2px;
+  margin-bottom: 0;
+  margin-left: -5px;
+  border-bottom-color: var(--editor-text);
+  border-top-color: transparent;
+  border-left-color: transparent;
+  border-right-color: transparent;
 }
 
 /* ==================== 工具栏分隔线 ==================== */
@@ -149,19 +149,19 @@
 /* ==================== 禁用状态 ==================== */
 .vditor--preview .vditor-toolbar__item button[disabled],
 .vditor-toolbar__item button[disabled] {
-  opacity: 0.3 !important;
-  cursor: not-allowed !important;
-  pointer-events: none !important;
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 /* 预览模式：保持按钮占位，避免布局跳动 */
 .vditor--preview .vditor-toolbar__item {
-  visibility: visible !important;
+  visibility: visible;
 }
 
 .vditor--preview .vditor-toolbar__item[style*="display: none"] {
-  display: flex !important;
-  visibility: hidden !important;
+  display: flex;
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -170,7 +170,7 @@
   color: var(--editor-toolbar-icon);
   font-weight: 500;
   font-size: 12px;
-  padding: 0 8px !important;
+  padding: 0 8px;
 }
 
 .vp-toolbar-btn:hover {
@@ -182,23 +182,23 @@
 /* 自定义按钮禁用状态 */
 .vp-toolbar-btn.vditor-menu--disabled,
 .vditor--preview .vp-toolbar-btn {
-  opacity: 0.3 !important;
-  cursor: not-allowed !important;
-  pointer-events: none !important;
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 .vp-toolbar-btn.vditor-menu--disabled:hover,
 .vditor--preview .vp-toolbar-btn:hover {
-  background: transparent !important;
-  transform: none !important;
-  color: var(--editor-toolbar-icon) !important;
-  border-color: transparent !important;
+  background: transparent;
+  transform: none;
+  color: var(--editor-toolbar-icon);
+  border-color: transparent;
 }
 
 /* 预览模式下自定义按钮容器 */
 .vditor--preview .vditor-toolbar__item:has(.vp-toolbar-btn) {
-  opacity: 0.3 !important;
-  pointer-events: none !important;
+  opacity: 0.3;
+  pointer-events: none;
 }
 
 /* ==================== 下拉菜单美化 ==================== */
