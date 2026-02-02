@@ -53,7 +53,7 @@
           <template #header>
             <span>分类统计</span>
           </template>
-          <div ref="categoryChart" style="height: 300px"></div>
+          <div ref="categoryChart" style="height: 400px"></div>
         </el-card>
       </el-col>
       <el-col :span="8">
@@ -93,7 +93,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import * as echarts from 'echarts'
 import 'echarts-wordcloud'
@@ -106,6 +106,10 @@ const tagCloudChart = ref(null)
 
 // 注册 ECharts 主题
 registerHugoTeekTheme(echarts)
+
+// 存储 resize 处理函数，用于清理
+let categoryChartResizeHandler = null
+let tagChartResizeHandler = null
 
 const stats = ref({
   totalPosts: 0,
@@ -135,23 +139,46 @@ const loadDashboard = async () => {
           formatter: '{b}: {c}篇 ({d}%)'
         },
         legend: {
-          bottom: '5%',
-          left: 'center'
+          show: false                  // 隐藏图例，标签已足够
         },
         series: [
           {
             type: 'pie',
-            radius: ['40%', '70%'],
-            avoidLabelOverlap: false,
+            radius: ['40%', '65%'],    // 稍微缩小外半径
+            center: ['50%', '50%'],    // 居中显示（无图例）
+            avoidLabelOverlap: true,   // 防止标签重叠
+            itemStyle: {
+              borderRadius: 6,
+              borderColor: '#fff',
+              borderWidth: 2
+            },
             label: {
               show: true,
-              formatter: '{b}: {d}%'
+              formatter: '{b}: {d}%',
+              fontSize: 11,              // 稍微减小字号
+              color: '#374151',
+              overflow: 'truncate',      // 截断过长文字
+              width: 80                  // 限制标签宽度
+            },
+            labelLine: {
+              show: true,
+              length: 10,                // 第一段线长度
+              length2: 60,               // 第二段线长度
+              smooth: 0.2,               // 平滑曲线
+              lineStyle: {
+                color: '#D1D5DB'
+              }
             },
             emphasis: {
               label: {
                 show: true,
-                fontSize: 16,
+                fontSize: 14,
                 fontWeight: 'bold'
+              },
+              itemStyle: {
+                shadowBlur: 10,
+                shadowOffsetX: 0,
+                shadowColor: 'rgba(0, 0, 0, 0.2)'
               }
             },
             data: stats.value.categoryStats.map(item => ({
@@ -163,7 +190,8 @@ const loadDashboard = async () => {
       })
 
       // 响应式调整
-      window.addEventListener('resize', () => chart.resize())
+      categoryChartResizeHandler = () => chart.resize()
+      window.addEventListener('resize', categoryChartResizeHandler)
     }
 
     // 渲染标签云 (使用主题颜色)
@@ -210,7 +238,8 @@ const loadDashboard = async () => {
       })
 
       // 响应式调整
-      window.addEventListener('resize', () => tagChart.resize())
+      tagChartResizeHandler = () => tagChart.resize()
+      window.addEventListener('resize', tagChartResizeHandler)
     }
   } catch (error) {
     console.error('加载仪表盘失败:', error)
@@ -226,6 +255,16 @@ const editPost = (post) => {
 
 onMounted(() => {
   loadDashboard()
+})
+
+onBeforeUnmount(() => {
+  // 清理 resize 事件监听器
+  if (categoryChartResizeHandler) {
+    window.removeEventListener('resize', categoryChartResizeHandler)
+  }
+  if (tagChartResizeHandler) {
+    window.removeEventListener('resize', tagChartResizeHandler)
+  }
 })
 </script>
 
@@ -356,6 +395,11 @@ onMounted(() => {
   > div[ref] {
     min-height: 300px;
   }
+}
+
+// 分类统计图表容器需要更多空间
+:deep(.el-col:nth-child(1) .el-card__body > div[ref="categoryChart"]) {
+  min-height: 400px;
 }
 
 // 移动端适配

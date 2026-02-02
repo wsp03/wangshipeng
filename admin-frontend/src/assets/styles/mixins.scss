@@ -212,3 +212,67 @@
   white-space: nowrap;
   border-width: 0;
 }
+
+// ============================================
+// Form System Mixins
+// ============================================
+
+@import './form-system.scss';
+
+// Form section card style
+@mixin form-section {
+  background: $form-section-bg;
+  border: 1px solid $form-section-border;
+  border-radius: $form-section-radius;
+  padding: $form-section-padding;
+  margin-bottom: $form-section-spacing;
+  transition: all $transition-fast $ease-out;
+
+  &:hover {
+    border-color: darken($form-section-border, 5%);
+  }
+}
+
+// Two-column form grid
+@mixin form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $form-grid-gap;
+
+  @media (min-width: $form-grid-breakpoint) {
+    grid-template-columns: repeat($form-grid-columns, 1fr);
+  }
+
+  // Full width item (for spanning both columns)
+  .full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+// Enhanced hint style
+@mixin form-hint-enhanced {
+  display: flex;
+  align-items: flex-start;
+  gap: $hint-gap;
+  margin-top: $hint-gap;
+  font-size: $hint-text-size;
+  line-height: $hint-line-height;
+  color: $text-secondary;
+
+  .hint-icon {
+    flex-shrink: 0;
+    width: $hint-icon-size;
+    height: $hint-icon-size;
+    margin-top: 2px;
+  }
+}
+
+// Image preview thumbnail
+@mixin image-preview-thumb {
+  width: $image-preview-size;
+  height: $image-preview-size;
+  border-radius: $image-preview-radius;
+  object-fit: cover;
+  border: 1px solid $border-light;
+  background: $bg-secondary;
+}

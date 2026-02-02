@@ -12,7 +12,7 @@
 # ========================================
 baseURL = "https://wiki.xxdevops.cn"
 title = "余温Gueen"
-theme = "hugo-simple"
+theme = "hugo-teek"
 
 # Hugo 核心设置 (Hugo Core Settings)
 contentDir = "content"
