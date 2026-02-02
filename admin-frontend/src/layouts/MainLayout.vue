@@ -36,11 +36,26 @@
             <el-icon><Document /></el-icon>
             <span>内容管理</span>
           </template>
-          <el-menu-item index="/content/posts">文章</el-menu-item>
-          <el-menu-item index="/content/comments">评论</el-menu-item>
-          <el-menu-item index="/content/gallery">图库</el-menu-item>
-          <el-menu-item index="/content/friendlinks">友链</el-menu-item>
-          <el-menu-item index="/content/sponsors">赞助者</el-menu-item>
+          <el-menu-item index="/content/posts">
+            <el-icon><Edit /></el-icon>
+            <template #title>文章</template>
+          </el-menu-item>
+          <el-menu-item index="/content/comments">
+            <el-icon><ChatDotRound /></el-icon>
+            <template #title>评论</template>
+          </el-menu-item>
+          <el-menu-item index="/content/gallery">
+            <el-icon><Picture /></el-icon>
+            <template #title>图库</template>
+          </el-menu-item>
+          <el-menu-item index="/content/friendlinks">
+            <el-icon><Link /></el-icon>
+            <template #title>友链</template>
+          </el-menu-item>
+          <el-menu-item index="/content/sponsors">
+            <el-icon><Coin /></el-icon>
+            <template #title>赞助者</template>
+          </el-menu-item>
         </el-sub-menu>
 
         <!-- 外观管理 -->
@@ -49,9 +64,18 @@
             <el-icon><Brush /></el-icon>
             <span>外观管理</span>
           </template>
-          <el-menu-item index="/appearance/themes">主题</el-menu-item>
-          <el-menu-item index="/appearance/menus">菜单</el-menu-item>
-          <el-menu-item index="/appearance/sections">菜单映射</el-menu-item>
+          <el-menu-item index="/appearance/themes">
+            <el-icon><MagicStick /></el-icon>
+            <template #title>主题</template>
+          </el-menu-item>
+          <el-menu-item index="/appearance/menus">
+            <el-icon><Menu /></el-icon>
+            <template #title>菜单</template>
+          </el-menu-item>
+          <el-menu-item index="/appearance/sections">
+            <el-icon><Connection /></el-icon>
+            <template #title>菜单映射</template>
+          </el-menu-item>
         </el-sub-menu>
 
         <!-- 系统 -->
@@ -60,11 +84,26 @@
             <el-icon><Setting /></el-icon>
             <span>系统</span>
           </template>
-          <el-menu-item index="/system/settings">站点配置</el-menu-item>
-          <el-menu-item index="/system/plugins">插件</el-menu-item>
-          <el-menu-item index="/system/backup">备份</el-menu-item>
-          <el-menu-item index="/system/tools">工具</el-menu-item>
-          <el-menu-item index="/system/marketplace">应用市场</el-menu-item>
+          <el-menu-item index="/system/settings">
+            <el-icon><Tools /></el-icon>
+            <template #title>站点配置</template>
+          </el-menu-item>
+          <el-menu-item index="/system/plugins">
+            <el-icon><Box /></el-icon>
+            <template #title>插件</template>
+          </el-menu-item>
+          <el-menu-item index="/system/backup">
+            <el-icon><FolderOpened /></el-icon>
+            <template #title>备份</template>
+          </el-menu-item>
+          <el-menu-item index="/system/tools">
+            <el-icon><Wrench /></el-icon>
+            <template #title>工具</template>
+          </el-menu-item>
+          <el-menu-item index="/system/marketplace">
+            <el-icon><ShoppingCart /></el-icon>
+            <template #title>应用市场</template>
+          </el-menu-item>
         </el-sub-menu>
       </el-menu>
     </el-aside>
