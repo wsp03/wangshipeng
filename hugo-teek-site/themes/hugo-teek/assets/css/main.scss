@@ -157,17 +157,26 @@
 // WeChat Unlock Feature (公众号解锁功能)
 @import 'teek/vp-plus/wechat-unlock';
 
-// Lazy loading styles - 智能分段加载
+// 🎨 Lazy loading styles - 智能分段加载「采用固定图片，随后渐显轻微放大效果」
 .lazy-image {
   opacity: 0;
-  transform: translateY(20px) scale(0.95);
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1); // ◀️ 初始状态：保持正常大小，用于图片固定显示
+  transition: opacity 0.5s ease-out; // ◀️ 只过渡透明度，实现渐显效果
 }
 
 .lazy-image.lazy-loaded {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  animation: coverZoomIn 0.6s ease-out forwards; // ◀️ 加载完成后，添加一丢丢的轻微放大
+}
+
+// 🔍 封面图轻微放大动画（从固定大小 1 放大到 1.03）
+@keyframes coverZoomIn {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.03); // ◀️ 轻微放大 3%，营造苏博视觉层次感
+  }
 }
 
 // 首屏立即加载（无动画）
