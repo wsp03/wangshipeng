@@ -784,15 +784,15 @@
 
       .clock-time {
         font-size: 14px;
-        font-weight: 500;
-        font-family: var(--vp-font-family-mono, 'Monaco', 'Menlo', 'Consolas', monospace);
+        font-weight: 700; // ◀️ 使用加粗字体，突出时间显示
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; // ◀️ 使用系统默认字体，与导航菜单保持一致
         letter-spacing: 0;
-        color: var(--vp-c-text-1, var(--text-primary)); // 使用主文本色提高对比度
-        contain: content; // 隔离渲染
+        color: var(--vp-c-text-1, var(--text-primary)); // ◀️ 使用主文本色提高对比度
+        contain: content; // ◀️ 隔离渲染
         transition: color 0.25s;
 
         span {
-          display: inline-block; // 独立绘制单元
+          display: inline-block; // ◀️ 独立绘制单元
         }
       }
     }
@@ -980,14 +980,14 @@
       }
 
       .clock-time {
-        /* 优化渲染性能 */
+        /* 🎨 使用系统字体与导航菜单保持一致 */
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         letter-spacing: 0.05em;
         font-size: 16px;
-        font-weight: bold;
-        font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
-        white-space: nowrap; // 防止换行
+        font-weight: 700; // ◀️ 使用更粗的字体权重，突出时间显示
+        white-space: nowrap; // ◀️ 防止换行
 
-        /* 时分秒分离显示，形成独立绘制单元 */
+        /* ⏰ 时分秒分离显示，形成独立绘制单元 */
         span {
           display: inline-block;
         }
