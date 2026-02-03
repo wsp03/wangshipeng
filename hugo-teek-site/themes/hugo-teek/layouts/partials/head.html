@@ -96,8 +96,9 @@
 <meta property="og:description" content="{{ if and .Description (ne .Description "") }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
-{{ if .Params.coverImg }}
-<meta property="og:image" content="{{ .Params.coverImg | absURL }}">
+{{ $processedCoverImg := partial "cover-img.html" . }}
+{{ if $processedCoverImg }}
+<meta property="og:image" content="{{ $processedCoverImg | absURL }}">
 {{ end }}
 
 <!-- Twitter Card -->

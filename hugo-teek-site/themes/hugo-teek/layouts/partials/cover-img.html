@@ -1,0 +1,29 @@
+{{/* 🎲 封面图片URL处理器 - 自动为图片API添加唯一参数确保每篇文章显示不同图片 */}}
+{{/* 使用方式: {{ partial "cover-img.html" . }} */}}
+
+{{ $coverImg := .Params.coverImg }}
+{{ $uniqueId := "" }}
+
+{{/* 🔗 生成文章唯一标识 - 使用完整 MD5 哈希值避免碰撞 */}}
+{{ if .Permalink }}
+  {{ $uniqueId = md5 .Permalink }}
+{{ else if .File }}
+  {{ $uniqueId = md5 .File.Path }}
+{{ else }}
+  {{ $uniqueId = md5 .Title }}
+{{ end }}
+
+{{/* 🖼️ 处理封面图片URL */}}
+{{ if $coverImg }}
+  {{/* 🔍 检查URL是否已包含查询参数 */}}
+  {{ if in $coverImg "?" }}
+    {{/* ✅ URL已有参数，追加唯一标识参数 */}}
+    {{ $coverImg = printf "%s&_t=%s" $coverImg $uniqueId }}
+  {{ else }}
+    {{/* 📝 URL无参数，添加唯一标识参数 */}}
+    {{ $coverImg = printf "%s?_t=%s" $coverImg $uniqueId }}
+  {{ end }}
+{{ end }}
+
+{{/* 📤 返回处理后的URL */}}
+{{ return $coverImg }}

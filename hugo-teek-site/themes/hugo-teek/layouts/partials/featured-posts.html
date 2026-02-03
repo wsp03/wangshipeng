@@ -30,9 +30,10 @@
     {{ range first 5 $sortedFeatured }}
     <li class="featured-item">
       <a href="{{ .RelPermalink }}" class="featured-link">
-        {{ if .Params.coverImg }}
+        {{ $processedCoverImg := partial "cover-img.html" . }}
+        {{ if $processedCoverImg }}
         <div class="featured-thumb">
-          <img src="{{ .Params.coverImg }}" alt="{{ .Title }}" loading="lazy">
+          <img src="{{ $processedCoverImg }}" alt="{{ .Title }}" loading="lazy">
         </div>
         {{ end }}
 

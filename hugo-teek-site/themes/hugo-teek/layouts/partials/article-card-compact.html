@@ -4,12 +4,13 @@
   <a href="{{ .RelPermalink }}" class="card-link">
     <!-- 封面图片 -->
     <div class="card-cover-compact">
-      {{ $coverImg := .Params.coverImg }}
+      {{/* 🎲 使用封面图片处理器获取带唯一参数的图片URL */}}
+      {{ $coverImg := partial "cover-img.html" . }}
       {{ if not $coverImg }}
         {{ $coverImg = "https://img.xxdevops.cn/blog/article_cover/kali-Linux.avif" }}
       {{ end }}
 
-      {{/* 缩略图优化逻辑 */}}
+      {{/* 🔧 缩略图优化逻辑 - 在唯一参数基础上添加尺寸参数 */}}
       {{ if .Site.Params.imageThumbnail.enabled }}
         {{ $thumbConfig := .Site.Params.imageThumbnail.articleCard }}
         {{ $width := $thumbConfig.width | default 660 }}
@@ -17,24 +18,31 @@
         {{ $quality := $thumbConfig.quality | default 75 }}
         {{ $format := $thumbConfig.format | default "webp" }}
 
-        {{/* 遍历CDN配置,查找匹配的域名 */}}
+        {{/* 🌐 遍历CDN配置,查找匹配的域名 */}}
         {{ range .Site.Params.imageThumbnail.cdnProviders }}
           {{ if in $coverImg .domain }}
-            {{/* 移除已有的查询参数 */}}
+            {{/* 📍 分离基础URL和已有参数 */}}
             {{ $baseUrl := $coverImg }}
+            {{ $existingParams := "" }}
             {{ if in $coverImg "?" }}
-              {{ $baseUrl = index (split $coverImg "?") 0 }}
+              {{ $parts := split $coverImg "?" }}
+              {{ $baseUrl = index $parts 0 }}
+              {{ $existingParams = index $parts 1 }}
             {{ end }}
 
-            {{/* 生成新的缩略图参数 */}}
-            {{ $params := .paramFormat }}
-            {{ $params = replace $params "{width}" (string $width) }}
-            {{ $params = replace $params "{height}" (string $height) }}
-            {{ $params = replace $params "{quality}" (string $quality) }}
-            {{ $params = replace $params "{format}" $format }}
+            {{/* 🎨 生成缩略图参数 */}}
+            {{ $thumbParams := .paramFormat }}
+            {{ $thumbParams = replace $thumbParams "{width}" (string $width) }}
+            {{ $thumbParams = replace $thumbParams "{height}" (string $height) }}
+            {{ $thumbParams = replace $thumbParams "{quality}" (string $quality) }}
+            {{ $thumbParams = replace $thumbParams "{format}" $format }}
 
-            {{/* 拼接完整URL */}}
-            {{ $coverImg = printf "%s%s" $baseUrl $params }}
+            {{/* 🔗 拼接完整URL - 保留唯一参数并添加缩略图参数 */}}
+            {{ if $existingParams }}
+              {{ $coverImg = printf "%s%s&%s" $baseUrl $thumbParams $existingParams }}
+            {{ else }}
+              {{ $coverImg = printf "%s%s" $baseUrl $thumbParams }}
+            {{ end }}
           {{ end }}
         {{ end }}
       {{ end }}

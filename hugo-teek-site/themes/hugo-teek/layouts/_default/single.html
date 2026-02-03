@@ -34,9 +34,10 @@
 
 <article class="post-single">
   <header class="post-header">
-    {{ if .Params.coverImg }}
+    {{ $processedCoverImg := partial "cover-img.html" . }}
+    {{ if $processedCoverImg }}
     <div class="post-cover">
-      <img src="{{ .Params.coverImg }}" alt="{{ .Title }}" loading="lazy">
+      <img src="{{ $processedCoverImg }}" alt="{{ .Title }}" loading="lazy">
     </div>
     {{ end }}
 

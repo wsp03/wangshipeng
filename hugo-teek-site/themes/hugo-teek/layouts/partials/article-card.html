@@ -1,8 +1,9 @@
 <article class="article-card {{ if .Params.sticky }}is-sticky{{ end }} {{ if .Params.featured }}is-featured{{ end }}">
-  {{ if .Params.coverImg }}
+  {{ $processedCoverImg := partial "cover-img.html" . }}
+{{ if $processedCoverImg }}
   <div class="card-cover">
     <a href="{{ .RelPermalink }}">
-      <img src="{{ .Params.coverImg }}" alt="{{ .Title }}" loading="lazy">
+      <img src="{{ $processedCoverImg }}" alt="{{ .Title }}" loading="lazy">
       {{ if or .Params.sticky .Params.featured }}
       <div class="card-badges">
         {{ if .Params.sticky }}
