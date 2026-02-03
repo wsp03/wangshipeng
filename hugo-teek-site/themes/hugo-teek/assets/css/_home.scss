@@ -269,6 +269,9 @@
     overflow: visible; // 中文注释：允许卡片光晕显示
     box-sizing: border-box;
 
+    // 滚动锚点优化：为分页跳转留出导航栏空间
+    scroll-margin-top: calc(var(--vp-nav-height, 64px) + 16px);
+
     // 中文注释：为所有子容器添加防溢出
     > * {
       max-width: 100%;

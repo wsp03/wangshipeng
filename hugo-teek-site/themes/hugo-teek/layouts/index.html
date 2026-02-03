@@ -26,6 +26,34 @@
   {{ end }}
 {{ end }}
 
+<!-- 分页快速跳转优化：检测 hash 并立即隐藏 Hero -->
+<script>
+  (function() {
+    // 在页面渲染前执行
+    if (window.location.hash === '#content') {
+      // 添加内联样式，立即隐藏 Hero Section
+      var style = document.createElement('style');
+      style.textContent = '.hero-section-fullscreen { display: none !important; }';
+      document.head.appendChild(style);
+
+      // 页面加载完成后，滚动到内容区域（保险起见）
+      document.addEventListener('DOMContentLoaded', function() {
+        var contentSection = document.getElementById('content');
+        if (contentSection) {
+          // 使用负边距补偿导航栏
+          var offset = 80;
+          var elementPosition = contentSection.getBoundingClientRect().top;
+          var offsetPosition = elementPosition + window.pageYOffset - offset;
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'auto'
+          });
+        }
+      });
+    }
+  })();
+</script>
+
 <div class="home-page">
   <!-- Full Screen Hero Section -->
   <section class="hero-section-fullscreen {{ if not .Site.Params.heroBg.enabled }}hero-static{{ end }}"
@@ -98,7 +126,7 @@
   </section>
 
   <!-- Content Section -->
-  <div class="home-content-section">
+  <div class="home-content-section" id="content">
     <div class="container">
       <div class="home-content">
         <!-- Main Content on Left -->
@@ -152,7 +180,7 @@
               <nav class="pagination">
                 <!-- Left Arrow -->
                 {{ if $paginator.HasPrev }}
-                <a href="{{ $paginator.Prev.URL }}" class="pagination-arrow" aria-label="上一页">
+                <a href="{{ $paginator.Prev.URL }}#content" class="pagination-arrow" aria-label="上一页">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
@@ -173,14 +201,14 @@
                   {{ if le $totalPages 7 }}
                     {{/* 总页数 ≤ 7：显示所有页码 */}}
                     {{ range $paginator.Pagers }}
-                    <a href="{{ .URL }}" class="pagination-number {{ if eq .PageNumber $currentPage }}active{{ end }}">
+                    <a href="{{ .URL }}#content" class="pagination-number {{ if eq .PageNumber $currentPage }}active{{ end }}">
                       {{ .PageNumber }}
                     </a>
                     {{ end }}
                   {{ else }}
                     {{/* 总页数 > 7：智能显示 [1] ... [当前-1] [当前] [当前+1] ... [最后] */}}
                     {{/* 始终显示第1页 */}}
-                    <a href="{{ (index $paginator.Pagers 0).URL }}" class="pagination-number {{ if eq $currentPage 1 }}active{{ end }}">1</a>
+                    <a href="{{ (index $paginator.Pagers 0).URL }}#content" class="pagination-number {{ if eq $currentPage 1 }}active{{ end }}">1</a>
 
                     {{ if gt $currentPage 3 }}
                       <span class="pagination-ellipsis">...</span>
@@ -194,7 +222,7 @@
 
                     {{ range $paginator.Pagers }}
                       {{ if and (ge .PageNumber $start) (le .PageNumber $end) }}
-                      <a href="{{ .URL }}" class="pagination-number {{ if eq .PageNumber $currentPage }}active{{ end }}">
+                      <a href="{{ .URL }}#content" class="pagination-number {{ if eq .PageNumber $currentPage }}active{{ end }}">
                         {{ .PageNumber }}
                       </a>
                       {{ end }}
@@ -205,7 +233,7 @@
                     {{ end }}
 
                     {{/* 始终显示最后一页 */}}
-                    <a href="{{ (index $paginator.Pagers (sub $totalPages 1)).URL }}" class="pagination-number {{ if eq $currentPage $totalPages }}active{{ end }}">
+                    <a href="{{ (index $paginator.Pagers (sub $totalPages 1)).URL }}#content" class="pagination-number {{ if eq $currentPage $totalPages }}active{{ end }}">
                       {{ $totalPages }}
                     </a>
                   {{ end }}
@@ -213,7 +241,7 @@
 
                 <!-- Right Arrow -->
                 {{ if $paginator.HasNext }}
-                <a href="{{ $paginator.Next.URL }}" class="pagination-arrow" aria-label="下一页">
+                <a href="{{ $paginator.Next.URL }}#content" class="pagination-arrow" aria-label="下一页">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
@@ -272,7 +300,7 @@
                     targetUrl = cleanBase + 'page/' + page + '/';
                   }
 
-                  window.location.href = targetUrl;
+                  window.location.href = targetUrl + '#content';
                 }
 
                 // 按钮点击事件
@@ -295,6 +323,12 @@
             {{ $responsivePagination := resources.Get "js/responsive-pagination.js" }}
             {{ if $responsivePagination }}
             <script defer src="{{ $responsivePagination.RelPermalink }}"></script>
+            {{ end }}
+
+            <!-- 分页自动滚动 JavaScript -->
+            {{ $paginationScroll := resources.Get "js/pagination-scroll.js" }}
+            {{ if $paginationScroll }}
+            <script defer src="{{ $paginationScroll.RelPermalink }}"></script>
             {{ end }}
           </section>
         </div>
