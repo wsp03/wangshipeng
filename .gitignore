@@ -34,6 +34,7 @@ bin/windows/hugo.exe
 # Linux 构建工具二进制文件（不提交，CI/CD 环境中自动提供）
 bin/linux/*
 !bin/linux/README.md
+!bin/linux/*.sh
 
 # 截图和临时图片
 *.jpg
