@@ -82,8 +82,8 @@
         `;
         button.setAttribute('aria-label', '代码已复制');
 
-        // 显示提示
-        showToast('代码已复制到剪贴板', 'success');
+        // 🎉 显示横幅提示
+        showCopyBanner('代码已复制到剪贴板~记得标注来源哦！');
 
         // 2秒后恢复按钮状态
         setTimeout(() => {
@@ -100,7 +100,7 @@
       })
       .catch((err) => {
         console.error('复制失败:', err);
-        showToast('复制失败，请手动复制', 'error');
+        showCopyBanner('复制失败了，请手动复制吧~');
       });
   }
 
@@ -160,83 +160,40 @@
   }
 
   /**
-   * 显示提示消息
+   * 🎉 显示复制成功的横幅提示
    */
-  function showToast(message, type = 'info') {
-    // 移除现有的提示
-    const existingToast = document.querySelector('.code-copy-toast');
-    if (existingToast) {
-      existingToast.remove();
-    }
+  function showCopyBanner(message) {
+    const banner = document.createElement("div");
+    banner.className = "slide-banner";
+    banner.innerHTML = `
+      <div class="slide-content">
+        <h1>${message || "你拷贝了哦！~被我发现呢，一定要标注本文来源哦！"}</h1>
+      </div>
+      <div class="slide-block"></div>
+    `;
 
-    // 创建新提示
-    const toast = document.createElement('div');
-    toast.className = `code-copy-toast code-copy-toast--${type}`;
-    toast.textContent = message;
-    document.body.appendChild(toast);
+    document.body.appendChild(banner);
 
-    // 添加样式（如果还没有）
-    if (!document.getElementById('code-copy-toast-styles')) {
-      const style = document.createElement('style');
-      style.id = 'code-copy-toast-styles';
-      style.textContent = `
-        .code-copy-toast {
-          position: fixed;
-          bottom: 30px;
-          right: 30px;
-          padding: 12px 20px;
-          background: #323232;
-          color: #fff;
-          border-radius: 8px;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-          z-index: 10000;
-          font-size: 14px;
-          font-weight: 500;
-          animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s;
-          pointer-events: none;
-        }
-        .code-copy-toast--success {
-          background: #28a745;
-        }
-        .code-copy-toast--error {
-          background: #dc3545;
-        }
-        @keyframes slideIn {
-          from {
-            transform: translateX(400px);
-            opacity: 0;
-          }
-          to {
-            transform: translateX(0);
-            opacity: 1;
-          }
-        }
-        @keyframes slideOut {
-          from {
-            transform: translateX(0);
-            opacity: 1;
-          }
-          to {
-            transform: translateX(400px);
-            opacity: 0;
-          }
-        }
-        @media (max-width: 768px) {
-          .code-copy-toast {
-            bottom: 20px;
-            right: 20px;
-            left: 20px;
-            text-align: center;
-          }
-        }
-      `;
-      document.head.appendChild(style);
-    }
-
-    // 3秒后移除提示
+    // ✨ 出现动画~
     setTimeout(() => {
-      toast.remove();
-    }, 3000);
+      banner.classList.add("show");
+    }, 10);
+
+    setTimeout(() => {
+      const slideBlock = banner.querySelector(".slide-block");
+      if (slideBlock) {
+        slideBlock.style.width = "100%";
+      }
+    }, 10);
+
+    setTimeout(() => {
+      banner.classList.add("hide");
+    }, 5000);
+
+    // 🧹 动画结束后移除元素
+    setTimeout(() => {
+      banner.remove();
+    }, 6000);
   }
 
   /**

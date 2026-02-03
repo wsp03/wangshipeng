@@ -213,8 +213,8 @@
           button.classList.add('copied');
           button.setAttribute('aria-label', '已复制！');
 
-          // 显示复制成功提示
-          showCopyToast(block);
+          // 🎉 显示横幅提示
+          showCopyBanner('代码已复制到剪贴板~记得标注来源哦！');
 
           // 恢复按钮状态
           setTimeout(() => {
@@ -224,7 +224,7 @@
         })
         .catch((err) => {
           console.error('复制失败:', err);
-          showCopyToast(block, false);
+          showCopyBanner('复制失败了，请手动复制吧~');
         });
     });
 
@@ -232,48 +232,40 @@
   }
 
   /**
-   * 显示复制提示
+   * 🎉 显示复制成功的横幅提示
    */
-  function showCopyToast(block, success = true) {
-    // 移除已存在的提示
-    const existingToast = block.querySelector('.copy-toast');
-    if (existingToast) {
-      existingToast.remove();
-    }
-
-    // 创建新提示
-    const toast = document.createElement('div');
-    toast.className = 'copy-toast';
-    toast.textContent = success ? '✓ 已复制' : '✗ 复制失败';
-    toast.style.cssText = `
-      position: absolute;
-      top: calc(var(--tk-code-block-fold-height) / 2);
-      right: 80px;
-      transform: translateY(-50%);
-      padding: 6px 12px;
-      background: ${success ? 'rgba(16, 185, 129, 0.95)' : 'rgba(239, 68, 68, 0.95)'};
-      color: white;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      z-index: 10;
-      opacity: 0;
-      transition: opacity 0.2s;
-      pointer-events: none;
+  function showCopyBanner(message) {
+    const banner = document.createElement("div");
+    banner.className = "slide-banner";
+    banner.innerHTML = `
+      <div class="slide-content">
+        <h1>${message || "你拷贝了哦！~被我发现呢，一定要标注本文来源哦！"}</h1>
+      </div>
+      <div class="slide-block"></div>
     `;
 
-    block.appendChild(toast);
+    document.body.appendChild(banner);
 
-    // 淡入动画
-    requestAnimationFrame(() => {
-      toast.style.opacity = '1';
-    });
-
-    // 1秒后淡出并移除
+    // ✨ 出现动画~
     setTimeout(() => {
-      toast.style.opacity = '0';
-      setTimeout(() => toast.remove(), 200);
-    }, 1000);
+      banner.classList.add("show");
+    }, 10);
+
+    setTimeout(() => {
+      const slideBlock = banner.querySelector(".slide-block");
+      if (slideBlock) {
+        slideBlock.style.width = "100%";
+      }
+    }, 10);
+
+    setTimeout(() => {
+      banner.classList.add("hide");
+    }, 5000);
+
+    // 🧹 动画结束后移除元素
+    setTimeout(() => {
+      banner.remove();
+    }, 6000);
   }
 
   /**

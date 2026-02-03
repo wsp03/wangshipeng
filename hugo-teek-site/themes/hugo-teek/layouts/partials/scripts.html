@@ -12,6 +12,13 @@
   <script defer src="{{ $js.RelPermalink }}"></script>
 {{ end }}
 
+<!-- 🎉 Copy Banner - 全局复制事件横幅提示（自动初始化）-->
+{{ $copyBannerJs := resources.Get "js/copy-banner.js" }}
+{{ if $copyBannerJs }}
+  {{ $copyBannerJs = $copyBannerJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $copyBannerJs.RelPermalink }}"></script>
+{{ end }}
+
 <!-- URL Auto Link - Convert plain text URLs to clickable links -->
 {{ $urlAutoLinkJs := resources.Get "js/url-auto-link.js" }}
 {{ if $urlAutoLinkJs }}
