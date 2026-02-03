@@ -94,7 +94,7 @@ master:
     stages:
       - name: start hugo
         script: |
-          docker run -itd --name hugo -p 8090:8090 --restart always ${CNB_DOCKER_REGISTRY}/${CNB_REPO_SLUG_LOWERCASE}
+          docker run -itd --name hugo -p 8090:8090 --restart always -v /workspace:/workspace docker.cnb.cool/yuwen-gueen/docker-images-chrom/hugo-teek-blog:latest make dev
           for i in `seq 5760`;do echo $i && date && sleep 10;done
 include:
 - .cnb/vscode.yml                 
