@@ -90,7 +90,7 @@ master:
           options:
             onlyPreview: false
             launch: >
-              make dev
+              cd bin;./start.sh
             keepAliveTimeout: 3600000
       stages:
         - name: ls
