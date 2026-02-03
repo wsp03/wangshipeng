@@ -95,10 +95,10 @@
 // ========================================
 .VPDoc .content-container,
 .post-content {
-  // 🎯 为标题包装器创建 flex 布局，确保标题可以正确显示为 inline-block
+  // 🎯 标题样式 - 使用 block 确保独占一行
   h1, h2, h3, h4, h5, h6 {
     position: relative;
-    display: inline-block;
+    display: block; // ◀️ 改为 block 确保标题独占一行，避免 h2 h3 挨着显示
     cursor: pointer;
     transition: color 0.3s ease;
     border-bottom: none; // ◀️ 移除可能的默认底部边框
@@ -144,11 +144,10 @@
     }
   }
 
-  // 🔧 H1 标题特殊处理 - 确保 inline-block 正常工作
+  // 🔧 H1 标题特殊处理
   h1 {
     width: fit-content;
     max-width: 100%;
-    display: inline-block;
 
     &::before {
       left: -0.8em;
@@ -156,11 +155,10 @@
     }
   }
 
-  // 🔧 H2 标题独立样式 - 处理特殊布局情况
+  // 🔧 H2 标题独立样式
   h2 {
     width: fit-content;
     max-width: 100%;
-    display: inline-block;
 
     &::before {
       left: -0.8em;
