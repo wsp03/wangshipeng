@@ -20,7 +20,7 @@ import {
   InfoFilled,
   WarningFilled,
   CircleCheckFilled,
-  Lightbulb,
+  ReadingLamp,
   QuestionFilled
 } from '@element-plus/icons-vue'
 
@@ -55,7 +55,7 @@ const iconComponent = computed(() => {
     info: InfoFilled,
     warning: WarningFilled,
     success: CircleCheckFilled,
-    tip: Lightbulb
+    tip: ReadingLamp
   }
 
   return iconMap[props.type] || InfoFilled

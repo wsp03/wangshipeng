@@ -2,7 +2,7 @@
   <div :class="['form-section', { 'is-collapsible': collapsible, 'is-collapsed': isCollapsed }]">
     <div class="section-header" @click="toggleCollapse">
       <div class="header-content">
-        <el-icon v-if="icon" class="section-icon">
+        <el-icon v-if="icon" class="section-icon" :style="{ color: iconColor }">
           <component :is="icon" />
         </el-icon>
         <div class="header-text">
@@ -39,6 +39,10 @@ const props = defineProps({
   icon: {
     type: [String, Object],
     default: null
+  },
+  iconColor: {
+    type: String,
+    default: ''
   },
   collapsible: {
     type: Boolean,
