@@ -1,5 +1,5 @@
 ---
-coverImg: https://img.xxdevops.cn/blog/wallpaper/bg14.webp
+coverImg: https://mu.baimu.live/img/mn/
 date: "2025-11-07T15:05:03.281950957+08:00"
 description: ' '
 draft: false

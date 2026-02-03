@@ -1,7 +1,7 @@
 ---
 categories:
     - 技术
-coverImg: https://img.xxdevops.cn/blog/article_cover/photo-1618005198919-d3d4b5a92ead.webp
+coverImg: https://mu.baimu.live/img/mn/
 date: "2025-10-14T18:00:00+08:00"
 description: 这是一篇用来测试Hugo Teek主题功能的文章
 draft: false

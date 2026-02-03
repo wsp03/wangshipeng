@@ -2,7 +2,7 @@
 author: 余温Gueen
 categories:
     - 开发
-coverImg: https://img.xxdevops.cn/blog/wallpaper/bg15.webp
+coverImg: https://mu.baimu.live/img/mn/
 date: "2025-10-14T11:00:00+08:00"
 description: 学习如何开发自己的 Hugo 主题。
 draft: false

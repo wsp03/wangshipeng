@@ -2,7 +2,7 @@
 categories:
     - 专题
     - 博客搭建
-coverImg: https://img.xxdevops.cn/blog/wallpaper/bg03.avif
+coverImg: https://mu.baimu.live/img/mn/
 date: 2025-12-12T00:00:00Z
 description: 演示公众号解锁功能 - 关注公众号获取解锁码查看完整内容
 draft: false

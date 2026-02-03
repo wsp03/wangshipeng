@@ -2,7 +2,7 @@
 author: 余温Gueen
 categories:
     - 专题
-coverImg: https://img.xxdevops.cn/blog/article_cover/hugo-guide.webp
+coverImg: https://mu.baimu.live/img/mn/
 date: "2025-10-17T14:00:00+08:00"
 description: 从零开始搭建一个基于 Hugo 的静态博客网站
 draft: false

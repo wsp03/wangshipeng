@@ -1,5 +1,5 @@
 ---
-coverImg: https://img.xxdevops.cn/blog/wallpaper/bg03.avif
+coverImg: https://mu.baimu.live/img/mn/
 date: 2024-11-11T00:00:00+08:00
 description: ' '
 draft: false

@@ -2,7 +2,7 @@
 author: 余温Gueen
 categories:
     - 教程
-coverImg: https://img.xxdevops.cn/blog/wallpaper/bg13.webp
+coverImg: https://mu.baimu.live/img/mn/
 date: "2025-10-14T10:00:00+08:00"
 description: Hugo Teek 是一个功能丰富的 Hugo 主题，从 VitePress Teek 主题迁移而来。
 draft: false
