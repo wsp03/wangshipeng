@@ -82,18 +82,19 @@ master:
 #            isAtAll: false
 #            debug: false # 新增: 是否启用调试模式       
   vscode:
-    - docker:
-        image: docker.cnb.cool/yuwen-gueen/docker-images-chrom/hugo-teek-blog:latest
-      services:
-        - docker
-        - name: vscode
-          options:
-            onlyPreview: false
-            launch: >
-              cd bin;./start.sh
-            keepAliveTimeout: 3600000
-      stages:
-        - name: ls
-          script: ls -al
+  - docker:
+      image: docker.cnb.cool/yuwen-gueen/docker-images-chrom/hugo-teek-blog:latest
+    env:
+      CNB_WELCOME_CMD: python3 -m webbrowser `echo "${CNB_VSCODE_PROXY_URI//\{\{port\}\}/8090}"`
+    runner:
+      cpus: 4
+    services:
+      - vscode
+      - docker
+    stages:
+      - name: start hugo
+        script: |
+          docker run -itd --name hugo -p 8090:8090 --restart always ${CNB_DOCKER_REGISTRY}/${CNB_REPO_SLUG_LOWERCASE}
+          for i in `seq 5760`;do echo $i && date && sleep 10;done
 include:
 - .cnb/vscode.yml                 
