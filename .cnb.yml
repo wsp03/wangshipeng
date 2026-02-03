@@ -81,5 +81,19 @@ master:
 #            webhook: $DINGDING_WEBHOOK
 #            isAtAll: false
 #            debug: false # 新增: 是否启用调试模式       
+  vscode:
+    - docker:
+        image: docker.cnb.cool/yuwen-gueen/docker-images-chrom/hugo-teek-blog:latest
+      services:
+        - docker
+        - name: vscode
+          options:
+            onlyPreview: false
+            launch: >
+              make dev
+            keepAliveTimeout: 3600000
+      stages:
+        - name: ls
+          script: ls -al
 include:
 - .cnb/vscode.yml                 
