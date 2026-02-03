@@ -90,6 +90,115 @@
 }
 
 // ========================================
+// ✨ 文章内容区域标题悬停效果
+// 悬停时在文本前显示 # 符号，同时下划线从底部中间缓慢展开
+// ========================================
+.VPDoc .content-container,
+.post-content {
+  // 🎯 为标题包装器创建 flex 布局，确保标题可以正确显示为 inline-block
+  h1, h2, h3, h4, h5, h6 {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    border-bottom: none; // ◀️ 移除可能的默认底部边框
+
+    // 📝 悬停时显示 # 符号
+    &::before {
+      content: '#';
+      position: absolute;
+      left: -0.8em;
+      top: 50%;
+      transform: translateY(-50%);
+      line-height: 1;
+      color: var(--vp-c-brand-1, var(--primary-color));
+      font-size: 0.9em;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-weight: 400;
+    }
+
+    // 📏 下划线伪元素 - 从底部中间缓慢展开
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--vp-c-brand-1, var(--primary-color));
+      border-radius: 1px;
+      transition: width 0.4s ease, left 0.4s ease;
+    }
+
+    // 🎯 悬停效果
+    &:hover {
+      &::before {
+        opacity: 1;
+      }
+
+      &::after {
+        width: 100%;
+        left: 0;
+      }
+    }
+  }
+
+  // 🔧 H1 标题特殊处理 - 确保 inline-block 正常工作
+  h1 {
+    width: fit-content;
+    max-width: 100%;
+    display: inline-block;
+
+    &::before {
+      left: -0.8em;
+      font-size: 0.85em;
+    }
+  }
+
+  // 🔧 H2 标题独立样式 - 处理特殊布局情况
+  h2 {
+    width: fit-content;
+    max-width: 100%;
+    display: inline-block;
+
+    &::before {
+      left: -0.8em;
+      font-size: 0.9em;
+      top: 1.3em; // ◀️ 微调垂直位置，与 H2 文本基线对齐
+      transform: none; // ◀️ 移除 transform，使用 top 精确定位
+    }
+
+    // 📏 H2 下划线特殊处理
+    &::after {
+      bottom: -4px; // ◀️ 调整下划线位置，避免与默认边框重叠
+    }
+  }
+}
+
+// 🌆 暗色模式适配
+.dark-mode .VPDoc .content-container h1,
+.dark-mode .VPDoc .content-container h2,
+.dark-mode .VPDoc .content-container h3,
+.dark-mode .VPDoc .content-container h4,
+.dark-mode .VPDoc .content-container h5,
+.dark-mode .VPDoc .content-container h6,
+.dark-mode .post-content h1,
+.dark-mode .post-content h2,
+.dark-mode .post-content h3,
+.dark-mode .post-content h4,
+.dark-mode .post-content h5,
+.dark-mode .post-content h6 {
+  &::before {
+    color: var(--vp-c-brand-2, var(--primary-color));
+  }
+
+  &::after {
+    background: var(--vp-c-brand-2, var(--primary-color));
+  }
+}
+
+// ========================================
 // 3. 侧边栏交互效果 (sidebar.scss)
 // ========================================
 .sidebar-widget {
@@ -147,7 +256,7 @@ textarea,
 select,
 option,
 label {
-  cursor: pointer !important;
+  cursor: pointer;
 }
 
 // ========================================
@@ -395,7 +504,7 @@ pre {
       rgba(129, 189, 240, 1) 58.8%,
       rgba(219, 108, 205, 1) 77.3%,
       rgba(240, 129, 129, 1) 88.5%
-    ) !important;
+    );
   }
 }
 
