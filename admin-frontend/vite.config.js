@@ -17,11 +17,11 @@ export default defineConfig({
     },
     proxy: {
       '/api': {
-        target: 'http://localhost:8888',
+        target: 'http://0.0.0.0:8888',
         changeOrigin: true
       },
       '/images': {
-        target: 'http://localhost:8888',
+        target: 'http://0.0.0.0:8888',
         changeOrigin: true
       }
     }

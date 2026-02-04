@@ -94,7 +94,8 @@ master:
     stages:
       - name: start hugo
         script: |
-          nohup bin/linux/start.sh & 
+          bin/linux/start.sh 
+          sleep 60
       - name: start hugo-admin
         script: |
           bin/linux/start-admin.sh
