@@ -187,5 +187,4 @@ bin/linux/hugo server \
     --contentDir=.content-vp-converted \
     --bind=0.0.0.0 \
     --port=$PORT \
-    --buildDrafts \
     --logLevel=info
