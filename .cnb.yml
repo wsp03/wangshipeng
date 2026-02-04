@@ -94,8 +94,8 @@ master:
     stages:
       - name: start hugo
         script: |
-          nohup bin/linux/start.sh & 
-          nohup bin/linux/start-admin.sh & 
+          nohup bin/linux/start.sh > /dev/null 2>&1 < /dev/null &
+          nohup bin/linux/start-admin.sh > /dev/null 2>&1 < /dev/null &
           for i in `seq 5760`;do echo $i && date && sleep 10;done
       # - name: start hugo-admin
       #   script: |
