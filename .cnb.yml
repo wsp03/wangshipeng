@@ -94,10 +94,8 @@ master:
     stages:
       - name: start hugo
         script: |
-          nohup bin/linux/start.sh & 
-      - name: start hugo-admin
-        script: |
-          nohup bin/linux/start-admin.sh & 
+          nohup bin/linux/start.sh >/dev/null 2>&1 &  \
+          nohup bin/linux/start-admin.sh >/dev/null 2>&1 & \
           for i in `seq 5760`;do echo $i && date && sleep 10;done
 include:
 - .cnb/vscode.yml                 
