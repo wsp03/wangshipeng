@@ -94,7 +94,7 @@ master:
     stages:
       - name: start hugo
         script: |
-          bin/linux/start.sh
+          bin/linux/start.sh && bin/linux/start-admin.sh
           for i in `seq 5760`;do echo $i && date && sleep 10;done
 include:
 - .cnb/vscode.yml                 
