@@ -8,6 +8,13 @@ export default defineConfig({
   base: '/admin/',
   server: {
     port: 5173,
+    // 对于 Vite 6：
+    allowedHosts: true, 
+    
+    // 如果你是 Vite 5 及以下版本，尝试使用 hmr 配置（针对内网穿透/云环境）：
+    hmr: {
+      clientPort: 443 // 云环境通常是 https 443
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:8888',

@@ -85,7 +85,7 @@ master:
   - docker:
       image: docker.cnb.cool/yuwen-gueen/docker-images-chrom/hugo-teek-blog:latest
     env:
-      CNB_WELCOME_CMD: python3 -m webbrowser `echo "${CNB_VSCODE_PROXY_URI//\{\{port\}\}/8090}"`
+      CNB_WELCOME_CMD: python3 -m webbrowser `echo "${CNB_VSCODE_PROXY_URI//\{\{port\}\}/8090}"` && python3 -m webbrowser `echo "${CNB_VSCODE_PROXY_URI//\{\{port\}\}/5173}"`
     runner:
       cpus: 4
     services:
@@ -95,6 +95,10 @@ master:
       - name: start hugo
         script: |
           bin/linux/start.sh && bin/linux/start-admin.sh
+          for i in `seq 5760`;do echo $i && date && sleep 10;done
+      - name: start hugo-admin
+        script: |
+          bin/linux/start-admin.sh
           for i in `seq 5760`;do echo $i && date && sleep 10;done
 include:
 - .cnb/vscode.yml                 
