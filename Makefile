@@ -197,7 +197,7 @@ dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink 
 	@echo "   💡 如需管理后台，请运行: make dev-admin"
 	@echo ""
 # @hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --templateMetrics   --templateMetricsHints
-	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT)
+	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --buildDrafts
 
 
 # 启动配置中心服务

@@ -28,13 +28,14 @@
   # 默认封面图片（当文章未指定封面时使用）
   defaultCoverImage = "https://img.xxdevops.cn/blog/wallpaper/bg01.avif"
 
+  # 主要内容类型（首页显示的 section）
+  mainSections = ["docs"]
+
 # ========================================
 # 布局宽度配置 (Layout Widths)
 # ========================================
 # 主要内容分区定义（与具体宽度无关的通用配置）
 [params.layoutWidths]
-  # 主要内容类型（Hugo 使用此配置确定哪些 section 是主要内容）
-  mainSections = ["docs"]
 
   # 站点描述和关键词（保留以兼容某些主题）
   description = "余温Gueen的技术博客，分享运维、前端、游戏开发相关知识"
