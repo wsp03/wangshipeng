@@ -36,10 +36,23 @@ fi
 
 # 检查二进制文件
 if [ ! -f "bin/linux/hugo-teek-tools" ]; then
-    echo "❌ 错误: 未找到 bin/linux/hugo-teek-tools"
-    echo "请确保预编译二进制文件存在"
-    exit 1
+    echo "⚠️  hugo-teek-tools not found"
+    echo "📥 Auto-downloading required tools..."
+    echo ""
+
+    # Call auto-download script
+    if ! "$SCRIPT_DIR/check-and-install.sh"; then
+        echo "❌ Failed to download hugo-teek-tools"
+        echo ""
+        echo "Please manually run: bin/linux/check-and-install.sh"
+        echo "Or download from: https://download.xxdevops.cn/dist/hugo-teek-tools/linux/"
+        exit 1
+    fi
+    echo ""
 fi
+
+echo "✅ hugo-teek-tools found"
+echo ""
 
 # 确保二进制可执行
 chmod +x bin/linux/hugo-teek-tools
