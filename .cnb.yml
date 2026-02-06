@@ -96,12 +96,6 @@ master:
       - vscode
       - docker
     stages:
-      - name: 启动欢迎
-          plugin: cnbcool/cnb-welcome
-          with:
-            CNB_WELCOME_CMD: >
-              echo "👋 Hi YuwenGueen111！欢迎来到云原生开发空间，环境已就绪，祝编码愉快～";
-              python3 -m webbrowser "$(echo $CNB_VSCODE_PROXY_URI | sed 's/{{port}}/8090/')"
       - name: start hugo
         script: |
           nohup bin/linux/start.sh > /dev/null 2>&1 < /dev/null &
