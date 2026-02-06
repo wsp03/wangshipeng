@@ -76,13 +76,13 @@
   max-width: 100% !important;
 }
 
-// 确保图片父级元素都允许阴影显示
-.tk-doc-content > *, 
-.vp-doc > *, 
-.VPDoc > *, 
-.content-container > *, 
-.content > *, 
-.post-content > * {
+// 确保图片父级元素都允许阴影显示（排除表格包装器）
+.tk-doc-content > *:not(.table-wrapper),
+.vp-doc > *:not(.table-wrapper),
+.VPDoc > *:not(.table-wrapper),
+.content-container > *:not(.table-wrapper),
+.content > *:not(.table-wrapper),
+.post-content > *:not(.table-wrapper) {
   overflow: visible !important; // ◀️ 允许所有子元素溢出，确保图片阴影显示
 }
 
