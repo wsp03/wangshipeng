@@ -1,6 +1,5 @@
 hugo-teek-site/public/
 hugo-teek-site/resources/
-*.md
 !/README.md
 !hugo-teek-site/content/**/*.md
 .gocache/
