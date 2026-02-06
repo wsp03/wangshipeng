@@ -85,7 +85,11 @@ master:
   - docker:
       image: docker.cnb.cool/yuwen-gueen/docker-images-chrom/hugo-teek-blog:latest
     env:
-      CNB_WELCOME_CMD: python3 -m webbrowser `echo "${CNB_VSCODE_PROXY_URI//\{\{port\}\}/8090}"` 
+      CNB_WELCOME_CMD: |
+        echo "👋 欢迎进入 Hugo-Teek Blog 云原生开发环境";
+        echo "📦 当前分支: $(git rev-parse --abbrev-ref HEAD)";
+        echo "🌐 即将为你打开预览页面...";
+        python3 -m webbrowser "$(echo ${CNB_VSCODE_PROXY_URI} | sed 's/{{port}}/8090/')"
     runner:
       cpus: 8
     services:
