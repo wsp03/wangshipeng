@@ -32,7 +32,7 @@
           </span>
           <span class="doc-copyright-info">
             {{ $url := cond (isset .Params "url") (.Params.url | absURL) (.Permalink | replaceRE `/$` ``) }}
-            <a href="{{ $url }}" target="_blank" rel="noopener">{{ $url }}</a>
+            <a href="{{ $url }}" target="_blank" rel="noopener" data-dynamic-link>{{ $url }}</a>
           </span>
         </div>
         <div class="doc-copyright-item">

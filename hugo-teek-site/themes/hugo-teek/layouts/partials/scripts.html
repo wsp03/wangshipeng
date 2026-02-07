@@ -12,6 +12,13 @@
   <script defer src="{{ $js.RelPermalink }}"></script>
 {{ end }}
 
+<!-- 🔗 动态版权链接 - 根据浏览器实际域名动态更新文章链接 -->
+{{ $dynamicCopyrightLinkJs := resources.Get "js/dynamic-copyright-link.js" }}
+{{ if $dynamicCopyrightLinkJs }}
+  {{ $dynamicCopyrightLinkJs = $dynamicCopyrightLinkJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $dynamicCopyrightLinkJs.RelPermalink }}"></script>
+{{ end }}
+
 <!-- 🎉 Copy Banner - 全局复制事件横幅提示（自动初始化）-->
 {{ $copyBannerJs := resources.Get "js/copy-banner.js" }}
 {{ if $copyBannerJs }}
