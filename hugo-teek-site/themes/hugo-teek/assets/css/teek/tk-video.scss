@@ -1,5 +1,17 @@
 // 🎬 视频播放器样式 - 圆润圆角风格
 
+// 🎭 视频向上渐显动画
+@keyframes tk-video-fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 // 🌆 深色主题变量
 :root {
   --tk-video-bg: #1a1a2e;
@@ -31,6 +43,7 @@
   align-items: center;
   padding: 20px 0;
   margin: 24px 0;
+  animation: tk-video-fade-in-up 0.6s ease-out forwards; // ◀️ 添加向上渐显动画效果
 }
 
 // 🎨 视频包装器 - 圆润圆角效果
@@ -452,6 +465,7 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   display: block;
   margin: 24px 0;
+  animation: tk-video-fade-in-up 0.6s ease-out forwards; // ◀️ 添加向上渐显动画效果
 }
 
 // 🎬 嵌入视频 iframe 样式（Bilibili、YouTube 等）
@@ -466,6 +480,7 @@
   margin: 24px 0;
   border: none;
   aspect-ratio: 16 / 9;
+  animation: tk-video-fade-in-up 0.6s ease-out forwards; // ◀️ 添加向上渐显动画效果
 }
 
 // 📱 移动端 iframe 适配
