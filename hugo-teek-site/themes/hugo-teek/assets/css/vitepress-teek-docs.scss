@@ -836,11 +836,7 @@ body.sidebar-collapsed {
   }
 }
 
-.dark-mode .VPSidebar {
-  background: var(--vp-c-bg);
-  // border-right 已移除，视觉更简洁
-  // 继承主题切换过渡
-}
+
 
 .VPSidebar .nav {
   display: flex;

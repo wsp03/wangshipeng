@@ -83,9 +83,10 @@
     transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.dark-mode .VPSidebar {
-  box-shadow: var(--vp-shadow-1);
-}
+// 暗色模式下出现一个块 - 在左侧文档目录上
+// .dark-mode .VPSidebar {
+//   box-shadow: var(--vp-shadow-1);
+// }
 
 @media (min-width: 768px) {
   .VPContent .VPDoc {
