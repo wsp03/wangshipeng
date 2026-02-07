@@ -1,6 +1,9 @@
 {{- $provider := lower (.Get "provider" | default "") -}}
 {{- $id := .Get "id" | default (.Inner | plainify | trim) -}}
 {{- $src := .Get "src" | default "" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $subtitle := .Get "subtitle" | default "" -}}
+{{- $poster := .Get "poster" | default "" -}}
 
 {{- if and (ne $provider "") (eq $src "") -}}
   {{- $src = cond (eq $provider "bilibili") (printf "https://player.bilibili.com/player.html?bvid=%s&autoplay=0" $id) $src -}}
@@ -15,13 +18,89 @@
   {{- $src = $id -}}
 {{- end -}}
 
+<!-- 🎬 视频容器 -->
 <div class="tk-video-container">
-  <iframe
-    class="tk-video-container__iframe"
-    loading="lazy"
-    src="{{ $src }}"
-    title="{{ .Get "title" | default "Embedded video" }}"
-    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-    allowfullscreen
-  ></iframe>
+  <div class="tk-video-wrapper">
+    <!-- 📝 视频信息层 -->
+    {{- if or (ne $title "") (ne $subtitle "") }}
+    <div class="tk-video-info">
+      {{- if ne $title "" }}
+      <h3 class="tk-video-title">{{ $title }}</h3>
+      {{- end }}
+      {{- if ne $subtitle "" }}
+      <p class="tk-video-subtitle">{{ $subtitle }}</p>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    <!-- 🖼️ 视频封面 -->
+    {{- if ne $poster "" }}
+    <img class="tk-video-poster" src="{{ $poster }}" alt="{{ $title }}" loading="lazy">
+    <div class="tk-video-center-play">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </div>
+    {{- end }}
+
+    <!-- 📺 视频iframe -->
+    <iframe
+      class="tk-video-container__iframe"
+      loading="lazy"
+      src="{{ $src }}"
+      title="{{ $title | default "Embedded video" }}"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+      allowfullscreen
+    ></iframe>
+
+    <!-- 🎮 自定义控制栏（装饰性，实际功能由iframe播放器控制） -->
+    <div class="tk-video-controls">
+      <!-- 📊 进度条 -->
+      <div class="tk-video-progress-bar" style="--progress: 0%;"></div>
+
+      <!-- 🎛️ 控制按钮区域 -->
+      <div class="tk-video-controls-main">
+        <div class="tk-video-controls-left">
+          <!-- ▶️ 播放按钮 -->
+          <button class="tk-video-btn tk-video-btn-play" aria-label="播放">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+
+          <!-- ⏱️ 时间显示 -->
+          <span class="tk-video-time">
+            <span class="tk-video-time-current">00:00</span> / 00:00
+          </span>
+        </div>
+
+        <!-- 💬 弹幕输入框 -->
+        <div class="tk-video-danmaku">
+          <input type="text" placeholder="发个弹幕吐槽一下吧~QAQ" readonly>
+        </div>
+
+        <div class="tk-video-controls-right">
+          <!-- ⚙️ 设置按钮组 -->
+          <div class="tk-video-settings">
+            <span class="tk-video-setting-item">4K 原画</span>
+            <span class="tk-video-setting-item">倍数</span>
+          </div>
+
+          <!-- 🔊 音量按钮 -->
+          <button class="tk-video-btn" aria-label="音量">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+            </svg>
+          </button>
+
+          <!-- 🖥️ 全屏按钮 -->
+          <button class="tk-video-btn" aria-label="全屏">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
