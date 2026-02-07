@@ -33,14 +33,14 @@
   // 🎨 全局图片样式悬停效果 - 显示边框，移除阴影
   img:hover,
   .docs-article__body img:hover { // ◀️ 确保覆盖docs.css中的图片悬停样式
-    border: none !important; // ◀️ 保持无边框
-    box-shadow: none !important; // ◀️ 悬停时移除阴影
-    outline: 2px solid #3364ea !important; // ◀️ 悬停时使用outline显示边框，outline不影响布局
-    z-index: 2 !important; // ◀️ 悬停时提高层级
-    border-top-left-radius: 9px !important; // ◀️ 左上角圆角
-    border-top-right-radius: 9px !important; // ◀️  右上角圆角
-    border-bottom-left-radius: 9px !important; // ◀️ 左下角圆角
-    border-bottom-right-radius: 9px !important; // ◀️ 右下角圆角
+    border: none; // ◀️ 保持无边框
+    box-shadow: none; // ◀️ 悬停时移除阴影
+    outline: 2px solid #3364ea; // ◀️ 悬停时使用outline显示边框，outline不影响布局
+    z-index: 2; // ◀️ 悬停时提高层级
+    border-top-left-radius: 9px; // ◀️ 左上角圆角
+    border-top-right-radius: 9px; // ◀️  右上角圆角
+    border-bottom-left-radius: 9px; // ◀️ 左下角圆角
+    border-bottom-right-radius: 9px; // ◀️ 右下角圆角
   }
   
   // 🌆 暗色模式下的全局图片样式
@@ -49,19 +49,19 @@
     box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15), // ◀️ 添加阴影色
                 0 -4px 12px rgba(255, 255, 255, 0.15),
                 4px 0 12px rgba(255, 255, 255, 0.15),
-                -4px 0 12px rgba(255, 255, 255, 0.15) !important;
+                -4px 0 12px rgba(255, 255, 255, 0.15);
   }
   
   // 🌆 暗色模式下的全局图片样式悬停效果
   .dark-mode img:hover,
   .dark-mode .docs-article__body img:hover { // ◀️ 确保覆盖docs.css中的暗色模式图片悬停样式
-    border: none !important; // ◀️ 保持无边框
-    outline: 2px solid #a855f7 !important; // ◀️ 暗色模式下悬停使用outline显示边框
-    box-shadow: none !important; // ◀️ 悬停时移除阴影
-    border-top-left-radius: 8px !important; // ◀️ 左上角圆角
-    border-top-right-radius: 8px !important; // ◀️ 右上角圆角
-    border-bottom-left-radius: 8px !important; // ◀️ 左下角圆角
-    border-bottom-right-radius: 8px !important; // ◀️ 右下角圆角
+    border: none; // ◀️ 保持无边框
+    outline: 2px solid #a855f7; // ◀️ 暗色模式下悬停使用outline显示边框
+    box-shadow: none; // ◀️ 悬停时移除阴影
+    border-top-left-radius: 8px; // ◀️ 左上角圆角
+    border-top-right-radius: 8px; // ◀️ 右上角圆角
+    border-bottom-left-radius: 8px; // ◀️ 左下角圆角
+    border-bottom-right-radius: 8px; // ◀️ 右下角圆角
   }
 }
 
@@ -72,8 +72,8 @@
 .content-container,
 .content,
 .post-content {
-  overflow: visible !important; // ◀️ 允许内容溢出，确保图片阴影显示
-  max-width: 100% !important;
+  overflow: visible; // ◀️ 允许内容溢出，确保图片阴影显示
+  max-width: 100%;
 }
 
 // 确保图片父级元素都允许阴影显示（排除表格包装器）
@@ -83,19 +83,19 @@
 .content-container > *:not(.table-wrapper),
 .content > *:not(.table-wrapper),
 .post-content > *:not(.table-wrapper) {
-  overflow: visible !important; // ◀️ 允许所有子元素溢出，确保图片阴影显示
+  overflow: visible; // ◀️ 允许所有子元素溢出，确保图片阴影显示
 }
 
 // 全局标题锚点偏移
 :target {
   scroll-margin-top: calc(var(--vp-nav-height, 64px) + var(--vp-layout-top-height, 0px) + 120px);
   // 禁用浏览器默认的:target闪烁高亮效果
-  animation: none !important;
+  animation: none;
 }
 
 // 禁用标题高亮闪烁动画
 .tk-article-heading-highlight {
-  animation: none !important;
+  animation: none;
 }
 
 .tk-doc-pagination {
@@ -472,10 +472,6 @@
 // ========================================
 body.sidebar-collapsed {
   .VPDoc.has-sidebar .container > .VPSidebar {
-    width: 60px !important;
-    overflow: visible !important;  // 改为 visible，确保折叠按钮不被裁剪
-    // ❌ 移除 transform，因为它会创建新的包含块，导致内部 position: fixed 失效
-
     // 添加整体轻微缩放效果
     &::before {
       content: '';
@@ -497,10 +493,10 @@ body.sidebar-collapsed {
 
     .sidebar-header {
       margin-bottom: 0;
-      width: 60px !important;  // 改为 60px，与外层容器一致
-      left: 0 !important;  // 确保左对齐
-      z-index: 101 !important;  // 确保在最上层
-      overflow: visible !important;  // 确保按钮不被裁剪
+      width: 60px;  // 改为 60px，与外层容器一致
+      left: 0;  // 确保左对齐
+      z-index: 101;  // 确保在最上层
+      overflow: visible;  // 确保按钮不被裁剪
     }
 
     .sidebar-toggle-btn {
@@ -529,7 +525,7 @@ body.sidebar-collapsed {
   }
 
   .VPDoc.has-sidebar .container > .content .content-container {
-    max-width: 100% !important; // 折叠时充分利用可用宽度
+    max-width: 100%; // 折叠时充分利用可用宽度
   }
 
   // 右侧TOC保持稳定，不随折叠变化
@@ -547,18 +543,18 @@ body.sidebar-collapsed {
 
     // ⚡ 关键修复：折叠状态下，侧边栏外层容器必须缩小到60px
     .VPDoc.has-sidebar .container > .VPSidebar {
-      flex: 0 0 60px !important;  // 覆盖强制优先级块的 flex-basis
-      width: 60px !important;
+      flex: 0 0 60px;  // 覆盖强制优先级块的 flex-basis
+      width: 60px;
     }
 
     .VPDoc.has-sidebar .container > .content {
-      flex: 1 1 auto !important;  // 确保使用 !important 覆盖
-      min-width: 0 !important;
+      flex: 1 1 auto;  // 确保使用 覆盖
+      min-width: 0;
       margin-left: 20px;  // 保持与侧边栏的间距
     }
 
     .VPDoc.has-sidebar .container > .content .content-container {
-      max-width: 100% !important; // 折叠时充分利用可用宽度
+      max-width: 100%; // 折叠时充分利用可用宽度
     }
 
     // 同步 .nav 的宽度变化（虽然已经被隐藏，但保持一致）
@@ -568,7 +564,7 @@ body.sidebar-collapsed {
 
     // 折叠按钮的 header 容器确保可见
     .VPSidebar .sidebar-header {
-      overflow: visible !important;  // 确保按钮不被裁剪
+      overflow: visible;  // 确保按钮不被裁剪
     }
   }
 }
@@ -585,19 +581,19 @@ body.sidebar-collapsed {
 
     // ⚡ 关键修复：折叠状态下，侧边栏外层容器必须缩小到60px
     .VPDoc.has-sidebar .container > .VPSidebar {
-      flex: 0 0 60px !important;  // 覆盖强制优先级块的 flex-basis
-      width: 60px !important;
+      flex: 0 0 60px;  // 覆盖强制优先级块的 flex-basis
+      width: 60px;
     }
 
     .VPDoc.has-sidebar .container > .content {
-      flex: 1 1 auto !important;  // 确保使用 !important 覆盖
-      min-width: 0 !important;
+      flex: 1 1 auto;  // 确保使用 覆盖
+      min-width: 0;
       margin-left: 20px;  // 保持与侧边栏的间距
     }
 
     .VPDoc.has-sidebar .container > .content .content-container {
       // 折叠时充分利用可用宽度
-      max-width: 100% !important;
+      max-width: 100%;
     }
   }
 }
@@ -629,7 +625,7 @@ body.sidebar-collapsed {
 
 // 正文容器宽度过渡 - 已禁用（即时切换）
 .VPDoc.has-sidebar .container > .content .content-container {
-  transition: none !important; // 禁用所有过渡，实现即时切换
+  transition: none; // 禁用所有过渡，实现即时切换
   // 移除will-change和硬件加速优化，不再需要
 }
 
@@ -658,18 +654,18 @@ body.sidebar-collapsed {
 }
 
 .VPDoc.has-sidebar .container {
-  display: flex !important;  // 确保flex布局
-  flex-direction: row !important;  // 确保横向排列
-  width: 100% !important;
-  overflow-x: hidden !important;  // 防止横向滚动条
+  display: flex;  // 确保flex布局
+  flex-direction: row;  // 确保横向排列
+  width: 100%;
+  overflow-x: hidden;  // 防止横向滚动条
   // 移除最大宽度限制，让容器充满整个视口
   // max-width: 1440px;
   // 移除居中对齐，让容器贴近左侧
   // margin: 0 auto;
   // 移除左右 padding，只保留上下边距
-  padding: 32px 0 72px 0 !important;  // 使用 !important 确保覆盖其他样式
+  padding: 32px 0 72px 0;  // 使用 确保覆盖其他样式
   position: relative;
-  align-items: stretch !important;  // 确保所有子元素拉伸到相同高度
+  align-items: stretch;  // 确保所有子元素拉伸到相同高度
 }
 
 .VPDoc.has-sidebar .container > .VPSidebar {
@@ -683,15 +679,15 @@ body.sidebar-collapsed {
 
 // 左侧侧边栏拖拽手柄（在右边框）- 完全镜像右侧 TOC 样式
 .sidebar-resize-handle {
-  position: absolute !important;  // 相对于 .nav (fixed容器) 定位
-  right: -4px !important;  // 往右偏移4px，避免与折叠按钮重叠
-  top: 0 !important;
-  bottom: 0 !important;
-  width: 4px !important;
-  cursor: col-resize !important;
+  position: absolute;  // 相对于 .nav (fixed容器) 定位
+  right: -4px;  // 往右偏移4px，避免与折叠按钮重叠
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  cursor: col-resize;
   background: transparent;  // 默认透明，只有 hover 时才显示
   transition: background 0.2s ease;
-  z-index: 100 !important;  // 提高层级确保可以点击
+  z-index: 100;  // 提高层级确保可以点击
 
   // Hover 状态：变成品牌色
   &:hover {
@@ -716,17 +712,17 @@ body.sidebar-collapsed {
 
 
 .VPDoc.has-sidebar .container > .content {
-  flex: 1 1 auto !important;  // 允许伸缩
-  min-width: 0 !important;  // 关键：允许flex子元素收缩到0
-  margin-left: 0px !important;  // 与左侧侧边栏的间距
-  overflow: hidden !important;  // 防止内容溢出
+  flex: 1 1 auto;  // 允许伸缩
+  min-width: 0;  // 关键：允许flex子元素收缩到0
+  margin-left: 0px;  // 与左侧侧边栏的间距
+  overflow: hidden;  // 防止内容溢出
 }
 
 .VPDoc.has-sidebar .container > .content .content-container {
-  max-width: 100% !important;  // 充分利用可用空间
-  width: 100% !important;  // 确保填满父元素
-  margin: 0 !important;
-  box-sizing: border-box !important;  // 确保padding计入宽度
+  max-width: 100%;  // 充分利用可用空间
+  width: 100%;  // 确保填满父元素
+  margin: 0;
+  box-sizing: border-box;  // 确保padding计入宽度
   // 默认展开状态，无缩放
   transform: scale(1) translateX(0);
 }
@@ -776,6 +772,7 @@ body.sidebar-collapsed {
     border-radius: 12px;
     padding: 20px 8px;
     margin-right: 20px;
+    border: none; // ◀️ 🚫 移除所有边框
     // 主题切换丝滑过渡
     transition:
       background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
@@ -785,7 +782,7 @@ body.sidebar-collapsed {
 
   .dark-mode .VPDoc.has-sidebar .aside .aside-container {
     background: var(--vp-c-bg);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: none; // ◀️ 🌆 🚫 暗色模式下也移除边框
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
@@ -859,49 +856,49 @@ body.sidebar-collapsed {
 
   // ⚡ 关键修复：完全覆盖 _vp-doc-layout.scss 中的包含块属性
   .VPSidebar {
-    position: relative !important;  // 覆盖移动端的 position: fixed
-    overflow: visible !important;   // 覆盖 overflow-y: auto，防止创建滚动上下文
-    transform: none !important;     // 覆盖 transform: translateX(0)，防止创建包含块
+    position: relative;  // 覆盖移动端的 position: fixed
+    overflow: visible;   // 覆盖 overflow-y: auto，防止创建滚动上下文
+    transform: none;     // 覆盖 transform: translateX(0)，防止创建包含块
   }
 
   // ⚡ 关键修复：移除 .nav 的 transform，防止创建包含块
   .VPDoc.has-sidebar .container > .VPSidebar .nav {
-    transform: none !important;  // 移除 transform，让 position: fixed 生效
+    transform: none;  // 移除 transform，让 position: fixed 生效
   }
 
   // 确保三栏布局的flex配置正确
   .VPDoc.has-sidebar .container {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: stretch !important;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
   }
 
   // 左侧侧边栏：固定宽度，不伸缩
   .VPDoc.has-sidebar .container > .VPSidebar {
-    flex: 0 0 var(--sidebar-width, 300px) !important;
-    width: var(--sidebar-width, 300px) !important;
-    min-width: 200px !important;
-    max-width: 600px !important;
+    flex: 0 0 var(--sidebar-width, 300px);
+    width: var(--sidebar-width, 300px);
+    min-width: 200px;
+    max-width: 600px;
   }
 
   // 中间内容区：自动伸缩（关键！）
   .VPDoc.has-sidebar .container > .content {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    overflow: hidden !important;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
   }
 
   // 右侧TOC：固定宽度，不伸缩
   .VPDoc.has-sidebar .container .aside {
-    display: block !important;  // 确保在大屏幕上显示 TOC
-    flex: 0 0 var(--toc-width, 256px) !important;
-    width: var(--toc-width, 256px) !important;
+    display: block;  // 确保在大屏幕上显示 TOC
+    flex: 0 0 var(--toc-width, 256px);
+    width: var(--toc-width, 256px);
   }
 
   // 外层容器：position: relative，作为占位容器（与右侧 .aside 一致）
   .VPDoc.has-sidebar .container > .VPSidebar {
     position: relative;
-    overflow: visible !important;  // ✅ 关键修复：移除滚动上下文，让内部 position: fixed 生效
+    overflow: visible;  // ✅ 关键修复：移除滚动上下文，让内部 position: fixed 生效
     width: var(--sidebar-width, 300px);
     max-width: 600px;
     min-width: 200px;
@@ -911,11 +908,11 @@ body.sidebar-collapsed {
 
   // 折叠按钮固定在顶部
   .VPSidebar .sidebar-header {
-    position: fixed !important;  // 强制固定定位
-    top: calc(var(--vp-nav-height) + 24px) !important;
-    left: 0 !important;  // 硬编码，依赖容器左padding为0
-    width: calc(var(--sidebar-width, 300px) - 8px) !important;
-    z-index: 101 !important;  // 在 .nav 之上
+    position: fixed;  // 强制固定定位
+    top: calc(var(--vp-nav-height) + 24px);
+    left: 0;  // 硬编码，依赖容器左padding为0
+    width: calc(var(--sidebar-width, 300px) - 8px);
+    z-index: 101;  // 在 .nav 之上
     background: var(--vp-c-bg);
     padding: 0 10px;
     margin: 0;
@@ -924,12 +921,12 @@ body.sidebar-collapsed {
   // 导航容器：position: fixed（镜像右侧 .aside-container 的实现）
   .VPSidebar .nav,
   .VPSidebar .simple-sidebar {
-    position: fixed !important;  // 强制固定在视口，实现滚动时固定效果
-    top: var(--vp-nav-height) !important;  // 从导航栏底部开始
-    left: 0 !important;  // 硬编码，依赖容器左padding为0（右侧TOC同样不动态设置right）
+    position: fixed;  // 强制固定在视口，实现滚动时固定效果
+    top: var(--vp-nav-height);  // 从导航栏底部开始
+    left: 0;  // 硬编码，依赖容器左padding为0（右侧TOC同样不动态设置right）
     padding-top: 12px;  // 顶部间距（simple-sidebar__header 已有自己的高度）
-    height: calc(100vh - var(--vp-nav-height)) !important;  // 占满导航栏以下的视口高度
-    width: calc(var(--sidebar-width, 300px) - 28px) !important;  // 减去左右padding (12px + 16px)
+    height: calc(100vh - var(--vp-nav-height));  // 占满导航栏以下的视口高度
+    width: calc(var(--sidebar-width, 300px) - 28px);  // 减去左右padding (12px + 16px)
     overflow-y: auto;  // 允许内容滚动
     overflow-x: hidden;
     scrollbar-width: none;  // 隐藏滚动条
@@ -1022,9 +1019,9 @@ body.sidebar-collapsed {
 .VPSidebarItem .item.is-active .text,
 .VPSidebarItem.is-link .item:hover .text,
 .VPSidebarItem.is-link .item.is-active:hover .text {
-  padding-left: 0 !important;
-  margin-left: 0 !important;
-  transform: none !important;
+  padding-left: 0;
+  margin-left: 0;
+  transform: none;
 }
 
 /* 激活文章的左侧蓝色指示条 - 已禁用 */
@@ -1373,9 +1370,9 @@ body.sidebar-collapsed {
 @media (prefers-reduced-motion: reduce) {
   .VPSidebar,
   .VPSidebar * {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
   }
 }
 
@@ -1867,7 +1864,7 @@ body.sidebar-collapsed {
 @media (max-width: 1440px) {
   .VPDoc.has-sidebar .container {
     // 移除左右 padding，只保留上下边距
-    padding: 32px 0 72px 0 !important;  // 使用 !important 确保覆盖
+    padding: 32px 0 72px 0;  // 使用 确保覆盖
   }
 
   .VPDoc.has-sidebar .container > .VPSidebar {
@@ -1887,7 +1884,7 @@ body.sidebar-collapsed {
 @media (max-width: 1280px) {
   .VPDoc.has-sidebar .container {
     // 移除左右 padding，只保留上下边距
-    padding: 24px 0 60px 0 !important;  // 使用 !important 确保覆盖
+    padding: 24px 0 60px 0;  // 使用 确保覆盖
   }
 
   .VPDoc.has-sidebar .container > .VPSidebar {
@@ -1917,7 +1914,7 @@ body.sidebar-collapsed {
 
   // 移动端隐藏原来的桌面端侧边栏，改用底部抽屉
   .VPDoc.has-sidebar .container > .VPSidebar {
-    display: none !important;
+    display: none;
   }
 
   .VPDoc.has-sidebar .container > .content {
@@ -2000,17 +1997,17 @@ html {
 .VPNavBar .title {
   a.title img.blogger-avatar,
   img.blogger-avatar {
-    width: 24px !important;
-    height: 24px !important;
-    min-width: 24px !important;
-    min-height: 24px !important;
-    max-width: 24px !important;
-    max-height: 24px !important;
-    border-radius: 50% !important;
-    object-fit: cover !important;
-    flex-shrink: 0 !important;
-    display: inline-block !important;
-    vertical-align: middle !important;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    max-width: 24px;
+    max-height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
   }
 }
 
