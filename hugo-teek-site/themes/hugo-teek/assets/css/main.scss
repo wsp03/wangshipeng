@@ -566,6 +566,148 @@ textarea {
   }
 }
 
+// ========================================
+// 🎯 居中页面布局样式（标签页、分类页、清单页、关于页等）
+// 内容居中显示，无侧边栏
+// ========================================
+.main-content.center-page {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  min-height: calc(100vh - var(--header-height, 64px) - var(--footer-height, 100px));
+
+  .center-page-container {
+    width: 100%;
+    max-width: 900px; // ◀️ 居中页面最大宽度，保持舒适的阅读体验
+    margin: 0 auto;
+
+    // 📄 文章样式优化
+    .post-single {
+      width: 100%;
+
+      .post-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+
+        // 🖼️ 封面图样式 - 修复被导航栏盖住并添加圆角
+        .post-cover {
+          margin-top: 80px; // ◀️ 添加足够顶部间距，避免被导航栏盖住（导航栏高度约64px）
+          margin-bottom: 2rem;
+          border-radius: 16px; // ◀️ 封面图圆角
+          overflow: hidden; // ◀️ 确保圆角生效
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); // ◀️ 添加轻微阴影增强视觉效果
+
+          img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 16px; // ◀️ 图片本身也添加圆角
+          }
+        }
+
+        .post-title {
+          font-size: 2rem;
+          margin-bottom: 1rem;
+        }
+
+        .post-meta {
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 1rem;
+        }
+      }
+
+      .post-content {
+        width: 100%;
+
+        // 📝 内容元素居中
+        h1, h2, h3, h4, h5, h6 {
+          text-align: center;
+          margin-top: 2.5rem;
+          margin-bottom: 1.25rem;
+        }
+
+        p {
+          text-align: justify;
+          line-height: 1.8;
+        }
+
+        // 📊 表格居中
+        table {
+          margin: 1.5rem auto;
+        }
+
+        // 🖼️ 图片居中
+        img {
+          display: block;
+          margin: 1.5rem auto;
+          max-width: 100%;
+        }
+      }
+    }
+
+    // 📋 列表页面样式
+    .list-page {
+      width: 100%;
+
+      .list-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+
+        .list-title {
+          font-size: 2rem;
+          margin-bottom: 0.75rem;
+        }
+
+        .list-description {
+          color: var(--text-secondary);
+          font-size: 1rem;
+        }
+      }
+
+      .post-list {
+        width: 100%;
+      }
+    }
+  }
+
+  // 📱 移动端适配
+  @media (max-width: 768px) {
+    padding: 1rem 0.75rem;
+
+    .center-page-container {
+      max-width: 100%;
+
+      .post-single {
+        .post-header {
+          // 🖼️ 移动端封面图间距调整
+          .post-cover {
+            margin-top: 120px; // ◀️ 移动端需要更大间距，避免被导航栏+工具栏盖住
+            margin-bottom: 1.5rem;
+            border-radius: 12px; // ◀️ 移动端圆角稍小
+
+            img {
+              border-radius: 12px;
+            }
+          }
+
+          .post-title {
+            font-size: 1.5rem;
+          }
+        }
+      }
+
+      .list-page {
+        .list-header {
+          .list-title {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+  }
+}
+
 // Responsive Design
 @media (max-width: 768px) {
   // Header

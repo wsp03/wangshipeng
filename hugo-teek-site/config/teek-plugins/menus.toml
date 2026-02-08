@@ -181,7 +181,7 @@
 [[main]]
   name = "📋 清单页"
   parent = "index"
-  url = "/articleOverview/"
+  url = "/list/"
   weight = 24.0
   [main.params]
     icon = "list"

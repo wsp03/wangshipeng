@@ -81,6 +81,13 @@
       <main class="main-content">
         {{ block "main" . }}{{ end }}
       </main>
+    {{ else if or (eq .Layout "tags") (eq .Layout "categories") (eq .Layout "list") (eq .Type "about") (hasPrefix .RelPermalink "/about/") }}
+      {{/* 🎯 居中页面: 标签页、分类页、清单页、关于页等 - 内容居中显示 */}}
+      <main class="main-content center-page">
+        <div class="center-page-container">
+          {{ block "main" . }}{{ end }}
+        </div>
+      </main>
     {{ else }}
       {{/* 其他页面:使用容器和侧边栏 */}}
       <main class="main-content">

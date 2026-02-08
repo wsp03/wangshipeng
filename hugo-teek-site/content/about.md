@@ -4,6 +4,8 @@ date: 2025-10-14T10:00:00+08:00
 description: about
 draft: false
 title: 关于
+type: about
+url: /about/me/
 ---
 ## 关于本站
 
