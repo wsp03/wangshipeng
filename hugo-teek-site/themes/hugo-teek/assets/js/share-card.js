@@ -84,7 +84,7 @@
             }, 200);
           }, 2000);
 
-          showCopyBanner('链接已复制到剪贴板');
+          showCopyBanner('🔗链接已复制到剪贴板，记得注明来源哦~');
         } catch (err) {
           console.error('复制失败:', err);
           showCopyBanner('复制失败，请手动复制');

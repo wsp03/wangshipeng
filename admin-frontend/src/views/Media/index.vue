@@ -103,7 +103,7 @@ const handleUploadError = () => {
 
 const copyUrl = (url) => {
   navigator.clipboard.writeText(url)
-  ElMessage.success('链接已复制到剪贴板')
+  ElMessage.success('链接已复制到剪贴板，记得注明来源哦~')
 }
 
 const deleteMedia = async (item) => {
