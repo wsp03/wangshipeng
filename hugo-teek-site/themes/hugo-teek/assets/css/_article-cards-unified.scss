@@ -127,7 +127,7 @@
     &::after {
       content: '';
       position: absolute;
-      bottom: -2px;  // ◀️ 向下偏移2px，确保完全覆盖图片底部
+      bottom: -6px;  // ◀️ 向下偏移2px，确保完全覆盖图片底部
       left: -2px;    // ◀️ 左右扩展，防止放大时出现间隙
       right: -2px;
       height: 30px;  // ◀️ 增加高度，确保完全覆盖过渡区域

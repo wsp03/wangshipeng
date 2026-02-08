@@ -182,7 +182,8 @@
 
 .lazy-image.lazy-loaded {
   opacity: 1;
-  animation: coverZoomIn 0.6s ease-out forwards; // ◀️ 加载完成后，添加一丢丢的轻微放大
+  // 🎯 移除 scale 动画，避免与波浪线产生割裂感
+  // 图片保持原始大小，不使用 coverZoomIn 动画
 }
 
 // 🔍 封面图轻微放大动画（从固定大小 1 放大到 1.03）
