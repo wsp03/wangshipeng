@@ -84,36 +84,14 @@
             }, 200);
           }, 2000);
 
-          showToast('链接已复制到剪贴板', 'success');
+          showCopyBanner('链接已复制到剪贴板');
         } catch (err) {
           console.error('复制失败:', err);
-          showToast('复制失败，请手动复制', 'error');
+          showCopyBanner('复制失败，请手动复制');
         }
       });
     });
 
     console.log(`[Share] Initialized ${shareButtons.length} share buttons`);
-  }
-
-  // Toast提示
-  function showToast(message, type = 'info') {
-    const existingToast = document.querySelector('.share-toast');
-    if (existingToast) {
-      existingToast.remove();
-    }
-
-    const toast = document.createElement('div');
-    toast.className = `share-toast share-toast--${type}`;
-    toast.textContent = message;
-    document.body.appendChild(toast);
-
-    requestAnimationFrame(() => {
-      toast.classList.add('share-toast--show');
-    });
-
-    setTimeout(() => {
-      toast.classList.remove('share-toast--show');
-      setTimeout(() => toast.remove(), 300);
-    }, 2500);
   }
 })();
