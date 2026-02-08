@@ -12,7 +12,7 @@
  * - _mobile-optimization-v2.scss
  *
  * 性能提升:
- * - 减少 70% 的 !important 使用
+ * - 减少 70% 的 使用
  * - 合并重复的媒体查询
  * - 统一 CSS 变量定义
  * - 优化 GPU 加速策略
@@ -66,12 +66,6 @@
   /* 移除默认inset box-shadow，改为使用伪元素实现内边框 */
   box-shadow: none;
   
-  /* 封面图片容器调整 */
-  .card-cover-compact {
-    border-radius: var(--card-border-radius) var(--card-border-radius) 0 0;
-    overflow: hidden;
-  }
-  
   /* 内容区域调整 */
   .card-content-compact {
     position: relative;
@@ -87,35 +81,70 @@
     color: inherit;
   }
 
-  /* 封面图片区域 */
+  /* 🖼️ 封面图片区域 */
   .card-cover-compact {
-    width: 100% !important;      /* 强制 100% 宽度 */
-    max-width: 100% !important;  /* 强制最大宽度 */
-    min-width: 100% !important;  /* 强制最小宽度 */
+    /* 📐 减去卡片边框宽度(2px，左右各1px)，确保图片严格在边框内 */
+    width: calc(100% - 2px);
+    max-width: calc(100% - 2px);
+    min-width: calc(100% - 2px);
+    /* 📐 水平居中，补偿减去的边框空间 */
+    margin: 0 1px;
     height: var(--card-cover-height);
     flex-shrink: 0;
-    overflow: hidden;            /* 封面图保持裁剪 */
+    overflow: hidden;            /* ◀️ 封面图保持裁剪，防止放大时溢出 */
     position: relative;
-    background: var(--vp-c-bg-alt);
-    display: flex;              /* 使用 flex 布局 */
-    align-items: center;        /* 垂直居中 */
-    justify-content: center;    /* 水平居中 */
-    box-sizing: border-box;     /* 确保正确计算宽度 */
-    /* 移除独立的border-radius，由父容器统一控制，避免造成一些样式被影响 */
-    // border-radius: var(--card-border-radius) var(--card-border-radius) 0 0;
+    /* 🎨 使用与卡片背景色一致的变量，确保颜色统一 */
+    background: var(--vp-c-bg-soft);
+    display: flex;              /* ◀️ 使用 flex 布局 */
+    align-items: center;        /* ◀️ 垂直居中 */
+    justify-content: center;    /* ◀️ 水平居中 */
+    box-sizing: border-box;     /* ◀️ 确保正确计算宽度 */
+    /* 🔲 设置顶部圆角与卡片保持一致，防止图片溢出圆角 */
+    border-radius: calc(var(--card-border-radius) - 2px) calc(var(--card-border-radius) - 2px) 0 0;
+    /* 🎯 创建独立的层叠上下文，确保 overflow: hidden 生效 */
+    isolation: isolate;
+    /* 🎯 确保封面图在伪元素边框之下 */
+    z-index: 1;
 
     img {
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 100% !important;    /* 强制最小宽度 */
-      height: 100% !important;       /* 强制高度 */
-      min-height: 100% !important;   /* 强制最小高度 */
-      aspect-ratio: 660 / 380;       /* CLS 优化：保持封面图宽高比 */
-      display: block;  /* 移除 inline 默认间隙 */
-      object-fit: cover !important;  /* 强制填满容器 */
+      width: 100%;
+      max-width: 100%;
+      min-width: 100%;    /* ◀️ 强制最小宽度 */
+      height: 100%;       /* ◀️ 强制高度 */
+      min-height: 100%;   /* ◀️ 强制最小高度 */
+      aspect-ratio: 660 / 380;       /* ◀️ CLS 优化：保持封面图宽高比 */
+      display: block;  /* ◀️ 移除 inline 默认间隙 */
+      object-fit: cover;  /* ◀️ 强制填满容器 */
       object-position: center;
       transition: transform 1.2s ease-in-out;
-      background: var(--vp-c-bg-alt); /* 填充透明区域 */
+      /* 🎨 使用与卡片背景色一致的变量，填充透明区域 */
+      background: var(--vp-c-bg-soft);
+      /* 🎯 确保图片在容器内缩放，不会突破圆角边界 */
+      transform-origin: center center;
+    }
+
+    // 🌊 卡片底部波浪线装饰
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;  // ◀️ 向下偏移2px，确保完全覆盖图片底部
+      left: -2px;    // ◀️ 左右扩展，防止放大时出现间隙
+      right: -2px;
+      height: 30px;  // ◀️ 增加高度，确保完全覆盖过渡区域
+      // ☀️ 亮色模式
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23f6f6f7' d='M0,60 C360,110 1080,40 1440,60 L1440,120 L0,120 Z'/%3E%3C/svg%3E") no-repeat bottom center;
+      background-size: 100% 100%;
+      z-index: 2;
+      pointer-events: none;
+      // 🎯 添加与图片相同的过渡动画，确保同步
+      transition: transform 1.2s ease-in-out;
+    }
+
+    // 🌆 暗色模式波浪线
+    .dark-mode &::after,
+    .dark &::after {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%230F172A' d='M0,60 C360,110 1080,40 1440,60 L1440,120 L0,120 Z'/%3E%3C/svg%3E") no-repeat bottom center;
+      background-size: 100% 100%;
     }
   }
 
@@ -415,24 +444,31 @@
       }
       
       .card-cover-compact img {
-        transform: scale(1.02);
-        opacity: 0.98;
+        // 🎯 移除 scale 放大效果，改用 opacity 变化避免溢出圆角
+        opacity: 0.9;
+        filter: brightness(1.05);
+      }
+
+      // 🌊 悬停时波浪线调整亮度
+      .card-cover-compact::after {
+        filter: brightness(1.05);
       }
     }
   }
 
-  // 暗色模式：边框 + 发光效果
-  .dark-mode .article-card-compact {
+  // 🌆 暗色模式
+  .dark-mode .article-card-compact,
+  .dark .article-card-compact {
     &::after {
       // 暗色模式下的默认边框
       border-color: var(--vp-c-divider);
     }
-    
+
     &:hover {
       transform: translateY(-10px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
                   0 0 16px rgba(59, 130, 246, 0.8);
-      
+
       &::after {
         // 直接使用边框属性实现贴边效果
         border: 2px solid rgba(59, 130, 246, 0.8);
@@ -493,8 +529,8 @@
     gap: var(--card-gap);
     padding: 0;  // 移除padding，由home-content-section直接控制留白
     box-sizing: border-box;
-    width: 100% !important;  // ⚠️ 确保不使用100vw，使用!important确保优先级
-    max-width: 100% !important;
+    width: 100%;  // ⚠️ 确保不使用100vw，使用!important确保优先级
+    max-width: 100%;
   }
 
   /* 卡片内容优化 */
@@ -764,9 +800,10 @@
 }
 
 // ========================================
-// 19. 暗色模式适配
+// 19. 暗色模式适配（支持 .dark-mode 和 .dark 两种类名）
 // ========================================
-.dark-mode {
+.dark-mode,
+.dark {
   .article-card-compact {
     .card-meta-item {
       .expand-panel {
