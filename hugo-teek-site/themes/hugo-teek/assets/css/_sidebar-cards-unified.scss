@@ -249,3 +249,61 @@
   backface-visibility: hidden;
   transform: translateZ(0);
 }
+
+// ========================================
+// 7. 🎭 侧边栏卡片向上渐显动画 由 白木开发 🔗https://gl.baimu.live/
+// ========================================
+
+// 🎯 侧边栏卡片初始状态 - 隐藏并向下偏移
+.sidebar-card-base,
+.sidebar-widget,
+.blogger-card,
+.tk-page-card,
+.featured-posts-card,
+.wechat-official-card-wrapper,
+.tk-sponsors-card,
+.tk-widget-card {
+  &.sidebar-card-fade-init {
+    opacity: 0;
+    transform: translateY(30px); // ◀️ 向下偏移30px，动画时向上滑入
+    transition: none; // ◀️ 初始状态无过渡，由JS控制添加动画类
+  }
+
+  // 🎬 侧边栏卡片渐显动画类
+  &.sidebar-card-fade-in {
+    animation: sidebarCardFadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+// 🎨 侧边栏卡片向上渐显关键帧动画
+@keyframes sidebarCardFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 📱 减少动画偏好设置 - 尊重用户系统设置
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-card-base,
+  .sidebar-widget,
+  .blogger-card,
+  .tk-page-card,
+  .featured-posts-card,
+  .wechat-official-card-wrapper,
+  .tk-sponsors-card,
+  .tk-widget-card {
+    &.sidebar-card-fade-init {
+      opacity: 1;
+      transform: none;
+    }
+
+    &.sidebar-card-fade-in {
+      animation: none;
+    }
+  }
+}

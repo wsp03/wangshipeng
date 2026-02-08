@@ -330,6 +330,12 @@
             {{ if $paginationScroll }}
             <script defer src="{{ $paginationScroll.RelPermalink }}"></script>
             {{ end }}
+
+            <!-- 🎭 文章卡片向上渐显动画 由 白木开发 🔗https://gl.baimu.live/ -->
+            {{ $cardFadeIn := resources.Get "js/card-fade-in.js" }}
+            {{ if $cardFadeIn }}
+            <script defer src="{{ $cardFadeIn.RelPermalink }}"></script>
+            {{ end }}
           </section>
         </div>
 

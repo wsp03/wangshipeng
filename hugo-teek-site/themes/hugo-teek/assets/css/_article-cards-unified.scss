@@ -753,7 +753,51 @@
 }
 
 // ========================================
-// 18. 加载更多按钮样式
+// 18. 🎭 首页文章卡片向上渐显动画 由 白木开发 🔗https://gl.baimu.live/
+// ========================================
+
+// 🎯 卡片初始状态 - 隐藏并向下偏移
+.article-card-compact {
+  &.card-fade-init {
+    opacity: 0;
+    transform: translateY(30px); // ◀️ 向下偏移30px，动画时向上滑入
+    transition: none; // ◀️ 初始状态无过渡，由JS控制添加动画类
+  }
+
+  // 🎬 卡片渐显动画类
+  &.card-fade-in {
+    animation: cardFadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+// 🎨 向上渐显关键帧动画
+@keyframes cardFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 📱 减少动画偏好设置 - 尊重用户系统设置
+@media (prefers-reduced-motion: reduce) {
+  .article-card-compact {
+    &.card-fade-init {
+      opacity: 1;
+      transform: none;
+    }
+
+    &.card-fade-in {
+      animation: none;
+    }
+  }
+}
+
+// ========================================
+// 19. 加载更多按钮样式
 // ========================================
 .load-more-wrapper {
   display: none;
