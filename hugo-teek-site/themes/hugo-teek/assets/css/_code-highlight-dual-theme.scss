@@ -179,91 +179,90 @@
 
 // ========================================
 // 应用 CSS 变量到 Chroma Token
-// 使用 !important 确保覆盖原有样式
 // ========================================
 .chroma {
   // 错误
-  .err { color: var(--code-error) !important; }
+  .err { color: var(--code-error); }
 
   // 行号和表格
   .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
   .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
-  .hl { background-color: var(--code-line-highlight) !important; }
-  .lnt { color: var(--code-line-number) !important; padding-right: 6px; }
-  .ln { color: var(--code-line-number) !important; padding-right: 6px; }
+  .hl { background-color: var(--code-line-highlight); }
+  .lnt { color: var(--code-line-number); padding-right: 6px; }
+  .ln { color: var(--code-line-number); padding-right: 6px; }
 
   // 关键字 (Keyword)
-  .k { color: var(--code-keyword) !important; }
-  .kc { color: var(--code-keyword-constant) !important; }
-  .kd { color: var(--code-keyword-declaration) !important; }
-  .kn { color: var(--code-keyword-namespace) !important; }
-  .kp { color: var(--code-keyword-pseudo) !important; }
-  .kr { color: var(--code-keyword-reserved) !important; }
-  .kt { color: var(--code-keyword-type) !important; }
+  .k { color: var(--code-keyword); }
+  .kc { color: var(--code-keyword-constant); }
+  .kd { color: var(--code-keyword-declaration); }
+  .kn { color: var(--code-keyword-namespace); }
+  .kp { color: var(--code-keyword-pseudo); }
+  .kr { color: var(--code-keyword-reserved); }
+  .kt { color: var(--code-keyword-type); }
 
   // 名称 (Name)
-  .na { color: var(--code-name-attribute) !important; }
-  .nb { color: var(--code-name-builtin) !important; }
-  .nc { color: var(--code-name-class) !important; }
-  .no { color: var(--code-name-constant) !important; }
-  .nd { color: var(--code-name-decorator) !important; }
-  .ni { color: var(--code-name-entity) !important; }
-  .ne { color: var(--code-name-exception) !important; }
-  .nf { color: var(--code-name-function) !important; }
-  .nl { color: var(--code-name-label) !important; }
-  .nn { color: var(--code-name-namespace) !important; }
-  .nx { color: var(--code-name-other) !important; }
-  .py { color: var(--code-name-property) !important; }
-  .nt { color: var(--code-name-tag) !important; }
-  .nv { color: var(--code-name-variable) !important; }
+  .na { color: var(--code-name-attribute); }
+  .nb { color: var(--code-name-builtin); }
+  .nc { color: var(--code-name-class); }
+  .no { color: var(--code-name-constant); }
+  .nd { color: var(--code-name-decorator); }
+  .ni { color: var(--code-name-entity); }
+  .ne { color: var(--code-name-exception); }
+  .nf { color: var(--code-name-function); }
+  .nl { color: var(--code-name-label); }
+  .nn { color: var(--code-name-namespace); }
+  .nx { color: var(--code-name-other); }
+  .py { color: var(--code-name-property); }
+  .nt { color: var(--code-name-tag); }
+  .nv { color: var(--code-name-variable); }
 
   // 字符串 (String)
-  .s { color: var(--code-string) !important; }
-  .sa { color: var(--code-string-affix) !important; }
-  .sb { color: var(--code-string-backtick) !important; }
-  .sc { color: var(--code-string-char) !important; }
-  .dl { color: var(--code-string-delimiter) !important; }
-  .sd { color: var(--code-string-doc) !important; }
-  .s2 { color: var(--code-string-double) !important; }
-  .se { color: var(--code-string-escape) !important; }
-  .sh { color: var(--code-string-heredoc) !important; }
-  .si { color: var(--code-string-interpol) !important; }
-  .sx { color: var(--code-string-other) !important; }
-  .sr { color: var(--code-string-regex) !important; }
-  .s1 { color: var(--code-string-single) !important; }
-  .ss { color: var(--code-string-symbol) !important; }
+  .s { color: var(--code-string); }
+  .sa { color: var(--code-string-affix); }
+  .sb { color: var(--code-string-backtick); }
+  .sc { color: var(--code-string-char); }
+  .dl { color: var(--code-string-delimiter); }
+  .sd { color: var(--code-string-doc); }
+  .s2 { color: var(--code-string-double); }
+  .se { color: var(--code-string-escape); }
+  .sh { color: var(--code-string-heredoc); }
+  .si { color: var(--code-string-interpol); }
+  .sx { color: var(--code-string-other); }
+  .sr { color: var(--code-string-regex); }
+  .s1 { color: var(--code-string-single); }
+  .ss { color: var(--code-string-symbol); }
 
   // 数字 (Number)
-  .m { color: var(--code-number) !important; }
-  .mb { color: var(--code-number-bin) !important; }
-  .mf { color: var(--code-number-float) !important; }
-  .mh { color: var(--code-number-hex) !important; }
-  .mi { color: var(--code-number-integer) !important; }
-  .il { color: var(--code-number-integer) !important; }
-  .mo { color: var(--code-number-oct) !important; }
+  .m { color: var(--code-number); }
+  .mb { color: var(--code-number-bin); }
+  .mf { color: var(--code-number-float); }
+  .mh { color: var(--code-number-hex); }
+  .mi { color: var(--code-number-integer); }
+  .il { color: var(--code-number-integer); }
+  .mo { color: var(--code-number-oct); }
 
   // 运算符 (Operator)
-  .o { color: var(--code-operator) !important; }
-  .ow { color: var(--code-operator-word) !important; }
+  .o { color: var(--code-operator); }
+  .ow { color: var(--code-operator-word); }
 
   // 标点符号 (Punctuation)
-  .p { color: var(--code-punctuation) !important; }
+  .p { color: var(--code-punctuation); }
 
   // 注释 (Comment)
-  .c { color: var(--code-comment) !important; }
-  .ch { color: var(--code-comment-hashbang) !important; }
-  .cm { color: var(--code-comment-multiline) !important; }
-  .c1 { color: var(--code-comment-single) !important; }
-  .cs { color: var(--code-comment-special) !important; }
-  .cp { color: var(--code-comment-preproc) !important; }
-  .cpf { color: var(--code-comment-preprocfile) !important; }
+  .c { color: var(--code-comment); }
+  .ch { color: var(--code-comment-hashbang); }
+  .cm { color: var(--code-comment-multiline); }
+  .c1 { color: var(--code-comment-single); }
+  .cs { color: var(--code-comment-special); }
+  .cp { color: var(--code-comment-preproc); }
+  .cpf { color: var(--code-comment-preprocfile); }
 
   // 通用 (Generic)
-  .gd { color: var(--code-generic-deleted) !important; }
+  .gd { color: var(--code-generic-deleted); }
   .ge { font-style: italic; }
-  .gi { color: var(--code-generic-inserted) !important; }
+  .gi { color: var(--code-generic-inserted); }
   .gs { font-weight: bold; }
-  .gu { color: var(--code-generic-subheading) !important; }
+  .gu { color: var(--code-generic-subheading); }
 }
 
 // ========================================
@@ -288,8 +287,8 @@
 
   pre {
     color: var(--code-line-number);
-    text-align: center !important;  // 行号居中显示
-    border-right: none !important;  // 不在 pre 上画竖线
+    text-align: center;  // 行号居中显示
+    border-right: none;  // 不在 pre 上画竖线
   }
 }
 
@@ -301,5 +300,5 @@
 }
 
 .highlight .lntd:last-child pre {
-  padding-left: 6px !important;    // 代码左边距（减少以靠近行号）- 强制覆盖
+  padding-left: 6px;    // 代码左边距（减少以靠近行号）- 强制覆盖
 }

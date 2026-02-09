@@ -383,13 +383,13 @@ body {
 
     /* 文章列表布局调整 */
     .post-layout {
-        flex-direction: column !important;
-        height: auto !important;
+        flex-direction: column ;
+        height: auto ;
     }
     
     .tree-card, .list-card {
-        width: 100% !important;
-        height: auto !important;
+        width: 100% ;
+        height: auto ;
     }
 
     .tree-card {
@@ -403,7 +403,7 @@ body {
     
     /* 弹窗调整 */
     #create-post-modal .card {
-        width: 95% !important;
+        width: 95% ;
         margin: 10px;
     }
 }

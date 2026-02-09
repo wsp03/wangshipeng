@@ -35,7 +35,7 @@
 div[class*="language-"] {
   position: relative;
   margin: 16px 0;
-  background: #F4F1FF !important;  // 淡紫色背景（编辑器风格）- 强制覆盖
+  background: #F4F1FF;  // 淡紫色背景（编辑器风格）- 强制覆盖
   border-radius: 8px;
   overflow-y: hidden;  // 禁止垂直滚动（折叠时隐藏超出内容）
   overflow-x: auto;    // 保持水平滚动（用于长代码行）
@@ -53,10 +53,10 @@ div[class*="language-"] {
 
   // 🆕 初始化时禁用动画，避免刷新时看到折叠动画
   &.initializing {
-    transition: none !important;
+    transition: none;
 
     .code-block-overlay {
-      transition: none !important;
+      transition: none;
     }
   }
 
@@ -510,7 +510,7 @@ div[class*="language-"] {
   .vp-doc div[class*="language-"],
   .highlight,
   div[class*="language-"] {
-    background: #262727 !important;  // 暗色模式保持深色背景 - 强制覆盖
+    background: #262727;  // 暗色模式保持深色背景 - 强制覆盖
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);  // 暗色模式使用更深的阴影
   }
 }
@@ -528,14 +528,14 @@ div[class*="language-"] {
 pre.chroma,
 .highlight > pre,
 .highlight > .chroma {
-  background: #F4F1FF !important;
+  background: #F4F1FF;
 }
 
 .dark-mode .chroma,
 .dark-mode pre.chroma,
 .dark-mode .highlight > pre,
 .dark-mode .highlight > .chroma {
-  background: #262727 !important;
+  background: #262727;
 }
 
 // ========================================
@@ -546,47 +546,47 @@ pre.chroma,
   .vp-doc div[class*="language-"],
   .highlight,
   div[class*="language-"] {
-    max-width: 100% !important;
-    width: 100% !important;
-    min-width: 0 !important;
+    max-width: 100%;
+    width: 100%;
+    min-width: 0;
     // 容器不滚动，完全隐藏溢出（修复移动端下拉空白问题）
-    overflow-y: hidden !important;  // 禁止垂直滚动
-    overflow-x: auto !important;    // 保持水平滚动
-    touch-action: pan-x !important;  // 移动端强制横向滑动，覆盖全局 pan-y
-    box-sizing: border-box !important;
-    position: relative !important;
+    overflow-y: hidden;  // 禁止垂直滚动
+    overflow-x: auto;    // 保持水平滚动
+    touch-action: pan-x;  // 移动端强制横向滑动，覆盖全局 pan-y
+    box-sizing: border-box;
+    position: relative;
 
     // 工具栏元素确保在容器内绝对定位
     &::before,
     &::after {
-      position: absolute !important;
-      z-index: 10 !important;
-      pointer-events: none !important;  // 不阻挡代码选择
+      position: absolute;
+      z-index: 10;
+      pointer-events: none;  // 不阻挡代码选择
     }
 
     .copy-code-button,
     .code-arrow {
-      position: absolute !important;
-      z-index: 10 !important;
+      position: absolute;
+      z-index: 10;
     }
 
     // pre 元素是唯一的滚动容器
     pre,
     .vp-code {
-      max-width: 100% !important;
-      width: 100% !important;
+      max-width: 100%;
+      width: 100%;
       // 内容区域可以横向滚动
-      overflow-x: auto !important;
-      overflow-y: hidden !important;
+      overflow-x: auto;
+      overflow-y: hidden;
       // -webkit-overflow-scrolling: touch;  // 移除：导致移动端折叠代码块仍可垂直滚动
-      box-sizing: border-box !important;
+      box-sizing: border-box;
 
       code {
-        display: block !important;
-        min-width: 100% !important;
-        width: max-content !important;
-        font-size: 13px !important;
-        line-height: 1.6 !important;
+        display: block;
+        min-width: 100%;
+        width: max-content;
+        font-size: 13px;
+        line-height: 1.6;
       }
     }
 
@@ -594,8 +594,8 @@ pre.chroma,
     .gd,
     .gi,
     .hl {
-      width: auto !important;
-      max-width: none !important;
+      width: auto;
+      max-width: none;
     }
   }
 
@@ -607,8 +607,8 @@ pre.chroma,
     width: 28px;
     margin-right: 8px;
     padding-right: 6px;
-    font-size: 13px !important;
-    line-height: 1.6 !important;
+    font-size: 13px;
+    line-height: 1.6;
   }
 }
 
@@ -618,8 +618,8 @@ pre.chroma,
   .highlight,
   div[class*="language-"] {
     pre code {
-      font-size: 12px !important;
-      line-height: 1.5 !important;
+      font-size: 12px;
+      line-height: 1.5;
     }
   }
 
@@ -631,7 +631,7 @@ pre.chroma,
     width: 24px;
     margin-right: 6px;
     padding-right: 4px;
-    font-size: 12px !important;
-    line-height: 1.5 !important;
+    font-size: 12px;
+    line-height: 1.5;
   }
 }

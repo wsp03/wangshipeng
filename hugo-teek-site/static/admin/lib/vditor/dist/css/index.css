@@ -345,8 +345,8 @@
   outline: none;
 }
 .vditor-icon svg {
-  height: 13px !important;
-  width: 13px !important;
+  height: 13px ;
+  width: 13px ;
   float: left;
   fill: currentColor;
   pointer-events: none;
@@ -420,15 +420,15 @@
 }
 .vditor-toolbar__br {
   width: 100%;
-  padding: 0 !important;
-  height: 0 !important;
+  padding: 0 ;
+  height: 0 ;
 }
 .vditor-menu--current {
-  color: var(--toolbar-icon-hover-color) !important;
+  color: var(--toolbar-icon-hover-color) ;
 }
 .vditor-menu--disabled {
-  color: var(--second-color) !important;
-  cursor: not-allowed !important;
+  color: var(--second-color) ;
+  cursor: not-allowed ;
 }
 .vditor-emojis {
   display: inline-block;
@@ -532,9 +532,9 @@
 .vditor--fullscreen {
   position: fixed;
   top: 0;
-  width: 100% !important;
+  width: 100% ;
   left: 0;
-  height: 100vh !important;
+  height: 100vh ;
   z-index: 90;
   border-radius: 0;
 }
@@ -811,8 +811,8 @@
 }
 .vditor-hint--current,
 .vditor-hint button:not(.vditor-menu--disabled):hover {
-  background-color: var(--toolbar-background-color) !important;
-  color: var(--toolbar-icon-hover-color) !important;
+  background-color: var(--toolbar-background-color) ;
+  color: var(--toolbar-icon-hover-color) ;
 }
 .vditor-hint__emoji {
   font-size: 16px;
@@ -1092,7 +1092,7 @@
   border-bottom: 2px solid #ffc60a;
 }
 .vditor-task {
-  list-style: none !important;
+  list-style: none ;
   word-break: break-all;
 }
 .vditor-task input {
@@ -1119,12 +1119,12 @@
 .vditor-copy svg {
   color: #586069;
   height: 14px;
-  width: 14px !important;
+  width: 14px ;
   display: block;
   fill: currentColor;
 }
 .vditor-linenumber {
-  padding-left: 4em !important;
+  padding-left: 4em ;
   position: relative;
 }
 .vditor-linenumber__rows {
@@ -1276,7 +1276,7 @@
   display: none;
 }
 .vditor-toc ul {
-  list-style: none !important;
+  list-style: none ;
   padding-left: 1em;
 }
 .vditor-toc > ul {
@@ -1304,7 +1304,7 @@
   display: none;
 }
 .vditor-outline ul {
-  list-style: none !important;
+  list-style: none ;
   padding-left: 1em;
   margin: 0;
 }
@@ -1389,8 +1389,8 @@
   content: ' ';
 }
 .vditor-wysiwyg code[data-marker="`"] {
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-left: 0 ;
+  padding-right: 0 ;
 }
 .vditor-wysiwyg__block pre:first-child {
   margin-bottom: -1em;
@@ -1521,7 +1521,7 @@
   color: var(--second-color);
 }
 .vditor-ir__node:not(.vditor-ir__node--expand) .vditor-ir__marker {
-  padding: 0 !important;
+  padding: 0 ;
 }
 .vditor-ir__node:not(.vditor-ir__node--expand)[data-type="a"] {
   cursor: pointer;

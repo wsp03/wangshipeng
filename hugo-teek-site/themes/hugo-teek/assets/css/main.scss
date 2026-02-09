@@ -1040,10 +1040,10 @@ textarea {
   // 覆盖VitePress的:not(.home)样式，让首页也获得同样的外观
 
   // 统一背景色 - 覆盖VitePress的.VPNavBar:not(.home)样式
-  background-color: var(--tk-bg-color) !important;
+  background-color: var(--tk-bg-color);
 
   @media (min-width: 1440px) {
-    background-color: var(--tk-nav-color-dilute) !important;
+    background-color: var(--tk-nav-color-dilute);
   }
 
   // 统一标题区域样式
@@ -1111,17 +1111,17 @@ textarea {
 .VPNavBar .title {
   a.title img.blogger-avatar,
   img.blogger-avatar {
-    width: 24px !important;
-    height: 24px !important;
-    min-width: 24px !important;
-    min-height: 24px !important;
-    max-width: 24px !important;
-    max-height: 24px !important;
-    border-radius: 50% !important;
-    object-fit: cover !important;
-    flex-shrink: 0 !important;
-    display: inline-block !important;
-    vertical-align: middle !important;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    max-width: 24px;
+    max-height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
   }
 }
 
@@ -1167,31 +1167,31 @@ textarea {
 @media (min-width: 768px) {
   .dark-mode .VPNavBar.home {
     .content-body {
-      gap: 1rem !important; // 确保gap不变
+      gap: 1rem; // 确保gap不变
     }
 
     .VPNavBarSearch {
-      flex: 0 1 400px !important; // 禁用flex-grow，固定最大宽度
-      max-width: 400px !important;
-      margin-right: 1rem !important;
-      transition: none !important; // 禁用过渡效果，防止间距变化
+      flex: 0 1 400px; // 禁用flex-grow，固定最大宽度
+      max-width: 400px;
+      margin-right: 1rem;
+      transition: none; // 禁用过渡效果，防止间距变化
     }
   }
 }
 
 @media (min-width: 1024px) {
   .dark-mode .VPNavBar.home .VPNavBarSearch {
-    flex: 0 1 500px !important;
-    max-width: 500px !important;
-    margin-right: 1.5rem !important;
+    flex: 0 1 500px;
+    max-width: 500px;
+    margin-right: 1.5rem;
   }
 }
 
 @media (min-width: 1440px) {
   .dark-mode .VPNavBar.home .VPNavBarSearch {
-    flex: 0 1 600px !important;
-    max-width: 600px !important;
-    margin-right: 15rem !important; // 修复：从 15em 改为 2rem，与其他断点保持一致
+    flex: 0 1 600px;
+    max-width: 600px;
+    margin-right: 15rem; // 修复：从 15em 改为 2rem，与其他断点保持一致
   }
 }
 
@@ -1268,10 +1268,10 @@ textarea {
   .main-column,
   .post-grid,
   .article-card-compact {
-    width: 90% !important;
-    max-width: 90% !important;
-    margin-left: 0 !important;
-    margin-right: auto !important;
+    width: 90%;
+    max-width: 90%;
+    margin-left: 0;
+    margin-right: auto;
   }
 
   // 极小屏幕侧边栏卡片：90% 宽度，确保右侧有10%留白
@@ -1290,9 +1290,9 @@ textarea {
   .hot-tags-card,
   .site-info-card,
   .announcement-card {
-    width: 90% !important;
-    max-width: 90% !important;
-    margin-left: 0 !important;
-    margin-right: auto !important;
+    width: 90%;
+    max-width: 90%;
+    margin-left: 0;
+    margin-right: auto;
   }
 }

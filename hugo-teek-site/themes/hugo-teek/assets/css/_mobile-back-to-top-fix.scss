@@ -7,69 +7,69 @@
 @media (max-width: 960px) {
   .back-to-top {
     // 调整位置避免与右下角FAB按钮冲突
-    bottom: 4rem !important;
-    right: 0.5rem !important;
-    z-index: 1000 !important;
+    bottom: 2rem;
+    right: 0.5rem;
+    z-index: 1000;
 
     // 评论按钮尺寸
-    width: 35px !important;
-    height: 35px !important;
+    width: 35px;
+    height: 35px;
 
     // VP火箭样式 - 确保渐变生效
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
 
     &:hover {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
     }
 
     // VP进度圆环尺寸（需要匹配HTML中的circle元素）
     .progress-circle {
-      width: 35px !important;
-      height: 35px !important;
+      width: 25px;
+      height: 25px;
     }
 
     // VP火箭图标尺寸
     .rocket-icon {
-      width: 30% !important;
-      height: 30% !important;
+      width: 30%;
+      height: 30%;
     }
 
     // 增强移动端触摸反馈
     &:active {
-      transform: translateY(-2px) scale(0.95) !important;
-      transition: transform 0.1s ease !important;
+      transform: translateY(-2px) scale(0.95);
+      transition: transform 0.1s ease;
     }
   }
 
   .scroll-to-comment {
     // 评论按钮位置
-    bottom: 1.5rem !important;
-    right: 0.5rem !important;
-    z-index: 1000 !important;
+    bottom: 2rem;
+    right: 0.5rem;
+    z-index: 1000;
 
     // 移动端尺寸 - 火箭按钮
-    width: 35px !important;
-    height: 35px !important;
+    width: 25px;
+    height: 25px;
 
     // 自定义蓝色
-    background: #3a5ccc !important;
-    box-shadow: 0 4px 20px rgba(58, 92, 204, 0.3) !important;
+    background: #3a5ccc;
+    box-shadow: 0 4px 20px rgba(58, 92, 204, 0.3);
 
     &:hover {
-      background: #2d4aa8 !important;
-      box-shadow: 0 6px 25px rgba(58, 92, 204, 0.4) !important;
+      background: #2d4aa8;
+      box-shadow: 0 6px 25px rgba(58, 92, 204, 0.4);
     }
 
     .comment-icon {
-      width: 20px !important;
-      height: 20px !important;
-      color: white !important;
+      width: 20px;
+      height: 20px;
+      color: white;
     }
 
     // 增强移动端触摸反馈
     &:active {
-      transform: translateY(-2px) scale(0.95) !important;
-      transition: transform 0.1s ease !important;
+      transform: translateY(-2px) scale(0.95);
+      transition: transform 0.1s ease;
     }
   }
 }
@@ -77,34 +77,34 @@
 // 超小屏幕优化（小于480px）
 @media (max-width: 480px) {
   .back-to-top {
-    bottom: 3.5rem !important;
-    right: 0.5rem !important;
-    width: 35px !important;
-    height: 35px !important;
+    bottom: 3.5rem;
+    right: 0.5rem;
+    width: 35px;
+    height: 35px;
 
     .progress-circle {
-      width: 35px !important;
-      height: 35px !important;
+      width: 35px;
+      height: 35px;
     }
 
     .rocket-icon {
-      width: 45% !important;
-      height: 45% !important;
+      width: 45%;
+      height: 45%;
     }
   }
 
   .scroll-to-comment {
-    bottom: 1rem !important;
-    right: 0.5rem !important;
-    width: 35px !important;
-    height: 35px !important;
-    background: #3a5ccc !important;
-    box-shadow: 0 4px 20px rgba(58, 92, 204, 0.3) !important;
+    bottom: 1rem;
+    right: 0.5rem;
+    width: 35px;
+    height: 35px;
+    background: #3a5ccc;
+    box-shadow: 0 4px 20px rgba(58, 92, 204, 0.3);
 
     .comment-icon {
-      width: 20px !important;
-      height: 20px !important;
-      color: white !important;
+      width: 20px;
+      height: 20px;
+      color: white;
     }
   }
 }

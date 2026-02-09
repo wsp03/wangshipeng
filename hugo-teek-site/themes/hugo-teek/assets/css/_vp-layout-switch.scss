@@ -6,33 +6,33 @@
 html[layout-mode="fullWidth"] {
   @media (min-width: 1280px) {
     .VPNavBar.has-sidebar > .wrapper > .container > .title {
-      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-full-width-max-width) - 64px)) / 2))'} !important;
-      width: calc((100% - (var(--tk-layout-full-width-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px) !important;
+      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-full-width-max-width) - 64px)) / 2))'};
+      width: calc((100% - (var(--tk-layout-full-width-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px);
     }
 
     .VPNavBar > .wrapper > .container,
     .VPNavBar.has-sidebar > .wrapper > .container {
-      max-width: var(--tk-layout-full-width-max-width) !important;
+      max-width: var(--tk-layout-full-width-max-width);
     }
 
     .VPNavBar.has-sidebar > .wrapper > .container > .content {
-      padding-left: #{'max(32px, var(--vp-sidebar-width))'} !important;
-      padding-right: 32px !important;
-      width: 100% !important;
+      padding-left: #{'max(32px, var(--vp-sidebar-width))'};
+      padding-right: 32px;
+      width: 100%;
     }
 
     .VPSidebar {
-      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-full-width-max-width) - 64px)) / 2))'} !important;
-      width: calc((100% - (var(--tk-layout-full-width-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px) !important;
+      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-full-width-max-width) - 64px)) / 2))'};
+      width: calc((100% - (var(--tk-layout-full-width-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px);
     }
 
-    // 修改：不再使用 !important 覆盖，让 vitepress-teek-docs.scss 中的布局生效
+    // 修改：不再使用 覆盖，让 vitepress-teek-docs.scss 中的布局生效
     // .VPContent.has-sidebar {
     //   padding-left: calc(
     //     (100vw - var(--tk-layout-full-width-max-width)) / 2 +
     //     var(--vp-sidebar-width) - var(--tk-sidebar-trigger-doc-offset, 0px)
-    //   ) !important;
-    //   padding-right: calc((100vw - var(--tk-layout-full-width-max-width)) / 2) !important;
+    //   );
+    //   padding-right: calc((100vw - var(--tk-layout-full-width-max-width)) / 2);
     // }
 
     .VPDoc.has-aside .content-container,
@@ -49,7 +49,7 @@ html[layout-mode="fullWidth"] {
     }
 
     .VPNavBar.has-sidebar > .divider {
-      padding-left: calc((100vw - var(--tk-layout-full-width-max-width)) / 2 + var(--vp-sidebar-width)) !important;
+      padding-left: calc((100vw - var(--tk-layout-full-width-max-width)) / 2 + var(--vp-sidebar-width));
     }
   }
 
@@ -64,44 +64,44 @@ html[layout-mode="fullWidth"] {
 html[layout-mode="sidebarWidthAdjustableOnly"] {
   @media (min-width: 1280px) {
     .VPNavBar.has-sidebar > .wrapper > .container > .title {
-      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2))'} !important;
-      width: calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px) !important;
+      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2))'};
+      width: calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px);
     }
 
     .VPNavBar > .wrapper > .container,
     .VPNavBar.has-sidebar > .wrapper > .container {
-      max-width: var(--tk-layout-page-max-width) !important;
+      max-width: var(--tk-layout-page-max-width);
     }
 
     .VPNavBar.has-sidebar > .wrapper > .container > .content {
-      padding-left: #{'max(32px, var(--vp-sidebar-width))'} !important;
-      padding-right: 32px !important;
-      width: 100% !important;
+      padding-left: #{'max(32px, var(--vp-sidebar-width))'};
+      padding-right: 32px;
+      width: 100%;
     }
 
     .VPSidebar {
-      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2))'} !important;
-      width: calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px) !important;
+      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2))'};
+      width: calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px);
     }
   }
 
   @media (min-width: 1440px) {
     .VPNavBar > .wrapper > .container,
     .VPNavBar.has-sidebar > .wrapper > .container {
-      max-width: var(--tk-layout-page-max-width) !important;
+      max-width: var(--tk-layout-page-max-width);
     }
 
     .VPNavBar.has-sidebar > .divider {
-      padding-left: calc((100vw - var(--tk-layout-page-max-width)) / 2 + var(--vp-sidebar-width)) !important;
+      padding-left: calc((100vw - var(--tk-layout-page-max-width)) / 2 + var(--vp-sidebar-width));
     }
 
-    // 修改：不再使用 !important 覆盖，让 vitepress-teek-docs.scss 中的布局生效
+    // 修改：不再使用 覆盖，让 vitepress-teek-docs.scss 中的布局生效
     // .VPContent.has-sidebar {
     //   padding-left: calc(
     //     (100vw - var(--tk-layout-doc-max-width)) / 2 +
     //     var(--vp-sidebar-width) - var(--tk-sidebar-trigger-doc-offset, 0px)
-    //   ) !important;
-    //   padding-right: calc((100vw - var(--tk-layout-doc-max-width)) / 2) !important;
+    //   );
+    //   padding-right: calc((100vw - var(--tk-layout-doc-max-width)) / 2);
     // }
   }
 }
@@ -109,24 +109,24 @@ html[layout-mode="sidebarWidthAdjustableOnly"] {
 html[layout-mode="bothWidthAdjustable"] {
   @media (min-width: 1280px) {
     .VPNavBar.has-sidebar > .wrapper > .container > .title {
-      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2))'} !important;
-      width: calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px) !important;
+      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2))'};
+      width: calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px);
     }
 
     .VPNavBar > .wrapper > .container,
     .VPNavBar.has-sidebar > .wrapper > .container {
-      max-width: var(--tk-layout-page-max-width) !important;
+      max-width: var(--tk-layout-page-max-width);
     }
 
     .VPNavBar.has-sidebar > .wrapper > .container > .content {
-      padding-left: #{'max(32px, var(--vp-sidebar-width))'} !important;
-      padding-right: 32px !important;
-      width: 100% !important;
+      padding-left: #{'max(32px, var(--vp-sidebar-width))'};
+      padding-right: 32px;
+      width: 100%;
     }
 
     .VPSidebar {
-      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2))'} !important;
-      width: calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px) !important;
+      padding-left: #{'max(32px, calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2))'};
+      width: calc((100% - (var(--tk-layout-page-max-width) - 64px)) / 2 + var(--vp-sidebar-width) - 32px);
     }
 
     .VPDoc.has-aside .content-container,
@@ -139,27 +139,27 @@ html[layout-mode="bothWidthAdjustable"] {
   @media (min-width: 1440px) {
     .VPNavBar > .wrapper > .container,
     .VPNavBar.has-sidebar > .wrapper > .container {
-      max-width: var(--tk-layout-page-max-width) !important;
+      max-width: var(--tk-layout-page-max-width);
     }
 
     .VPNavBar.has-sidebar > .divider {
-      padding-left: calc((100vw - var(--tk-layout-page-max-width)) / 2 + var(--vp-sidebar-width)) !important;
+      padding-left: calc((100vw - var(--tk-layout-page-max-width)) / 2 + var(--vp-sidebar-width));
     }
 
-    // 修改：不再使用 !important 覆盖，让 vitepress-teek-docs.scss 中的布局生效
+    // 修改：不再使用 覆盖，让 vitepress-teek-docs.scss 中的布局生效
     // .VPContent.has-sidebar {
     //   padding-left: calc(
     //     (100vw - var(--tk-layout-doc-max-width)) / 2 +
     //     var(--vp-sidebar-width) - var(--tk-sidebar-trigger-doc-offset, 0px)
-    //   ) !important;
-    //   padding-right: calc((100vw - var(--tk-layout-doc-max-width)) / 2) !important;
+    //   );
+    //   padding-right: calc((100vw - var(--tk-layout-doc-max-width)) / 2);
     // }
   }
 
   @media (min-width: 1536px) {
     .VPNavBar > .wrapper > .container,
     .VPNavBar.has-sidebar > .wrapper > .container {
-      max-width: var(--tk-layout-page-max-width) !important;
+      max-width: var(--tk-layout-page-max-width);
     }
 
     .VPDoc .container {
