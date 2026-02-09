@@ -150,7 +150,10 @@ if exist .content-watcher.pid (
 
 REM Start content-watcher if binary exists
 if exist "bin\windows\content-watcher.exe" (
-    start /B bin\windows\content-watcher.exe "%CD%" > .content-watcher.log 2>&1
+    start "" /MIN cmd /c "bin\windows\content-watcher.exe \"%CD%\" > .content-watcher.log 2>&1"
+
+    REM Wait a moment for process to start
+    timeout /t 1 /nobreak >nul 2>&1
 
     REM Get the PID (Windows PowerShell method)
     for /f "tokens=2" %%i in ('tasklist /NH /FI "IMAGENAME eq content-watcher.exe" /FO TABLE ^| find /I "content-watcher"') do (
