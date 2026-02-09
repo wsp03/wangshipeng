@@ -6,7 +6,7 @@ REM ====================================================
 REM 设置控制台编码为 UTF-8，解决中文乱码问题
 chcp 65001 >nul 2>&1
 
-setlocal
+setlocal enabledelayedexpansion
 
 REM Navigate to project root
 set SCRIPT_DIR=%~dp0
@@ -135,16 +135,39 @@ echo.
 echo [7/7] Start Content Watcher...
 echo   Watching: content/ (auto-convert VitePress syntax)
 
-REM Check if content-watcher is already running
+REM Clean up cross-platform PID files
 if exist .content-watcher.pid (
-    set /p WATCHER_PID=<.content-watcher.pid
-    tasklist /FI "PID eq %WATCHER_PID%" 2>nul | find /I /N "%WATCHER_PID%" >nul
-    if not errorlevel 1 (
-        echo   [WARNING] Content watcher already running (PID: %WATCHER_PID%), skipping...
-        goto :skip_watcher_start
+    echo Cleaning Linux PID file from cross-platform usage...
+    del .content-watcher.pid 2>nul
+)
+
+REM Check if content-watcher is already running (using Windows-specific PID file)
+set "WATCHER_PID="
+set "PID_FILE=.content-watcher.pid.win"
+
+if exist "%PID_FILE%" (
+    set /p WATCHER_PID=<%PID_FILE%
+
+    REM Validate PID is not empty and is numeric
+    if defined WATCHER_PID (
+        echo !WATCHER_PID! | findstr /R "^[0-9][0-9]*$" >nul 2>&1
+        if not errorlevel 1 (
+            REM PID is valid number, check if process exists
+            tasklist /FI "PID eq !WATCHER_PID!" 2>nul | find /I "!WATCHER_PID!" >nul 2>&1
+            if not errorlevel 1 (
+                echo   [WARNING] Content watcher already running - PID !WATCHER_PID! - skipping
+                goto :skip_watcher_start
+            ) else (
+                echo   Cleaning stale PID file...
+                del "%PID_FILE%" 2>nul
+            )
+        ) else (
+            echo   Invalid PID in file, cleaning...
+            del "%PID_FILE%" 2>nul
+        )
     ) else (
-        echo   Cleaning stale PID file...
-        del .content-watcher.pid
+        echo   Empty PID file, cleaning...
+        del "%PID_FILE%" 2>nul
     )
 )
 
@@ -159,10 +182,10 @@ if exist "bin\windows\content-watcher.exe" (
     timeout /t 1 /nobreak >nul 2>&1
 
     REM Verify process is running
-    tasklist /FI "PID eq %WATCHER_PID%" 2>nul | find /I /N "%WATCHER_PID%" >nul
+    tasklist /FI "PID eq !WATCHER_PID!" 2>nul | find /I /N "!WATCHER_PID!" >nul
     if not errorlevel 1 (
-        echo %WATCHER_PID% > .content-watcher.pid
-        echo   [SUCCESS] Content watcher started (PID: %WATCHER_PID%)
+        echo !WATCHER_PID! > %PID_FILE%
+        echo   [SUCCESS] Content watcher started (PID: !WATCHER_PID!)
         echo   Log file: .content-watcher.log
     ) else (
         echo   [WARNING] Failed to start content-watcher, see log: .content-watcher.log
@@ -225,11 +248,19 @@ echo.
 echo Stopping development server...
 
 REM Stop content-watcher
+set "PID_FILE=.content-watcher.pid.win"
+if exist "%PID_FILE%" (
+    set /p WATCHER_PID=<%PID_FILE%
+    if defined WATCHER_PID (
+        echo   Stopping content watcher - PID !WATCHER_PID!...
+        taskkill /PID !WATCHER_PID! /F >nul 2>&1
+    )
+    del "%PID_FILE%" 2>nul
+)
+
+REM Also clean up Linux PID file if present (cleanup cross-platform)
 if exist .content-watcher.pid (
-    set /p WATCHER_PID=<.content-watcher.pid
-    echo   Stopping content watcher (PID: %WATCHER_PID%)...
-    taskkill /PID %WATCHER_PID% /F >nul 2>&1
-    del .content-watcher.pid
+    del .content-watcher.pid 2>nul
 )
 
 echo.
