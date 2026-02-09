@@ -98,7 +98,10 @@ clean-ports:
 install-tools:
 	@echo "🔨 编译安装 Hugo Teek Tools..."
 	@cd tools && $(MAKE) install
-	@echo "✅ 工具安装完成: $(TOOLS_BIN)"
+	@echo ""
+	@echo "✅ 工具安装完成:"
+	@echo "   - $(TOOLS_BIN)"
+	@echo "   - $(BIN_DIR)/content-watcher"
 
 # 检查工具二进制是否存在
 check-bins:
