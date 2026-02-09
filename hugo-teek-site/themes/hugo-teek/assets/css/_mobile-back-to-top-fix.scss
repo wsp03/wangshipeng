@@ -1,57 +1,93 @@
-// ========================================
-// 移动端 Back-to-Top 按钮位置修复 - VP火箭样式
-// Mobile Back-to-Top Button Position Fix - VP Rocket Style
-// ========================================
+/* ========================================
+   📱 移动端 Back-to-Top 按钮位置修复 - VP火箭样式
+   Mobile Back-to-Top Button Position Fix - VP Rocket Style
+   ======================================== */
 
-// 修复移动端 back-to-top 按钮与 FAB 按钮的位置冲突
+/* 🔧 修复移动端 back-to-top 按钮与 FAB 按钮的位置冲突 */
 @media (max-width: 960px) {
-  .back-to-top {
-    // 调整位置避免与右下角FAB按钮冲突
+  /* 🚀 火箭轮盘容器 - 白木开发 🔗https://gl.baimu.live/  */
+  .rocket-wheel {
     bottom: 2rem;
     right: 0.5rem;
     z-index: 1000;
+    gap: 0.5rem;
+  }
 
-    // 评论按钮尺寸
-    width: 35px;
-    height: 35px;
+  /* 🎯 轮盘菜单 - 白木开发 🔗https://gl.baimu.live/   */
+  .rocket-wheel-menu {
+    gap: 0.5rem;
+  }
 
-    // VP火箭样式 - 确保渐变生效
-    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  /* 🔘 轮盘按钮 - 白木开发 🔗https://gl.baimu.live/   */
+  .wheel-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
 
-    &:hover {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    .wheel-icon {
+      width: 18px;
+      height: 18px;
     }
 
-    // VP进度圆环尺寸（需要匹配HTML中的circle元素）
-    .progress-circle {
-      width: 25px;
-      height: 25px;
+    /* ◀️ 移动端隐藏标签 */
+    .wheel-label {
+      display: none;
     }
 
-    // VP火箭图标尺寸
-    .rocket-icon {
-      width: 30%;
-      height: 30%;
-    }
-
-    // 增强移动端触摸反馈
+    /* ◀️ 增强移动端触摸反馈 */
     &:active {
       transform: translateY(-2px) scale(0.95);
       transition: transform 0.1s ease;
     }
   }
 
+  .back-to-top {
+    /* ◀️ 调整位置避免与右下角FAB按钮冲突 */
+    width: 44px;
+    height: 44px;
+
+    /* ◀️ VP火箭样式 - 确保渐变生效 */
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+
+    &:hover {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+
+    /* ◀️ VP进度圆环尺寸（需要匹配HTML中的circle元素） */
+    .progress-circle {
+      width: 44px;
+      height: 44px;
+    }
+
+    /* ◀️ VP火箭图标尺寸 */
+    .rocket-icon {
+      width: 45%;
+      height: 45%;
+    }
+
+    /* ◀️ 增强移动端触摸反馈 */
+    &:active {
+      transform: translateY(-2px) scale(0.95);
+      transition: transform 0.1s ease;
+    }
+
+    /* ◀️ 轮盘打开时状态 - 白木开发 🔗https://gl.baimu.live/   */
+    .rocket-wheel.wheel-open & {
+      background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+    }
+  }
+
   .scroll-to-comment {
-    // 评论按钮位置
+    /* ◀️ 评论按钮位置 */
     bottom: 2rem;
     right: 0.5rem;
     z-index: 1000;
 
-    // 移动端尺寸 - 火箭按钮
-    width: 25px;
-    height: 25px;
+    /* ◀️ 移动端尺寸 - 火箭按钮 */
+    width: 40px;
+    height: 40px;
 
-    // 自定义蓝色
+    /* ◀️ 自定义蓝色 */
     background: #3a5ccc;
     box-shadow: 0 4px 20px rgba(58, 92, 204, 0.3);
 
@@ -66,7 +102,7 @@
       color: white;
     }
 
-    // 增强移动端触摸反馈
+    /* ◀️ 增强移动端触摸反馈 */
     &:active {
       transform: translateY(-2px) scale(0.95);
       transition: transform 0.1s ease;
@@ -74,17 +110,31 @@
   }
 }
 
-// 超小屏幕优化（小于480px）
+/* 📱 超小屏幕优化（小于480px） */
 @media (max-width: 480px) {
-  .back-to-top {
+  .rocket-wheel {
     bottom: 3.5rem;
     right: 0.5rem;
-    width: 35px;
-    height: 35px;
+  }
+
+  .wheel-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+
+    .wheel-icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .back-to-top {
+    width: 42px;
+    height: 42px;
 
     .progress-circle {
-      width: 35px;
-      height: 35px;
+      width: 42px;
+      height: 42px;
     }
 
     .rocket-icon {
@@ -96,14 +146,14 @@
   .scroll-to-comment {
     bottom: 1rem;
     right: 0.5rem;
-    width: 35px;
-    height: 35px;
+    width: 38px;
+    height: 38px;
     background: #3a5ccc;
     box-shadow: 0 4px 20px rgba(58, 92, 204, 0.3);
 
     .comment-icon {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       color: white;
     }
   }

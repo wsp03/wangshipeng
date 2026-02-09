@@ -411,44 +411,190 @@
   50% { filter: brightness(1.2); }
 }
 
-// Back to Top Button - VP火箭样式
-.back-to-top {
+/* 🚀 火箭导航轮盘容器 */
+.rocket-wheel {
   position: fixed;
   bottom: 6rem;
   right: 0.1rem;
-  width: 50px;
-  height: 50px;
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); // VP渐变背景
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  box-shadow: 0 4px 20px rgba(107, 70, 193, 0.3); // VP紫色阴影
-  display: flex;
-  align-items: center;
-  justify-content: center;
   z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
   opacity: 0;
   transform: translateY(20px);
   pointer-events: none;
   transition: all 0.3s ease;
 
+  /* ◀️ 可见状态 */
   &.visible {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
   }
+}
+
+/* 🎯 轮盘菜单 - 弹出式按钮组 */
+.rocket-wheel-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  opacity: 0;
+  transform: scale(0.8) translateY(20px);
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ◀️ 轮盘打开状态 */
+  .rocket-wheel.wheel-open & {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+  }
+}
+
+/* 🔘 轮盘按钮 - 圆角样式 */
+.wheel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 48px;
+  height: 48px;
+  background: var(--card-bg, #ffffff); /* ◀️ 使用变量背景色 */
+  border: 1px solid var(--border-color, #e5e7eb); /* ◀️ 使用变量边框色 */
+  border-radius: 12px; /* ◀️ 圆角设计 */
+  cursor: pointer;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+
+  /* ☀️ 亮色模式悬停效果 */
+  &:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: var(--primary-color, #0e7490); /* ◀️ 使用主色调 */
+    border-color: var(--primary-color, #0e7490);
+    box-shadow:
+      0 8px 20px rgba(14, 116, 144, 0.25),
+      0 4px 8px rgba(14, 116, 144, 0.15);
+
+    .wheel-icon {
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .wheel-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  /* 🔝 顶部按钮 - 青色渐变 */
+  &.wheel-btn-top {
+    .wheel-icon {
+      color: var(--primary-color, #0e7490);
+    }
+
+    &:hover {
+      background: linear-gradient(135deg, #0e7490 0%, #06b6d4 100%);
+      border-color: transparent;
+    }
+  }
+
+  /* 🔚 底部按钮 - 紫色渐变 */
+  &.wheel-btn-bottom {
+    .wheel-icon {
+      color: var(--secondary-color, #8b5cf6);
+    }
+
+    &:hover {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-color: transparent;
+    }
+  }
+}
+
+/* 🎨 轮盘图标 */
+.wheel-icon {
+  width: 20px;
+  height: 20px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* 🏷️ 轮盘按钮标签（悬停显示） */
+.wheel-label {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-10px);
+  padding: 0.375rem 0.625rem;
+  background: var(--text-color, #1f2937);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+
+  /* ◀️ 小三角箭头 */
+  &::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 4px 0 4px 4px;
+    border-style: solid;
+    border-color: transparent transparent transparent var(--text-color, #1f2937);
+  }
+}
+
+/* 🚀 火箭按钮 - VP样式（在轮盘容器内） */
+.back-to-top {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); /* ◀️ VP渐变背景 */
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(107, 70, 193, 0.3); /* ◀️ VP紫色阴影 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
 
   &:hover {
-    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); // VP hover渐变
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); /* ◀️ VP hover渐变 */
     transform: translateY(-3px);
     box-shadow: 0 6px 25px rgba(107, 70, 193, 0.4);
 
     .rocket-icon {
-      transform: translateY(-5px); // VP火箭上升效果
+      transform: translateY(-5px); /* ◀️ VP火箭上升效果 */
     }
   }
 
-  // 进度圆环
+  /* ◀️ 轮盘打开时火箭按钮状态 */
+  .rocket-wheel.wheel-open & {
+    background: linear-gradient(135deg, #ef4444 0%, #f87171 100%); /* ◀️ 打开时变红色 */
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.3);
+
+    .rocket-icon {
+      transform: rotate(45deg); /* ◀️ 火箭旋转45度表示关闭 */
+    }
+  }
+
+  /* 进度圆环 */
   .progress-circle {
     position: absolute;
     top: 0;
@@ -463,14 +609,14 @@
 
     .progress-circle-bar {
       stroke-linecap: round;
-      stroke-dasharray: 188.5; // 2 * PI * 30
+      stroke-dasharray: 188.5; /* ◀️ 2 * PI * 30 */
       stroke-dashoffset: 188.5;
       transition: stroke-dashoffset 0.3s ease;
       filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5));
     }
   }
 
-  // 火箭图标
+  /* 火箭图标 */
   .rocket-icon {
     position: relative;
     width: 50%;
@@ -480,12 +626,12 @@
     transition: transform 0.3s ease;
   }
 
-  // 发射动画
+  /* 发射动画 */
   &.launching .rocket-icon {
     animation: vp-rocket-launch 1s ease-in forwards;
   }
 
-  // 发射轨迹
+  /* 发射轨迹 */
   &.launching::after {
     content: "";
     position: absolute;
@@ -1037,27 +1183,27 @@
   }
 }
 
-// Dark mode adjustments
+/* 🌆 暗色模式调整 */
 .dark-mode {
   .tk-widget-card {
     &:hover {
-      // 暗色模式下更强的蓝色光晕
+      /* ◀️ 暗色模式下更强的蓝色光晕 */
       box-shadow:
-        0 16px 48px rgba(59, 130, 246, 0.6),    // 超强蓝色外发光
-        0 8px 24px rgba(59, 130, 246, 0.5),     // 强蓝色中层
-        0 0 0 2px rgba(59, 130, 246, 0.5),      // 明显蓝色边框光
-        0 12px 40px rgba(0, 0, 0, 0.6);         // 黑色深度阴影
+        0 16px 48px rgba(59, 130, 246, 0.6),
+        0 8px 24px rgba(59, 130, 246, 0.5),
+        0 0 0 2px rgba(59, 130, 246, 0.5),
+        0 12px 40px rgba(0, 0, 0, 0.6);
     }
   }
 
   .tk-page-card {
     &:hover {
-      // 暗色模式下更强的蓝色光晕
+      /* ◀️ 暗色模式下更强的蓝色光晕 */
       box-shadow:
-        0 16px 48px rgba(59, 130, 246, 0.6),    // 超强蓝色外发光
-        0 8px 24px rgba(59, 130, 246, 0.5),     // 强蓝色中层
-        0 0 0 2px rgba(59, 130, 246, 0.5),      // 明显蓝色边框光
-        0 12px 40px rgba(0, 0, 0, 0.6);         // 黑色深度阴影
+        0 16px 48px rgba(59, 130, 246, 0.6),
+        0 8px 24px rgba(59, 130, 246, 0.5),
+        0 0 0 2px rgba(59, 130, 246, 0.5),
+        0 12px 40px rgba(0, 0, 0, 0.6);
     }
   }
 
@@ -1070,6 +1216,56 @@
       .info-value {
         color: rgba(255, 255, 255, 0.85);
       }
+    }
+  }
+
+  /* 🚀 火箭轮盘暗色模式 */
+  .wheel-btn {
+    background: var(--card-bg, #1e293b);
+    border-color: var(--border-color, #334155);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.3),
+      0 2px 4px rgba(0, 0, 0, 0.2);
+
+    .wheel-icon {
+      color: var(--text-secondary, #9ca3af);
+    }
+
+    &:hover {
+      box-shadow:
+        0 8px 20px rgba(34, 211, 238, 0.25),
+        0 4px 8px rgba(34, 211, 238, 0.15);
+    }
+
+    /* 🌆 暗色模式顶部按钮 */
+    &.wheel-btn-top {
+      .wheel-icon {
+        color: var(--primary-color, #22d3ee);
+      }
+
+      &:hover {
+        background: linear-gradient(135deg, #0891b2 0%, #22d3ee 100%);
+      }
+    }
+
+    /* 🌆 暗色模式底部按钮 */
+    &.wheel-btn-bottom {
+      .wheel-icon {
+        color: #a78bfa;
+      }
+
+      &:hover {
+        background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+      }
+    }
+  }
+
+  .wheel-label {
+    background: var(--text-color, #f3f4f6);
+    color: var(--bg-color, #0f172a);
+
+    &::after {
+      border-color: transparent transparent transparent var(--text-color, #f3f4f6);
     }
   }
 }
@@ -1179,23 +1375,55 @@
   }
 }
 
-// Responsive adjustments
+/* 📱 响应式调整 */
 @media (max-width: 768px) {
-  .back-to-top {
+  /* 🚀 火箭轮盘移动端适配 */
+  .rocket-wheel {
     bottom: 5rem;
     right: 0.5rem;
-    width: 48px; // VP移动端尺寸
+    gap: 0.5rem;
+
+    &.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 🎯 轮盘菜单移动端 */
+  .rocket-wheel-menu {
+    gap: 0.5rem;
+  }
+
+  /* 🔘 轮盘按钮移动端 */
+  .wheel-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px; /* ◀️ 移动端稍小圆角 */
+
+    .wheel-icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ◀️ 移动端隐藏标签 */
+    .wheel-label {
+      display: none;
+    }
+  }
+
+  .back-to-top {
+    width: 48px; /* ◀️ VP移动端尺寸 */
     height: 48px;
   }
 
   .scroll-to-comment {
     bottom: 1.5rem;
     right: 0.5rem;
-    width: 46px; // VP移动端略小
+    width: 46px; /* ◀️ VP移动端略小 */
     height: 46px;
 
     .comment-icon {
-      width: 22px; // 稍大图标
+      width: 22px; /* ◀️ 稍大图标 */
       height: 22px;
     }
   }
