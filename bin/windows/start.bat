@@ -59,6 +59,9 @@ if errorlevel 1 (
     echo [WARNING] Environment initialization failed, continuing anyway...
     echo.
 )
+
+REM Create short variable aliases for consistency with Linux version
+set "PORT=%HUGO_TEEK_PORT%"
 
 REM Verify hugo.toml exists
 if not exist "hugo-teek-site\hugo.toml" (
