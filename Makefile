@@ -207,7 +207,7 @@ dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink 
 
 	@# 设置信号陷阱，确保退出时清理后台进程
 	@trap '$(MAKE) cleanup-dev --no-print-directory; exit' INT TERM; \
-	hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --buildDrafts; \
+	hugo server $(HUGO_ENV) --source=$(CURDIR)/hugo-teek-site --bind=0.0.0.0 --port=$(FRONTEND_PORT) --buildDrafts --poll 500ms --disableFastRender --logLevel info; \
 	$(MAKE) cleanup-dev --no-print-directory
 
 

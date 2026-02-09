@@ -206,7 +206,7 @@ echo   Press Ctrl+C to stop (will auto-cleanup background processes)
 echo.
 
 REM Start Hugo (blocking foreground process)
-bin\windows\hugo.exe server --environment=%THEME% --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=%PORT% --buildDrafts --logLevel info
+bin\windows\hugo.exe server --environment=%THEME% --source="%ROOT_DIR%\hugo-teek-site" --contentDir="%ROOT_DIR%\hugo-teek-site\.content-vp-converted" --bind=0.0.0.0 --port=%PORT% --buildDrafts --logLevel info --poll 500ms --disableFastRender
 if errorlevel 1 (
     echo.
     echo [ERROR] Hugo server failed to start

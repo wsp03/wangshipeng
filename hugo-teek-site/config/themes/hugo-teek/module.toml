@@ -15,10 +15,11 @@
 
 # 挂载 content.json 文件到 static（微信公众号解锁功能）
 # 允许 .content-vp-converted 目录中的 content.json 被复制到 public 目录
-[[mounts]]
-  source = ".content-vp-converted"
-  target = "static"
-  includeFiles = ["**/content.json"]
+# TEMPORARILY DISABLED TO TEST IF THIS CAUSES THE STATIC FILE ISSUE
+# [[mounts]]
+#   source = ".content-vp-converted"
+#   target = "static"
+#   includeFiles = ["**/content.json"]
 
 [[mounts]]
   source = "static"

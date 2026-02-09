@@ -243,12 +243,14 @@ echo ""
 # 启动 Hugo 开发服务器（前台运行）
 bin/linux/hugo server \
     --environment="$THEME" \
-    --source=hugo-teek-site \
-    --contentDir=.content-vp-converted \
+    --source="$PROJECT_ROOT/hugo-teek-site" \
+    --contentDir="$PROJECT_ROOT/hugo-teek-site/.content-vp-converted" \
     --bind=0.0.0.0 \
     --port=$PORT \
     --buildDrafts \
-    --logLevel=info
+    --logLevel=info \
+    --poll 500ms \
+    --disableFastRender
 
 # Hugo 退出后执行清理
 cleanup
