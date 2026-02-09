@@ -125,8 +125,48 @@ echo [5/6] VitePress Syntax Conversion...
 bin\windows\hugo-teek-tools.exe convert
 
 REM Document Analysis
-echo [6/6] Document Analysis...
+echo [6/7] Document Analysis...
 bin\windows\hugo-teek-tools.exe analysis
+
+REM ====================================================
+REM Step 7: Start Content Watcher
+REM ====================================================
+echo.
+echo [7/7] Start Content Watcher...
+echo   Watching: content/ (auto-convert VitePress syntax)
+
+REM Check if content-watcher is already running
+if exist .content-watcher.pid (
+    set /p WATCHER_PID=<.content-watcher.pid
+    tasklist /FI "PID eq %WATCHER_PID%" 2>nul | find /I /N "%WATCHER_PID%" >nul
+    if not errorlevel 1 (
+        echo   [WARNING] Content watcher already running (PID: %WATCHER_PID%), skipping...
+        goto :skip_watcher_start
+    ) else (
+        echo   Cleaning stale PID file...
+        del .content-watcher.pid
+    )
+)
+
+REM Start content-watcher if binary exists
+if exist "bin\windows\content-watcher.exe" (
+    start /B bin\windows\content-watcher.exe "%CD%" > .content-watcher.log 2>&1
+
+    REM Get the PID (Windows PowerShell method)
+    for /f "tokens=2" %%i in ('tasklist /NH /FI "IMAGENAME eq content-watcher.exe" /FO TABLE ^| find /I "content-watcher"') do (
+        echo %%i > .content-watcher.pid
+        echo   [SUCCESS] Content watcher started (PID: %%i^)
+        echo   Log file: .content-watcher.log
+        goto :skip_watcher_start
+    )
+
+    echo   [WARNING] Failed to start content-watcher, see log: .content-watcher.log
+) else (
+    echo   [WARNING] content-watcher.exe not found, skipping...
+    echo   Run 'make install-tools' to build tools
+)
+
+:skip_watcher_start
 
 echo.
 echo ====================================================
@@ -155,17 +195,18 @@ echo.
 
 echo.
 echo ====================================================
-echo Start Development Server
+echo Starting Hugo Development Server
 echo ====================================================
 echo.
-echo Access URL: http://localhost:8080
-echo.
-echo 💡 如需管理后台，请运行: bin\windows\start-admin.bat
-echo.
-echo Press Ctrl+C to stop server
+echo [INFO] Starting Hugo Server...
+echo   Content Directory: .content-vp-converted (VitePress syntax converted)
+echo   Content Watcher: Enabled (editing content/ will auto-convert)
+echo   Access: http://localhost:%PORT%
+echo   Press Ctrl+C to stop (will auto-cleanup background processes)
 echo.
 
-bin\windows\hugo.exe server --environment=%THEME% --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=8080 --buildDrafts --logLevel info
+REM Start Hugo (blocking foreground process)
+bin\windows\hugo.exe server --environment=%THEME% --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=%PORT% --buildDrafts --logLevel info
 if errorlevel 1 (
     echo.
     echo [ERROR] Hugo server failed to start
@@ -173,7 +214,19 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM Cleanup after Hugo exits
 echo.
-echo Server stopped
+echo Stopping development server...
+
+REM Stop content-watcher
+if exist .content-watcher.pid (
+    set /p WATCHER_PID=<.content-watcher.pid
+    echo   Stopping content watcher (PID: %WATCHER_PID%)...
+    taskkill /PID %WATCHER_PID% /F >nul 2>&1
+    del .content-watcher.pid
+)
+
+echo.
+echo [SUCCESS] Cleanup complete
 pause
-endlocal
+exit /b 0

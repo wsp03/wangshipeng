@@ -192,12 +192,23 @@ dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink 
 		echo "💡 当前主题未启用搜索功能"; \
 		echo ""; \
 	fi
+
+	@# 启动内容监听器（自动转换VitePress语法）
+	@echo "👁️  启动内容监听器..."
+	@$(MAKE) start-content-watcher --no-print-directory
+	@echo ""
+
 	@echo "🚀 启动 Hugo 开发服务器..."
 	@echo "   📂 内容目录: .content-vp-converted（VitePress 语法已转换）"
+	@echo "   💡 编辑 content/ 目录中的文件将自动触发转换和热重载"
 	@echo "   💡 如需管理后台，请运行: make dev-admin"
+	@echo "   💡 按 Ctrl+C 停止（会自动清理后台进程）"
 	@echo ""
-# @hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --templateMetrics   --templateMetricsHints
-	@hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --buildDrafts
+
+	@# 设置信号陷阱，确保退出时清理后台进程
+	@trap '$(MAKE) cleanup-dev --no-print-directory; exit' INT TERM; \
+	hugo server $(HUGO_ENV) --source=hugo-teek-site --contentDir=.content-vp-converted --bind=0.0.0.0 --port=$(FRONTEND_PORT) --buildDrafts; \
+	$(MAKE) cleanup-dev --no-print-directory
 
 
 # 启动配置中心服务
@@ -227,27 +238,38 @@ stop-config:
 		echo "✅ 服务已停止"; \
 	fi
 
-# 启动内容监听器（自动转换 VitePress 语法）（旧工具，待迁移）
+# 启动内容监听器（自动转换 VitePress 语法）
 start-content-watcher:
 	@echo "👁️  启动内容监听器..."
-	@if [ ! -f "$(BIN_DIR)/content-watcher" ]; then \
-		echo "⚠️  content-watcher 未找到，跳过启动"; \
-	else \
-		if [ -f .content-watcher.pid ]; then \
-			PID=$$(cat .content-watcher.pid); \
-			if kill -0 $$PID 2>/dev/null; then \
-				echo "⚠️  监听器已在运行 (PID: $$PID)，正在重启..."; \
-				kill $$PID 2>/dev/null || true; \
-				rm .content-watcher.pid; \
-			else \
-				echo "⚠️  发现过期的 PID 文件 (PID: $$PID)，正在清理..."; \
-				rm .content-watcher.pid; \
-			fi; \
+	@# 检查监听器是否已在运行
+	@if [ -f .content-watcher.pid ]; then \
+		PID=$$(cat .content-watcher.pid); \
+		if kill -0 $$PID 2>/dev/null; then \
+			echo "⚠️  监听器已在运行 (PID: $$PID)，跳过启动"; \
+			exit 0; \
+		else \
+			echo "🧹 清理过期的 PID 文件..."; \
+			rm .content-watcher.pid; \
 		fi; \
-		nohup $(BIN_DIR)/content-watcher $(CURDIR) > .content-watcher.log 2>&1 & echo $$! > .content-watcher.pid && \
-		sleep 1 && \
-		echo "✅ 内容监听器已启动（监听配置见 hugo.toml 的 params.development.watchDir）" && \
-		echo "📋 日志文件: .content-watcher.log"; \
+	fi
+	@# 检查二进制文件
+	@if [ ! -f "$(BIN_DIR)/content-watcher" ]; then \
+		echo "❌ content-watcher 未找到"; \
+		echo "   运行 'make install-tools' 编译工具"; \
+		exit 1; \
+	fi
+	@# 启动监听器
+	@nohup $(BIN_DIR)/content-watcher $(CURDIR) > .content-watcher.log 2>&1 & echo $$! > .content-watcher.pid
+	@sleep 1
+	@# 验证启动成功
+	@if kill -0 $$(cat .content-watcher.pid) 2>/dev/null; then \
+		echo "✅ 内容监听器已启动 (PID: $$(cat .content-watcher.pid))"; \
+		echo "   📋 日志文件: .content-watcher.log"; \
+		echo "   ⚙️  配置文件: hugo-teek-site/config/teek-plugins/content.toml"; \
+		echo "   💡 监听目录: content/, ../docs (见配置)"; \
+	else \
+		echo "❌ 监听器启动失败，查看日志: .content-watcher.log"; \
+		exit 1; \
 	fi
 
 # 停止内容监听器

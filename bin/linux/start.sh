@@ -162,25 +162,85 @@ fi
 
 # 5.8 微信文章分割（可选）
 echo ""
-echo "▶ [8/8] 处理微信专属内容..."
+echo "▶ [8/9] 处理微信专属内容..."
 bin/linux/hugo-teek-tools wechat || true  # 失败不退出
 
 # ============================================
-# 6. 启动 Hugo 服务
+# 6. 启动内容监听器
 # ============================================
 echo ""
+echo "▶ [9/9] 启动内容监听器..."
+echo "  监听目录: content/ (自动转换 VitePress 语法)"
+
+# 检查监听器是否已在运行
+if [ -f .content-watcher.pid ]; then
+    PID=$(cat .content-watcher.pid)
+    if kill -0 $PID 2>/dev/null; then
+        echo "  ⚠️  监听器已在运行 (PID: $PID)，跳过启动"
+    else
+        echo "  🧹 清理过期的 PID 文件..."
+        rm .content-watcher.pid
+    fi
+fi
+
+# 启动监听器（如果未运行）
+if [ ! -f .content-watcher.pid ]; then
+    if [ -f "bin/linux/content-watcher" ]; then
+        nohup bin/linux/content-watcher $(pwd) > .content-watcher.log 2>&1 & echo $! > .content-watcher.pid
+        sleep 1
+        if kill -0 $(cat .content-watcher.pid) 2>/dev/null; then
+            echo "  ✅ 内容监听器已启动 (PID: $(cat .content-watcher.pid))"
+            echo "  📋 日志文件: .content-watcher.log"
+        else
+            echo "  ❌ 监听器启动失败，查看日志: .content-watcher.log"
+        fi
+    else
+        echo "  ⚠️  content-watcher 未找到，跳过启动"
+        echo "  运行 'make install-tools' 编译工具"
+    fi
+fi
+
+# ============================================
+# 7. 启动 Hugo 服务
+# ============================================
+# 清理函数
+cleanup() {
+    echo ""
+    echo "🛑 停止开发服务器..."
+
+    # 停止内容监听器
+    if [ -f .content-watcher.pid ]; then
+        PID=$(cat .content-watcher.pid)
+        if kill -0 $PID 2>/dev/null; then
+            echo "  停止内容监听器 (PID: $PID)..."
+            kill $PID 2>/dev/null || true
+        fi
+        rm .content-watcher.pid
+    fi
+
+    echo "✅ 清理完成"
+    exit 0
+}
+
+# 设置信号陷阱
+trap cleanup INT TERM
+
+echo ""
 echo "=========================================="
-echo "启动 Hugo 服务"
+echo "启动 Hugo 开发服务器"
 echo "=========================================="
 echo ""
 echo "主题: $THEME"
 echo "端口: $PORT"
 echo "访问地址: http://localhost:$PORT"
 echo ""
-echo "按 Ctrl+C 停止服务"
+echo "🚀 启动中..."
+echo "  📂 内容目录: .content-vp-converted (VitePress 语法已转换)"
+echo "  👁️  内容监听: 已启用 (编辑 content/ 将自动转换)"
+echo "  💡 按 Ctrl+C 停止 (会自动清理后台进程)"
 echo ""
 
-# 启动 Hugo 开发服务器
+# 启动 Hugo 开发服务器（前台运行）
 bin/linux/hugo server \
     --environment="$THEME" \
     --source=hugo-teek-site \
@@ -189,3 +249,6 @@ bin/linux/hugo server \
     --port=$PORT \
     --buildDrafts \
     --logLevel=info
+
+# Hugo 退出后执行清理
+cleanup

@@ -52,7 +52,7 @@
   # 注意事项：
   #   - 文件变化时会自动触发 VitePress 语法转换
   #   - 防抖延迟默认 500ms（在 teektools.toml 配置）
-  watchDirs = ["content/docs", "../docs"]
+  watchDirs = ["content", "../docs"]
 
   # 示例配置 (Examples):
   # watchDirs = ["content"]  # 监听整个 content 目录
