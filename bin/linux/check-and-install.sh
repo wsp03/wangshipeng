@@ -35,6 +35,7 @@ TEMP_JSON=$(mktemp)
 REMOTE_VERSION=""
 HUGO_DOWNLOAD_URL=""
 TOOLS_DOWNLOAD_URL=""
+WATCHER_DOWNLOAD_URL=""
 
 echo "[*] Fetching latest download URLs from API..."
 if curl -sL -o "$TEMP_JSON" "$API_URL" 2>/dev/null; then
@@ -42,11 +43,13 @@ if curl -sL -o "$TEMP_JSON" "$API_URL" 2>/dev/null; then
     if command -v jq >/dev/null 2>&1; then
         HUGO_DOWNLOAD_URL=$(jq -r '."hugo-teek-tools".linux."hugo"' "$TEMP_JSON" 2>/dev/null || echo "")
         TOOLS_DOWNLOAD_URL=$(jq -r '."hugo-teek-tools".linux."hugo-teek-tools"' "$TEMP_JSON" 2>/dev/null || echo "")
+        WATCHER_DOWNLOAD_URL=$(jq -r '."hugo-teek-tools".linux."content-watcher"' "$TEMP_JSON" 2>/dev/null || echo "")
         VERSION_STRING=$(jq -r '."hugo-teek-tools".version' "$TEMP_JSON" 2>/dev/null || echo "")
     else
         # Fallback: use grep/sed for JSON parsing (less reliable but works without jq)
         HUGO_DOWNLOAD_URL=$(grep -o '"linux"[[:space:]]*:[[:space:]]*{[^}]*"hugo"[[:space:]]*:[[:space:]]*"[^"]*"' "$TEMP_JSON" | grep -o '"hugo"[[:space:]]*:[[:space:]]*"[^"]*"' | sed 's/.*"\([^"]*\)".*/\1/')
         TOOLS_DOWNLOAD_URL=$(grep -o '"linux"[[:space:]]*:[[:space:]]*{[^}]*"hugo-teek-tools"[[:space:]]*:[[:space:]]*"[^"]*"' "$TEMP_JSON" | grep -o '"hugo-teek-tools"[[:space:]]*:[[:space:]]*"[^"]*"' | sed 's/.*"\([^"]*\)".*/\1/')
+        WATCHER_DOWNLOAD_URL=$(grep -o '"linux"[[:space:]]*:[[:space:]]*{[^}]*"content-watcher"[[:space:]]*:[[:space:]]*"[^"]*"' "$TEMP_JSON" | grep -o '"content-watcher"[[:space:]]*:[[:space:]]*"[^"]*"' | sed 's/.*"\([^"]*\)".*/\1/')
         VERSION_STRING=$(grep -o '"version"[[:space:]]*:[[:space:]]*"[^"]*"' "$TEMP_JSON" | head -1 | sed 's/.*"\([^"]*\)".*/\1/')
     fi
 
@@ -74,6 +77,12 @@ fi
 if [ -z "$TOOLS_DOWNLOAD_URL" ]; then
     echo "[ERROR] Could not get hugo-teek-tools download URL"
     exit 1
+fi
+
+# content-watcher URL is optional (backward compatibility with old versions)
+if [ -z "$WATCHER_DOWNLOAD_URL" ]; then
+    echo "[WARN] Could not get content-watcher download URL (may be old version)"
+    WATCHER_DOWNLOAD_URL=""
 fi
 
 echo ""
@@ -200,6 +209,45 @@ if [ ! -f "$HUGO_PATH" ]; then
     fi
 else
     echo "[OK] hugo exists"
+fi
+
+echo ""
+
+# ====================================================
+# Check and download content-watcher
+# ====================================================
+
+WATCHER_PATH="$BIN_DIR/content-watcher"
+
+if [ -n "$WATCHER_DOWNLOAD_URL" ]; then
+    if [ ! -f "$WATCHER_PATH" ]; then
+        echo "[*] Downloading content-watcher..."
+        echo ""
+        echo "    +----------------------------------------------------------+"
+        echo "    | URL: $WATCHER_DOWNLOAD_URL"
+        echo "    +----------------------------------------------------------+"
+        echo ""
+
+        if curl -L --progress-bar -o "$WATCHER_PATH" "$WATCHER_DOWNLOAD_URL" 2>/dev/null; then
+            FILE_SIZE=$(stat -f%z "$WATCHER_PATH" 2>/dev/null || stat -c%s "$WATCHER_PATH" 2>/dev/null || echo "0")
+            if [ "$FILE_SIZE" -gt 10240 ]; then
+                chmod +x "$WATCHER_PATH"
+                echo ""
+                echo "[OK] content-watcher downloaded"
+                SIZE_MB=$((FILE_SIZE / 1048576))
+                echo "     File size: ${SIZE_MB} MB"
+            else
+                echo "[WARN] content-watcher download failed or file too small"
+                rm -f "$WATCHER_PATH"
+            fi
+        else
+            echo "[WARN] content-watcher download failed (optional tool)"
+        fi
+    else
+        echo "[OK] content-watcher exists"
+    fi
+else
+    echo "[INFO] content-watcher not available in this version"
 fi
 
 echo ""

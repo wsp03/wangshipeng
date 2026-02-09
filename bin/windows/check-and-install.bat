@@ -35,14 +35,16 @@ set "TEMP_JSON=%TEMP%\download-list-%RANDOM%.json"
 set "REMOTE_VERSION="
 set "HUGO_DOWNLOAD_URL="
 set "TOOLS_DOWNLOAD_URL="
+set "WATCHER_DOWNLOAD_URL="
 
 echo [*] Fetching latest download URLs from API...
 curl -sL -o "%TEMP_JSON%" "%API_URL%" 2>nul
 if exist "%TEMP_JSON%" (
     REM Parse JSON using PowerShell
-    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo.exe'"') do set "HUGO_DOWNLOAD_URL=%%i"
-    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo-teek-tools.exe'"') do set "TOOLS_DOWNLOAD_URL=%%i"
-    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.version"') do set "VERSION_STRING=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo.exe'"') do set "HUGO_DOWNLOAD_URL=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo-teek-tools.exe'"') do set "TOOLS_DOWNLOAD_URL=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.win.'content-watcher.exe'"') do set "WATCHER_DOWNLOAD_URL=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.version"') do set "VERSION_STRING=%%i"
 
     REM Extract version number from "hugo-teek-tools version 1.59 (commit: ...)"
     for /f "tokens=3" %%b in ("!VERSION_STRING!") do (
@@ -67,6 +69,12 @@ if not defined HUGO_DOWNLOAD_URL (
 if not defined TOOLS_DOWNLOAD_URL (
     echo [ERROR] Could not get hugo-teek-tools download URL
     exit /b 1
+)
+
+REM content-watcher URL is optional (backward compatibility with old versions)
+if not defined WATCHER_DOWNLOAD_URL (
+    echo [WARN] Could not get content-watcher download URL ^(may be old version^)
+    set "WATCHER_DOWNLOAD_URL="
 )
 
 echo.
@@ -194,6 +202,45 @@ if not exist "%HUGO_PATH%" (
     )
 ) else (
     echo [OK] hugo.exe exists
+)
+
+echo.
+
+REM ====================================================
+REM Check and download content-watcher.exe
+REM ====================================================
+
+set "WATCHER_PATH=%BIN_DIR%\content-watcher.exe"
+
+if defined WATCHER_DOWNLOAD_URL (
+    if not exist "%WATCHER_PATH%" (
+        echo [*] Downloading content-watcher.exe...
+        echo.
+        echo    +----------------------------------------------------------+
+        echo    ^| URL: %WATCHER_DOWNLOAD_URL%
+        echo    +----------------------------------------------------------+
+        echo.
+        curl -L --progress-bar -o "%WATCHER_PATH%" "%WATCHER_DOWNLOAD_URL%" 2>nul
+        if exist "%WATCHER_PATH%" (
+            for %%A in ("%WATCHER_PATH%") do (
+                if %%~zA GTR 10240 (
+                    echo.
+                    echo [OK] content-watcher.exe downloaded
+                    set /a "SIZE_MB=%%~zA / 1048576"
+                    echo      File size: !SIZE_MB! MB
+                ) else (
+                    echo [WARN] content-watcher.exe download failed or file too small
+                    del "%WATCHER_PATH%" 2>nul
+                )
+            )
+        ) else (
+            echo [WARN] content-watcher.exe download failed ^(optional tool^)
+        )
+    ) else (
+        echo [OK] content-watcher.exe exists
+    )
+) else (
+    echo [INFO] content-watcher not available in this version
 )
 
 echo.
