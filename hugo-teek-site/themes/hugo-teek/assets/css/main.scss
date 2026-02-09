@@ -568,6 +568,48 @@ textarea {
 }
 
 // ========================================
+// 📋 清单页面居中布局
+// 让清单页面内容整体居中显示
+// ========================================
+.main-content > .list-page {
+  width: 100%;
+  max-width: 900px; // ◀️ 居中页面最大宽度，保持舒适的阅读体验
+  margin: 2rem auto;
+  padding: 0 1rem;
+
+  .list-header {
+    text-align: center; // ◀️ 标题居中
+    margin-bottom: 2.5rem;
+
+    .list-title {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .list-description {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+  }
+
+  .post-list {
+    width: 100%;
+  }
+
+  // 📱 移动端适配
+  @media (max-width: 768px) {
+    margin: 1rem auto;
+    padding: 0 0.75rem;
+
+    .list-header {
+      .list-title {
+        font-size: 1.5rem;
+      }
+    }
+  }
+}
+
+// ========================================
 // 🎯 居中页面布局样式（标签页、分类页、清单页、关于页等）
 // 内容居中显示，无侧边栏
 // ========================================
