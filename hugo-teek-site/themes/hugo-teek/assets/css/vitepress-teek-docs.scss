@@ -8,61 +8,81 @@
   h1, h2, h3, h4, h5, h6 {
     scroll-margin-top: calc(var(--vp-nav-height, 64px) + var(--vp-layout-top-height, 0px) + 120px);
   }
-  
-  // 📸 文章图片样式 - 重构文档落地页的图片样式，避免父级影响
-  img,
-  .docs-article__body img { // ◀️ 确保覆盖docs.css中的图片样式
-    display: block;
-    margin: 16px auto; // ◀️ 增加上下间距
-    border: none; // ◀️ 彻底移除边框，确保没有白色边框
-    outline: none; // ◀️ 初始状态没有轮廓线
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), // ◀️ 上下左右添加阴影色
-                0 -4px 12px rgba(0, 0, 0, 0.15),
-                4px 0 12px rgba(0, 0, 0, 0.15),
-                -4px 0 12px rgba(0, 0, 0, 0.15) ;
-    transition: all 0.2s ease-out; // ◀️ 使用更平滑的过渡曲线
-    width: auto; // ◀️ 确保宽度自适应
-    height: auto; // ◀️ 确保高度自适应
-    padding: 0; // ◀️ 移除内边距
-    box-sizing: border-box; // ◀️ 确保边框和内边距包含在尺寸内
-    position: relative; // ◀️ 确保定位正常
-    z-index: 1; // ◀️ 确保图片在正常层级
-    border-radius: 9px; // ◀️ 添加圆角
-  }
-  
-  // 🎨 全局图片样式悬停效果 - 显示边框，移除阴影
-  img:hover,
-  .docs-article__body img:hover { // ◀️ 确保覆盖docs.css中的图片悬停样式
-    border: none; // ◀️ 保持无边框
-    box-shadow: none; // ◀️ 悬停时移除阴影
-    outline: 2px solid #3364ea; // ◀️ 悬停时使用outline显示边框，outline不影响布局
-    z-index: 2; // ◀️ 悬停时提高层级
-    border-top-left-radius: 9px; // ◀️ 左上角圆角
-    border-top-right-radius: 9px; // ◀️  右上角圆角
-    border-bottom-left-radius: 9px; // ◀️ 左下角圆角
-    border-bottom-right-radius: 9px; // ◀️ 右下角圆角
-  }
-  
-  // 🌆 暗色模式下的全局图片样式
-  .dark-mode img,
-  .dark-mode .docs-article__body img { // ◀️ 确保覆盖docs.css中的暗色模式图片样式
-    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15), // ◀️ 添加阴影色
-                0 -4px 12px rgba(255, 255, 255, 0.15),
-                4px 0 12px rgba(255, 255, 255, 0.15),
-                -4px 0 12px rgba(255, 255, 255, 0.15);
-  }
-  
-  // 🌆 暗色模式下的全局图片样式悬停效果
-  .dark-mode img:hover,
-  .dark-mode .docs-article__body img:hover { // ◀️ 确保覆盖docs.css中的暗色模式图片悬停样式
-    border: none; // ◀️ 保持无边框
-    outline: 2px solid #a855f7; // ◀️ 暗色模式下悬停使用outline显示边框
-    box-shadow: none; // ◀️ 悬停时移除阴影
-    border-top-left-radius: 8px; // ◀️ 左上角圆角
-    border-top-right-radius: 8px; // ◀️ 右上角圆角
-    border-bottom-left-radius: 8px; // ◀️ 左下角圆角
-    border-bottom-right-radius: 8px; // ◀️ 右下角圆角
-  }
+}
+
+// 📸 文章图片样式 - 重构文档落地页的图片样式，避免父级影响
+/* 使用 确保覆盖 _vitepress-enhancements.scss 中的样式 */
+.tk-doc-content img,
+.vp-doc img,
+.VPDoc img,
+.content-container img,
+.docs-article__body img,
+.vp-doc .content-container img,
+.VPDoc .content-container img { /* ◀️ 确保覆盖docs.css中的图片样式 */
+  display: block;
+  margin: 16px auto; /* ◀️ 增加上下间距 */
+  border: none; /* ◀️ 彻底移除边框，确保没有白色边框 */
+  outline: none; /* ◀️ 初始状态没有轮廓线 */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15),
+              0 -4px 12px rgba(0, 0, 0, 0.15),
+              4px 0 12px rgba(0, 0, 0, 0.15),
+              -4px 0 12px rgba(0, 0, 0, 0.15); /* ◀️ 上下左右添加阴影色 */
+  transition: all 0.2s ease-out; /* ◀️ 使用更平滑的过渡曲线 */
+  /* 注意：不设置 width/height，允许用户通过内联样式自定义图片尺寸 */
+  padding: 0; /* ◀️ 移除内边距 */
+  box-sizing: border-box; /* ◀️ 确保边框和内边距包含在尺寸内 */
+  position: relative; /* ◀️ 确保定位正常 */
+  z-index: 1; /* ◀️ 确保图片在正常层级 */
+  border-radius: 9px; /* ◀️ 添加圆角 */
+}
+
+// 🎨 全局图片样式悬停效果 - 显示边框，移除阴影
+.tk-doc-content img:hover,
+.vp-doc img:hover,
+.VPDoc img:hover,
+.content-container img:hover,
+.docs-article__body img:hover,
+.vp-doc .content-container img:hover,
+.VPDoc .content-container img:hover { /* ◀️ 确保覆盖docs.css中的图片悬停样式 */
+  border: none; /* ◀️ 保持无边框 */
+  box-shadow: none; /* ◀️ 悬停时移除阴影 */
+  outline: 2px solid #3364ea; /* ◀️ 悬停时使用outline显示边框，outline不影响布局 */
+  z-index: 2; /* ◀️ 悬停时提高层级 */
+  border-top-left-radius: 9px; /* ◀️ 左上角圆角 */
+  border-top-right-radius: 9px; /* ◀️  右上角圆角 */
+  border-bottom-left-radius: 9px; /* ◀️ 左下角圆角 */
+  border-bottom-right-radius: 9px; /* ◀️ 右下角圆角 */
+}
+
+// 🌆 暗色模式下的全局图片样式
+.dark-mode .tk-doc-content img,
+.dark-mode .vp-doc img,
+.dark-mode .VPDoc img,
+.dark-mode .content-container img,
+.dark-mode .docs-article__body img,
+.dark-mode .vp-doc .content-container img,
+.dark-mode .VPDoc .content-container img { /* ◀️ 确保覆盖docs.css中的暗色模式图片样式 */
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15),
+              0 -4px 12px rgba(255, 255, 255, 0.15),
+              4px 0 12px rgba(255, 255, 255, 0.15),
+              -4px 0 12px rgba(255, 255, 255, 0.15); /* ◀️ 添加阴影色 */
+}
+
+// 🌆 暗色模式下的全局图片样式悬停效果
+.dark-mode .tk-doc-content img:hover,
+.dark-mode .vp-doc img:hover,
+.dark-mode .VPDoc img:hover,
+.dark-mode .content-container img:hover,
+.dark-mode .docs-article__body img:hover,
+.dark-mode .vp-doc .content-container img:hover,
+.dark-mode .VPDoc .content-container img:hover { /* ◀️ 确保覆盖docs.css中的暗色模式图片悬停样式 */
+  border: none; /* ◀️ 保持无边框 */
+  outline: 2px solid #a855f7; /* ◀️ 暗色模式下悬停使用outline显示边框 */
+  box-shadow: none; /* ◀️ 悬停时移除阴影 */
+  border-top-left-radius: 8px; /* ◀️ 左上角圆角 */
+  border-top-right-radius: 8px; /* ◀️ 右上角圆角 */
+  border-bottom-left-radius: 8px; /* ◀️ 左下角圆角 */
+  border-bottom-right-radius: 8px; /* ◀️ 右下角圆角 */
 }
 
 // 确保所有图片容器都允许阴影显示
