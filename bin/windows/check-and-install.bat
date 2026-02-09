@@ -41,10 +41,10 @@ echo [*] Fetching latest download URLs from API...
 curl -sL -o "%TEMP_JSON%" "%API_URL%" 2>nul
 if exist "%TEMP_JSON%" (
     REM Parse JSON using PowerShell
-    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo.exe'"') do set "HUGO_DOWNLOAD_URL=%%i"
-    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo-teek-tools.exe'"') do set "TOOLS_DOWNLOAD_URL=%%i"
-    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.win.'content-watcher.exe'"') do set "WATCHER_DOWNLOAD_URL=%%i"
-    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' ^| ConvertFrom-Json; $json.'hugo-teek-tools'.version"') do set "VERSION_STRING=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo.exe'"') do set "HUGO_DOWNLOAD_URL=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo-teek-tools.exe'"') do set "TOOLS_DOWNLOAD_URL=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'content-watcher.exe'"') do set "WATCHER_DOWNLOAD_URL=%%i"
+    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.version"') do set "VERSION_STRING=%%i"
 
     REM Extract version number from "hugo-teek-tools version 1.59 (commit: ...)"
     for /f "tokens=3" %%b in ("!VERSION_STRING!") do (
