@@ -41,8 +41,8 @@ echo   ROOT_DIR=%ROOT_DIR%
 echo.
 
 if not defined HUGO_TEEK_PORT (
-    echo [ERROR] HUGO_TEEK_PORT not set, using default 8888
-    set "HUGO_TEEK_PORT=8888"
+    echo [ERROR] HUGO_TEEK_PORT not set, using default 9888
+    set "HUGO_TEEK_PORT=9888"
 )
 
 if not defined HUGO_TEEK_MODE (
@@ -185,6 +185,8 @@ echo Press Ctrl+C to stop both servers
 echo.
 
 REM Start frontend (blocking)
+echo Setting frontend API backend...
+set "VITE_API_BACKEND=http://localhost:%HUGO_TEEK_PORT%"
 cd admin-frontend
 if errorlevel 1 (
     echo [ERROR] Cannot enter admin-frontend directory
