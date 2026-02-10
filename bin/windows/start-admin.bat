@@ -5,7 +5,7 @@ REM ====================================================
 REM Starts both backend and frontend development servers
 REM ====================================================
 
-setlocal
+setlocal enabledelayedexpansion
 
 REM Navigate to project root
 set SCRIPT_DIR=%~dp0
@@ -32,6 +32,24 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM Verify critical environment variables
+echo.
+echo Environment Configuration:
+echo   HUGO_TEEK_PORT=%HUGO_TEEK_PORT%
+echo   HUGO_TEEK_MODE=%HUGO_TEEK_MODE%
+echo   ROOT_DIR=%ROOT_DIR%
+echo.
+
+if not defined HUGO_TEEK_PORT (
+    echo [ERROR] HUGO_TEEK_PORT not set, using default 8888
+    set "HUGO_TEEK_PORT=8888"
+)
+
+if not defined HUGO_TEEK_MODE (
+    echo [ERROR] HUGO_TEEK_MODE not set, using default debug
+    set "HUGO_TEEK_MODE=debug"
+)
+
 echo.
 echo ====================================================
 echo Check Dependencies
@@ -56,6 +74,23 @@ if not exist "%SCRIPT_DIR%hugo-teek-tools.exe" (
 )
 
 echo [OK] hugo-teek-tools.exe found
+echo.
+
+REM Verify hugo-teek-tools.exe can run
+"%SCRIPT_DIR%hugo-teek-tools.exe" --version >nul 2>nul
+if errorlevel 1 (
+    echo [ERROR] hugo-teek-tools.exe cannot be executed
+    echo.
+    echo Possible reasons:
+    echo   1. Antivirus blocking the executable
+    echo   2. Corrupted download
+    echo   3. Incompatible Windows version
+    echo.
+    pause
+    exit /b 1
+)
+
+echo [OK] hugo-teek-tools.exe is executable
 echo.
 
 REM Check if Node.js is installed
@@ -109,13 +144,32 @@ echo Starting Backend Server
 echo ====================================================
 echo.
 
-REM Start backend in a new window (non-blocking)
+REM Create temporary batch file to avoid quote nesting issues
+set "BACKEND_SCRIPT=%TEMP%\hugo-teek-backend-start.bat"
+echo @echo off > "%BACKEND_SCRIPT%"
+echo cd /d "%ROOT_DIR%" >> "%BACKEND_SCRIPT%"
+echo "%SCRIPT_DIR%hugo-teek-tools.exe" server --port %HUGO_TEEK_PORT% --mode %HUGO_TEEK_MODE% ^> ".config-server.log" 2^>^&1 >> "%BACKEND_SCRIPT%"
+
 echo Starting backend on port %HUGO_TEEK_PORT%...
-start "Hugo Teek Backend" /min cmd /c "cd /d "%ROOT_DIR%" && "%SCRIPT_DIR%hugo-teek-tools.exe" server --port %HUGO_TEEK_PORT% --mode %HUGO_TEEK_MODE%"
+start "Hugo Teek Backend" /min cmd /c "%BACKEND_SCRIPT%"
 
 REM Wait for backend to start
 echo Waiting for backend to start...
 timeout /t 3 /nobreak >nul
+
+REM Check if backend is running
+netstat -ano | findstr ":%HUGO_TEEK_PORT%" | findstr "LISTENING" >nul 2>&1
+if errorlevel 1 (
+    echo.
+    echo [ERROR] Backend failed to start
+    echo.
+    echo Please check the log file: .config-server.log
+    echo.
+    type ".config-server.log" 2>nul
+    echo.
+    pause
+    exit /b 1
+)
 
 echo [OK] Backend started: http://localhost:%HUGO_TEEK_PORT%
 echo.
@@ -132,17 +186,37 @@ echo.
 
 REM Start frontend (blocking)
 cd admin-frontend
+if errorlevel 1 (
+    echo [ERROR] Cannot enter admin-frontend directory
+    pause
+    exit /b 1
+)
+
+echo Starting Vite development server...
 call npm run dev
 
-REM Cleanup on exit
+REM This line will only be reached if npm dev exits
+cd ..
+
+REM Cleanup on exit (triggered by Ctrl+C)
 echo.
 echo Stopping servers...
 
-REM Kill backend server
-for /f "tokens=5" %%a in ('netstat -aon ^| findstr :%HUGO_TEEK_PORT% ^| findstr LISTENING') do (
-    echo Killing backend process %%a...
+REM Kill backend server by port
+for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":%HUGO_TEEK_PORT%" ^| findstr "LISTENING"') do (
+    echo Stopping backend process %%a...
     taskkill /F /PID %%a >nul 2>nul
 )
+
+REM Also kill hugo-teek-tools.exe if still running
+tasklist | findstr /I "hugo-teek-tools.exe" >nul 2>nul
+if not errorlevel 1 (
+    echo Stopping hugo-teek-tools.exe...
+    taskkill /F /IM hugo-teek-tools.exe >nul 2>nul
+)
+
+REM Clean up temporary files
+if exist "%BACKEND_SCRIPT%" del "%BACKEND_SCRIPT%" >nul 2>nul
 
 echo [OK] Servers stopped
 pause
