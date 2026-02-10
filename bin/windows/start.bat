@@ -176,22 +176,47 @@ if exist "%PID_FILE%" (
 
 REM Start content-watcher if binary exists
 if exist "bin\windows\content-watcher.exe" (
-    REM Use PowerShell to start process and capture PID (similar to Linux nohup & $!)
-    for /f "delims=" %%i in ('powershell -Command "$p = Start-Process -FilePath \"bin\\windows\\content-watcher.exe\" -ArgumentList \"\"\"%CD%\"\"\" -RedirectStandardOutput \".content-watcher.log\" -RedirectStandardError \".content-watcher.log\" -WindowStyle Hidden -PassThru; $p.Id"') do (
-        set WATCHER_PID=%%i
+    echo   Working Directory: %ROOT_DIR%
+    echo   Executable: %ROOT_DIR%\bin\windows\content-watcher.exe
+    echo   Log File: %ROOT_DIR%\.content-watcher.log
+    echo.
+
+    REM Use start /B to run in background without creating a new window
+    REM Pass project root directory as argument (don't rely on default value)
+    start /B "" "%ROOT_DIR%\bin\windows\content-watcher.exe" "%ROOT_DIR%" > "%ROOT_DIR%\.content-watcher.log" 2>&1
+
+    REM Wait for process to start
+    timeout /t 2 /nobreak >nul 2>&1
+
+    REM Find content-watcher process PID
+    set "WATCHER_PID="
+    for /f "tokens=2" %%i in ('tasklist /FI "IMAGENAME eq content-watcher.exe" /NH 2^>nul ^| findstr /R "^content-watcher"') do (
+        set "WATCHER_PID=%%i"
+        goto :found_watcher_pid
     )
 
-    REM Wait a moment for process to start
-    timeout /t 1 /nobreak >nul 2>&1
-
-    REM Verify process is running
-    tasklist /FI "PID eq !WATCHER_PID!" 2>nul | find /I /N "!WATCHER_PID!" >nul
-    if not errorlevel 1 (
-        echo !WATCHER_PID! > %PID_FILE%
-        echo   [SUCCESS] Content watcher started (PID: !WATCHER_PID!)
-        echo   Log file: .content-watcher.log
+    :found_watcher_pid
+    if defined WATCHER_PID (
+        REM Verify process is actually running
+        tasklist /FI "PID eq !WATCHER_PID!" 2>nul | find /I "!WATCHER_PID!" >nul 2>&1
+        if not errorlevel 1 (
+            echo !WATCHER_PID! > %PID_FILE%
+            echo   [SUCCESS] Content watcher started (PID: !WATCHER_PID!)
+            echo   Log file: .content-watcher.log
+            echo.
+            REM Show first few lines of log to verify successful startup
+            echo   Watcher output:
+            type .content-watcher.log 2>nul | findstr /N "^" | findstr "^[1-9]:" 2>nul
+            echo.
+        ) else (
+            echo   [ERROR] Content watcher process not found after startup
+            echo   Check log: .content-watcher.log
+            if exist .content-watcher.log type .content-watcher.log
+        )
     ) else (
-        echo   [WARNING] Failed to start content-watcher, see log: .content-watcher.log
+        echo   [ERROR] Failed to start content-watcher
+        echo   Check log: .content-watcher.log
+        if exist .content-watcher.log type .content-watcher.log
     )
 ) else (
     echo   [WARNING] content-watcher.exe not found, skipping...
