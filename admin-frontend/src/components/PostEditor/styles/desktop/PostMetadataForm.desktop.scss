@@ -2,7 +2,7 @@
  * PostMetadataForm 桌面端样式
  */
 
-@import '../common/variables.scss';
+@use '../common/variables.scss' as *;
 
 /* ========== 通用样式 ========== */
 .field-hint {

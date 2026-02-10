@@ -3,7 +3,8 @@
 // 主题切换和配置相关的设计系统
 // ================================================
 
-@import './variables.scss';
+@use './variables.scss' as *;
+@forward './variables.scss';
 
 // ============================================
 // Theme Card Design Tokens
@@ -155,7 +156,7 @@ $theme-hero-subtitle-size: $text-base;
 // Utilities - Theme Grid
 // ============================================
 
-.theme-grid {
+@mixin theme-grid {
   display: grid;
   grid-template-columns: repeat($theme-grid-columns-desktop, 1fr);
   gap: $theme-grid-gap;
@@ -167,4 +168,8 @@ $theme-hero-subtitle-size: $text-base;
   @media (max-width: $breakpoint-sm) {
     grid-template-columns: repeat($theme-grid-columns-mobile, 1fr);
   }
+}
+
+.theme-grid {
+  @include theme-grid;
 }

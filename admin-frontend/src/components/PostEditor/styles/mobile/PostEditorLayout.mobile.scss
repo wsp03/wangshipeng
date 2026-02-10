@@ -2,7 +2,7 @@
  * PostEditorLayout 移动端样式
  */
 
-@import '../common/variables.scss';
+@use '../common/variables.scss' as *;
 
 /* ========== 移动端顶部操作栏 ========== */
 .mobile-header {

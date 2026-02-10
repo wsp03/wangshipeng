@@ -164,7 +164,7 @@ onMounted(() => {
 </script>
 
 <style scoped lang="scss">
-@import '@/assets/styles/theme-system.scss';
+@use '@/assets/styles/theme-system.scss' as *;
 
 .theme-switch-page {
   padding: $spacing-6;

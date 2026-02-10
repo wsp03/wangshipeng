@@ -6,6 +6,14 @@ import { resolve } from 'path'
 export default defineConfig({
   plugins: [vue()],
   base: '/admin/',
+  css: {
+    preprocessorOptions: {
+      scss: {
+        api: 'modern-compiler',
+        silenceDeprecations: ['legacy-js-api', 'slash-div']
+      }
+    }
+  },
   server: {
     port: 5173,
     // 对于 Vite 6：

@@ -169,7 +169,7 @@ watch(
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/theme-system.scss';
+@use '@/assets/styles/theme-system.scss' as *;
 
 :deep(.theme-preview-modal) {
   .el-dialog__header {

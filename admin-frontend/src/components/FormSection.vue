@@ -64,8 +64,9 @@ const toggleCollapse = () => {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
-@import '@/assets/styles/form-system.scss';
+@use 'sass:color';
+@use '@/assets/styles/variables.scss' as *;
+@use '@/assets/styles/form-system.scss' as *;
 
 .form-section {
   background: $form-section-bg;
@@ -76,7 +77,7 @@ const toggleCollapse = () => {
   transition: all 150ms ease-out;
 
   &:hover {
-    border-color: darken($form-section-border, 5%);
+    border-color: color.adjust($form-section-border, $lightness: -5%);
   }
 
   &.is-collapsible {

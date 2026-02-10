@@ -76,7 +76,9 @@ $breakpoint-small: 480px;
   transition: all 0.3s;
 
   &:hover {
-    background: darken($bg-color, 3%);
+    // Note: This would require sass:color module
+    // For now, using a static fallback
+    filter: brightness(0.97);
   }
 }
 

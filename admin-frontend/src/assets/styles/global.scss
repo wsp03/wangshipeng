@@ -2,8 +2,9 @@
 // Hugo Teek Admin - Global Styles
 // ================================================
 
-@import './variables.scss';
-@import './mixins.scss';
+@use 'sass:color';
+@use './variables.scss' as *;
+@use './mixins.scss' as *;
 
 // ============================================
 // Google Fonts 导入
@@ -282,7 +283,7 @@ code {
   background: linear-gradient(
     90deg,
     $bg-secondary 0%,
-    lighten($bg-secondary, 2%) 50%,
+    color.adjust($bg-secondary, $lightness: 2%) 50%,
     $bg-secondary 100%
   );
   background-size: 200% 100%;

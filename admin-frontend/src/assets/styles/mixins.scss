@@ -2,7 +2,9 @@
 // Hugo Teek Admin - SCSS Mixins
 // ================================================
 
-@import './variables.scss';
+@use 'sass:color';
+@use './variables.scss' as *;
+@use './form-system.scss' as *;
 
 // ============================================
 // 响应式断点 Mixins
@@ -120,7 +122,7 @@
     border-radius: $radius-full;
 
     &:hover {
-      background: darken($thumb-color, 10%);
+      background: color.adjust($thumb-color, $lightness: -10%);
     }
   }
 }
@@ -217,8 +219,6 @@
 // Form System Mixins
 // ============================================
 
-@import './form-system.scss';
-
 // Form section card style
 @mixin form-section {
   background: $form-section-bg;
@@ -229,7 +229,7 @@
   transition: all $transition-fast $ease-out;
 
   &:hover {
-    border-color: darken($form-section-border, 5%);
+    border-color: color.adjust($form-section-border, $lightness: -5%);
   }
 }
 

@@ -78,8 +78,8 @@ defineProps({
 </script>
 
 <style scoped lang="scss">
-@import '@/assets/styles/variables.scss';
-@import '@/assets/styles/mixins.scss';
+@use '@/assets/styles/variables.scss' as *;
+@use '@/assets/styles/mixins.scss' as *;
 
 .skeleton-wrapper {
   width: 100%;

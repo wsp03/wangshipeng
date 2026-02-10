@@ -63,8 +63,8 @@ const iconComponent = computed(() => {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
-@import '@/assets/styles/form-system.scss';
+@use '@/assets/styles/variables.scss' as *;
+@use '@/assets/styles/form-system.scss' as *;
 
 .form-hint-enhanced {
   display: flex;

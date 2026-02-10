@@ -264,7 +264,8 @@ const handleNotify = () => {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
+@use 'sass:color';
+@use '@/assets/styles/variables.scss' as *;
 
 .coming-soon-enhanced {
   display: flex;
@@ -469,7 +470,7 @@ const handleNotify = () => {
     transition: all 150ms ease-out;
 
     &:hover {
-      background: darken($bg-secondary, 3%);
+      background: color.adjust($bg-secondary, $lightness: -3%);
       transform: translateY(-2px);
     }
 

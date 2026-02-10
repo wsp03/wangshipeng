@@ -96,7 +96,8 @@ const switchDevice = (device) => {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
+@use 'sass:color';
+@use '@/assets/styles/variables.scss' as *;
 
 .preview-card {
   background: $bg-secondary;
@@ -260,7 +261,7 @@ const switchDevice = (device) => {
     border-radius: 4px;
 
     &:hover {
-      background: darken($border-default, 10%);
+      background: color.adjust($border-default, $lightness: -10%);
     }
   }
 }

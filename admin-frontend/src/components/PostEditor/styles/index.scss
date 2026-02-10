@@ -18,14 +18,14 @@
  */
 
 // 导入公共变量和 Mixin
-@import './common/variables.scss';
+@use './common/variables.scss' as *;
 
 // 导入桌面端样式
-@import './desktop/PostEditorLayout.desktop.scss';
-@import './desktop/PostMetadataForm.desktop.scss';
-@import './desktop/PostContentEditor.desktop.scss';
+@forward './desktop/PostEditorLayout.desktop.scss';
+@forward './desktop/PostMetadataForm.desktop.scss';
+@forward './desktop/PostContentEditor.desktop.scss';
 
 // 导入移动端样式
-@import './mobile/PostEditorLayout.mobile.scss';
-@import './mobile/PostMetadataForm.mobile.scss';
-@import './mobile/PostContentEditor.mobile.scss';
+@forward './mobile/PostEditorLayout.mobile.scss';
+@forward './mobile/PostMetadataForm.mobile.scss';
+@forward './mobile/PostContentEditor.mobile.scss';

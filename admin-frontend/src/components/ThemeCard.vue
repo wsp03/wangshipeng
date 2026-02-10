@@ -162,7 +162,8 @@ const getFeatureType = (feature: string): string => {
 </script>
 
 <style scoped lang="scss">
-@import '@/assets/styles/theme-system.scss';
+@use 'sass:color';
+@use '@/assets/styles/theme-system.scss' as *;
 
 .theme-card {
   @include theme-card-base;
@@ -356,7 +357,7 @@ const getFeatureType = (feature: string): string => {
     &--default {
       color: $text-secondary;
       background: $bg-secondary;
-      &:hover { background: darken($bg-secondary, 5%); }
+      &:hover { background: color.adjust($bg-secondary, $lightness: -5%); }
     }
   }
 

@@ -2,8 +2,9 @@
 // Hugo Teek Admin - Element Plus Theme Override
 // ================================================
 
-@import './variables.scss';
-@import './mixins.scss';
+@use 'sass:color';
+@use './variables.scss' as *;
+@use './mixins.scss' as *;
 
 // ============================================
 // Element Plus CSS Variables Override
@@ -12,12 +13,12 @@
 :root {
   // 主题色
   --el-color-primary: #{$primary};
-  --el-color-primary-light-3: #{lighten($primary, 10%)};
-  --el-color-primary-light-5: #{lighten($primary, 20%)};
-  --el-color-primary-light-7: #{lighten($primary, 30%)};
-  --el-color-primary-light-8: #{lighten($primary, 40%)};
-  --el-color-primary-light-9: #{lighten($primary, 50%)};
-  --el-color-primary-dark-2: #{darken($primary, 10%)};
+  --el-color-primary-light-3: #{color.adjust($primary, $lightness: 10%)};
+  --el-color-primary-light-5: #{color.adjust($primary, $lightness: 20%)};
+  --el-color-primary-light-7: #{color.adjust($primary, $lightness: 30%)};
+  --el-color-primary-light-8: #{color.adjust($primary, $lightness: 40%)};
+  --el-color-primary-light-9: #{color.adjust($primary, $lightness: 50%)};
+  --el-color-primary-dark-2: #{color.adjust($primary, $lightness: -10%)};
 
   // 状态色
   --el-color-success: #{$success};
@@ -34,19 +35,19 @@
 
   // 边框色
   --el-border-color: #{$border-light};
-  --el-border-color-light: #{lighten($border-light, 3%)};
-  --el-border-color-lighter: #{lighten($border-light, 5%)};
-  --el-border-color-extra-light: #{lighten($border-light, 7%)};
+  --el-border-color-light: #{color.adjust($border-light, $lightness: 3%)};
+  --el-border-color-lighter: #{color.adjust($border-light, $lightness: 5%)};
+  --el-border-color-extra-light: #{color.adjust($border-light, $lightness: 7%)};
   --el-border-color-dark: #{$border-default};
   --el-border-color-darker: #{$border-dark};
 
   // 填充色
   --el-fill-color: #{$bg-secondary};
-  --el-fill-color-light: #{lighten($bg-secondary, 2%)};
-  --el-fill-color-lighter: #{lighten($bg-secondary, 4%)};
-  --el-fill-color-extra-light: #{lighten($bg-secondary, 6%)};
-  --el-fill-color-dark: #{darken($bg-secondary, 2%)};
-  --el-fill-color-darker: #{darken($bg-secondary, 4%)};
+  --el-fill-color-light: #{color.adjust($bg-secondary, $lightness: 2%)};
+  --el-fill-color-lighter: #{color.adjust($bg-secondary, $lightness: 4%)};
+  --el-fill-color-extra-light: #{color.adjust($bg-secondary, $lightness: 6%)};
+  --el-fill-color-dark: #{color.adjust($bg-secondary, $lightness: -2%)};
+  --el-fill-color-darker: #{color.adjust($bg-secondary, $lightness: -4%)};
   --el-fill-color-blank: #{$bg-card};
 
   // 背景色
@@ -437,7 +438,7 @@
       font-weight: $font-medium;
 
       &:hover {
-        background-color: darken($accent, 5%);
+        background-color: color.adjust($accent, $lightness: -5%);
       }
     }
   }

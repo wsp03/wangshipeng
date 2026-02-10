@@ -335,10 +335,10 @@ onMounted(() => {
 </script>
 
 <style lang="scss" scoped>
-@import '@/assets/styles/variables.scss';
-@import '@/assets/styles/mixins.scss';
-@import '@/assets/styles/form-system.scss';
-@import '@/assets/styles/theme-system.scss';
+@use '@/assets/styles/variables.scss' as *;
+@use '@/assets/styles/mixins.scss' as *;
+@use '@/assets/styles/form-system.scss' as *;
+@use '@/assets/styles/theme-system.scss' as *;
 
 .hugo-config-page {
   max-width: 1600px;

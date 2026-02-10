@@ -3,7 +3,7 @@
 // Enhanced form components styling tokens
 // ================================================
 
-@import './variables.scss';
+@use './variables.scss' as *;
 
 // ============================================
 // Form Grouping

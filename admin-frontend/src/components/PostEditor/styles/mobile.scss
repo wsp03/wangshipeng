@@ -3,7 +3,7 @@
  * 只包含移动端相关的样式，适用于移动端应用
  */
 
-@import './common/variables.scss';
-@import './mobile/PostEditorLayout.mobile.scss';
-@import './mobile/PostMetadataForm.mobile.scss';
-@import './mobile/PostContentEditor.mobile.scss';
+@use './common/variables.scss' as *;
+@forward './mobile/PostEditorLayout.mobile.scss';
+@forward './mobile/PostMetadataForm.mobile.scss';
+@forward './mobile/PostContentEditor.mobile.scss';

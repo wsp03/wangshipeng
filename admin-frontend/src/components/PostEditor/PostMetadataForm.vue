@@ -143,5 +143,5 @@ const handleImageError = (e) => {
 </script>
 
 <style lang="scss" scoped>
-@import './styles/index.scss';
+@use './styles/index.scss';
 </style>

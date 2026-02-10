@@ -2,7 +2,7 @@
  * PostEditorLayout 桌面端样式
  */
 
-@import '../common/variables.scss';
+@use '../common/variables.scss' as *;
 
 /* ========== 主容器 ========== */
 .post-editor-layout {

@@ -3,7 +3,7 @@
  * 只包含桌面端相关的样式，适用于桌面端应用
  */
 
-@import './common/variables.scss';
-@import './desktop/PostEditorLayout.desktop.scss';
-@import './desktop/PostMetadataForm.desktop.scss';
-@import './desktop/PostContentEditor.desktop.scss';
+@use './common/variables.scss' as *;
+@forward './desktop/PostEditorLayout.desktop.scss';
+@forward './desktop/PostMetadataForm.desktop.scss';
+@forward './desktop/PostContentEditor.desktop.scss';
