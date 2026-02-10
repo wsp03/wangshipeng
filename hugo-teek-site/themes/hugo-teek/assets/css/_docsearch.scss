@@ -91,6 +91,7 @@
   }
 }
 
+/* 🔗 搜索框快捷键样式 */
 .DocSearch-Button-Key {
   display: flex;
   align-items: center;
@@ -111,6 +112,14 @@
   &--pressed {
     box-shadow: var(--docsearch-key-pressed-shadow);
     transform: translate3d(0, 1px, 0);
+  }
+
+  /* ◀️ 第一个按键显示 Ctrl 文本 */
+  &:first-child::after {
+    content: "Ctrl";
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
   }
 }
 
