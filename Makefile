@@ -197,8 +197,10 @@ dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink 
 	fi
 
 	@# 启动内容监听器（自动转换VitePress语法）
-	@echo "👁️  启动内容监听器..."
-	@$(MAKE) start-content-watcher --no-print-directory
+	@$(MAKE) start-content-watcher --no-print-directory || true
+	@echo ""
+	@# 启动配置中心（幂等）
+	@$(MAKE) start-config --no-print-directory || true
 	@echo ""
 
 	@echo "🚀 启动 Hugo 开发服务器..."
@@ -216,21 +218,25 @@ dev: clean-ports check-version clean merge-config fix-frontmatter gen-permalink 
 
 # 启动配置中心服务
 start-config:
-	@echo "🚀 启动配置中心后端服务 (端口 $(BACKEND_PORT))..."
+	@echo "🔍 检查配置中心服务状态..."
 	@if [ -f .config-server.pid ]; then \
 		PID=$$(cat .config-server.pid); \
 		if kill -0 $$PID 2>/dev/null; then \
-			echo "⚠️  服务已在运行 (PID: $$PID)，正在重启..."; \
-			kill $$PID 2>/dev/null || true; \
-			rm .config-server.pid; \
+			echo "⚠️  配置中心已在运行 (PID: $$PID, 端口 $(BACKEND_PORT))，跳过启动"; \
 		else \
-			echo "⚠️  发现过期的 PID 文件 (PID: $$PID)，正在清理..."; \
+			echo "🧹 清理过期的 PID 文件..."; \
 			rm .config-server.pid; \
+			echo "🚀 启动配置中心服务 (端口 $(BACKEND_PORT))..."; \
+			nohup $(TOOLS_BIN) server --port $(BACKEND_PORT) > .config-server.log 2>&1 & echo $$! > .config-server.pid; \
+			sleep 1; \
+			echo "✅ 配置中心已启动 (PID: $$(cat .config-server.pid))"; \
 		fi; \
+	else \
+		echo "🚀 启动配置中心服务 (端口 $(BACKEND_PORT))..."; \
+		nohup $(TOOLS_BIN) server --port $(BACKEND_PORT) > .config-server.log 2>&1 & echo $$! > .config-server.pid; \
+		sleep 1; \
+		echo "✅ 配置中心已启动 (PID: $$(cat .config-server.pid))"; \
 	fi
-	@nohup $(TOOLS_BIN) server --port $(BACKEND_PORT) > .config-server.log 2>&1 & echo $$! > .config-server.pid
-	@sleep 1
-	@echo "✅ 后端服务已启动"
 
 # 停止配置中心服务
 stop-config:
@@ -244,35 +250,32 @@ stop-config:
 # 启动内容监听器（自动转换 VitePress 语法）
 start-content-watcher:
 	@echo "👁️  启动内容监听器..."
-	@# 检查监听器是否已在运行
+	@# 检查是否已运行
 	@if [ -f .content-watcher.pid ]; then \
 		PID=$$(cat .content-watcher.pid); \
 		if kill -0 $$PID 2>/dev/null; then \
 			echo "⚠️  监听器已在运行 (PID: $$PID)，跳过启动"; \
-			exit 0; \
 		else \
 			echo "🧹 清理过期的 PID 文件..."; \
 			rm .content-watcher.pid; \
+			nohup $(TOOLS_BIN) watch > .content-watcher.log 2>&1 & echo $$! > .content-watcher.pid; \
+			sleep 1; \
+			if kill -0 $$(cat .content-watcher.pid) 2>/dev/null; then \
+				echo "✅ 内容监听器已启动 (PID: $$(cat .content-watcher.pid))"; \
+			else \
+				echo "❌ 启动失败，查看日志: .content-watcher.log"; \
+				exit 1; \
+			fi; \
 		fi; \
-	fi
-	@# 检查二进制文件
-	@if [ ! -f "$(BIN_DIR)/content-watcher" ]; then \
-		echo "❌ content-watcher 未找到"; \
-		echo "   运行 'make install-tools' 编译工具"; \
-		exit 1; \
-	fi
-	@# 启动监听器
-	@nohup $(BIN_DIR)/content-watcher $(CURDIR) > .content-watcher.log 2>&1 & echo $$! > .content-watcher.pid
-	@sleep 1
-	@# 验证启动成功
-	@if kill -0 $$(cat .content-watcher.pid) 2>/dev/null; then \
-		echo "✅ 内容监听器已启动 (PID: $$(cat .content-watcher.pid))"; \
-		echo "   📋 日志文件: .content-watcher.log"; \
-		echo "   ⚙️  配置文件: hugo-teek-site/config/teek-plugins/content.toml"; \
-		echo "   💡 监听目录: content/, ../docs (见配置)"; \
 	else \
-		echo "❌ 监听器启动失败，查看日志: .content-watcher.log"; \
-		exit 1; \
+		nohup $(TOOLS_BIN) watch > .content-watcher.log 2>&1 & echo $$! > .content-watcher.pid; \
+		sleep 1; \
+		if kill -0 $$(cat .content-watcher.pid) 2>/dev/null; then \
+			echo "✅ 内容监听器已启动 (PID: $$(cat .content-watcher.pid))"; \
+		else \
+			echo "❌ 启动失败，查看日志: .content-watcher.log"; \
+			exit 1; \
+		fi; \
 	fi
 
 # 停止内容监听器
@@ -556,15 +559,15 @@ admin-install:
 dev-admin: admin-install
 	@echo "🚀 启动 Admin 管理后台..."
 	@echo ""
-	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-	@# 后台启动后端（使用专门的启动脚本）
-	@bash scripts/start-admin-server.sh &
-	@echo $$! > .admin-server.pid
-	@sleep 2
-	@echo "✅ 后端服务: http://localhost:8888"
-	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+	@# 启动 content-watcher（幂等）
+	@$(MAKE) start-content-watcher --no-print-directory || true
 	@echo ""
-	@# 前端开发服务器（阻塞）
+	@# 启动配置中心（幂等）
+	@$(MAKE) start-config --no-print-directory || true
+	@echo ""
+	@echo "✅ 后端服务: http://localhost:$(BACKEND_PORT)"
+	@echo ""
+	@# 前端开发服务器
 	@cd admin-frontend && npm run dev || $(MAKE) stop-admin
 
 # 停止 Admin 服务
