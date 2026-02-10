@@ -21,7 +21,7 @@ export default defineConfig({
     
     // 如果你是 Vite 5 及以下版本，尝试使用 hmr 配置（针对内网穿透/云环境）：
     hmr: {
-      clientPort: 443 // 云环境通常是 https 443
+      clientPort: 8888 // 云环境通常是 https 8888
     },
     proxy: {
       '/api': {
