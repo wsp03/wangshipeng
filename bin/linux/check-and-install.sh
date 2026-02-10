@@ -43,13 +43,11 @@ if curl -sL -o "$TEMP_JSON" "$API_URL" 2>/dev/null; then
     if command -v jq >/dev/null 2>&1; then
         HUGO_DOWNLOAD_URL=$(jq -r '."hugo-teek-tools".linux."hugo"' "$TEMP_JSON" 2>/dev/null || echo "")
         TOOLS_DOWNLOAD_URL=$(jq -r '."hugo-teek-tools".linux."hugo-teek-tools"' "$TEMP_JSON" 2>/dev/null || echo "")
-        WATCHER_DOWNLOAD_URL=$(jq -r '."hugo-teek-tools".linux."content-watcher"' "$TEMP_JSON" 2>/dev/null || echo "")
         VERSION_STRING=$(jq -r '."hugo-teek-tools".version' "$TEMP_JSON" 2>/dev/null || echo "")
     else
         # Fallback: use grep/sed for JSON parsing (less reliable but works without jq)
         HUGO_DOWNLOAD_URL=$(grep -o '"linux"[[:space:]]*:[[:space:]]*{[^}]*"hugo"[[:space:]]*:[[:space:]]*"[^"]*"' "$TEMP_JSON" | grep -o '"hugo"[[:space:]]*:[[:space:]]*"[^"]*"' | sed 's/.*"\([^"]*\)".*/\1/')
         TOOLS_DOWNLOAD_URL=$(grep -o '"linux"[[:space:]]*:[[:space:]]*{[^}]*"hugo-teek-tools"[[:space:]]*:[[:space:]]*"[^"]*"' "$TEMP_JSON" | grep -o '"hugo-teek-tools"[[:space:]]*:[[:space:]]*"[^"]*"' | sed 's/.*"\([^"]*\)".*/\1/')
-        WATCHER_DOWNLOAD_URL=$(grep -o '"linux"[[:space:]]*:[[:space:]]*{[^}]*"content-watcher"[[:space:]]*:[[:space:]]*"[^"]*"' "$TEMP_JSON" | grep -o '"content-watcher"[[:space:]]*:[[:space:]]*"[^"]*"' | sed 's/.*"\([^"]*\)".*/\1/')
         VERSION_STRING=$(grep -o '"version"[[:space:]]*:[[:space:]]*"[^"]*"' "$TEMP_JSON" | head -1 | sed 's/.*"\([^"]*\)".*/\1/')
     fi
 
@@ -77,12 +75,6 @@ fi
 if [ -z "$TOOLS_DOWNLOAD_URL" ]; then
     echo "[ERROR] Could not get hugo-teek-tools download URL"
     exit 1
-fi
-
-# content-watcher URL is optional (backward compatibility with old versions)
-if [ -z "$WATCHER_DOWNLOAD_URL" ]; then
-    echo "[WARN] Could not get content-watcher download URL (may be old version)"
-    WATCHER_DOWNLOAD_URL=""
 fi
 
 echo ""
@@ -216,82 +208,6 @@ echo ""
 # ====================================================
 # Check and update content-watcher
 # ====================================================
-
-WATCHER_PATH="$BIN_DIR/content-watcher"
-NEED_WATCHER_DOWNLOAD=""
-
-if [ -f "$WATCHER_PATH" ]; then
-    if [ -n "$FORCE_UPDATE" ]; then
-        echo "[*] Force update enabled, will re-download content-watcher"
-        NEED_WATCHER_DOWNLOAD="1"
-        rm -f "$WATCHER_PATH"
-    elif [ -n "$REMOTE_VERSION" ]; then
-        # Get local version
-        chmod +x "$WATCHER_PATH" 2>/dev/null || true
-        LOCAL_WATCHER_VERSION=$("$WATCHER_PATH" --version 2>&1 | awk '{print $3; exit}')
-
-        if [ -n "$LOCAL_WATCHER_VERSION" ]; then
-            echo "[*] Local content-watcher version: $LOCAL_WATCHER_VERSION"
-            echo "[*] Remote version: $REMOTE_VERSION"
-
-            # Compare versions
-            if [ "$LOCAL_WATCHER_VERSION" != "$REMOTE_VERSION" ]; then
-                echo ""
-                echo "===================================================="
-                echo "    NEW VERSION AVAILABLE FOR CONTENT-WATCHER!"
-                echo "===================================================="
-                echo "    Local:  $LOCAL_WATCHER_VERSION"
-                echo "    Remote: $REMOTE_VERSION"
-                echo "===================================================="
-                NEED_WATCHER_DOWNLOAD="1"
-                rm -f "$WATCHER_PATH"
-            else
-                echo "[OK] content-watcher is up to date"
-            fi
-        else
-            echo "[*] Could not determine local version, will re-download"
-            NEED_WATCHER_DOWNLOAD="1"
-            rm -f "$WATCHER_PATH"
-        fi
-    else
-        echo "[*] Remote version not available, skipping version check"
-        echo "[OK] Using existing content-watcher"
-    fi
-else
-    echo "[*] content-watcher not found, will download"
-    NEED_WATCHER_DOWNLOAD="1"
-fi
-
-# Download content-watcher if needed
-if [ -n "$NEED_WATCHER_DOWNLOAD" ]; then
-    if [ -n "$WATCHER_DOWNLOAD_URL" ]; then
-        echo "[*] Downloading content-watcher from $WATCHER_DOWNLOAD_URL..."
-
-        # Create temp file
-        TEMP_FILE=$(mktemp /tmp/content-watcher.XXXXXX)
-
-        # Download
-        if curl --fail --silent --show-error --location --output "$TEMP_FILE" "$WATCHER_DOWNLOAD_URL" 2>/dev/null; then
-            # Verify it's executable
-            chmod +x "$TEMP_FILE" 2>/dev/null
-            if "$TEMP_FILE" --version >/dev/null 2>&1; then
-                mv -f "$TEMP_FILE" "$WATCHER_PATH"
-                chmod +x "$WATCHER_PATH"
-                echo "[OK] content-watcher downloaded successfully"
-            else
-                echo "[ERROR] Downloaded file is not a valid executable"
-                rm -f "$TEMP_FILE"
-            fi
-        else
-            echo "[ERROR] Failed to download content-watcher"
-            rm -f "$TEMP_FILE"
-        fi
-    else
-        echo "[INFO] content-watcher download URL not available"
-    fi
-fi
-
-echo ""
 
 echo ""
 echo "===================================================="

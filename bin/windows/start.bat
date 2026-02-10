@@ -174,56 +174,55 @@ if exist "%PID_FILE%" (
     )
 )
 
-REM Start content-watcher if binary exists
-if exist "bin\windows\content-watcher.exe" (
-    echo   Working Directory: %ROOT_DIR%
-    echo   Executable: %ROOT_DIR%\bin\windows\content-watcher.exe
-    echo   Log File: %ROOT_DIR%\.content-watcher.log
-    echo.
-
-    REM Use start /B to run in background without creating a new window
-    REM Pass project root directory as argument (don't rely on default value)
-    start /B "" "%ROOT_DIR%\bin\windows\content-watcher.exe" "%ROOT_DIR%" > "%ROOT_DIR%\.content-watcher.log" 2>&1
-
-    REM Wait for process to start
-    timeout /t 2 /nobreak >nul 2>&1
-
-    REM Find content-watcher process PID
-    set "WATCHER_PID="
-    for /f "tokens=2" %%i in ('tasklist /FI "IMAGENAME eq content-watcher.exe" /NH 2^>nul ^| findstr /R "^content-watcher"') do (
-        set "WATCHER_PID=%%i"
-        goto :found_watcher_pid
-    )
-
-    :found_watcher_pid
-    if defined WATCHER_PID (
-        REM Verify process is actually running
-        tasklist /FI "PID eq !WATCHER_PID!" 2>nul | find /I "!WATCHER_PID!" >nul 2>&1
-        if not errorlevel 1 (
-            echo !WATCHER_PID! > %PID_FILE%
-            echo   [SUCCESS] Content watcher started (PID: !WATCHER_PID!)
-            echo   Log file: .content-watcher.log
-            echo.
-            REM Show first few lines of log to verify successful startup
-            echo   Watcher output:
-            type .content-watcher.log 2>nul | findstr /N "^" | findstr "^[1-9]:" 2>nul
-            echo.
-        ) else (
-            echo   [ERROR] Content watcher process not found after startup
-            echo   Check log: .content-watcher.log
-            if exist .content-watcher.log type .content-watcher.log
-        )
-    ) else (
-        echo   [ERROR] Failed to start content-watcher
-        echo   Check log: .content-watcher.log
-        if exist .content-watcher.log type .content-watcher.log
-    )
-) else (
-    echo   [WARNING] content-watcher.exe not found, skipping...
-    echo   Run 'make install-tools' to build tools
-)
-
-:skip_watcher_start
+REM ==================== 启动内容监听器 ====================
+echo.
+echo [*] Starting content watcher...
+
+REM 清理跨平台 PID 文件
+if exist ".content-watcher.pid" (
+    del ".content-watcher.pid" 2>nul
+)
+
+REM 检查是否已在运行(使用 Windows PID 文件)
+set "PID_FILE=.content-watcher.pid.win"
+if exist "%PID_FILE%" (
+    set /p WATCHER_PID=<%PID_FILE%
+    tasklist /FI "PID eq !WATCHER_PID!" 2>nul | find /I "!WATCHER_PID!" >nul
+    if not errorlevel 1 (
+        echo [WARNING] Content watcher already running ^(PID: !WATCHER_PID!^), skipping startup
+        goto :skip_watcher_start
+    ) else (
+        echo [INFO] Cleaning up stale PID file...
+        del "%PID_FILE%" 2>nul
+    )
+)
+
+REM 使用 hugo-teek-tools watch 启动监听器
+if exist "bin\windows\hugo-teek-tools.exe" (
+    echo [*] Starting hugo-teek-tools watch...
+    start /B "" "%ROOT_DIR%\bin\windows\hugo-teek-tools.exe" watch > "%ROOT_DIR%\.content-watcher.log" 2>&1
+
+    REM 等待进程启动
+    timeout /t 2 /nobreak >nul 2>&1
+
+    REM 获取 hugo-teek-tools.exe 进程 PID(查找最新的 watch 命令)
+    for /f "skip=1 tokens=2" %%i in ('wmic process where "commandline like '%%hugo-teek-tools.exe%% watch%%'" get processid 2^>nul') do (
+        set "WATCHER_PID=%%i"
+        goto :found_watcher_pid
+    )
+
+    :found_watcher_pid
+    if defined WATCHER_PID (
+        echo !WATCHER_PID! > %PID_FILE%
+        echo [OK] Content watcher started successfully ^(PID: !WATCHER_PID!^)
+    ) else (
+        echo [WARNING] Could not get watcher PID, check .content-watcher.log
+    )
+) else (
+    echo [WARNING] hugo-teek-tools.exe not found, skipping content watcher
+)
+
+:skip_watcher_start
 
 echo.
 echo ====================================================

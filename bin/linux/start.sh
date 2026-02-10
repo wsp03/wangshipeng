@@ -172,31 +172,52 @@ echo ""
 echo "▶ [9/9] 启动内容监听器..."
 echo "  监听目录: content/ (自动转换 VitePress 语法)"
 
-# 检查监听器是否已在运行
+# 检查是否已在运行
 if [ -f .content-watcher.pid ]; then
-    PID=$(cat .content-watcher.pid)
-    if kill -0 $PID 2>/dev/null; then
-        echo "  ⚠️  监听器已在运行 (PID: $PID)，跳过启动"
+    WATCHER_PID=$(cat .content-watcher.pid)
+    if kill -0 "$WATCHER_PID" 2>/dev/null; then
+        echo "  ⚠️  监听器已在运行 (PID: $WATCHER_PID)，跳过启动"
     else
         echo "  🧹 清理过期的 PID 文件..."
         rm .content-watcher.pid
-    fi
-fi
 
-# 启动监听器（如果未运行）
-if [ ! -f .content-watcher.pid ]; then
-    if [ -f "bin/linux/content-watcher" ]; then
-        nohup bin/linux/content-watcher $(pwd) > .content-watcher.log 2>&1 & echo $! > .content-watcher.pid
+        # 启动 hugo-teek-tools watch
+        if [ -f "bin/linux/hugo-teek-tools" ]; then
+            echo "  🚀 启动 hugo-teek-tools watch..."
+            nohup ./bin/linux/hugo-teek-tools watch > .content-watcher.log 2>&1 &
+            WATCHER_PID=$!
+            echo $WATCHER_PID > .content-watcher.pid
+
+            sleep 1
+
+            if kill -0 "$WATCHER_PID" 2>/dev/null; then
+                echo "  ✅ 内容监听器已启动 (PID: $WATCHER_PID)"
+                echo "  📋 日志文件: .content-watcher.log"
+            else
+                echo "  ❌ 监听器启动失败，查看日志: .content-watcher.log"
+            fi
+        else
+            echo "  ⚠️  hugo-teek-tools 未找到，跳过监听器"
+        fi
+    fi
+else
+    # 首次启动
+    if [ -f "bin/linux/hugo-teek-tools" ]; then
+        echo "  🚀 启动 hugo-teek-tools watch..."
+        nohup ./bin/linux/hugo-teek-tools watch > .content-watcher.log 2>&1 &
+        WATCHER_PID=$!
+        echo $WATCHER_PID > .content-watcher.pid
+
         sleep 1
-        if kill -0 $(cat .content-watcher.pid) 2>/dev/null; then
-            echo "  ✅ 内容监听器已启动 (PID: $(cat .content-watcher.pid))"
+
+        if kill -0 "$WATCHER_PID" 2>/dev/null; then
+            echo "  ✅ 内容监听器已启动 (PID: $WATCHER_PID)"
             echo "  📋 日志文件: .content-watcher.log"
         else
             echo "  ❌ 监听器启动失败，查看日志: .content-watcher.log"
         fi
     else
-        echo "  ⚠️  content-watcher 未找到，跳过启动"
-        echo "  运行 'make install-tools' 编译工具"
+        echo "  ⚠️  hugo-teek-tools 未找到，跳过监听器"
     fi
 fi
 

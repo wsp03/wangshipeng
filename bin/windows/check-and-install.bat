@@ -43,7 +43,6 @@ if exist "%TEMP_JSON%" (
     REM Parse JSON using PowerShell
     for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo.exe'"') do set "HUGO_DOWNLOAD_URL=%%i"
     for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'hugo-teek-tools.exe'"') do set "TOOLS_DOWNLOAD_URL=%%i"
-    for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.win.'content-watcher.exe'"') do set "WATCHER_DOWNLOAD_URL=%%i"
     for /f "delims=" %%i in ('powershell -NoProfile -Command "$json = Get-Content '%TEMP_JSON%' | ConvertFrom-Json; $json.'hugo-teek-tools'.version"') do set "VERSION_STRING=%%i"
 
     REM Extract version number from "hugo-teek-tools version 1.59 (commit: ...)"
@@ -71,11 +70,6 @@ if not defined TOOLS_DOWNLOAD_URL (
     exit /b 1
 )
 
-REM content-watcher URL is optional (backward compatibility with old versions)
-if not defined WATCHER_DOWNLOAD_URL (
-    echo [WARN] Could not get content-watcher download URL ^(may be old version^)
-    set "WATCHER_DOWNLOAD_URL="
-)
 
 echo.
 
@@ -212,83 +206,6 @@ if not exist "%HUGO_PATH%" (
 )
 
 echo.
-
-REM ====================================================
-REM Check and update content-watcher.exe
-REM ====================================================
-
-set "WATCHER_PATH=%BIN_DIR%\content-watcher.exe"
-set "NEED_WATCHER_DOWNLOAD="
-
-if exist "%WATCHER_PATH%" (
-    if defined FORCE_UPDATE (
-        echo [*] Force update enabled, will re-download content-watcher.exe
-        set "NEED_WATCHER_DOWNLOAD=1"
-        del "%WATCHER_PATH%" 2>nul
-    ) else if defined REMOTE_VERSION (
-        REM Get local version
-        REM Format: content-watcher version 2.0 (commit: ...)
-        set "LOCAL_WATCHER_VERSION="
-        for /f "tokens=3" %%v in ('"%WATCHER_PATH%" --version 2^>^&1') do (
-            if not defined LOCAL_WATCHER_VERSION set "LOCAL_WATCHER_VERSION=%%v"
-        )
-
-        if defined LOCAL_WATCHER_VERSION (
-            echo [*] Local content-watcher version: !LOCAL_WATCHER_VERSION!
-            echo [*] Remote version: %REMOTE_VERSION%
-
-            REM Compare versions
-            if "!LOCAL_WATCHER_VERSION!" NEQ "%REMOTE_VERSION%" (
-                echo.
-                echo ====================================================
-                echo     NEW VERSION AVAILABLE FOR CONTENT-WATCHER!
-                echo ====================================================
-                echo     Local:  !LOCAL_WATCHER_VERSION!
-                echo     Remote: %REMOTE_VERSION%
-                echo ====================================================
-                set "NEED_WATCHER_DOWNLOAD=1"
-                del "%WATCHER_PATH%" 2>nul
-            ) else (
-                echo [OK] content-watcher.exe is up to date
-            )
-        ) else (
-            echo [*] Could not determine local version, will re-download
-            set "NEED_WATCHER_DOWNLOAD=1"
-            del "%WATCHER_PATH%" 2>nul
-        )
-    ) else (
-        echo [*] Remote version not available, skipping version check
-        echo [OK] Using existing content-watcher.exe
-    )
-) else (
-    echo [*] content-watcher.exe not found, will download
-    set "NEED_WATCHER_DOWNLOAD=1"
-)
-
-REM Download content-watcher if needed
-if defined NEED_WATCHER_DOWNLOAD (
-    if defined WATCHER_DOWNLOAD_URL (
-        echo [*] Downloading content-watcher.exe from %WATCHER_DOWNLOAD_URL%...
-
-        REM Download directly to final path (overwrite if exists)
-        curl --fail --silent --show-error --location --output "%WATCHER_PATH%" "%WATCHER_DOWNLOAD_URL%" 2>nul
-
-        if exist "%WATCHER_PATH%" (
-            REM Verify downloaded file works
-            "%WATCHER_PATH%" --version >nul 2>&1
-            if not errorlevel 1 (
-                echo [OK] content-watcher.exe downloaded successfully
-            ) else (
-                echo [ERROR] Downloaded file failed version check
-                echo [ERROR] Please check your network or contact support
-            )
-        ) else (
-            echo [ERROR] Failed to download content-watcher.exe
-        )
-    ) else (
-        echo [INFO] content-watcher download URL not available
-    )
-)
 
 echo.
 
