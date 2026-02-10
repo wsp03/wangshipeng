@@ -1,10 +1,15 @@
+/**
+ * 🔗 分享按钮功能模块
+ * ☀️ 支持 PJAX 页面切换后重新初始化
+ */
+
 (function () {
   'use strict';
 
-  document.addEventListener('DOMContentLoaded', function () {
-    initShareButtons();
-  });
-
+  /**
+   * 🚀 初始化分享按钮
+   * ◀️ 将函数暴露到 window 对象，供 PJAX 调用
+   */
   function initShareButtons() {
     const shareButtons = document.querySelectorAll('.tk-share-button');
     if (!shareButtons.length) return;
@@ -93,5 +98,22 @@
     });
 
     console.log(`[Share] Initialized ${shareButtons.length} share buttons`);
+  }
+
+  /**
+   * 💕 将初始化函数暴露到全局
+   * ◀️ 供 PJAX 页面切换后调用
+   */
+  window.initShareButton = initShareButtons;
+
+  /**
+   * 🔄 DOM 加载完成后自动初始化
+   * ◀️ 确保首次页面加载时也能正常工作
+   */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initShareButtons);
+  } else {
+    /* 💕 DOM 已加载，立即执行 */
+    initShareButtons();
   }
 })();
