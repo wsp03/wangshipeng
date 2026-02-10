@@ -55,28 +55,34 @@ if not exist "%ENV_FILE%" (
     copy "%ENV_FILE%" "%ENV_FILE%.backup" >nul 2>&1
 
     REM Extract variable names from .env.example
+    REM Use current directory if TEMP is not set
+    if not defined TEMP set TEMP=%CD%
     set TEMP_VARS=%TEMP%\env_vars_%RANDOM%.txt
     (for /f "usebackq tokens=1 delims==" %%a in ("%ENV_EXAMPLE%") do (
         set "line=%%a"
         if not "!line:~0,1!"=="#" if not "!line!"=="" (
             echo %%a
         )
-    )) > "%TEMP_VARS%"
+    )) > "%TEMP_VARS%" 2>nul
 
     REM Check each variable and add if missing
     set ADDED_COUNT=0
-    for /f "usebackq" %%v in ("%TEMP_VARS%") do (
-        findstr /b /c:"%%v=" "%ENV_FILE%" >nul 2>&1
-        if errorlevel 1 (
-            REM Variable not found in .env, add it
-            for /f "usebackq delims=" %%l in (`findstr /b /c:"%%v=" "%ENV_EXAMPLE%"`) do (
-                set "line=%%l"
-                set "line=!line:__PROJECT_ROOT__=%PROJECT_ROOT%!"
-                echo !line! >> "%ENV_FILE%"
-                set /a ADDED_COUNT+=1
-                echo [+] Added: %%v
+
+    REM Only process if temp file exists and has content
+    if exist "%TEMP_VARS%" (
+        for /f "usebackq" %%v in ("%TEMP_VARS%") do (
+            findstr /b /c:"%%v=" "%ENV_FILE%" >nul 2>&1
+            if errorlevel 1 (
+                REM Variable not found in .env, add it
+                for /f "usebackq delims=" %%l in (`findstr /b /c:"%%v=" "%ENV_EXAMPLE%"`) do (
+                    set "line=%%l"
+                    set "line=!line:__PROJECT_ROOT__=%PROJECT_ROOT%!"
+                    echo !line! >> "%ENV_FILE%"
+                    set /a ADDED_COUNT+=1
+                    echo [+] Added: %%v
+                )
             )
-        )
+        ) 2>nul
     )
 
     del "%TEMP_VARS%" >nul 2>&1
@@ -165,6 +171,13 @@ endlocal & (
     set "IMAGE_CONVERT_ENABLED=%IMAGE_CONVERT_ENABLED%"
     set "IMAGE_CONVERT_QUALITY=%IMAGE_CONVERT_QUALITY%"
     set "MENU_DATA_FILE=%MENU_DATA_FILE%"
+)
+
+REM Pause if script was run directly (double-clicked), not called from another script
+if /I "%~0"=="%~dpnx0" (
+    echo.
+    echo Press any key to exit...
+    pause >nul
 )
 
 exit /b 0
