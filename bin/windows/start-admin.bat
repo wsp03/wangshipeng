@@ -103,7 +103,7 @@ if errorlevel 1 (
 )
 
 echo [OK] Node.js found:
-node --version
+for /f "delims=" %%v in ('node --version 2^>nul') do echo %%v
 
 REM Check if npm is installed
 where npm >nul 2>nul
@@ -114,7 +114,7 @@ if errorlevel 1 (
 )
 
 echo [OK] npm found:
-npm --version
+for /f "delims=" %%v in ('npm --version 2^>nul') do echo %%v
 
 echo.
 echo ====================================================
