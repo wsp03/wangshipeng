@@ -34,9 +34,9 @@ if not exist "%ENV_EXAMPLE%" (
     exit /b 1
 )
 
-REM Create .env from .env.example if it doesn't exist
+REM Check if .env exists - if not, create from example
 if not exist "%ENV_FILE%" (
-    echo Creating .env file...
+    echo Creating .env file from .env.example...
 
     REM Read .env.example and replace __PROJECT_ROOT__
     (for /f "usebackq delims=" %%a in ("%ENV_EXAMPLE%") do (
@@ -45,10 +45,47 @@ if not exist "%ENV_FILE%" (
         echo !line!
     )) > "%ENV_FILE%"
 
-    echo [OK] .env file created and configured
+    echo [OK] .env file created
     echo.
 ) else (
-    echo [OK] .env file already exists
+    echo Syncing .env with .env.example...
+    echo.
+
+    REM Backup existing .env
+    copy "%ENV_FILE%" "%ENV_FILE%.backup" >nul 2>&1
+
+    REM Extract variable names from .env.example
+    set TEMP_VARS=%TEMP%\env_vars_%RANDOM%.txt
+    (for /f "usebackq tokens=1 delims==" %%a in ("%ENV_EXAMPLE%") do (
+        set "line=%%a"
+        if not "!line:~0,1!"=="#" if not "!line!"=="" (
+            echo %%a
+        )
+    )) > "%TEMP_VARS%"
+
+    REM Check each variable and add if missing
+    set ADDED_COUNT=0
+    for /f "usebackq" %%v in ("%TEMP_VARS%") do (
+        findstr /b /c:"%%v=" "%ENV_FILE%" >nul 2>&1
+        if errorlevel 1 (
+            REM Variable not found in .env, add it
+            for /f "usebackq delims=" %%l in (`findstr /b /c:"%%v=" "%ENV_EXAMPLE%"`) do (
+                set "line=%%l"
+                set "line=!line:__PROJECT_ROOT__=%PROJECT_ROOT%!"
+                echo !line! >> "%ENV_FILE%"
+                set /a ADDED_COUNT+=1
+                echo [+] Added: %%v
+            )
+        )
+    )
+
+    del "%TEMP_VARS%" >nul 2>&1
+
+    if !ADDED_COUNT! equ 0 (
+        echo [OK] .env is up to date (no new variables)
+    ) else (
+        echo [OK] Added !ADDED_COUNT! new variable(s) to .env
+    )
     echo.
 )
 

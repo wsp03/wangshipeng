@@ -103,10 +103,10 @@ bin\windows\start-admin.bat
 初始化环境变量（自动配置数据保存路径）
 
 **功能**：
-- 首次运行时从 `.env.example` 创建 `.env` 文件
-- 自动检测项目根目录
-- 设置数据文件路径环境变量
-- 后续运行时加载现有配置
+- 首次运行：从 `.env.example` 创建 `.env` 文件
+- 后续运行：合并 `.env.example` 中的新变量到 `.env`
+- 保留现有 `.env` 中的用户自定义值
+- 自动检测项目根目录并替换 `__PROJECT_ROOT__` 占位符
 
 **环境变量**：
 - `HUGO_TEEK_BASE_DIR` - 项目根目录
@@ -121,6 +121,13 @@ bin\windows\start-admin.bat
 # 通常由其他脚本自动调用，也可以手动运行：
 bin\windows\init-env.bat
 ```
+
+**重要说明**：
+- `.env` 中的现有变量值**不会被覆盖**
+- `.env.example` 更新后，新变量会自动追加到 `.env` 末尾
+- 每次运行前会自动备份 `.env` 为 `.env.backup`
+- 如需修改已有变量，直接编辑 `.env` 文件
+- 如需恢复默认值，删除 `.env` 并重新运行脚本
 
 ## 版本更新流程
 
