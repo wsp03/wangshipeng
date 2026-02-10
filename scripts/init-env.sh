@@ -23,14 +23,39 @@ if [ ! -f "${ENV_EXAMPLE}" ]; then
     exit 1
 fi
 
-# 如果 .env 不存在，从 .env.example 复制并替换路径
+# Create .env if it doesn't exist, otherwise sync missing variables
 if [ ! -f "${ENV_FILE}" ]; then
     echo "创建 .env 文件..."
     # 复制并替换 __PROJECT_ROOT__
     sed "s|__PROJECT_ROOT__|${PROJECT_ROOT}|g" "${ENV_EXAMPLE}" > "${ENV_FILE}"
-    echo "✓ .env 文件已创建并配置"
+    echo "✓ .env 文件已创建"
 else
-    echo "✓ .env 文件已存在"
+    echo "同步 .env 与 .env.example..."
+
+    # Backup existing .env
+    cp "${ENV_FILE}" "${ENV_FILE}.backup"
+
+    # Extract variable names from .env.example (skip comments and empty lines)
+    example_vars=$(grep -E '^[A-Za-z_][A-Za-z0-9_]*=' "${ENV_EXAMPLE}" | sed 's/=.*//')
+
+    # Check each variable and add if missing
+    added_count=0
+    while IFS= read -r var_name; do
+        if ! grep -q "^${var_name}=" "${ENV_FILE}"; then
+            # Variable not found in .env, add it
+            example_line=$(grep "^${var_name}=" "${ENV_EXAMPLE}")
+            # Replace __PROJECT_ROOT__ placeholder
+            echo "${example_line}" | sed "s|__PROJECT_ROOT__|${PROJECT_ROOT}|g" >> "${ENV_FILE}"
+            echo "[+] Added: ${var_name}"
+            ((added_count++))
+        fi
+    done <<< "${example_vars}"
+
+    if [ ${added_count} -eq 0 ]; then
+        echo "✓ .env 已是最新（无新变量）"
+    else
+        echo "✓ 添加了 ${added_count} 个新变量到 .env"
+    fi
 fi
 
 # 加载 .env 文件
