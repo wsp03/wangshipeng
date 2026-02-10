@@ -1,21 +1,19 @@
 hugo-teek-site/public/
 hugo-teek-site/resources/
+/*.md
 !/README.md
 !hugo-teek-site/content/**/*.md
 .gocache/
-vitepress-theme-teek-1.5.1/
 hugo-teek-site/data/sidebarOrder.json
 hugo-teek-site/data/sidebar-order.json
 settings.*.json
 _index.md
-manifest.json
 # FlexSearch 搜索索引自动生成的清单文件
 hugo-teek-site/static/data/search/manifest.json
 
 # 图库数据文件（不提交，可通过同步功能从文件系统重建）
 hugo-teek-site/data/gallery.json
 hugo-teek-site/data/albums.json
-.content-vp-converted
 hugo-teek-site/.content-vp-converted/
 # 注意：_index.md 文件对侧边栏树结构至关重要，需要提交到仓库
 # 如果是自动生成的，应该和其他生成文件（如 sidebarOrder.json）一样被提交
@@ -56,7 +54,6 @@ tools/
 
 # 配置文件（用户个性化配置，不提交）
 config.yaml
-docs_bak/
 
 # 特殊处理：先忽略整个 docs，再放出博客搭建目录
 # 忽略 docs 下的所有内容
