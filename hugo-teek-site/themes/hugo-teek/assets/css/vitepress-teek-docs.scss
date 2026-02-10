@@ -62,10 +62,10 @@
 .dark-mode .docs-article__body img,
 .dark-mode .vp-doc .content-container img,
 .dark-mode .VPDoc .content-container img { /* ◀️ 确保覆盖docs.css中的暗色模式图片样式 */
-  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15),
-              0 -4px 12px rgba(255, 255, 255, 0.15),
-              4px 0 12px rgba(255, 255, 255, 0.15),
-              -4px 0 12px rgba(255, 255, 255, 0.15); /* ◀️ 添加阴影色 */
+  box-shadow: 0 4px 12px rgba(168, 85, 247, 0.25),
+              0 -4px 12px rgba(168, 85, 247, 0.25),
+              4px 0 12px rgba(168, 85, 247, 0.25),
+              -4px 0 12px rgba(168, 85, 247, 0.25); /* ◀️ 🌆 暗色模式下使用紫色阴影 */
 }
 
 // 🌆 暗色模式下的全局图片样式悬停效果
