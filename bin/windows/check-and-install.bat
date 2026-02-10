@@ -142,17 +142,24 @@ if defined NEED_DOWNLOAD (
     if exist "%TOOL_PATH%" (
         for %%A in ("%TOOL_PATH%") do (
             if %%~zA GTR 10240 (
-                echo.
-                echo ====================================================
-                echo ✅ UPDATE SUCCESSFUL
-                echo ====================================================
-                echo hugo-teek-tools.exe updated to version %REMOTE_VERSION%
+                REM Verify version command works
+                "%TOOL_PATH%" --version >nul 2>&1
+                if not errorlevel 1 (
+                    echo.
+                    echo ====================================================
+                    echo ✅ UPDATE SUCCESSFUL
+                    echo ====================================================
+                    echo hugo-teek-tools.exe updated to version %REMOTE_VERSION%
 
-                REM 显示文件大小
-                set /a "SIZE_MB=%%~zA / 1048576"
-                echo File size: !SIZE_MB! MB
-                echo ====================================================
-                echo.
+                    REM 显示文件大小
+                    set /a "SIZE_MB=%%~zA / 1048576"
+                    echo File size: !SIZE_MB! MB
+                    echo ====================================================
+                    echo.
+                ) else (
+                    echo [ERROR] Downloaded file failed version check
+                    echo [ERROR] Please check your network or contact support
+                )
             ) else (
                 echo [ERROR] Download failed or file too small
                 del "%TOOL_PATH%" 2>nul
@@ -263,21 +270,17 @@ if defined NEED_WATCHER_DOWNLOAD (
     if defined WATCHER_DOWNLOAD_URL (
         echo [*] Downloading content-watcher.exe from %WATCHER_DOWNLOAD_URL%...
 
-        REM Create temp file with random name
-        set "TEMP_FILE=%TEMP%\content-watcher-%RANDOM%.exe"
+        REM Download directly to final path (overwrite if exists)
+        curl --fail --silent --show-error --location --output "%WATCHER_PATH%" "%WATCHER_DOWNLOAD_URL%" 2>nul
 
-        REM Try downloading
-        curl --fail --silent --show-error --location --output "%TEMP_FILE%" "%WATCHER_DOWNLOAD_URL%" 2>nul
-
-        if exist "%TEMP_FILE%" (
-            REM Verify it's an executable
-            "%TEMP_FILE%" --version >nul 2>&1
+        if exist "%WATCHER_PATH%" (
+            REM Verify downloaded file works
+            "%WATCHER_PATH%" --version >nul 2>&1
             if not errorlevel 1 (
-                move /Y "%TEMP_FILE%" "%WATCHER_PATH%" >nul 2>&1
                 echo [OK] content-watcher.exe downloaded successfully
             ) else (
-                echo [ERROR] Downloaded file is not a valid executable
-                del "%TEMP_FILE%" 2>nul
+                echo [ERROR] Downloaded file failed version check
+                echo [ERROR] Please check your network or contact support
             )
         ) else (
             echo [ERROR] Failed to download content-watcher.exe
