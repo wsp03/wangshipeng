@@ -8,8 +8,11 @@ REM 2. Auto-detect project root and replace __PROJECT_ROOT__
 REM 3. Set all environment variables for current session
 REM ====================================================
 
-REM 设置控制台编码为 UTF-8，解决中文乱码问题
+REM Set console encoding to UTF-8 (suppress errors on systems that don't support it)
 chcp 65001 >nul 2>&1
+if errorlevel 1 (
+    echo [WARNING] Could not set UTF-8 encoding - some characters may display incorrectly
+)
 
 setlocal enabledelayedexpansion
 
@@ -130,6 +133,41 @@ for /f "usebackq tokens=1,* delims==" %%a in ("%ENV_FILE%") do (
     )
 )
 
+REM 第三次遍历：展开复合变量（依赖于前面已展开的变量）
+for /f "usebackq tokens=1,* delims==" %%a in ("%ENV_FILE%") do (
+    set "line=%%a"
+    if not "!line:~0,1!"=="#" if not "!line!"=="" (
+        set "var=%%a"
+        set "val=%%b"
+
+        REM 展开复合变量（这些变量在 .env 中引用了其他变量）
+        call set "val=%%val:${HUGO_TEEK_CONFIG}=%HUGO_TEEK_CONFIG%%%"
+        call set "val=%%val:${GALLERY_DATA_FILE}=%GALLERY_DATA_FILE%%%"
+        call set "val=%%val:${ALBUMS_DATA_FILE}=%ALBUMS_DATA_FILE%%%"
+        call set "val=%%val:${GALLERY_UPLOAD_DIR}=%GALLERY_UPLOAD_DIR%%%"
+        call set "val=%%val:${MENU_DATA_FILE}=%MENU_DATA_FILE%%%"
+
+        REM 更新变量
+        set "!var!=!val!"
+    )
+)
+
+REM Validate critical variables were set
+if not defined HUGO_TEEK_BASE_DIR (
+    echo [ERROR] HUGO_TEEK_BASE_DIR not set - .env file may be corrupted
+    pause
+    exit /b 1
+)
+
+if not defined HUGO_TEEK_DATA_DIR (
+    echo [ERROR] HUGO_TEEK_DATA_DIR not set - variable expansion failed
+    pause
+    exit /b 1
+)
+
+echo [OK] Environment variables loaded successfully
+echo.
+
 echo Key Configuration:
 echo   BASE_DIR: %HUGO_TEEK_BASE_DIR%
 echo   DATA_DIR: %HUGO_TEEK_DATA_DIR%
@@ -155,29 +193,11 @@ if not exist "%GALLERY_UPLOAD_DIR%" (
 echo [OK] Environment initialization complete
 echo.
 
-endlocal & (
-    set "HUGO_TEEK_BASE_DIR=%HUGO_TEEK_BASE_DIR%"
-    set "HUGO_TEEK_SITE_DIR=%HUGO_TEEK_SITE_DIR%"
-    set "HUGO_TEEK_DATA_DIR=%HUGO_TEEK_DATA_DIR%"
-    set "HUGO_TEEK_STATIC_DIR=%HUGO_TEEK_STATIC_DIR%"
-    set "HUGO_TEEK_CONTENT_DIR=%HUGO_TEEK_CONTENT_DIR%"
-    set "HUGO_TEEK_CONFIG=%HUGO_TEEK_CONFIG%"
-    set "HUGO_TEEK_PORT=%HUGO_TEEK_PORT%"
-    set "HUGO_TEEK_HOST=%HUGO_TEEK_HOST%"
-    set "HUGO_TEEK_MODE=%HUGO_TEEK_MODE%"
-    set "GALLERY_DATA_FILE=%GALLERY_DATA_FILE%"
-    set "ALBUMS_DATA_FILE=%ALBUMS_DATA_FILE%"
-    set "GALLERY_UPLOAD_DIR=%GALLERY_UPLOAD_DIR%"
-    set "IMAGE_CONVERT_ENABLED=%IMAGE_CONVERT_ENABLED%"
-    set "IMAGE_CONVERT_QUALITY=%IMAGE_CONVERT_QUALITY%"
-    set "MENU_DATA_FILE=%MENU_DATA_FILE%"
-)
+REM Export variables to parent scope using proper single-line syntax
+endlocal & set "HUGO_TEEK_BASE_DIR=%HUGO_TEEK_BASE_DIR%" & set "HUGO_TEEK_SITE_DIR=%HUGO_TEEK_SITE_DIR%" & set "HUGO_TEEK_DATA_DIR=%HUGO_TEEK_DATA_DIR%" & set "HUGO_TEEK_STATIC_DIR=%HUGO_TEEK_STATIC_DIR%" & set "HUGO_TEEK_CONTENT_DIR=%HUGO_TEEK_CONTENT_DIR%" & set "HUGO_TEEK_CONFIG=%HUGO_TEEK_CONFIG%" & set "HUGO_TEEK_PORT=%HUGO_TEEK_PORT%" & set "HUGO_TEEK_HOST=%HUGO_TEEK_HOST%" & set "HUGO_TEEK_MODE=%HUGO_TEEK_MODE%" & set "GALLERY_DATA_FILE=%GALLERY_DATA_FILE%" & set "ALBUMS_DATA_FILE=%ALBUMS_DATA_FILE%" & set "GALLERY_UPLOAD_DIR=%GALLERY_UPLOAD_DIR%" & set "IMAGE_CONVERT_ENABLED=%IMAGE_CONVERT_ENABLED%" & set "IMAGE_CONVERT_QUALITY=%IMAGE_CONVERT_QUALITY%" & set "MENU_DATA_FILE=%MENU_DATA_FILE%"
 
-REM Pause if script was run directly (double-clicked), not called from another script
-if /I "%~0"=="%~dpnx0" (
-    echo.
-    echo Press any key to exit...
-    pause >nul
-)
+REM Always pause to allow user to see output
+REM (Other scripts like start.bat, build.bat will handle their own pause)
+pause
 
 exit /b 0
