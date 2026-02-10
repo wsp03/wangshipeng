@@ -207,40 +207,84 @@ if not exist "%HUGO_PATH%" (
 echo.
 
 REM ====================================================
-REM Check and download content-watcher.exe
+REM Check and update content-watcher.exe
 REM ====================================================
 
 set "WATCHER_PATH=%BIN_DIR%\content-watcher.exe"
+set "NEED_WATCHER_DOWNLOAD="
 
-if defined WATCHER_DOWNLOAD_URL (
-    if not exist "%WATCHER_PATH%" (
-        echo [*] Downloading content-watcher.exe...
-        echo.
-        echo    +----------------------------------------------------------+
-        echo    ^| URL: %WATCHER_DOWNLOAD_URL%
-        echo    +----------------------------------------------------------+
-        echo.
-        curl -L --progress-bar -o "%WATCHER_PATH%" "%WATCHER_DOWNLOAD_URL%" 2>nul
-        if exist "%WATCHER_PATH%" (
-            for %%A in ("%WATCHER_PATH%") do (
-                if %%~zA GTR 10240 (
-                    echo.
-                    echo [OK] content-watcher.exe downloaded
-                    set /a "SIZE_MB=%%~zA / 1048576"
-                    echo      File size: !SIZE_MB! MB
-                ) else (
-                    echo [WARN] content-watcher.exe download failed or file too small
-                    del "%WATCHER_PATH%" 2>nul
-                )
+if exist "%WATCHER_PATH%" (
+    if defined FORCE_UPDATE (
+        echo [*] Force update enabled, will re-download content-watcher.exe
+        set "NEED_WATCHER_DOWNLOAD=1"
+        del "%WATCHER_PATH%" 2>nul
+    ) else if defined REMOTE_VERSION (
+        REM Get local version
+        REM Format: content-watcher version 2.0 (commit: ...)
+        set "LOCAL_WATCHER_VERSION="
+        for /f "tokens=3" %%v in ('"%WATCHER_PATH%" --version 2^>^&1') do (
+            if not defined LOCAL_WATCHER_VERSION set "LOCAL_WATCHER_VERSION=%%v"
+        )
+
+        if defined LOCAL_WATCHER_VERSION (
+            echo [*] Local content-watcher version: !LOCAL_WATCHER_VERSION!
+            echo [*] Remote version: %REMOTE_VERSION%
+
+            REM Compare versions
+            if "!LOCAL_WATCHER_VERSION!" NEQ "%REMOTE_VERSION%" (
+                echo.
+                echo ====================================================
+                echo     NEW VERSION AVAILABLE FOR CONTENT-WATCHER!
+                echo ====================================================
+                echo     Local:  !LOCAL_WATCHER_VERSION!
+                echo     Remote: %REMOTE_VERSION%
+                echo ====================================================
+                set "NEED_WATCHER_DOWNLOAD=1"
+                del "%WATCHER_PATH%" 2>nul
+            ) else (
+                echo [OK] content-watcher.exe is up to date
             )
         ) else (
-            echo [WARN] content-watcher.exe download failed ^(optional tool^)
+            echo [*] Could not determine local version, will re-download
+            set "NEED_WATCHER_DOWNLOAD=1"
+            del "%WATCHER_PATH%" 2>nul
         )
     ) else (
-        echo [OK] content-watcher.exe exists
+        echo [*] Remote version not available, skipping version check
+        echo [OK] Using existing content-watcher.exe
     )
 ) else (
-    echo [INFO] content-watcher not available in this version
+    echo [*] content-watcher.exe not found, will download
+    set "NEED_WATCHER_DOWNLOAD=1"
+)
+
+REM Download content-watcher if needed
+if defined NEED_WATCHER_DOWNLOAD (
+    if defined WATCHER_DOWNLOAD_URL (
+        echo [*] Downloading content-watcher.exe from %WATCHER_DOWNLOAD_URL%...
+
+        REM Create temp file with random name
+        set "TEMP_FILE=%TEMP%\content-watcher-%RANDOM%.exe"
+
+        REM Try downloading
+        curl --fail --silent --show-error --location --output "%TEMP_FILE%" "%WATCHER_DOWNLOAD_URL%" 2>nul
+
+        if exist "%TEMP_FILE%" (
+            REM Verify it's an executable
+            "%TEMP_FILE%" --version >nul 2>&1
+            if not errorlevel 1 (
+                move /Y "%TEMP_FILE%" "%WATCHER_PATH%" >nul 2>&1
+                echo [OK] content-watcher.exe downloaded successfully
+            ) else (
+                echo [ERROR] Downloaded file is not a valid executable
+                del "%TEMP_FILE%" 2>nul
+            )
+        ) else (
+            echo [ERROR] Failed to download content-watcher.exe
+        )
+    ) else (
+        echo [INFO] content-watcher download URL not available
+    )
 )
 
 echo.
