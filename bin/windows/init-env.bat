@@ -67,9 +67,9 @@ if exist "%ENV_FILE%" (
                     echo !line! | findstr /b /c:"!var_name!=" >nul 2>nul
                     if not errorlevel 1 (
                         REM Convert ports for Windows
-                        set "line=!line:=8888=9888!"
-                        set "line=!line:=8090=9090!"
-                        set "line=!line:=5173=6173!"
+                        set "line=!line:HUGO_TEEK_PORT=8888=HUGO_TEEK_PORT=9888!"
+                        set "line=!line:HUGO_TEEK_HUGO_PORT=8090=HUGO_TEEK_HUGO_PORT=9090!"
+                        set "line=!line:HUGO_TEEK_VITE_PORT=5173=HUGO_TEEK_VITE_PORT=6173!"
                         set "line=!line:__PROJECT_ROOT__=%PROJECT_ROOT%!"
                         echo !line! >> "%ENV_FILE%"
                         echo [+] Added: !var_name!
@@ -139,27 +139,16 @@ if "%NEEDS_MIGRATION%"=="1" (
 echo Loading environment variables...
 echo.
 
-REM Clear any existing variables first
-set "HUGO_TEEK_BASE_DIR="
-set "HUGO_TEEK_SITE_DIR="
-set "HUGO_TEEK_DATA_DIR="
-set "HUGO_TEEK_STATIC_DIR="
-set "HUGO_TEEK_CONTENT_DIR="
-set "HUGO_TEEK_CONFIG="
-set "HUGO_TEEK_PORT="
-set "HUGO_TEEK_HUGO_PORT="
-set "HUGO_TEEK_VITE_PORT="
-set "HUGO_TEEK_HOST="
-set "HUGO_TEEK_MODE="
-set "GALLERY_DATA_FILE="
-set "ALBUMS_DATA_FILE="
-set "GALLERY_UPLOAD_DIR="
-set "IMAGE_CONVERT_ENABLED="
-set "IMAGE_CONVERT_QUALITY="
-set "MENU_DATA_FILE="
+REM ====================================================
+REM Create temp file to export variables to parent scope
+REM ====================================================
+set "EXPORT_FILE=%TEMP%\hugo_teek_env_%RANDOM%.bat"
+(
+    echo @echo off
+    echo REM Hugo Teek Environment Variables Export
+) > "%EXPORT_FILE%"
 
-REM Parse .env file and set variables directly
-REM Skip comments (lines starting with #) and empty lines
+REM Parse .env file and generate export commands
 for /f "usebackq delims=" %%L in ("%ENV_FILE%") do (
     set "line=%%L"
     set "firstchar=!line:~0,1!"
@@ -173,158 +162,33 @@ for /f "usebackq delims=" %%L in ("%ENV_FILE%") do (
                 REM Trim trailing spaces from varname
                 for /f "tokens=*" %%C in ("!varname!") do set "varname=%%C"
                 if not "!varname!"=="" (
-                    set "!varname!=!varvalue!"
+                    REM Replace forward slashes with backslashes for path variables
+                    set "exportvalue=!varvalue:/=\!"
+                    REM Expand ${HUGO_TEEK_BASE_DIR} placeholder
+                    set "exportvalue=!exportvalue:${HUGO_TEEK_BASE_DIR}=%PROJECT_ROOT%!"
+                    REM Expand ${HUGO_TEEK_DATA_DIR} placeholder
+                    set "data_dir=%PROJECT_ROOT%\hugo-teek-site\data"
+                    set "exportvalue=!exportvalue:${HUGO_TEEK_DATA_DIR}=!data_dir!!"
+                    REM Expand ${HUGO_TEEK_STATIC_DIR} placeholder
+                    set "static_dir=%PROJECT_ROOT%\hugo-teek-site\static"
+                    set "exportvalue=!exportvalue:${HUGO_TEEK_STATIC_DIR}=!static_dir!!"
+                    echo set "!varname!=!exportvalue!" >> "%EXPORT_FILE%"
                 )
             )
         )
     )
 )
 
-REM Replace forward slashes with backslashes in all path variables
-set "HUGO_TEEK_BASE_DIR=!HUGO_TEEK_BASE_DIR:/=\!"
+REM Add validation and defaults
+(
+    echo if not defined HUGO_TEEK_PORT set "HUGO_TEEK_PORT=9888"
+    echo if not defined HUGO_TEEK_HUGO_PORT set "HUGO_TEEK_HUGO_PORT=9090"
+    echo if not defined HUGO_TEEK_VITE_PORT set "HUGO_TEEK_VITE_PORT=6173"
+    echo if not defined HUGO_TEEK_MODE set "HUGO_TEEK_MODE=debug"
+) >> "%EXPORT_FILE%"
 
-REM Expand HUGO_TEEK_SITE_DIR
-if defined HUGO_TEEK_SITE_DIR (
-    set "val=!HUGO_TEEK_SITE_DIR!"
-    set "val=!val:${HUGO_TEEK_BASE_DIR}=%HUGO_TEEK_BASE_DIR%!"
-    set "HUGO_TEEK_SITE_DIR=!val!"
-    set "HUGO_TEEK_SITE_DIR=!HUGO_TEEK_SITE_DIR:/=\!"
-)
-
-REM Expand HUGO_TEEK_DATA_DIR
-if defined HUGO_TEEK_DATA_DIR (
-    set "val=!HUGO_TEEK_DATA_DIR!"
-    set "val=!val:${HUGO_TEEK_BASE_DIR}=%HUGO_TEEK_BASE_DIR%!"
-    set "HUGO_TEEK_DATA_DIR=!val!"
-    set "HUGO_TEEK_DATA_DIR=!HUGO_TEEK_DATA_DIR:/=\!"
-)
-
-REM Expand HUGO_TEEK_STATIC_DIR
-if defined HUGO_TEEK_STATIC_DIR (
-    set "val=!HUGO_TEEK_STATIC_DIR!"
-    set "val=!val:${HUGO_TEEK_BASE_DIR}=%HUGO_TEEK_BASE_DIR%!"
-    set "HUGO_TEEK_STATIC_DIR=!val!"
-    set "HUGO_TEEK_STATIC_DIR=!HUGO_TEEK_STATIC_DIR:/=\!"
-)
-
-REM Expand HUGO_TEEK_CONTENT_DIR
-if defined HUGO_TEEK_CONTENT_DIR (
-    set "val=!HUGO_TEEK_CONTENT_DIR!"
-    set "val=!val:${HUGO_TEEK_BASE_DIR}=%HUGO_TEEK_BASE_DIR%!"
-    set "HUGO_TEEK_CONTENT_DIR=!val!"
-    set "HUGO_TEEK_CONTENT_DIR=!HUGO_TEEK_CONTENT_DIR:/=\!"
-)
-
-REM Expand HUGO_TEEK_CONFIG
-if defined HUGO_TEEK_CONFIG (
-    set "val=!HUGO_TEEK_CONFIG!"
-    set "val=!val:${HUGO_TEEK_BASE_DIR}=%HUGO_TEEK_BASE_DIR%!"
-    set "HUGO_TEEK_CONFIG=!val!"
-    set "HUGO_TEEK_CONFIG=!HUGO_TEEK_CONFIG:/=\!"
-)
-
-REM Expand GALLERY_DATA_FILE
-if defined GALLERY_DATA_FILE (
-    set "val=!GALLERY_DATA_FILE!"
-    set "val=!val:${HUGO_TEEK_DATA_DIR}=%HUGO_TEEK_DATA_DIR%!"
-    set "GALLERY_DATA_FILE=!val!"
-    set "GALLERY_DATA_FILE=!GALLERY_DATA_FILE:/=\!"
-)
-
-REM Expand ALBUMS_DATA_FILE
-if defined ALBUMS_DATA_FILE (
-    set "val=!ALBUMS_DATA_FILE!"
-    set "val=!val:${HUGO_TEEK_DATA_DIR}=%HUGO_TEEK_DATA_DIR%!"
-    set "ALBUMS_DATA_FILE=!val!"
-    set "ALBUMS_DATA_FILE=!ALBUMS_DATA_FILE:/=\!"
-)
-
-REM Expand GALLERY_UPLOAD_DIR
-if defined GALLERY_UPLOAD_DIR (
-    set "val=!GALLERY_UPLOAD_DIR!"
-    set "val=!val:${HUGO_TEEK_STATIC_DIR}=%HUGO_TEEK_STATIC_DIR%!"
-    set "GALLERY_UPLOAD_DIR=!val!"
-    set "GALLERY_UPLOAD_DIR=!GALLERY_UPLOAD_DIR:/=\!"
-)
-
-REM Expand MENU_DATA_FILE
-if defined MENU_DATA_FILE (
-    set "val=!MENU_DATA_FILE!"
-    set "val=!val:${HUGO_TEEK_DATA_DIR}=%HUGO_TEEK_DATA_DIR%!"
-    set "MENU_DATA_FILE=!val!"
-    set "MENU_DATA_FILE=!MENU_DATA_FILE:/=\!"
-)
-
-if not defined HUGO_TEEK_BASE_DIR (
-    echo [ERROR] HUGO_TEEK_BASE_DIR not set
-    exit /b 1
-)
-
-if not defined HUGO_TEEK_DATA_DIR (
-    echo [ERROR] HUGO_TEEK_DATA_DIR not set
-    exit /b 1
-)
-
-echo [OK] Environment variables loaded
-echo.
-
-REM ====================================================
-REM Validate critical environment variables
-REM ====================================================
-set "VALIDATION_FAILED=0"
-
-if not defined HUGO_TEEK_PORT (
-    echo [WARNING] HUGO_TEEK_PORT not set, using default 9888
-    set "HUGO_TEEK_PORT=9888"
-    set "VALIDATION_FAILED=1"
-)
-
-if not defined HUGO_TEEK_HUGO_PORT (
-    echo [WARNING] HUGO_TEEK_HUGO_PORT not set, using default 9090
-    set "HUGO_TEEK_HUGO_PORT=9090"
-    set "VALIDATION_FAILED=1"
-)
-
-if not defined HUGO_TEEK_VITE_PORT (
-    echo [WARNING] HUGO_TEEK_VITE_PORT not set, using default 6173
-    set "HUGO_TEEK_VITE_PORT=6173"
-    set "VALIDATION_FAILED=1"
-)
-
-if not defined HUGO_TEEK_MODE (
-    echo [WARNING] HUGO_TEEK_MODE not set, using default debug
-    set "HUGO_TEEK_MODE=debug"
-    set "VALIDATION_FAILED=1"
-)
-
-if "%VALIDATION_FAILED%"=="1" (
-    echo.
-    echo [INFO] Some variables were missing and set to defaults.
-    echo [INFO] Check your .env file for completeness.
-    echo.
-)
-
-echo Key Configuration:
-echo   BASE_DIR: %HUGO_TEEK_BASE_DIR%
-echo   DATA_DIR: %HUGO_TEEK_DATA_DIR%
-echo   Backend PORT: %HUGO_TEEK_PORT%
-echo   Hugo PORT: %HUGO_TEEK_HUGO_PORT%
-echo   Vite PORT: %HUGO_TEEK_VITE_PORT%
-echo   MODE: %HUGO_TEEK_MODE%
-echo.
-
-REM Create directories if needed
-if not exist "%HUGO_TEEK_DATA_DIR%" (
-    mkdir "%HUGO_TEEK_DATA_DIR%"
-)
-if not exist "%GALLERY_UPLOAD_DIR%" (
-    mkdir "%GALLERY_UPLOAD_DIR%"
-)
-
-REM ====================================================
-REM Export variables to parent scope
-REM ====================================================
-REM Use endlocal & set pattern to preserve critical variables
-REM The !VAR! syntax expands variables before endlocal destroys scope
-endlocal & set "HUGO_TEEK_BASE_DIR=!HUGO_TEEK_BASE_DIR!" & set "HUGO_TEEK_SITE_DIR=!HUGO_TEEK_SITE_DIR!" & set "HUGO_TEEK_DATA_DIR=!HUGO_TEEK_DATA_DIR!" & set "HUGO_TEEK_STATIC_DIR=!HUGO_TEEK_STATIC_DIR!" & set "HUGO_TEEK_CONTENT_DIR=!HUGO_TEEK_CONTENT_DIR!" & set "HUGO_TEEK_CONFIG=!HUGO_TEEK_CONFIG!" & set "GALLERY_DATA_FILE=!GALLERY_DATA_FILE!" & set "ALBUMS_DATA_FILE=!ALBUMS_DATA_FILE!" & set "GALLERY_UPLOAD_DIR=!GALLERY_UPLOAD_DIR!" & set "MENU_DATA_FILE=!MENU_DATA_FILE!" & set "HUGO_TEEK_PORT=!HUGO_TEEK_PORT!" & set "HUGO_TEEK_HUGO_PORT=!HUGO_TEEK_HUGO_PORT!" & set "HUGO_TEEK_VITE_PORT=!HUGO_TEEK_VITE_PORT!" & set "HUGO_TEEK_HOST=!HUGO_TEEK_HOST!" & set "HUGO_TEEK_MODE=!HUGO_TEEK_MODE!" & set "IMAGE_CONVERT_ENABLED=!IMAGE_CONVERT_ENABLED!" & set "IMAGE_CONVERT_QUALITY=!IMAGE_CONVERT_QUALITY!"
+REM Execute the export file in parent scope context
+REM We need to output the path so the caller can source it
+endlocal
+echo %EXPORT_FILE%
 exit /b 0

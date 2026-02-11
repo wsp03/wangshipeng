@@ -54,10 +54,20 @@ if errorlevel 1 (
 REM Initialize environment variables
 echo.
 echo Initializing environment variables...
-call "%SCRIPT_DIR%init-env.bat"
-if errorlevel 1 (
-    echo [WARNING] Environment initialization failed, continuing anyway...
-    echo.
+for /f "delims=" %%i in ('call "%SCRIPT_DIR%init-env.bat"') do (
+    set "ENV_EXPORT_FILE=%%i"
+)
+if defined ENV_EXPORT_FILE (
+    if exist "%ENV_EXPORT_FILE%" (
+        call "%ENV_EXPORT_FILE%"
+        del "%ENV_EXPORT_FILE%" 2>nul
+    )
+)
+if not defined HUGO_TEEK_HUGO_PORT (
+    echo [WARNING] Environment initialization may have failed, using default port...
+    set "HUGO_TEEK_HUGO_PORT=9090"
+    set "HUGO_TEEK_PORT=9888"
+    set "HUGO_TEEK_VITE_PORT=6173"
 )
 
 REM Create short variable aliases for consistency with Linux version
