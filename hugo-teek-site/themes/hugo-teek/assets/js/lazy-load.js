@@ -60,9 +60,9 @@
    * @param {boolean} withAnimation - 是否显示动画
    */
   function loadImage(img, withAnimation) {
-    // 如果图片已经有 src 属性，跳过（使用浏览器原生懒加载）
+    /* 🖼️ 如果图片已经有 src 属性，跳过（使用浏览器原生懒加载） */
     if (!img.dataset.src) {
-      // 如果有 src 但没有 data-src，直接标记为已加载
+      /* ✅ 如果有 src 但没有 data-src，直接标记为已加载 */
       if (img.src) {
         if (withAnimation) {
           requestAnimationFrame(function() {
@@ -73,20 +73,109 @@
       return;
     }
 
-    img.src = img.dataset.src;
-    img.removeAttribute('data-src');
+    const srcUrl = img.dataset.src;
 
-    img.addEventListener('load', function() {
-      if (withAnimation) {
-        requestAnimationFrame(function() {
-          img.classList.add('lazy-loaded');
-        });
+    /* 🎲 检测是否为随机图片API（需要特殊处理重定向） */
+    const isRandomApi = img.dataset.randomApi === 'true' ||
+                        srcUrl.includes('imgapi') ||
+                        srcUrl.includes('random');
+
+    if (isRandomApi) {
+      /* 🔄 随机API：通过fetch获取真实图片URL（处理302重定向） */
+      loadRandomApiImage(img, srcUrl, withAnimation);
+    } else {
+      /* ✅ 普通图片：直接加载 */
+      img.src = srcUrl;
+      img.removeAttribute('data-src');
+
+      img.addEventListener('load', function() {
+        if (withAnimation) {
+          requestAnimationFrame(function() {
+            img.classList.add('lazy-loaded');
+          });
+        }
+      });
+
+      img.addEventListener('error', function() {
+        console.warn('❌ Failed to load image:', img.src);
+        img.style.opacity = '0.5';
+      });
+    }
+  }
+
+  /**
+   * 🎲 加载随机API图片 - 处理302重定向获取真实URL
+   * @param {HTMLImageElement} img - 图片元素
+   * @param {string} apiUrl - 随机API地址
+   * @param {boolean} withAnimation - 是否显示动画
+   */
+  function loadRandomApiImage(img, apiUrl, withAnimation) {
+    /* ⏱️ 设置超时防止请求挂起 */
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000); /* ◀️ 10秒超时 */
+
+    fetch(apiUrl, {
+      method: 'HEAD', /* ◀️ 使用HEAD请求减少数据传输 */
+      signal: controller.signal,
+      redirect: 'manual' /* ◀️ 手动处理重定向以获取真实URL */
+    }).then(response => {
+      clearTimeout(timeout);
+
+      let finalUrl = apiUrl;
+
+      /* 🔍 尝试从响应中获取真实URL */
+      if (response.type === 'opaqueredirect' || response.status === 0) {
+        /* 📝 浏览器阻止了重定向信息，直接使用API URL让img标签自己处理 */
+        finalUrl = apiUrl;
+      } else if (response.redirected) {
+        /* ✅ 获取到重定向后的真实URL */
+        finalUrl = response.url;
+      } else if (response.headers.get('location')) {
+        /* ✅ 从location头获取 */
+        finalUrl = response.headers.get('location');
       }
-    });
 
-    img.addEventListener('error', function() {
-      console.warn('Failed to load image:', img.src);
-      img.style.opacity = '0.5';
+      /* 🖼️ 设置图片src */
+      img.src = finalUrl;
+      img.removeAttribute('data-src');
+
+      img.addEventListener('load', function() {
+        if (withAnimation) {
+          requestAnimationFrame(function() {
+            img.classList.add('lazy-loaded');
+          });
+        }
+      });
+
+      img.addEventListener('error', function() {
+        console.warn('❌ Failed to load random API image:', finalUrl);
+        /* 🔄 错误时尝试直接使用API URL（让浏览器处理重定向） */
+        if (img.src !== apiUrl) {
+          img.src = apiUrl;
+        } else {
+          img.style.opacity = '0.5';
+        }
+      });
+
+    }).catch(error => {
+      clearTimeout(timeout);
+      console.warn('⚠️ Random API fetch failed, falling back to direct load:', error);
+      /* 🔄 fetch失败时，直接让img标签加载API URL */
+      img.src = apiUrl;
+      img.removeAttribute('data-src');
+
+      img.addEventListener('load', function() {
+        if (withAnimation) {
+          requestAnimationFrame(function() {
+            img.classList.add('lazy-loaded');
+          });
+        }
+      });
+
+      img.addEventListener('error', function() {
+        console.warn('❌ Failed to load random API image:', apiUrl);
+        img.style.opacity = '0.5';
+      });
     });
   }
 

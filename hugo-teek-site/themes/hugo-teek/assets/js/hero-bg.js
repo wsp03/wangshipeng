@@ -331,10 +331,10 @@ class HeroBgSlider {
 
   async loadImagesFromApi() {
     try {
-      // 检查缓存
+      /* 🎨 从API加载图片列表 - 支持多种API格式 */
       const cacheKey = 'hero-bg-images';
       const cacheTimeKey = 'hero-bg-images-time';
-      const cacheExpiry = 3600000; // 1小时
+      const cacheExpiry = 3600000; /* ◀️ 1小时缓存过期时间 */
 
       const cachedImages = localStorage.getItem(cacheKey);
       const cachedTime = localStorage.getItem(cacheTimeKey);
@@ -350,11 +350,22 @@ class HeroBgSlider {
 
       console.log('Fetching images from API:', this.config.apiUrl);
 
-      // 设置超时
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000); // 5秒超时
+      /* 🔧 智能检测API类型并构建正确的请求URL */
+      let apiUrl = this.config.apiUrl;
+      const isImgServer = apiUrl.includes('img-server') || apiUrl.includes('cnb.cool');
 
-      const response = await fetch(this.config.apiUrl, { signal: controller.signal });
+      /* 🎯 img-server 项目特殊处理 - 确保使用 /api/images 端点 */
+      if (isImgServer && !apiUrl.includes('/api/images')) {
+        /* 移除末尾斜杠并添加 /api/images */
+        apiUrl = apiUrl.replace(/\/$/, '') + '/api/images';
+        console.log('🔄 检测到 img-server API，自动修正URL:', apiUrl);
+      }
+
+      /* ⏱️ 设置请求超时 */
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000); /* ◀️ 5秒超时 */
+
+      const response = await fetch(apiUrl, { signal: controller.signal });
       clearTimeout(timeout);
 
       if (!response.ok) {
@@ -363,33 +374,36 @@ class HeroBgSlider {
 
       const data = await response.json();
 
-      // 处理API返回的数据
+      /* 🔄 处理API返回的数据 - 支持多种响应格式 */
       let imageList = [];
       if (Array.isArray(data)) {
+        /* ✅ 标准格式：直接返回图片URL数组 */
         imageList = data;
       } else if (data.images && Array.isArray(data.images)) {
+        /* ✅ 嵌套格式：{ images: [...] } */
         imageList = data.images;
       } else if (data.data && Array.isArray(data.data)) {
+        /* ✅ 包装格式：{ data: [...] } */
         imageList = data.data;
       } else {
         console.warn('Unexpected API response format:', data);
         imageList = [];
       }
 
-      // 将相对路径转换为完整URL
-      const apiUrlObj = new URL(this.config.apiUrl);
+      /* 🔗 将相对路径转换为完整URL */
+      const apiUrlObj = new URL(apiUrl);
       const baseUrl = `${apiUrlObj.protocol}//${apiUrlObj.host}`;
 
       this.images = imageList.map(img => {
-        // 如果已经是完整URL,直接返回
+        /* ✅ 如果已经是完整URL，直接返回 */
         if (img.startsWith('http://') || img.startsWith('https://')) {
           return img;
         }
-        // 否则,拼接baseUrl
+        /* 🔧 否则拼接baseUrl - img-server 返回的是 /images/filename.jpg 格式 */
         return baseUrl + (img.startsWith('/') ? img : '/' + img);
       });
 
-      // 保存到缓存
+      /* 💾 保存到本地缓存 */
       try {
         localStorage.setItem(cacheKey, JSON.stringify(this.images));
         localStorage.setItem(cacheTimeKey, Date.now().toString());
@@ -403,7 +417,7 @@ class HeroBgSlider {
       }
     } catch (error) {
       console.error('Failed to load images from API:', error);
-      // 使用fallback图片
+      /* 🔄 使用fallback图片作为备用 */
       if (!this.images || this.images.length === 0) {
         this.images = this.getFallbackImages();
       }

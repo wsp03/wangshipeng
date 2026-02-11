@@ -10,6 +10,14 @@
         {{ $coverImg = "https://img.xxdevops.cn/blog/article_cover/kali-Linux.avif" }}
       {{ end }}
 
+      {{/* 🔍 检测是否为随机图片API（需要特殊处理） */}}
+      {{ $isRandomApi := false }}
+      {{ if or (in $coverImg "imgapi") (in $coverImg "random") }}
+        {{ if not (or (in $coverImg ".jpg") (in $coverImg ".jpeg") (in $coverImg ".png") (in $coverImg ".gif") (in $coverImg ".webp") (in $coverImg ".avif")) }}
+          {{ $isRandomApi = true }}
+        {{ end }}
+      {{ end }}
+
       {{/* 🔧 缩略图优化逻辑 - 在唯一参数基础上添加尺寸参数 */}}
       {{ if .Site.Params.imageThumbnail.enabled }}
         {{ $thumbConfig := .Site.Params.imageThumbnail.articleCard }}
@@ -50,7 +58,8 @@
       <img data-src="{{ $coverImg }}"
            alt="{{ .Title }}"
            loading="lazy"
-           class="lazy-image"
+           class="lazy-image{{ if $isRandomApi }} random-api-img{{ end }}"
+           {{ if $isRandomApi }}data-random-api="true"{{ end }}
            width="660"
            height="380"
            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 660 380' preserveAspectRatio='none'%3E%3Crect width='660' height='380' fill='%23f0f0f0'/%3E%3C/svg%3E">

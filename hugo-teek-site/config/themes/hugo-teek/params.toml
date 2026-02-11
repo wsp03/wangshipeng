@@ -143,9 +143,15 @@ layoutMode = "bothWidthAdjustable"
     useStaticFirst = true  # 优先使用静态列表（性能最佳）
 
     # API 配置（作为备份/补充）
+    # 📝 支持多种图片API格式：
+    # 1. 标准JSON数组API：返回 ["url1", "url2", ...]
+    #    例如：https://imgapi.xxdevops.cn/api/images
+    # 2. img-server 项目API：自动检测并适配
+    #    例如：https://your-domain.com 或 https://cnb.cool/xxx/img-server
+    #    系统会自动追加 /api/images 端点
     apiUrl = "https://imgapi.xxdevops.cn/api/images"
-    apiEnabled = false  # 启用 API 动态获取
-    apiCacheDuration = 3600  # API 缓存时长（秒，1小时）
+    apiEnabled = false  # ◀️ 启用 API 动态获取（设置为 true 开启）
+    apiCacheDuration = 3600  # ◀️ API 缓存时长（秒，1小时）
 
     # 性能优化配置
 [heroBg.performance]
