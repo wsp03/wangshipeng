@@ -321,4 +321,10 @@ if not exist "%GALLERY_UPLOAD_DIR%" (
     mkdir "%GALLERY_UPLOAD_DIR%"
 )
 
+REM ====================================================
+REM Export variables to parent scope
+REM ====================================================
+REM Use endlocal & set pattern to preserve critical variables
+REM The !VAR! syntax expands variables before endlocal destroys scope
+endlocal & set "HUGO_TEEK_BASE_DIR=!HUGO_TEEK_BASE_DIR!" & set "HUGO_TEEK_SITE_DIR=!HUGO_TEEK_SITE_DIR!" & set "HUGO_TEEK_DATA_DIR=!HUGO_TEEK_DATA_DIR!" & set "HUGO_TEEK_STATIC_DIR=!HUGO_TEEK_STATIC_DIR!" & set "HUGO_TEEK_CONTENT_DIR=!HUGO_TEEK_CONTENT_DIR!" & set "HUGO_TEEK_CONFIG=!HUGO_TEEK_CONFIG!" & set "GALLERY_DATA_FILE=!GALLERY_DATA_FILE!" & set "ALBUMS_DATA_FILE=!ALBUMS_DATA_FILE!" & set "GALLERY_UPLOAD_DIR=!GALLERY_UPLOAD_DIR!" & set "MENU_DATA_FILE=!MENU_DATA_FILE!" & set "HUGO_TEEK_PORT=!HUGO_TEEK_PORT!" & set "HUGO_TEEK_HUGO_PORT=!HUGO_TEEK_HUGO_PORT!" & set "HUGO_TEEK_VITE_PORT=!HUGO_TEEK_VITE_PORT!" & set "HUGO_TEEK_HOST=!HUGO_TEEK_HOST!" & set "HUGO_TEEK_MODE=!HUGO_TEEK_MODE!" & set "IMAGE_CONVERT_ENABLED=!IMAGE_CONVERT_ENABLED!" & set "IMAGE_CONVERT_QUALITY=!IMAGE_CONVERT_QUALITY!"
 exit /b 0
