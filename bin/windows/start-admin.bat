@@ -149,6 +149,36 @@ echo ====================================================
 echo Starting Backend Server
 echo ====================================================
 echo.
+echo Configuration:
+echo   Port: %HUGO_TEEK_PORT%
+echo   Mode: %HUGO_TEEK_MODE%
+echo   Log:  .config-server.log
+echo.
+
+REM Check if backend is already running (precise port matching)
+set "PORT_FOUND="
+for /f "tokens=2,5" %%a in ('netstat -ano ^| findstr /R ":[0-9]*" ^| findstr "LISTENING"') do (
+    set "ADDR=%%a"
+    set "PID=%%b"
+    REM Extract port from address (handles 0.0.0.0:9888 or [::]:9888)
+    for /f "tokens=2 delims=:" %%p in ("!ADDR!") do (
+        if "%%p"=="%HUGO_TEEK_PORT%" set "PORT_FOUND=%%b"
+    )
+)
+
+if defined PORT_FOUND (
+    echo.
+    echo [WARNING] Port %HUGO_TEEK_PORT% already in use by process !PORT_FOUND!
+    echo.
+    choice /C YN /M "Stop existing server and restart?"
+    if errorlevel 2 (
+        echo Exiting...
+        exit /b 1
+    )
+    echo Stopping process !PORT_FOUND!...
+    taskkill /F /PID !PORT_FOUND! >nul 2>nul
+    timeout /t 2 /nobreak >nul
+)
 
 REM Create temporary batch file to avoid quote nesting issues
 set "BACKEND_SCRIPT=%TEMP%\hugo-teek-backend-start.bat"
@@ -156,28 +186,63 @@ echo @echo off > "%BACKEND_SCRIPT%"
 echo cd /d "%ROOT_DIR%" >> "%BACKEND_SCRIPT%"
 echo "%SCRIPT_DIR%hugo-teek-tools.exe" server --port %HUGO_TEEK_PORT% --mode %HUGO_TEEK_MODE% ^> ".config-server.log" 2^>^&1 >> "%BACKEND_SCRIPT%"
 
-echo Starting backend on port %HUGO_TEEK_PORT%...
+echo Starting backend...
 start /b "" cmd /c "%BACKEND_SCRIPT%"
 
 REM Wait for backend to start
-echo Waiting for backend to start...
+echo Waiting for backend initialization (3 seconds)...
+echo Debug: Backend command uses port %HUGO_TEEK_PORT%
 timeout /t 3 /nobreak >nul
 
-REM Check if backend is running
-netstat -ano | findstr ":%HUGO_TEEK_PORT%" | findstr "LISTENING" >nul 2>&1
-if errorlevel 1 (
+REM Verify actual port from log
+echo.
+echo Verifying backend status...
+findstr /C:"Listening and serving" .config-server.log >nul 2>&1
+if not errorlevel 1 (
+    REM Extract actual port from log
+    for /f "tokens=*" %%l in ('findstr /C:"Listening and serving" .config-server.log') do (
+        echo Backend log: %%l
+    )
+)
+
+REM Check if backend is running on expected port
+set "BACKEND_RUNNING="
+for /f "tokens=2,5" %%a in ('netstat -ano ^| findstr "LISTENING" 2^>nul') do (
+    set "ADDR=%%a"
+    for /f "tokens=2 delims=:" %%p in ("!ADDR!") do (
+        if "%%p"=="%HUGO_TEEK_PORT%" set "BACKEND_RUNNING=1"
+    )
+)
+
+if not defined BACKEND_RUNNING (
     echo.
-    echo [ERROR] Backend failed to start
+    echo [ERROR] Backend failed to start on port %HUGO_TEEK_PORT%
     echo.
-    echo Please check the log file: .config-server.log
+    echo Recent log output:
+    echo ----------------------------------------
+    powershell -Command "Get-Content .config-server.log -Tail 30 2>$null"
+    echo ----------------------------------------
     echo.
-    type ".config-server.log" 2>nul
+    echo Troubleshooting:
+    echo   1. Check if another process is using port %HUGO_TEEK_PORT%
+    echo   2. Run: netstat -ano ^| findstr ":%HUGO_TEEK_PORT%"
+    echo   3. Stop conflicting process or change HUGO_TEEK_PORT in .env
     echo.
     pause
     exit /b 1
 )
 
 echo [OK] Backend started: http://localhost:%HUGO_TEEK_PORT%
+
+REM Test backend health endpoint
+echo Testing backend API...
+powershell -Command "try { $r = Invoke-WebRequest -Uri 'http://localhost:%HUGO_TEEK_PORT%/ping' -TimeoutSec 2 -UseBasicParsing; if ($r.StatusCode -eq 200) { exit 0 } else { exit 1 } } catch { exit 1 }" >nul 2>&1
+if errorlevel 1 (
+    echo [WARNING] Backend API not responding at http://localhost:%HUGO_TEEK_PORT%/ping
+    echo Server may still be initializing...
+) else (
+    echo [OK] Backend API is responding
+)
 echo.
 
 echo ====================================================

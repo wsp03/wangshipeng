@@ -163,6 +163,45 @@ start.bat
 - Linux/WSL 默认使用 5173/8090/8888 端口
 - 两者可以同时运行而不会冲突
 
+### 6. 后端端口不匹配
+
+**问题**：后端服务器运行在 8888 端口（Linux 默认），但脚本期望 9888 端口（Windows 默认）
+
+**症状**：
+- 前端无法连接到后端
+- 脚本报告"Backend failed to start"
+- `.config-server.log` 显示端口 8888，而非 9888
+
+**解决方案**：
+
+1. **停止所有后端进程**：
+   ```cmd
+   bin\windows\stop-backend.bat
+   ```
+
+2. **验证 .env 配置**：
+   ```bash
+   # .env 文件应包含：
+   HUGO_TEEK_PORT=9888
+   ```
+
+3. **重新启动**：
+   ```cmd
+   bin\windows\start-admin.bat
+   ```
+
+4. **验证端口**：
+   ```cmd
+   netstat -ano | findstr ":9888" | findstr "LISTENING"
+   ```
+   应显示端口 9888 正在监听
+
+**原因**：
+- `init-env.bat` 自动设置 Windows 端口 (9888)
+- 但如果环境变量未正确传递给 Go 进程，服务器会使用默认端口 (8888)
+- 可能由于之前在 WSL/Linux 环境运行过服务器，导致端口混乱
+
+
 ## 高级配置
 
 ### 环境变量完整列表
