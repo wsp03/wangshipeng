@@ -187,6 +187,12 @@ echo.
 REM Start frontend (blocking)
 echo Setting frontend API backend...
 set "VITE_API_BACKEND=http://localhost:%HUGO_TEEK_PORT%"
+
+REM Add verification
+echo Frontend configuration:
+echo   VITE_API_BACKEND=%VITE_API_BACKEND%
+echo.
+
 cd admin-frontend
 if errorlevel 1 (
     echo [ERROR] Cannot enter admin-frontend directory
@@ -195,7 +201,8 @@ if errorlevel 1 (
 )
 
 echo Starting Vite development server...
-call npm run dev
+REM Explicitly propagate environment variable
+set "VITE_API_BACKEND=%VITE_API_BACKEND%" && call npm run dev
 
 REM This line will only be reached if npm dev exits
 cd ..

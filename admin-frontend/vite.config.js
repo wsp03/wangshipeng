@@ -27,11 +27,11 @@ export default defineConfig({
 
     proxy: {
       '/api': {
-        target: process.env.VITE_API_BACKEND || 'http://0.0.0.0:8888',
+        target: process.env.VITE_API_BACKEND || 'http://localhost:8888',
         changeOrigin: true
       },
       '/images': {
-        target: process.env.VITE_API_BACKEND || 'http://0.0.0.0:8888',
+        target: process.env.VITE_API_BACKEND || 'http://localhost:8888',
         changeOrigin: true
       }
     }
