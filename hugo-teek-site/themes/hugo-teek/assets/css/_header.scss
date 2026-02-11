@@ -52,6 +52,16 @@
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
     }
 
+    /* 🎨 CNB「云原生构建」图标颜色 - 首页 */
+    .social-link[aria-label="cnb"],
+    .social-link[href*="cnb.cool"] {
+      color: #ff6200;
+
+      &:hover {
+        color: #e55a00;
+      }
+    }
+
     .DocSearch-Button {
       color: #ffffff;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
@@ -125,6 +135,16 @@
       transition: color 0.3s ease;
     }
 
+    /* 🎨 CNB「云原生构建」图标颜色 - 首页 */
+    .social-link[aria-label="cnb"],
+    .social-link[href*="cnb.cool"] {
+      color: #ff6200;
+
+      &:hover {
+        color: #e55a00;
+      }
+    }
+
     .DocSearch-Button {
       background-color: rgba(0, 0, 0, 0.5);
       color: #ffffff;
@@ -195,6 +215,16 @@
     .VPSocialLink {
       color: #ffffff;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    /* 🎨 CNB「云原生构建」图标颜色 - 首页离开壁纸区 */
+    .social-link[aria-label="cnb"],
+    .social-link[href*="cnb.cool"] {
+      color: #ff6200;
+
+      &:hover {
+        color: #e55a00;
+      }
     }
 
     .DocSearch-Button {
@@ -364,6 +394,16 @@
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
     }
 
+    /* 🎨 CNB「云原生构建」图标颜色 - 非首页 */
+    .social-link[aria-label="cnb"],
+    .social-link[href*="cnb.cool"] {
+      color: #ff6200;
+
+      &:hover {
+        color: #e55a00;
+      }
+    }
+
     // ⏰ 时钟外层容器样式 - 在文档内容落地页
     .header-clock {
       background-color: rgba(23, 19, 240, 0.486) ; // ◀️ 半透明背景色
@@ -411,6 +451,16 @@
       .header-clock .clock-time .second,
       .header-clock .clock-time .separator {
         text-shadow: none ; // ◀️ 移除文本阴影
+      }
+
+      /* 🎨 CNB「云原生构建」图标颜色 - 深色模式 */
+      .social-link[aria-label="cnb"],
+      .social-link[href*="cnb.cool"] {
+        color: #ff6200;
+
+        &:hover {
+          color: #e55a00;
+        }
       }
     }
   }
@@ -816,6 +866,16 @@
       svg {
         width: 20px;
         height: 20px;
+      }
+
+      /* 🎨 CNB「云原生构建」图标颜色 */
+      &[aria-label="cnb"],
+      &[href*="cnb.cool"] {
+        color: #ff6200;
+
+        &:hover {
+          color: #e55a00;
+        }
       }
     }
   }
