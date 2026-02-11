@@ -4,7 +4,6 @@ REM Hugo Teek - Environment Initialization
 REM ====================================================
 
 chcp 65001 >nul 2>&1
-setlocal enabledelayedexpansion
 
 set SCRIPT_DIR=%~dp0
 cd /d "%SCRIPT_DIR%..\..\"
