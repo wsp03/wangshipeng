@@ -24,9 +24,10 @@
   margin-right: auto;
   font-size: 13px; // 优化字体大小
   font-weight: 600;
-  color: var(--vp-c-text-1, var(--text-color));
+  color: var(--vp-c-white, #ffffff);
   min-width: 0;
   flex-shrink: 1;
+  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 阴影效果
 
   span {
     display: block;
@@ -93,7 +94,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--vp-c-text-1, var(--text-color));
+  color: var(--vp-c-white, #ffffff);
   transition: all 0.2s ease;
   -webkit-tap-highlight-color: transparent;
   flex-shrink: 0; // 不允许收缩
@@ -118,7 +119,7 @@
   margin-left: 8px; // VP原版15px，移动端缩小
   font-size: 14px; // VP原版16px，移动端略小
   font-weight: bold; // VP使用bold
-  color: var(--vp-c-text-1, var(--text-color));
+  color: var(--vp-c-white, #ffffff);
   font-family: 'Roboto Mono', 'Courier New', monospace;
   flex-shrink: 0;
   order: 99; // VP使用order控制位置
@@ -159,7 +160,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--vp-c-text-1, var(--text-color));
+  color: var(--vp-c-white, #ffffff);
   transition: all 0.2s ease;
   position: relative;
   -webkit-tap-highlight-color: transparent;
