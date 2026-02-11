@@ -5,6 +5,10 @@
 # 1. 如果 .env 不存在，从 .env.example 复制
 # 2. 自动检测项目根目录并替换 __PROJECT_ROOT__
 # 3. 导出所有环境变量供后续命令使用
+# 4. 从 .env.example 同步新变量到现有 .env
+#
+# 注意: Windows 环境使用 bin/windows/init-env.bat，会自动将端口调整为 +1000
+#       (Linux: 8888/8090/5173, Windows: 9888/9090/6173)
 
 set -e
 
