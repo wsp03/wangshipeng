@@ -30,7 +30,13 @@ indent_style = tab
 indent_size = 2
 
 # Windows 脚本
-[*.{bat,cmd,ps1}]
+# 批处理文件必须使用 CRLF（Windows CMD.exe 要求）
+[*.{bat,cmd}]
+indent_size = 2
+end_of_line = crlf
+
+# PowerShell 脚本可以使用 LF
+[*.ps1]
 indent_size = 2
 
 # JavaScript/TypeScript/Vue

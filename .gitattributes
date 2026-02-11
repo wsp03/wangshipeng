@@ -9,9 +9,11 @@
 *.sh text eol=lf
 *.bash text eol=lf
 
-# Windows 脚本（LF 在现代 Windows 上工作，本仓库已验证）
-*.bat text eol=lf
-*.cmd text eol=lf
+# Windows 脚本
+# 批处理文件必须使用 CRLF，因为 Windows CMD.exe 要求 CRLF 才能正确解析
+# PowerShell 脚本可以使用 LF
+*.bat text eol=crlf
+*.cmd text eol=crlf
 *.ps1 text eol=lf
 
 # 源代码（LF 是标准）
