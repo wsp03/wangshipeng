@@ -4,7 +4,7 @@ REM Hugo Teek - Environment Initialization
 REM ====================================================
 
 setlocal enabledelayedexpansion
-chcp 65001 >nul 2>&1
+chcp 65001 >nul 2>nul
 
 set SCRIPT_DIR=%~dp0
 cd /d "%SCRIPT_DIR%..\..\"
@@ -56,15 +56,15 @@ if exist "%ENV_FILE%" (
     for /f "usebackq tokens=1 delims== " %%v in ("%ENV_EXAMPLE%") do (
         set "var_name=%%v"
         REM Skip comments and empty lines
-        echo !var_name! | findstr /r "^[A-Z_][A-Z0-9_]*$" >nul 2>&1
+        echo !var_name! | findstr /r "^[A-Z_][A-Z0-9_]*$" >nul 2>nul
         if not errorlevel 1 (
             REM Check if variable exists in .env
-            findstr /b /c:"!var_name!=" "%ENV_FILE%" >nul 2>&1
+            findstr /b /c:"!var_name!=" "%ENV_FILE%" >nul 2>nul
             if errorlevel 1 (
                 REM Variable missing, find and add it from .env.example
                 for /f "usebackq delims=" %%a in ("%ENV_EXAMPLE%") do (
                     set "line=%%a"
-                    echo !line! | findstr /b /c:"!var_name!=" >nul 2>&1
+                    echo !line! | findstr /b /c:"!var_name!=" >nul 2>nul
                     if not errorlevel 1 (
                         REM Convert ports for Windows
                         set "line=!line:=8888=9888!"
@@ -95,13 +95,13 @@ echo Checking for Linux port configuration...
 set "NEEDS_MIGRATION=0"
 
 REM Check each port variable for Linux defaults
-findstr /c:"HUGO_TEEK_PORT=8888" "%ENV_FILE%" >nul 2>&1
+findstr /c:"HUGO_TEEK_PORT=8888" "%ENV_FILE%" >nul 2>nul
 if not errorlevel 1 set "NEEDS_MIGRATION=1"
 
-findstr /c:"HUGO_TEEK_HUGO_PORT=8090" "%ENV_FILE%" >nul 2>&1
+findstr /c:"HUGO_TEEK_HUGO_PORT=8090" "%ENV_FILE%" >nul 2>nul
 if not errorlevel 1 set "NEEDS_MIGRATION=1"
 
-findstr /c:"HUGO_TEEK_VITE_PORT=5173" "%ENV_FILE%" >nul 2>&1
+findstr /c:"HUGO_TEEK_VITE_PORT=5173" "%ENV_FILE%" >nul 2>nul
 if not errorlevel 1 set "NEEDS_MIGRATION=1"
 
 if "%NEEDS_MIGRATION%"=="1" (

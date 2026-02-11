@@ -4,7 +4,7 @@ REM Hugo Teek Tools - Auto Download with Version Check
 REM ====================================================
 
 REM 设置控制台编码为 UTF-8，解决中文乱码问题
-chcp 65001 >nul 2>&1
+chcp 65001 >nul 2>nul
 
 setlocal enabledelayedexpansion
 
@@ -137,7 +137,7 @@ if defined NEED_DOWNLOAD (
         for %%A in ("%TOOL_PATH%") do (
             if %%~zA GTR 10240 (
                 REM Verify version command works
-                "%TOOL_PATH%" --version >nul 2>&1
+                "%TOOL_PATH%" --version >nul 2>nul
                 if not errorlevel 1 (
                     echo.
                     echo ====================================================

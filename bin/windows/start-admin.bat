@@ -197,7 +197,7 @@ timeout /t 3 /nobreak >nul
 REM Verify actual port from log
 echo.
 echo Verifying backend status...
-findstr /C:"管理后台服务启动" .config-server.log >nul 2>&1
+findstr /C:"管理后台服务启动" .config-server.log >nul 2>nul
 if not errorlevel 1 (
     REM Extract actual port from log
     for /f "tokens=*" %%l in ('findstr /C:"管理后台服务启动" .config-server.log') do (
@@ -264,7 +264,7 @@ echo [OK] Backend started: http://localhost:%HUGO_TEEK_PORT%
 
 REM Test backend health endpoint
 echo Testing backend API...
-powershell -Command "try { $r = Invoke-WebRequest -Uri 'http://localhost:%HUGO_TEEK_PORT%/ping' -TimeoutSec 2 -UseBasicParsing; if ($r.StatusCode -eq 200) { exit 0 } else { exit 1 } } catch { exit 1 }" >nul 2>&1
+powershell -Command "try { $r = Invoke-WebRequest -Uri 'http://localhost:%HUGO_TEEK_PORT%/ping' -TimeoutSec 2 -UseBasicParsing; if ($r.StatusCode -eq 200) { exit 0 } else { exit 1 } } catch { exit 1 }" >nul 2>nul
 if errorlevel 1 (
     echo [WARNING] Backend API not responding at http://localhost:%HUGO_TEEK_PORT%/ping
     echo Server may still be initializing...

@@ -4,7 +4,7 @@ REM Hugo Teek - Development Server
 REM ====================================================
 
 REM 设置控制台编码为 UTF-8，解决中文乱码问题
-chcp 65001 >nul 2>&1
+chcp 65001 >nul 2>nul
 
 setlocal enabledelayedexpansion
 
@@ -118,7 +118,7 @@ REM Copy sidebar data to static directory
 echo [4.5/6] Copy sidebar data to static...
 if not exist "hugo-teek-site\static\data\sidebar" mkdir "hugo-teek-site\static\data\sidebar"
 if exist "hugo-teek-site\data\sidebar" (
-    xcopy /E /I /Y /Q "hugo-teek-site\data\sidebar" "hugo-teek-site\static\data\sidebar" >nul 2>&1
+    xcopy /E /I /Y /Q "hugo-teek-site\data\sidebar" "hugo-teek-site\static\data\sidebar" >nul 2>nul
     echo Sidebar data copied to static directory
 )
 echo.
@@ -150,7 +150,7 @@ if exist "%PID_FILE%" (
     set /p WATCHER_PID=<%PID_FILE%
 
     REM Validate PID is not empty and is numeric
-    echo !WATCHER_PID! | findstr /R "^[0-9][0-9]*$" >nul 2>&1
+    echo !WATCHER_PID! | findstr /R "^[0-9][0-9]*$" >nul 2>nul
     if errorlevel 1 (
         echo   [INFO] Invalid PID in file, cleaning...
         del "%PID_FILE%" 2>nul
@@ -175,7 +175,7 @@ if exist "bin\windows\hugo-teek-tools.exe" (
     start /B "" "%ROOT_DIR%\bin\windows\hugo-teek-tools.exe" watch > "%ROOT_DIR%\.content-watcher.log" 2>&1
 
     REM Wait for process to start
-    timeout /t 2 /nobreak >nul 2>&1
+    timeout /t 2 /nobreak >nul 2>nul
 
     REM Get hugo-teek-tools.exe process PID (using tasklist instead of wmic)
     for /f "tokens=2" %%i in ('tasklist /FI "IMAGENAME eq hugo-teek-tools.exe" /NH 2^>nul ^| findstr /R "^hugo-teek-tools"') do (
@@ -252,7 +252,7 @@ if exist "%PID_FILE%" (
     set /p WATCHER_PID=<%PID_FILE%
     if defined WATCHER_PID (
         echo   Stopping content watcher - PID !WATCHER_PID!...
-        taskkill /PID !WATCHER_PID! /F >nul 2>&1
+        taskkill /PID !WATCHER_PID! /F >nul 2>nul
     )
     del "%PID_FILE%" 2>nul
 )

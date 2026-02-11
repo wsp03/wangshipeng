@@ -95,7 +95,7 @@ echo.
 echo [*] Copying sidebar data to static...
 if not exist "hugo-teek-site\static\data\sidebar" mkdir "hugo-teek-site\static\data\sidebar"
 if exist "hugo-teek-site\data\sidebar" (
-    xcopy /E /I /Y /Q "hugo-teek-site\data\sidebar" "hugo-teek-site\static\data\sidebar" >nul 2>&1
+    xcopy /E /I /Y /Q "hugo-teek-site\data\sidebar" "hugo-teek-site\static\data\sidebar" >nul 2>nul
     echo Sidebar data copied to static directory
 )
 

@@ -6,7 +6,7 @@ REM 下载 Hugo Extended 和 hugo-teek-tools 到 bin\windows\
 REM ====================================================
 
 REM 设置控制台编码为 UTF-8，解决中文乱码问题
-chcp 65001 >nul 2>&1
+chcp 65001 >nul 2>nul
 
 setlocal enabledelayedexpansion
 
