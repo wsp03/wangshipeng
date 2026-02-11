@@ -41,8 +41,8 @@ echo   ROOT_DIR=%ROOT_DIR%
 echo.
 
 if not defined HUGO_TEEK_PORT (
-    echo [ERROR] HUGO_TEEK_PORT not set, using default 9888
-    set "HUGO_TEEK_PORT=9888"
+    echo [ERROR] HUGO_TEEK_PORT not set, using default 8888
+    set "HUGO_TEEK_PORT=8888"
 )
 
 if not defined HUGO_TEEK_MODE (
