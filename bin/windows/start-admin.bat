@@ -151,7 +151,7 @@ echo cd /d "%ROOT_DIR%" >> "%BACKEND_SCRIPT%"
 echo "%SCRIPT_DIR%hugo-teek-tools.exe" server --port %HUGO_TEEK_PORT% --mode %HUGO_TEEK_MODE% ^> ".config-server.log" 2^>^&1 >> "%BACKEND_SCRIPT%"
 
 echo Starting backend on port %HUGO_TEEK_PORT%...
-start "Hugo Teek Backend" /min cmd /c "%BACKEND_SCRIPT%"
+start /b "" cmd /c "%BACKEND_SCRIPT%"
 
 REM Wait for backend to start
 echo Waiting for backend to start...
