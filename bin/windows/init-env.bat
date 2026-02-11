@@ -47,6 +47,8 @@ set "HUGO_TEEK_STATIC_DIR="
 set "HUGO_TEEK_CONTENT_DIR="
 set "HUGO_TEEK_CONFIG="
 set "HUGO_TEEK_PORT="
+set "HUGO_TEEK_HUGO_PORT="
+set "HUGO_TEEK_VITE_PORT="
 set "HUGO_TEEK_HOST="
 set "HUGO_TEEK_MODE="
 set "GALLERY_DATA_FILE="
@@ -77,6 +79,11 @@ for /f "usebackq delims=" %%L in ("%ENV_FILE%") do (
         )
     )
 )
+
+REM Set Windows default ports if not configured
+if not defined HUGO_TEEK_HUGO_PORT set "HUGO_TEEK_HUGO_PORT=9090"
+if not defined HUGO_TEEK_VITE_PORT set "HUGO_TEEK_VITE_PORT=6173"
+if not defined HUGO_TEEK_PORT set "HUGO_TEEK_PORT=9888"
 
 REM Replace forward slashes with backslashes in all path variables
 set "HUGO_TEEK_BASE_DIR=!HUGO_TEEK_BASE_DIR:/=\!"
@@ -168,7 +175,9 @@ echo.
 echo Key Configuration:
 echo   BASE_DIR: %HUGO_TEEK_BASE_DIR%
 echo   DATA_DIR: %HUGO_TEEK_DATA_DIR%
-echo   PORT: %HUGO_TEEK_PORT%
+echo   Backend PORT: %HUGO_TEEK_PORT%
+echo   Hugo PORT: %HUGO_TEEK_HUGO_PORT%
+echo   Vite PORT: %HUGO_TEEK_VITE_PORT%
 echo.
 
 REM Create directories if needed

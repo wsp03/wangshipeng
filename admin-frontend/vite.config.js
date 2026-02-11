@@ -15,7 +15,7 @@ export default defineConfig({
     }
   },
   server: {
-    port: 5173,
+    port: parseInt(process.env.PORT) || 5173,
     // 对于 Vite 6：
     allowedHosts: true,
 

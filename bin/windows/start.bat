@@ -61,7 +61,7 @@ if errorlevel 1 (
 )
 
 REM Create short variable aliases for consistency with Linux version
-set "PORT=%HUGO_TEEK_PORT%"
+set "PORT=%HUGO_TEEK_HUGO_PORT%"
 
 REM Verify hugo.toml exists
 if not exist "hugo-teek-site\hugo.toml" (

@@ -35,14 +35,20 @@ if errorlevel 1 (
 REM Verify critical environment variables
 echo.
 echo Environment Configuration:
-echo   HUGO_TEEK_PORT=%HUGO_TEEK_PORT%
-echo   HUGO_TEEK_MODE=%HUGO_TEEK_MODE%
-echo   ROOT_DIR=%ROOT_DIR%
+echo   Backend PORT: %HUGO_TEEK_PORT%
+echo   Vite PORT: %HUGO_TEEK_VITE_PORT%
+echo   HUGO_TEEK_MODE: %HUGO_TEEK_MODE%
+echo   ROOT_DIR: %ROOT_DIR%
 echo.
 
 if not defined HUGO_TEEK_PORT (
-    echo [ERROR] HUGO_TEEK_PORT not set, using default 8888
-    set "HUGO_TEEK_PORT=8888"
+    echo [ERROR] HUGO_TEEK_PORT not set, using default 9888
+    set "HUGO_TEEK_PORT=9888"
+)
+
+if not defined HUGO_TEEK_VITE_PORT (
+    echo [ERROR] HUGO_TEEK_VITE_PORT not set, using default 6173
+    set "HUGO_TEEK_VITE_PORT=6173"
 )
 
 if not defined HUGO_TEEK_MODE (
@@ -178,7 +184,7 @@ echo ====================================================
 echo Starting Frontend Development Server
 echo ====================================================
 echo.
-echo Frontend URL: http://localhost:5173/admin
+echo Frontend URL: http://localhost:%HUGO_TEEK_VITE_PORT%/admin
 echo Backend API: http://localhost:%HUGO_TEEK_PORT%
 echo.
 echo Press Ctrl+C to stop both servers
@@ -187,10 +193,12 @@ echo.
 REM Start frontend (blocking)
 echo Setting frontend API backend...
 set "VITE_API_BACKEND=http://localhost:%HUGO_TEEK_PORT%"
+set "PORT=%HUGO_TEEK_VITE_PORT%"
 
 REM Add verification
 echo Frontend configuration:
 echo   VITE_API_BACKEND=%VITE_API_BACKEND%
+echo   PORT=%PORT%
 echo.
 
 cd admin-frontend
@@ -201,8 +209,8 @@ if errorlevel 1 (
 )
 
 echo Starting Vite development server...
-REM Explicitly propagate environment variable
-set "VITE_API_BACKEND=%VITE_API_BACKEND%" && call npm run dev
+REM Explicitly propagate environment variables
+set "VITE_API_BACKEND=%VITE_API_BACKEND%" && set "PORT=%PORT%" && call npm run dev
 
 REM This line will only be reached if npm dev exits
 cd ..
