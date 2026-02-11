@@ -17,12 +17,14 @@ export default defineConfig({
   server: {
     port: 5173,
     // 对于 Vite 6：
-    allowedHosts: true, 
-    
-    // 如果你是 Vite 5 及以下版本，尝试使用 hmr 配置（针对内网穿透/云环境）：
-    hmr: {
-      clientPort: 8888 // 云环境通常是 https 8888
-    },
+    allowedHosts: true,
+
+    // HMR 配置：本地开发使用默认配置，云环境/内网穿透时通过环境变量指定端口
+    // 例如：VITE_HMR_CLIENT_PORT=8888 npm run dev
+    hmr: process.env.VITE_HMR_CLIENT_PORT ? {
+      clientPort: parseInt(process.env.VITE_HMR_CLIENT_PORT)
+    } : true, // 本地开发使用 Vite 默认配置（自动连接 5173）
+
     proxy: {
       '/api': {
         target: process.env.VITE_API_BACKEND || 'http://0.0.0.0:8888',
