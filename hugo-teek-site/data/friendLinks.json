@@ -46,6 +46,14 @@
       "list": [
         {
           "name": "天客 - Teeker",
+          "url": "https://wiki.xxdevops.cn/",
+          "avatar": "https://img.xxdevops.cn/blog/avatar/yuwen_avatar.avif",
+          "description": "一款简约、唯美、丝滑且强大的博客和文档库二合一的博客",
+          "badge": "Hugo-Teek作者",
+          "irregular": true
+        },
+        {
+          "name": "天客 - Teeker",
           "url": "https://notes.teek.top/",
           "avatar": "https://img.xxdevops.cn/blog/friend-logo/notes.teek.top.avif",
           "description": "朝圣的使徒，正在走向编程的至高殿堂！（Teek作者，大佬666）",
@@ -170,6 +178,13 @@
           "url": "https://st.samgame.cn/",
           "avatar": "https://img.xxdevops.cn/blog/friend-logo/st.samgame.cn.avif",
           "description": "SCUM中文服务器后台说明文档",
+          "irregular": true
+        },
+        {
+          "name": "灵阈研都",
+          "url": "https://gl.baimu.live/",
+          "avatar": "https://gl.baimu.live/wp-content/uploads/2025/08/LOGO.png",
+          "description": "一个二次元博客",
           "irregular": true
         }
       ]
