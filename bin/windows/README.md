@@ -137,11 +137,126 @@ start.bat
 
 **问题**：管理后台前端无法访问后端 API
 
+**常见症状**：
+- 前端显示 "Failed to fetch" 或 "ERR_CONNECTION_REFUSED"
+- 浏览器控制台显示 `http://localhost:9888` 连接失败
+- 前端页面加载但 API 请求失败
+
 **解决方案**：
-1. 检查后端是否成功启动（查看 `.config-server.log`）
-2. 确认端口配置一致：
-   - 后端端口：`.env` 中的 `HUGO_TEEK_PORT`
-   - 前端 API 配置：自动从 `VITE_API_BACKEND` 环境变量读取
+
+#### 步骤 1：检查后端是否真正启动
+
+1. 查看后端日志文件：
+   ```cmd
+   type .config-server.log
+   ```
+   或查看最后 30 行：
+   ```cmd
+   powershell -Command "Get-Content .config-server.log -Tail 30"
+   ```
+
+2. 成功启动的日志应包含：
+   ```
+   管理后台服务启动，监听端口: :9888
+   ```
+
+3. 如果日志文件不存在或没有上述内容，后端未成功启动
+
+#### 步骤 2：验证后端端口监听
+
+检查端口 9888 是否在监听：
+```cmd
+netstat -ano | findstr ":9888" | findstr "LISTENING"
+```
+
+应该看到类似输出：
+```
+TCP    0.0.0.0:9888          0.0.0.0:0              LISTENING       12345
+```
+
+如果没有任何输出，说明后端未在 9888 端口监听。
+
+#### 步骤 3：测试后端 API 端点
+
+使用浏览器或 PowerShell 测试健康检查端点：
+```cmd
+powershell -Command "Invoke-WebRequest -Uri 'http://localhost:9888/ping' -UseBasicParsing"
+```
+
+成功响应应返回 `pong`。
+
+#### 步骤 4：检查环境变量配置
+
+验证环境变量是否正确加载：
+
+1. 在 `start-admin.bat` 启动时，检查控制台输出：
+   ```
+   Environment Configuration:
+     Backend PORT: 9888        <-- 应该有值
+     Vite PORT: 6173           <-- 应该有值
+     HUGO_TEEK_MODE: debug     <-- 应该有值
+   ```
+
+2. 如果 Backend PORT 显示为空，说明 `.env` 文件解析失败
+
+3. 手动检查 `.env` 文件内容：
+   ```cmd
+   type .env | findstr "HUGO_TEEK_PORT"
+   ```
+   应该显示：
+   ```
+   HUGO_TEEK_PORT=9888
+   ```
+
+#### 步骤 5：调试环境变量
+
+如果环境变量未正确加载：
+
+1. 检查 `.env` 文件编码（应为 UTF-8）
+2. 检查是否包含 BOM（字节顺序标记）- 应删除
+3. 检查行尾格式（应为 LF，不是 CRLF）
+4. 确保 `HUGO_TEEK_PORT=9888` 行没有多余空格
+
+手动验证环境变量解析：
+```cmd
+cd bin\windows
+call init-env.bat
+echo Backend PORT: %HUGO_TEEK_PORT%
+```
+
+#### 步骤 6：手动启动后端排查问题
+
+如果自动启动失败，尝试手动启动后端查看详细错误：
+```cmd
+bin\windows\hugo-teek-tools.exe server --port 9888 --mode debug
+```
+
+观察输出的错误信息，常见问题：
+- 端口被占用：更改端口或停止占用进程
+- 配置文件错误：检查 `hugo-teek-site/config/` 目录
+- 权限问题：以管理员身份运行
+- 防火墙阻止：添加防火墙例外
+
+#### 步骤 7：完全清理并重启
+
+如果以上步骤都无效：
+
+1. 停止所有相关进程：
+   ```cmd
+   taskkill /F /IM hugo-teek-tools.exe
+   taskkill /F /IM node.exe
+   ```
+
+2. 删除日志文件：
+   ```cmd
+   del .config-server.log
+   del .content-watcher.log
+   ```
+
+3. 重新启动：
+   ```cmd
+   bin\windows\start-admin.bat
+   ```
 
 ### 4. 中文乱码
 

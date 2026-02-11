@@ -3,6 +3,7 @@ REM ====================================================
 REM Hugo Teek - Environment Initialization
 REM ====================================================
 
+setlocal enabledelayedexpansion
 chcp 65001 >nul 2>&1
 
 set SCRIPT_DIR=%~dp0
@@ -266,12 +267,50 @@ if not defined HUGO_TEEK_DATA_DIR (
 
 echo [OK] Environment variables loaded
 echo.
+
+REM ====================================================
+REM Validate critical environment variables
+REM ====================================================
+set "VALIDATION_FAILED=0"
+
+if not defined HUGO_TEEK_PORT (
+    echo [WARNING] HUGO_TEEK_PORT not set, using default 9888
+    set "HUGO_TEEK_PORT=9888"
+    set "VALIDATION_FAILED=1"
+)
+
+if not defined HUGO_TEEK_HUGO_PORT (
+    echo [WARNING] HUGO_TEEK_HUGO_PORT not set, using default 9090
+    set "HUGO_TEEK_HUGO_PORT=9090"
+    set "VALIDATION_FAILED=1"
+)
+
+if not defined HUGO_TEEK_VITE_PORT (
+    echo [WARNING] HUGO_TEEK_VITE_PORT not set, using default 6173
+    set "HUGO_TEEK_VITE_PORT=6173"
+    set "VALIDATION_FAILED=1"
+)
+
+if not defined HUGO_TEEK_MODE (
+    echo [WARNING] HUGO_TEEK_MODE not set, using default debug
+    set "HUGO_TEEK_MODE=debug"
+    set "VALIDATION_FAILED=1"
+)
+
+if "%VALIDATION_FAILED%"=="1" (
+    echo.
+    echo [INFO] Some variables were missing and set to defaults.
+    echo [INFO] Check your .env file for completeness.
+    echo.
+)
+
 echo Key Configuration:
 echo   BASE_DIR: %HUGO_TEEK_BASE_DIR%
 echo   DATA_DIR: %HUGO_TEEK_DATA_DIR%
 echo   Backend PORT: %HUGO_TEEK_PORT%
 echo   Hugo PORT: %HUGO_TEEK_HUGO_PORT%
 echo   Vite PORT: %HUGO_TEEK_VITE_PORT%
+echo   MODE: %HUGO_TEEK_MODE%
 echo.
 
 REM Create directories if needed

@@ -197,10 +197,10 @@ timeout /t 3 /nobreak >nul
 REM Verify actual port from log
 echo.
 echo Verifying backend status...
-findstr /C:"Listening and serving" .config-server.log >nul 2>&1
+findstr /C:"管理后台服务启动" .config-server.log >nul 2>&1
 if not errorlevel 1 (
     REM Extract actual port from log
-    for /f "tokens=*" %%l in ('findstr /C:"Listening and serving" .config-server.log') do (
+    for /f "tokens=*" %%l in ('findstr /C:"管理后台服务启动" .config-server.log') do (
         echo Backend log: %%l
     )
 )
@@ -218,15 +218,43 @@ if not defined BACKEND_RUNNING (
     echo.
     echo [ERROR] Backend failed to start on port %HUGO_TEEK_PORT%
     echo.
-    echo Recent log output:
+    echo Diagnostic Information:
     echo ----------------------------------------
-    powershell -Command "Get-Content .config-server.log -Tail 30 2>$null"
+
+    REM Check if hugo-teek-tools.exe process is running
+    tasklist | findstr /I "hugo-teek-tools.exe" >nul 2>nul
+    if errorlevel 1 (
+        echo [!] hugo-teek-tools.exe is NOT running
+        echo     The backend process failed to start or crashed immediately
+    ) else (
+        echo [OK] hugo-teek-tools.exe process is running
+        echo     But not listening on expected port %HUGO_TEEK_PORT%
+    )
+
+    echo.
+    echo Recent log output (.config-server.log):
+    echo ----------------------------------------
+    if exist ".config-server.log" (
+        powershell -Command "Get-Content .config-server.log -Tail 30 2>$null"
+    ) else (
+        echo [!] Log file .config-server.log does not exist
+        echo     Backend may have failed to start before writing logs
+    )
     echo ----------------------------------------
     echo.
-    echo Troubleshooting:
-    echo   1. Check if another process is using port %HUGO_TEEK_PORT%
-    echo   2. Run: netstat -ano ^| findstr ":%HUGO_TEEK_PORT%"
-    echo   3. Stop conflicting process or change HUGO_TEEK_PORT in .env
+    echo Troubleshooting Steps:
+    echo   1. Check if port %HUGO_TEEK_PORT% is already in use:
+    echo      netstat -ano ^| findstr ":%HUGO_TEEK_PORT%"
+    echo.
+    echo   2. Verify .env file has correct PORT configuration:
+    echo      HUGO_TEEK_PORT=%HUGO_TEEK_PORT%
+    echo.
+    echo   3. Check if Windows Firewall is blocking hugo-teek-tools.exe
+    echo.
+    echo   4. Try running backend manually for detailed errors:
+    echo      bin\windows\hugo-teek-tools.exe server --port %HUGO_TEEK_PORT%
+    echo.
+    echo   5. Check .config-server.log for detailed error messages
     echo.
     pause
     exit /b 1
