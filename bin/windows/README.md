@@ -17,7 +17,24 @@
 - Node.js (推荐 v18 或更高版本)
 - npm 或 pnpm
 
-### 2. 首次运行
+### 2. Git 配置（首次克隆）
+
+本项目所有文件（包括 `.bat` 批处理文件）使用 **LF (Unix 风格)** 行尾。现代 Windows (10+) 正确处理 LF 行尾。
+
+Windows 开发者首次克隆仓库时：
+
+```bash
+# 使用 LF 行尾克隆（Git 2.16+）
+git clone --config core.autocrlf=false <repo-url>
+
+# 或克隆后配置
+git config core.autocrlf false
+git config core.eol lf
+```
+
+`.gitattributes` 文件会自动确保所有平台的行尾一致性。
+
+### 3. 首次运行
 
 双击运行以下脚本之一：
 
