@@ -155,15 +155,10 @@ echo   Mode: %HUGO_TEEK_MODE%
 echo   Log:  .config-server.log
 echo.
 
-REM Check if backend is already running (precise port matching)
+REM Check if backend is already running (using PowerShell for reliable port checking)
 set "PORT_FOUND="
-for /f "tokens=2,5" %%a in ('netstat -ano ^| findstr /R ":[0-9]*" ^| findstr "LISTENING"') do (
-    set "ADDR=%%a"
-    set "PID=%%b"
-    REM Extract port from address (handles 0.0.0.0:9888 or [::]:9888)
-    for /f "tokens=2 delims=:" %%p in ("!ADDR!") do (
-        if "%%p"=="%HUGO_TEEK_PORT%" set "PORT_FOUND=%%b"
-    )
+for /f %%p in ('powershell -Command "try { $p = Get-NetTCPConnection -LocalPort %HUGO_TEEK_PORT% -State Listen -ErrorAction SilentlyContinue ^| Select-Object -ExpandProperty OwningProcess; if ($p) { Write-Output $p } } catch { netstat -ano ^| Select-String ':%HUGO_TEEK_PORT%\s.*LISTENING' ^| ForEach-Object { ($_ -split '\s+')[-1] } }" 2^>nul') do (
+    set "PORT_FOUND=%%p"
 )
 
 if defined PORT_FOUND (
@@ -205,13 +200,10 @@ if not errorlevel 1 (
     )
 )
 
-REM Check if backend is running on expected port
+REM Check if backend is running on expected port (using PowerShell)
 set "BACKEND_RUNNING="
-for /f "tokens=2,5" %%a in ('netstat -ano ^| findstr "LISTENING" 2^>nul') do (
-    set "ADDR=%%a"
-    for /f "tokens=2 delims=:" %%p in ("!ADDR!") do (
-        if "%%p"=="%HUGO_TEEK_PORT%" set "BACKEND_RUNNING=1"
-    )
+for /f %%i in ('powershell -Command "try { Get-NetTCPConnection -LocalPort %HUGO_TEEK_PORT% -State Listen -ErrorAction SilentlyContinue ^| Out-Null; if ($?) { Write-Output 1 } } catch { netstat -ano ^| Select-String ':%HUGO_TEEK_PORT%\s.*LISTENING' ^| ForEach-Object { 1 } }" 2^>nul') do (
+    set "BACKEND_RUNNING=%%i"
 )
 
 if not defined BACKEND_RUNNING (
@@ -312,10 +304,10 @@ REM Cleanup on exit (triggered by Ctrl+C)
 echo.
 echo Stopping servers...
 
-REM Kill backend server by port
-for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":%HUGO_TEEK_PORT%" ^| findstr "LISTENING"') do (
-    echo Stopping backend process %%a...
-    taskkill /F /PID %%a >nul 2>nul
+REM Kill backend server by port (using PowerShell for reliable port checking)
+for /f %%p in ('powershell -Command "try { Get-NetTCPConnection -LocalPort %HUGO_TEEK_PORT% -State Listen -ErrorAction SilentlyContinue ^| Select-Object -ExpandProperty OwningProcess } catch { netstat -ano ^| Select-String ':%HUGO_TEEK_PORT%\s.*LISTENING' ^| ForEach-Object { ($_ -split '\s+')[-1] } }" 2^>nul') do (
+    echo Stopping backend process %%p...
+    taskkill /F /PID %%p >nul 2>nul
 )
 
 REM Also kill hugo-teek-tools.exe if still running

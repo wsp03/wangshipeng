@@ -19,11 +19,11 @@ if not errorlevel 1 (
     echo [INFO] No backend server processes found
 )
 
-REM Also check specific ports (both Linux and Windows defaults)
+REM Also check specific ports (both Linux and Windows defaults) using PowerShell for reliable port checking
 for %%p in (8888 9888) do (
-    for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":%%p " ^| findstr "LISTENING" 2^>nul') do (
-        echo Stopping process %%a on port %%p...
-        taskkill /F /PID %%a >nul 2>nul
+    for /f %%pid in ('powershell -Command "try { Get-NetTCPConnection -LocalPort %%p -State Listen -ErrorAction SilentlyContinue ^| Select-Object -ExpandProperty OwningProcess } catch { netstat -ano ^| Select-String ':%%p\s.*LISTENING' ^| ForEach-Object { ($_ -split '\s+')[-1] } }" 2^>nul') do (
+        echo Stopping process %%pid on port %%p...
+        taskkill /F /PID %%pid >nul 2>nul
     )
 )
 
