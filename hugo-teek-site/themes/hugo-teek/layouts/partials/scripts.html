@@ -318,6 +318,13 @@
     <script defer src="{{ $codeBlockVPJs.RelPermalink }}"></script>
   {{ end }}
 
+  <!-- 🎨 代码块底部滚动条指示器（当代码内容超宽时显示） -->
+  {{ $codeBlockScrollbarJs := resources.Get "js/code-block-scrollbar.js" }}
+  {{ if $codeBlockScrollbarJs }}
+    {{ $codeBlockScrollbarJs = $codeBlockScrollbarJs | resources.Minify | resources.Fingerprint }}
+    <script defer src="{{ $codeBlockScrollbarJs.RelPermalink }}"></script>
+  {{ end }}
+
   <!-- Appreciation Component -->
   {{ if .Site.Params.appreciation.enabled }}
     {{ $appreciationJs := resources.Get "js/appreciation.js" }}
@@ -415,6 +422,7 @@
     {{ $styleJs = $styleJs | resources.Minify | resources.Fingerprint }}
     <script defer src="{{ $styleJs.RelPermalink }}"></script>
   {{ end }}
+
   {{/* share-card.js已移至全局加载 */}}
   {{/* 移动端工具栏交互 - 新版 */}}
   {{ $mobileToolbarJs := resources.Get "js/mobile-toolbar.js" }}

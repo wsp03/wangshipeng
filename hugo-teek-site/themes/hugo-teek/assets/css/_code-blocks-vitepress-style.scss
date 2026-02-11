@@ -38,7 +38,7 @@ div[class*="language-"] {
   background: #F4F1FF;  // 淡紫色背景（编辑器风格）- 强制覆盖
   border-radius: 8px;
   overflow-y: hidden;  // 禁止垂直滚动（折叠时隐藏超出内容）
-  overflow-x: auto;    // 保持水平滚动（用于长代码行）
+  overflow-x: hidden;  // 🎨 auto 改为 hidden，由 pre 元素负责水平滚动
   touch-action: pan-x;  // 只允许横向滑动手势，覆盖全局 pan-y
   // 性能优化：使用 max-height 代替 height，减少重排
   // 使用更快的缓动曲线 easeInOutCubic 提升流畅度
@@ -77,6 +77,8 @@ div[class*="language-"] {
     padding: var(--tk-code-block-fold-height) 0 24px 0; // ◀️ 增加底部内边距，确保代码块最后一行距离底部边缘有12px空白
     margin: 0;
     background: transparent;
+    overflow-x: auto;  // 🎨 添加水平滚动，使 pre 元素成为滚动容器
+    overflow-y: hidden;  // 🎨 禁止垂直滚动
   }
 
   // 行号容器
@@ -551,7 +553,7 @@ pre.chroma,
     min-width: 0;
     // 容器不滚动，完全隐藏溢出（修复移动端下拉空白问题）
     overflow-y: hidden;  // 禁止垂直滚动
-    overflow-x: auto;    // 保持水平滚动
+    overflow-x: hidden;  // 🎨 改为 hidden，由 pre 元素负责水平滚动
     touch-action: pan-x;  // 移动端强制横向滑动，覆盖全局 pan-y
     box-sizing: border-box;
     position: relative;
