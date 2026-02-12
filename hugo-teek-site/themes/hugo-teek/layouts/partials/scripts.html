@@ -5,12 +5,12 @@
   <script defer src="{{ $lazyLoadJs.RelPermalink }}"></script>
 {{ end }}
 
-<!-- 🎨 抽屉式页面跳转动画组件 -->
-{{ $pageTransitionDrawerJs := resources.Get "js/page-transition-drawer.js" }}
+<!-- 🎨 涟漪式页面跳转动画组件 -->
+<!-- {{ $pageTransitionDrawerJs := resources.Get "js/page-transition-drawer.js" }}
 {{ if $pageTransitionDrawerJs }}
   {{ $pageTransitionDrawerJs = $pageTransitionDrawerJs | resources.Minify | resources.Fingerprint }}
   <script defer src="{{ $pageTransitionDrawerJs.RelPermalink }}"></script>
-{{ end }}
+{{ end }} -->
 
 <!-- Core JavaScript Modules -->
 {{ $js := resources.Get "js/main.js" }}
