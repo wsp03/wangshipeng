@@ -459,7 +459,7 @@
   }
 }
 
-// 社交链接
+/* 🔗 代码仓库链接 */
 .mobile-social-links {
   flex: 1;
   display: flex;
@@ -474,14 +474,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--vp-c-text-2, var(--text-color-secondary));
+    color: #f97316; /* ◀️ 非悬停色 */
     transition: all 0.2s ease;
     -webkit-tap-highlight-color: transparent;
 
     &:hover,
     &:active {
       background: var(--vp-c-bg-soft, rgba(142, 150, 170, 0.14));
-      color: var(--vp-c-text-1, var(--text-color));
+      color: #993a07; /* ◀️ 悬停色 */
     }
   }
 }
