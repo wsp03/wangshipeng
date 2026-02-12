@@ -754,7 +754,7 @@
     }
   }
 
-  // 🎈 导航文本悬停上移动画（处理导航上相关所有span样式）
+  // 🎈 导航文本悬停右移动画（处理导航上相关所有span样式）
   .VPNavBarMenuGroup .button .text span,
   .VPNavBarMenuLink .link span,
   .VPMenuLink .link span,
@@ -767,7 +767,7 @@
   .VPNavBarMenuLink .link:hover span,
   .VPMenuLink .link:hover span,
   .nav-link:hover span {
-    transform: translateY(-2px);
+    transform: translateX(4px);
   }
 
   // Appearance (Theme Toggle) - VitePress Teek Style (Simple Icon Button)
