@@ -153,26 +153,27 @@
 }
 
 // 🌆 暗色模式适配
-.dark .vp-doc.vp-doc thead tr {
-  background-color: #7c3aed; // ◀️ 暗色模式下稍深的
+.dark-mode .vp-doc.vp-doc thead tr {
+  background-color: #a8dbf9; // ◀️ 🌆 暗色模式下表头色
 }
 
-.dark .vp-doc.vp-doc thead th {
-  border-bottom-color: #6d28d9;
+.dark-mode .vp-doc.vp-doc thead th {
+  color: #f162e5; // ◀️ 🌆 暗色模式下表头文字色，确保对比度
+  border-bottom-color: #72e5f4; // ◀️ 🌆 暗色模式下表头分割线色
 }
 
-.dark .vp-doc.vp-doc tbody tr:nth-child(odd) {
-  background-color: rgba(139, 92, 246, 0.15); // ◀️ 暗色模式下
+.dark-mode .vp-doc.vp-doc tbody tr:nth-child(odd) {
+  background-color: rgba(6, 182, 212, 0.25); // ◀️ 🌆 暗色模式下奇数行显示色
 }
 
-.dark .vp-doc.vp-doc tbody tr:nth-child(even) {
-  background-color: rgba(30, 30, 30, 0.5);
+.dark-mode .vp-doc.vp-doc tbody tr:nth-child(even) {
+  background-color: rgba(6, 182, 212, 0.12); // ◀️ 🌆 暗色模式下偶数行显示色
 }
 
-.dark .vp-doc.vp-doc tbody tr:hover {
-  background-color: rgba(139, 92, 246, 0.25); // ◀️ 暗色模式悬停加深
+.dark-mode .vp-doc.vp-doc tbody tr:hover {
+  background-color: rgba(60, 213, 251, 0.35); // ◀️ 🌆 暗色模式悬停行显示色
 }
 
-.dark .vp-doc.vp-doc tbody td {
-  border-bottom-color: rgba(139, 92, 246, 0.3);
+.dark-mode .vp-doc.vp-doc tbody td {
+  border-bottom-color: rgba(6, 182, 212, 0.3);
 }
