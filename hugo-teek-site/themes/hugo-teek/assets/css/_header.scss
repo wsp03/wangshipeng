@@ -29,11 +29,22 @@
 
   // 🌕 首页浅色壁纸：黑色文字（无论是否滚动）
   .home-page &.light-bg {
+    /* 🎨 网站名称样式 - 独立控制，避免影响导航栏其他文本 */
     .blogger-name,
+    .VPNavBarTitle .title {
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+
+      /* 🚫 悬停不换色，保持原色 */
+      &.active,
+      &:hover {
+        color: #ffffff;
+      }
+    }
+
     .VPNavBarMenu .text,
     .VPNavBarMenuGroup .text,
-    .VPNavBarMenuLink,
-    .VPNavBarTitle .title {
+    .VPNavBarMenuLink {
       color: #ffffff;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 
@@ -110,11 +121,23 @@
 
   // 🌑 首页深色壁纸：白色文字（无论是否滚动）
   .home-page &:not(.light-bg):not(.left-hero) {
+    /* 🎨 网站名称样式 - 独立控制，避免影响导航栏其他文本 */
     .blogger-name,
+    .VPNavBarTitle .title {
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 导航栏文本的阴影色
+      transition: color 0.3s ease;
+
+      /* 🚫 悬停不换色，保持原色 */
+      &.active,
+      &:hover {
+        color: #ffffff;
+      }
+    }
+
     .VPNavBarMenu .text,
     .VPNavBarMenuGroup .text,
-    .VPNavBarMenuLink,
-    .VPNavBarTitle .title {
+    .VPNavBarMenuLink {
       color: #ffffff;
       text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 导航栏文本的阴影色
       transition: color 0.3s ease;
@@ -194,11 +217,22 @@
 
   // 🚀 首页离开壁纸区：白色文字（固定）
   .home-page &.left-hero {
+    /* 🎨 网站名称样式 - 独立控制，避免影响导航栏其他文本 */
     .blogger-name,
+    .VPNavBarTitle .title {
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+
+      /* 🚫 悬停不换色，保持原色 */
+      &.active,
+      &:hover {
+        color: #ffffff;
+      }
+    }
+
     .VPNavBarMenu .text,
     .VPNavBarMenuGroup .text,
-    .VPNavBarMenuLink,
-    .VPNavBarTitle .title {
+    .VPNavBarMenuLink {
       color: #ffffff;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 
@@ -555,7 +589,88 @@
       }
 
       &:hover {
-        opacity: 0.6;
+        opacity: 1;
+      }
+
+      /* 🍮 LOGO悬停果冻动画效果 */
+      a.title {
+        .logo-img,
+        .blogger-avatar,
+        .logo-text,
+        .blogger-name {
+          transition: transform 0.3s ease;
+          display: inline-block;
+        }
+
+        &:hover {
+          .logo-img,
+          .blogger-avatar,
+          .logo-text,
+          .blogger-name {
+            animation: logoJellyEffect 1.2s ease-in-out forwards;
+          }
+        }
+      }
+
+      /* 🍮 LOGO果冻动画关键帧 */
+      @keyframes logoJellyEffect {
+        0% {
+          transform: scale(1);
+        }
+        10% {
+          /* 📏 轻微放大 */
+          transform: scale(1.1);
+        }
+        20% {
+          /* 🔄 向左摇摆 */
+          transform: scale(1.1) rotate(-8deg);
+        }
+        30% {
+          /* 🔄 向右摇摆 */
+          transform: scale(1.1) rotate(8deg);
+        }
+        40% {
+          /* 🔄 向左摇摆 */
+          transform: scale(1.05) rotate(-5deg);
+        }
+        50% {
+          /* 🔄 向右摇摆 */
+          transform: scale(1.05) rotate(5deg);
+        }
+        60% {
+          /* 📉 缩小至消失 */
+          transform: scale(0) rotate(0deg);
+          opacity: 0;
+        }
+        70% {
+          /* 💥 突然放大弹出来 */
+          transform: scale(1.3) rotate(0deg);
+          opacity: 1;
+        }
+        75% {
+          /* 🍮 果冻效果 - 回弹 */
+          transform: scale(0.9) rotate(0deg);
+        }
+        80% {
+          /* 🍮 果冻效果 - 再次弹出 */
+          transform: scale(1.05) rotate(0deg);
+        }
+        85% {
+          /* 🍮 果冻效果 - 微调 */
+          transform: scale(0.98) rotate(0deg);
+        }
+        90% {
+          /* 🍮 果冻效果 - 接近正常 */
+          transform: scale(1.02) rotate(0deg);
+        }
+        95% {
+          /* 🍮 果冻效果 - 最后微调 */
+          transform: scale(0.99) rotate(0deg);
+        }
+        100% {
+          /* ✅ 恢复正常尺寸 */
+          transform: scale(1) rotate(0deg);
+        }
       }
 
       // 桌面端头像样式（覆盖VitePress全局img样式）

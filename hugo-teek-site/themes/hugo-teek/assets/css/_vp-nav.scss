@@ -92,8 +92,9 @@
   }
 }
 
+// 网站LOGO悬停效果
 .VPNavBarTitle .title:hover {
-  opacity: 0.6;
+  opacity: 1; // 悬停缩放效果
 }
 
 .VPNavBarTitle .logo {
