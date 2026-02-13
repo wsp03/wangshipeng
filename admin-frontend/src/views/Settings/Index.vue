@@ -8,7 +8,7 @@
         </el-tab-pane>
 
         <!-- 站点元信息 -->
-        <el-tab-pane label="站点信息" name="site">
+        <el-tab-pane label="站点统计" name="site">
           <SiteConfig />
         </el-tab-pane>
 

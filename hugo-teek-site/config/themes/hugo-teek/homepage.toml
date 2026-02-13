@@ -75,8 +75,8 @@
     enabled = true  # 开关：启用/禁用友链卡片
 
   # ========================================
-  # 站点信息卡片 (Site Info Card)
+  # 站点统计卡片 (Site Info Card)
   # ========================================
   # 显示站点统计信息（文章数、分类数等）
   [params.homeSidebar.siteInfo]
-    enabled = true  # 开关：启用/禁用站点信息卡片
+    enabled = true  # 开关：启用/禁用站点统计卡片
