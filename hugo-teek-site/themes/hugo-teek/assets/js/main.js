@@ -100,3 +100,33 @@
     }
   });
 })();
+
+/* 🎊 导航栏网站名称逐字跳动动画初始化 */
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    /* 🎯 获取网站名称元素 */
+    const bloggerName = document.querySelector('.VPNavBarTitle .blogger-name');
+
+    if (!bloggerName) {
+      return;
+    }
+
+    /* 📝 获取原始文本内容 */
+    const text = bloggerName.textContent || '';
+
+    /* 🎭 将每个字符包裹在span标签中 */
+    const chars = text.split('').map(function (char) {
+      /* 🎨 创建字符包裹元素 */
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = char;
+      return span;
+    });
+
+    /* 🔄 清空原内容并添加字符元素 */
+    bloggerName.innerHTML = '';
+    chars.forEach(function (charSpan) {
+      bloggerName.appendChild(charSpan);
+    });
+  });
+})();
