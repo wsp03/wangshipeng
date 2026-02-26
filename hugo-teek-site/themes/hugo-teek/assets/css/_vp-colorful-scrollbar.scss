@@ -10,9 +10,47 @@
   height: 0.35rem;
 }
 
-::-webkit-scrollbar-track {
-  border-radius: 2em;
+/* ◀️ 🔥 隐藏滚动条上下箭头按钮和端点 */
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:vertical:start,
+::-webkit-scrollbar-button:vertical:end,
+::-webkit-scrollbar-button:horizontal:start,
+::-webkit-scrollbar-button:horizontal:end,
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+  display: none;
+  height: 0;
+  width: 0;
   background: transparent;
+  border: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  -webkit-appearance: none;
+}
+
+/* ◀️ 滚动条轨道 - 已使用完全透明的方式 */
+::-webkit-scrollbar-track {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ◀️ 滚动条轨道片段 - 已使用完全透明的方式 */
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-track-piece:start,
+::-webkit-scrollbar-track-piece:end {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ◀️ 滚动条角落 - 已使用完全透明的方式 */
+::-webkit-scrollbar-corner {
+  background: transparent;
+  border: none;
 }
 
 @keyframes scrollbar-glow {

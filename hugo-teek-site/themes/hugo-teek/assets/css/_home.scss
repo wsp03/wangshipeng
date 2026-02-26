@@ -321,7 +321,7 @@
     max-width: 100%;
     box-sizing: border-box;
     position: relative; // 中文注释：建立定位上下文
-    overflow: hidden; /* ◀️ 改为 hidden，防止内容溢出产生滚动条 */
+    overflow: visible; /* ◀️ 将 hidden 改为 visible 就是允许侧边栏卡片阴影溢出 */
 
     .home-sidebar {
       order: 1;

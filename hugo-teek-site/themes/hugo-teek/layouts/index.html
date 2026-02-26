@@ -339,6 +339,12 @@
           </section>
         </div>
 
+        <!-- 🎯 侧边栏高度自适应同步控制器 -->
+        {{ $sidebarHeightSync := resources.Get "js/sidebar-height-sync.js" }}
+        {{ if $sidebarHeightSync }}
+        <script defer src="{{ $sidebarHeightSync.RelPermalink }}"></script>
+        {{ end }}
+
         <!-- Right Sidebar -->
         <aside class="home-sidebar">
           {{ partial "blogger-card.html" . }}

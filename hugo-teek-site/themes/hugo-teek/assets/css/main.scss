@@ -105,6 +105,10 @@
 @import 'teek/vp-plus/mark';
 @import 'teek/vp-plus/container';
 @import 'teek/vp-plus/scrollbar';
+
+// 🎯 侧边栏高度自适应同步控制器样式
+@import 'sidebar-height-sync';
+
 @import 'teek/vp-plus/nav-blur';
 @import 'teek/vp-plus/nav-search-button';
 // @import 'teek/vp-plus/sidebar';  // 已移除：老版本VitePress侧边栏样式，已被simple-sidebar.scss替代
@@ -1298,4 +1302,57 @@ textarea {
     margin-left: 0;
     margin-right: auto;
   }
+}
+
+// ========================================
+// 🎯 隐藏滚动条箭头
+// 在这里尝试隐藏滚动条箭头，不知道又没用
+// 目前是取消了滚动条样式
+// 记录 白木 2026年2月27日
+// ========================================
+
+/* ◀️ 🔥 全局隐藏所有滚动条按钮和端点 */
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:vertical:start,
+::-webkit-scrollbar-button:vertical:end,
+::-webkit-scrollbar-button:horizontal:start,
+::-webkit-scrollbar-button:horizontal:end,
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+  display: none;
+  height: 0;
+  width: 0;
+  background: transparent;
+  border: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  -webkit-appearance: none;
+}
+
+/* ◀️ 🔥 侧边栏特定隐藏 */
+.home-sidebar::-webkit-scrollbar-button,
+.home-sidebar::-webkit-scrollbar-button:vertical:start,
+.home-sidebar::-webkit-scrollbar-button:vertical:end,
+.home-sidebar::-webkit-scrollbar-button:start:decrement,
+.home-sidebar::-webkit-scrollbar-button:end:increment {
+  display: none;
+  height: 0;
+  width: 0;
+  background: transparent;
+  border: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ◀️ 🔥 确保轨道和端点完全透明 */
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-track-piece:start,
+::-webkit-scrollbar-track-piece:end,
+::-webkit-scrollbar-corner {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }

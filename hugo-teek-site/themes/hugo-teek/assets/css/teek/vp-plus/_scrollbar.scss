@@ -12,6 +12,16 @@
   height: 6px;
 }
 
+/* 隐藏滚动条上下箭头按钮 - 尝试 */
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:vertical:start,
+::-webkit-scrollbar-button:vertical:end {
+  display: none;
+  height: 0;
+  width: 0;
+  background: transparent;
+}
+
 ::-webkit-scrollbar-track {
   background: var(--tk-scrollbar-bg);
 }
