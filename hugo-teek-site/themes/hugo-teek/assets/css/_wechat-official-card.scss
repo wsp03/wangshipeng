@@ -14,7 +14,7 @@
 
   // 特有样式：移除默认的 padding（内容自己控制）
   padding: 0;
-  overflow: hidden;
+  overflow: visible; /* ◀️ 改为 visible，确保悬停光晕不被切割 */
 
   .wechat-official-card-content {
     padding: 1.5rem 1.25rem;

@@ -5,6 +5,7 @@
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
+  position: relative; /* ◀️ 建立层叠上下文，确保光晕不被切割 */
 
   .tk-calendar-body {
     display: flex;
@@ -261,6 +262,35 @@
           }
         }
       }
+    }
+  }
+}
+
+/* 📱 移动端时间进度卡片描边效果 ☀️🌆 */
+@media (max-width: 768px) {
+  .tk-time-progress-card {
+    border: 1px solid var(--mobile-aside-border-color) !important; /* ◀️ 移动端悬停前添加半透明描边 */
+    border-radius: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    &:hover {
+      border-color: var(--vp-c-brand-1, var(--primary-color)) !important; /* ◀️ 悬停时使用品牌主色 */
+      z-index: 10; /* ◀️ 悬停时提升层级，确保光晕在最上层 */
+    }
+  }
+}
+
+// 移动端描边效果 ☀️🌆
+@media (max-width: 768px) {
+  .tk-calendar-card {
+    border: 1px solid var(--mobile-aside-border-color) !important; /* ◀️ 移动端悬停前添加半透明描边 */
+    border-radius: 12px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 1.5rem; /* ◀️ 确保卡片之间有足够间距 */
+
+    &:hover {
+      border-color: var(--vp-c-brand-1, var(--primary-color)) !important; /* ◀️ 悬停时使用品牌主色 */
+      z-index: 10; /* ◀️ 悬停时提升层级，确保光晕在最上层 */
     }
   }
 }

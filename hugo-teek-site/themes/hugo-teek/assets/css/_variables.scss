@@ -60,6 +60,9 @@
   --glass-bg-color: rgba(255, 255, 255, 0.35);
   --glass-border-color: rgba(255, 255, 255, 0.3);
   --glass-backdrop-blur: 20px;
+
+  /* 📱 移动端 aside 卡片描边色 ☀️ */
+  --mobile-aside-border-color: rgba(14, 116, 144, 0.25); /* ◀️ 半透明蓝色描边 */
 }
 
 // Dark mode colors - Balanced Cyberpunk
@@ -121,4 +124,7 @@
   --glass-bg-color: rgba(30, 41, 59, 0.35);
   --glass-border-color: rgba(255, 255, 255, 0.1);
   --glass-backdrop-blur: 20px;
+
+  /* 📱 移动端 aside 卡片描边色 🌆 */
+  --mobile-aside-border-color: rgba(168, 85, 247, 0.35); /* ◀️ 半透明紫色描边 */
 }

@@ -266,7 +266,7 @@
     z-index: 1;  // Ensure content is above hero section
     width: 100%;
     max-width: 100%;
-    overflow: visible; // 中文注释：允许卡片光晕显示
+    overflow: hidden; /* ◀️ 改为 hidden，防止内容溢出产生滚动条 */
     box-sizing: border-box;
 
     // 滚动锚点优化：为分页跳转留出导航栏空间
@@ -291,20 +291,25 @@
     // VitePress标准移动端样式（对称留白）
     // ========================================
     @media (max-width: 768px) {
-      padding: 2rem 8px; // 上下2rem，左右8px，控制首页文章卡片左右间距、内容卡片左右间距
-      overflow: visible; // 允许卡片光晕显示
+      padding: 2rem 0; /* ◀️ 移除左右padding，由子元素控制 */
+      overflow: hidden; /* ◀️ 改为 hidden，防止卡片溢出产生滚动条 */
 
       > .container {
-        padding: 0; // 容器不添加额外padding
+        padding: 0 12px; /* ◀️ 添加左右padding，使内容居中 */
         width: 100%;
         max-width: 100%;
-        margin: 0; // 确保居中对齐
+        margin: 0 auto; /* ◀️ 确保居中对齐 */
+        box-sizing: border-box;
       }
     }
 
     // 极小屏幕优化
     @media (max-width: 480px) {
-      padding: 1.5rem 8px; // 更小的屏幕，左右8px，控制首页文章卡片左右间距、内容卡片左右间距
+      padding: 1.5rem 0; /* ◀️ 移除左右padding，由子元素控制 */
+
+      > .container {
+        padding: 0 8px; /* ◀️ 更小的屏幕，左右8px */
+      }
     }
   }
 
@@ -316,13 +321,13 @@
     max-width: 100%;
     box-sizing: border-box;
     position: relative; // 中文注释：建立定位上下文
-    overflow: visible; // 中文注释：允许 box-shadow 光晕显示
+    overflow: hidden; /* ◀️ 改为 hidden，防止内容溢出产生滚动条 */
 
     .home-sidebar {
       order: 1;
       max-width: 100%;
       box-sizing: border-box;
-      overflow: visible; // 中文注释：允许侧边栏卡片光晕显示
+      overflow: visible; /* ◀️ 保持 visible，侧边栏卡片光晕需要溢出 */
     }
 
     .main-column {
@@ -330,7 +335,7 @@
       min-width: 0;
       max-width: 100%;
       box-sizing: border-box;
-      overflow: visible; // 中文注释：允许文章卡片光晕显示
+      overflow: hidden; /* ◀️ 改为 hidden，防止文章卡片溢出产生滚动条 */
     }
 
     // 大屏幕优化 - 增加侧边栏宽度
@@ -357,19 +362,24 @@
       grid-template-columns: 1fr; // 单列布局
       gap: 2rem; // 文章列表和侧边栏之间的间距
       padding: 0;
+      overflow: hidden; /* ◀️ 防止内容溢出产生滚动条 */
 
       .home-sidebar {
         order: 2; // 侧边栏在下方
         width: 100%;
-        margin: 0; // 完全对称，不使用auto
-        padding: 0;
+        margin: 0 auto; /* ◀️ 居中显示，不偏左 */
+        padding: 4px 12px; /* ◀️ 左右内边距增加，使内容居中 */
+        overflow: visible; /* ◀️ 确保卡片光晕不被切割 */
+        box-sizing: border-box;
       }
 
       .main-column {
         order: 1; // 主内容在上方
         width: 100%;
-        margin: 0; // 完全对称，不使用auto
-        padding: 0;
+        margin: 0 auto; /* ◀️ 居中显示 */
+        padding: 0 12px; /* ◀️ 左右内边距，使内容居中 */
+        overflow: hidden; /* ◀️ 防止文章卡片溢出产生滚动条 */
+        box-sizing: border-box;
       }
     }
   }
