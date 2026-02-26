@@ -101,7 +101,7 @@
             <template #title>备份</template>
           </el-menu-item>
           <el-menu-item index="/system/tools">
-            <el-icon><Wrench /></el-icon>
+            <el-icon><Tools /></el-icon>
             <template #title>工具</template>
           </el-menu-item>
           <el-menu-item index="/system/marketplace">
