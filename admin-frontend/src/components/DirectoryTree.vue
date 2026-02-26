@@ -43,7 +43,7 @@
             {{ getMappingUrl(data.path) }}
           </el-tag>
           <span
-            v-else-if="showMenuMapping && data.isFolder"
+            v-else-if="showMenuMapping && data.isFolder && isTopLevelDir(data.path)"
             class="no-mapping-hint"
           >
             未映射
@@ -286,6 +286,12 @@ function getMappingUrl(dirPath: string): string | null {
   }
   const mapping = props.sectionMappings.find(m => m.directory === dirPath)
   return mapping?.urlPath || null
+}
+
+// 判断是否为顶级目录（一级目录）
+function isTopLevelDir(dirPath: string): boolean {
+  // 顶级目录的 path 中不包含 /
+  return !dirPath.includes('/')
 }
 
 // 内联操作：创建子目录
