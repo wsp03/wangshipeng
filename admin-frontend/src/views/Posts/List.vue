@@ -8,10 +8,18 @@
       title="目录结构"
       class="mobile-directory-drawer"
     >
+      <div class="drawer-header-actions">
+        <el-button size="small" @click="goToSectionMappings">
+          <el-icon><Setting /></el-icon>
+          配置映射
+        </el-button>
+      </div>
       <DirectoryTree
         :data="directoryTree"
         :current-path="currentDirectory"
         :draggable="true"
+        :section-mappings="sectionMappings"
+        :show-menu-mapping="true"
         @select="selectDirectory"
         @refresh="loadDirectories"
       />
@@ -22,11 +30,18 @@
       <div class="directory-sidebar desktop-only">
         <div class="sidebar-header">
           <h3>目录结构</h3>
+          <el-tooltip content="配置菜单映射" placement="top">
+            <el-button text size="small" @click="goToSectionMappings">
+              <el-icon><Setting /></el-icon>
+            </el-button>
+          </el-tooltip>
         </div>
         <DirectoryTree
           :data="directoryTree"
           :current-path="currentDirectory"
           :draggable="true"
+          :section-mappings="sectionMappings"
+          :show-menu-mapping="true"
           @select="selectDirectory"
           @refresh="loadDirectories"
         />
@@ -412,9 +427,10 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { FolderOpened, Close, Operation, Edit, Delete } from '@element-plus/icons-vue'
+import { FolderOpened, Close, Operation, Edit, Delete, Setting } from '@element-plus/icons-vue'
 import { getPostsList, deletePostApi, updatePostWeight, batchMovePosts, batchDeletePosts, batchUpdatePosts } from '@/api/posts'
 import { getDirectories } from '@/api/directory'
+import { getSectionMappings } from '@/api/sections'
 import { useTaxonomy } from '@/composables/useTaxonomy'
 import DirectoryTree from '@/components/DirectoryTree.vue'
 import DirectoryBreadcrumb from '@/components/DirectoryBreadcrumb.vue'
@@ -434,6 +450,7 @@ const { categories, tags } = useTaxonomy()
 const showDirectoryDrawer = ref(false)
 const directoryTree = ref([])
 const currentDirectory = ref('')
+const sectionMappings = ref([])
 
 const posts = ref([])
 const pagination = ref({
@@ -558,6 +575,24 @@ const loadDirectories = async () => {
   } catch (error) {
     console.error('❌ 加载目录树失败:', error)
   }
+}
+
+// 加载菜单映射
+const loadSectionMappings = async () => {
+  try {
+    const response = await getSectionMappings()
+    if (response.success && response.data?.mappings) {
+      sectionMappings.value = response.data.mappings
+      console.log('✅ 菜单映射数据已加载，数量:', response.data.mappings.length)
+    }
+  } catch (error) {
+    console.error('❌ 加载菜单映射失败:', error)
+  }
+}
+
+// 跳转到菜单映射配置页面
+const goToSectionMappings = () => {
+  router.push({ name: 'AppearanceSections' })
 }
 
 // 选择目录
@@ -754,6 +789,7 @@ const confirmBatchUpdate = async () => {
 
 onMounted(() => {
   loadDirectories()
+  loadSectionMappings()
   loadPosts()
 })
 </script>
@@ -796,6 +832,9 @@ onMounted(() => {
   padding: $spacing-5;
   border-bottom: 1px solid $border-light;
   background: $bg-secondary;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 
   h3 {
     margin: 0;
@@ -803,6 +842,12 @@ onMounted(() => {
     font-weight: $font-semibold;
     color: $text-primary;
   }
+}
+
+.drawer-header-actions {
+  padding: $spacing-3 $spacing-4;
+  border-bottom: 1px solid $border-light;
+  margin-bottom: $spacing-3;
 }
 
 .directory-sidebar :deep(.directory-tree) {

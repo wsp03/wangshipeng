@@ -17,7 +17,7 @@
       @node-drop="handleDrop"
     >
       <template #default="{ node, data }">
-        <div class="tree-node">
+        <div class="tree-node" @mouseenter="hoveredNode = data.path" @mouseleave="hoveredNode = ''">
           <span class="node-icon">
             <el-icon v-if="data.isFolder">
               <Folder />
@@ -31,6 +31,38 @@
           </span>
           <span v-if="data.fileCount !== undefined" class="node-count">
             ({{ data.fileCount }})
+          </span>
+          <!-- URL 映射标签 -->
+          <el-tag
+            v-if="showMenuMapping && getMappingUrl(data.path)"
+            size="small"
+            type="success"
+            class="url-mapping-tag"
+            :title="getMappingUrl(data.path)"
+          >
+            {{ getMappingUrl(data.path) }}
+          </el-tag>
+          <span
+            v-else-if="showMenuMapping && data.isFolder"
+            class="no-mapping-hint"
+          >
+            未映射
+          </span>
+          <!-- 内联操作按钮 -->
+          <span
+            v-if="showInlineActions && data.isFolder && hoveredNode === data.path"
+            class="inline-actions"
+            @click.stop
+          >
+            <el-tooltip content="新建子目录" placement="top" :show-after="500">
+              <el-icon class="action-icon" @click="handleInlineCreate(data)"><FolderAdd /></el-icon>
+            </el-tooltip>
+            <el-tooltip content="重命名" placement="top" :show-after="500">
+              <el-icon class="action-icon" @click="handleInlineRename(data)"><Edit /></el-icon>
+            </el-tooltip>
+            <el-tooltip content="删除" placement="top" :show-after="500">
+              <el-icon class="action-icon action-delete" @click="handleInlineDelete(data)"><Delete /></el-icon>
+            </el-tooltip>
           </span>
         </div>
       </template>
@@ -144,20 +176,34 @@ interface TreeNode {
   children?: TreeNode[]
 }
 
+interface SectionMapping {
+  directory: string
+  urlPath: string
+}
+
 interface Props {
   data: TreeNode[]
   currentPath?: string
   showFiles?: boolean
   selectable?: boolean
   draggable?: boolean
+  sectionMappings?: SectionMapping[]
+  showMenuMapping?: boolean
+  showInlineActions?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   currentPath: '',
   showFiles: false,
   selectable: false,
-  draggable: false
+  draggable: false,
+  sectionMappings: () => [],
+  showMenuMapping: false,
+  showInlineActions: true
 })
+
+// 当前悬浮的节点路径
+const hoveredNode = ref('')
 
 const emit = defineEmits<{
   select: [node: TreeNode]
@@ -231,6 +277,33 @@ function getDisplayName(node: TreeNode): string {
   // 返回 path 的最后一段，保留完整名称（包括数字前缀）
   const parts = node.path.split('/')
   return parts[parts.length - 1]
+}
+
+// 获取目录对应的 URL 映射
+function getMappingUrl(dirPath: string): string | null {
+  if (!props.sectionMappings || props.sectionMappings.length === 0) {
+    return null
+  }
+  const mapping = props.sectionMappings.find(m => m.directory === dirPath)
+  return mapping?.urlPath || null
+}
+
+// 内联操作：创建子目录
+function handleInlineCreate(data: TreeNode) {
+  currentNode.value = data
+  showCreateDialog()
+}
+
+// 内联操作：重命名
+function handleInlineRename(data: TreeNode) {
+  currentNode.value = data
+  showRenameDialog()
+}
+
+// 内联操作：删除
+function handleInlineDelete(data: TreeNode) {
+  currentNode.value = data
+  showDeleteConfirm()
 }
 
 // 节点点击事件
@@ -510,6 +583,54 @@ defineExpose({
       font-size: 12px;
       color: #8c8c8c;
     }
+
+    .url-mapping-tag {
+      margin-left: 8px;
+      flex-shrink: 0;
+      max-width: 80px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .no-mapping-hint {
+      margin-left: 8px;
+      font-size: 11px;
+      color: #c0c4cc;
+      flex-shrink: 0;
+    }
+
+    .inline-actions {
+      margin-left: auto;
+      padding-left: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+
+      .action-icon {
+        font-size: 14px;
+        color: #8c8c8c;
+        cursor: pointer;
+        padding: 2px;
+        border-radius: 4px;
+        transition: all 0.15s ease;
+
+        &:hover {
+          color: #1890ff;
+          background-color: rgba(24, 144, 255, 0.1);
+        }
+
+        &.action-delete:hover {
+          color: #ff4d4f;
+          background-color: rgba(255, 77, 79, 0.1);
+        }
+      }
+    }
+  }
+
+  .tree-node:hover .inline-actions {
+    opacity: 1;
   }
 
   .form-hint {
@@ -535,6 +656,14 @@ defineExpose({
       }
 
       .node-count {
+        color: rgba(255, 255, 255, 0.45);
+      }
+
+      .no-mapping-hint {
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      .inline-actions .action-icon {
         color: rgba(255, 255, 255, 0.45);
       }
     }
