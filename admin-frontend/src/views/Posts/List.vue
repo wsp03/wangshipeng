@@ -581,9 +581,9 @@ const loadDirectories = async () => {
 const loadSectionMappings = async () => {
   try {
     const response = await getSectionMappings()
-    if (response.success && response.data?.mappings) {
-      sectionMappings.value = response.data.mappings
-      console.log('✅ 菜单映射数据已加载，数量:', response.data.mappings.length)
+    if (response.success && response.data?.items) {
+      sectionMappings.value = response.data.items
+      console.log('✅ 菜单映射数据已加载，数量:', response.data.items.length)
     }
   } catch (error) {
     console.error('❌ 加载菜单映射失败:', error)
