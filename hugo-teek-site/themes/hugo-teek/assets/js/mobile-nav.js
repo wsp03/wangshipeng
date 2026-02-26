@@ -13,14 +13,23 @@
   const mobileSearchBtn = document.getElementById('mobile-search-btn');
   const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
 
+  // 🎯 保存页面滚动位置
+  let scrollY = 0;
+
   // ========================================
   // 打开/关闭导航抽屉
   // ========================================
   function openNavDrawer() {
+    // 💾 保存当前滚动位置
+    scrollY = window.scrollY || document.documentElement.scrollTop;
+
     mobileNavDrawer.classList.add('open');
     mobileNavOverlay.classList.add('active');
     document.body.classList.add('mobile-nav-open');
     mobileNavToggle.setAttribute('aria-expanded', 'true');
+
+    // 📍 设置 body 的 top 值为负的滚动位置，保持页面视觉位置不变
+    document.body.style.top = '-' + scrollY + 'px';
   }
 
   function closeNavDrawer() {
@@ -28,6 +37,12 @@
     mobileNavOverlay.classList.remove('active');
     document.body.classList.remove('mobile-nav-open');
     mobileNavToggle.setAttribute('aria-expanded', 'false');
+
+    // 🔄 恢复 body 的 top 值
+    document.body.style.top = '';
+
+    // ⬆️ 恢复页面滚动位置
+    window.scrollTo(0, scrollY);
   }
 
   function toggleNavDrawer() {

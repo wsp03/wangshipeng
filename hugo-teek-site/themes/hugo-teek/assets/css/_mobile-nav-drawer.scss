@@ -24,10 +24,16 @@
   margin-right: auto;
   font-size: 13px; // 优化字体大小
   font-weight: 600;
-  color: var(--vp-c-white, #ffffff);
+  color: #ffffff; /* ◀️ 与电脑端保持一致，使用白色 */
   min-width: 0;
   flex-shrink: 1;
-  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 阴影效果
+  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 与电脑端保持一致，使用紫色阴影 */
+  /* 📦 添加背景色增强可读性 */
+  background-color: rgba(138, 43, 226, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 6px;
+  padding: 4px 8px;
 
   span {
     display: block;
@@ -88,13 +94,17 @@
   width: 32px; // 进一步缩小按钮，从36px改为32px
   height: 32px;
   border: none;
-  background: transparent;
+  /* 📦 添加背景色增强可读性 */
+  background-color: rgba(138, 43, 226, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-radius: 6px; // 相应调整圆角
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--vp-c-white, #ffffff);
+  color: #ffffff; /* ◀️ 与电脑端保持一致，使用白色 */
+  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 与电脑端保持一致，使用紫色阴影 */
   transition: all 0.2s ease;
   -webkit-tap-highlight-color: transparent;
   flex-shrink: 0; // 不允许收缩
@@ -119,7 +129,14 @@
   margin-left: 8px; // VP原版15px，移动端缩小
   font-size: 14px; // VP原版16px，移动端略小
   font-weight: bold; // VP使用bold
-  color: var(--vp-c-white, #ffffff);
+  color: #ffffff; /* ◀️ 与电脑端保持一致，使用白色 */
+  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 与电脑端保持一致，使用紫色阴影 */
+  /* 📦 添加背景色增强可读性 */
+  background-color: rgba(138, 43, 226, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 6px;
+  padding: 4px 8px;
   font-family: 'Roboto Mono', 'Courier New', monospace;
   flex-shrink: 0;
   order: 99; // VP使用order控制位置
@@ -154,13 +171,17 @@
   width: 32px; // 进一步缩小按钮，从36px改为32px
   height: 32px;
   border: none;
-  background: transparent;
+  /* 📦 添加背景色增强可读性 */
+  background-color: rgba(138, 43, 226, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-radius: 6px; // 相应调整圆角
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--vp-c-white, #ffffff);
+  color: #ffffff; /* ◀️ 与电脑端保持一致，使用白色 */
+  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 与电脑端保持一致，使用紫色阴影 */
   transition: all 0.2s ease;
   position: relative;
   -webkit-tap-highlight-color: transparent;
@@ -512,12 +533,13 @@
   }
 }
 
-// 防止页面滚动
+// 🚫 防止页面滚动，同时保持滚动位置
 body.mobile-nav-open {
   overflow: hidden;
   position: fixed;
   width: 100%;
   height: 100%;
+  /* 📍 top 值由 JS 动态设置，保持页面视觉位置不变 */
 }
 
 // ========================================

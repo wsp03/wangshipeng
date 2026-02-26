@@ -424,8 +424,8 @@
     }
 
     .search-icon {
-      color: #ffffff;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+      color: #ffffff; /* ◀️ 与电脑端保持一致，使用白色 */
+      text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 与电脑端保持一致，使用紫色阴影 */
     }
 
     /* 🎨 CNB「云原生构建」图标颜色 - 非首页 */
@@ -467,8 +467,7 @@
     .dark-mode & {
       .brand-name,
       .nav-link,
-      .header-icon-btn,
-      .search-icon {
+      .header-icon-btn {
         text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); // 导航栏文本的阴影色
       }
 
