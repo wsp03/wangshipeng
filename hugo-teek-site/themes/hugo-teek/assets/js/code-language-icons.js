@@ -1,0 +1,482 @@
+/* 🔤 代码语言图标映射配置 */
+/* 定义各种编程语言对应的官方SVG图标，用于代码块头部显示
+/* 白木开发 🔗https://gl.baimu.live/ 
+*/
+
+(function() {
+  'use strict';
+
+  /* 🎨 语言图标 SVG 数据 - 使用官方品牌图标 */
+  const languageIcons = {
+    /* 📄 Markdown - 官方图标 - 与JS同风格，黑色背景白色字母 */
+    md: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#000000"/><text x="12" y="17" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">MD</text></svg>`,
+    markdown: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#000000"/><text x="12" y="17" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">MD</text></svg>`,
+
+    /* 🟢 Vue - 官方图标 */
+    vue: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#42b883" d="M2 3h3.5L12 14.75 18.5 3H22L12 21 2 3m6.5 0H12l6.5 11.25V3H15l-3 5.25L9 3H6.5v11.25L2 3h4.5z"/></svg>`,
+
+    /* 🔵 CSS - 官方图标 */
+    css: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#264de4" d="M5 3l-.65 3.34h13.59L17.5 8.5H3.92l-.66 3.33h13.59l-.76 3.81-5.48 1.81-4.75-1.81.33-1.64H2.85l-.79 4 7.85 3 9.05-3 1.2-6.03.24-1.21L21.94 3z"/></svg>`,
+
+    /* 🩷 SCSS/Sass - 官方图标 */
+    scss: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#cf649a" d="M5 3l-.65 3.34h13.59L17.5 8.5H3.92l-.66 3.33h13.59l-.76 3.81-5.48 1.81-4.75-1.81.33-1.64H2.85l-.79 4 7.85 3 9.05-3 1.2-6.03.24-1.21L21.94 3z"/></svg>`,
+    sass: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#cf649a" d="M5 3l-.65 3.34h13.59L17.5 8.5H3.92l-.66 3.33h13.59l-.76 3.81-5.48 1.81-4.75-1.81.33-1.64H2.85l-.79 4 7.85 3 9.05-3 1.2-6.03.24-1.21L21.94 3z"/></svg>`,
+
+    /* 🔷 TypeScript - 官方图标 - 与JS同风格，蓝色背景白色字母 */
+    ts: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#3178c6"/><text x="12" y="17" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">TS</text></svg>`,
+    typescript: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#3178c6"/><text x="12" y="17" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">TS</text></svg>`,
+
+    /* 🟡 JavaScript - 官方图标 - 优化版本带深色背景 */
+    js: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#323330"/><path fill="#f7df1e" d="M4 4h16v16H4V4zm3.73 11.04c.4.85 1.19 1.55 2.54 1.55 1.5 0 2.53-.8 2.53-2.55v-5.78h-1.7v5.77c0 .86-.35 1.31-1.05 1.31-.61 0-.98-.27-1.38-.93l-1.94 1.63zm5.58.03c.5.98 1.51 1.55 3.13 1.55 1.93 0 3.17-1.03 3.17-2.75 0-1.8-1.19-2.38-3.08-2.93-1.13-.33-1.52-.66-1.52-1.22 0-.48.36-.88 1.08-.88.66 0 1.11.28 1.46.93l1.36-.98c-.54-.98-1.26-1.36-2.82-1.36-1.78 0-2.95 1.02-2.95 2.62 0 1.66 1.05 2.27 2.92 2.82 1.13.33 1.63.7 1.63 1.36 0 .57-.5 1.02-1.44 1.02-.96 0-1.53-.42-1.93-1.13l-1.41.97z"/></svg>`,
+    javascript: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3" fill="#323330"/><path fill="#f7df1e" d="M4 4h16v16H4V4zm3.73 11.04c.4.85 1.19 1.55 2.54 1.55 1.5 0 2.53-.8 2.53-2.55v-5.78h-1.7v5.77c0 .86-.35 1.31-1.05 1.31-.61 0-.98-.27-1.38-.93l-1.94 1.63zm5.58.03c.5.98 1.51 1.55 3.13 1.55 1.93 0 3.17-1.03 3.17-2.75 0-1.8-1.19-2.38-3.08-2.93-1.13-.33-1.52-.66-1.52-1.22 0-.48.36-.88 1.08-.88.66 0 1.11.28 1.46.93l1.36-.98c-.54-.98-1.26-1.36-2.82-1.36-1.78 0-2.95 1.02-2.95 2.62 0 1.66 1.05 2.27 2.92 2.82 1.13.33 1.63.7 1.63 1.36 0 .57-.5 1.02-1.44 1.02-.96 0-1.53-.42-1.93-1.13l-1.41.97z"/></svg>`,
+
+    /* 🐘 PHP - 官方图标 */
+    php: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#777bb4" d="M7.5 15.5H4.5V8.5H7.5C9.5 8.5 10.5 9.5 10.5 11.5V12.5C10.5 14.5 9.5 15.5 7.5 15.5M7.5 10H6V14H7.5C8.5 14 9 13.5 9 12.5V11.5C9 10.5 8.5 10 7.5 10M16.5 15.5H13.5V8.5H16.5C18.5 8.5 19.5 9.5 19.5 11.5V12.5C19.5 14.5 18.5 15.5 16.5 15.5M16.5 10H15V14H16.5C17.5 14 18 13.5 18 12.5V11.5C18 10.5 17.5 10 16.5 10M12 6L10 18H12L14 6H12Z"/></svg>`,
+
+    /* 🟠 HTML5 - 官方图标 */
+    html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#e34c26" d="M1.5 0h21l-1.91 21.563L12 24 1.41 21.563 1.5 0zm7.055 11.196l-.5 5.625 4.27 1.156 4.26-1.156.52-5.625h-8.55zm1.97-.723h5.65l.18-2.033h-5.99l-.16-1.82h6.29l.16-1.79H6.72l-.5 5.643h7.75l-.17 1.84H9.525z"/></svg>`,
+
+    /* 🐹 Go/Golang - 官方图标 */
+    go: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#00add8" d="M2.2 12.2c0-.5.4-.9.9-.9h11.6c.5 0 .9.4.9.9s-.4.9-.9.9H3.1c-.5 0-.9-.4-.9-.9m0 3.5c0-.5.4-.9.9-.9h11.6c.5 0 .9.4.9.9s-.4.9-.9.9H3.1c-.5 0-.9-.4-.9-.9m15.8-5.6c-1.3 0-2.4 1.1-2.4 2.4s1.1 2.4 2.4 2.4 2.4-1.1 2.4-2.4-1.1-2.4-2.4-2.4m0 3.8c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4m3.2-3.8c-1.3 0-2.4 1.1-2.4 2.4s1.1 2.4 2.4 2.4 2.4-1.1 2.4-2.4-1.1-2.4-2.4-2.4m0 3.8c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4"/></svg>`,
+    golang: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#00add8" d="M2.2 12.2c0-.5.4-.9.9-.9h11.6c.5 0 .9.4.9.9s-.4.9-.9.9H3.1c-.5 0-.9-.4-.9-.9m0 3.5c0-.5.4-.9.9-.9h11.6c.5 0 .9.4.9.9s-.4.9-.9.9H3.1c-.5 0-.9-.4-.9-.9m15.8-5.6c-1.3 0-2.4 1.1-2.4 2.4s1.1 2.4 2.4 2.4 2.4-1.1 2.4-2.4-1.1-2.4-2.4-2.4m0 3.8c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4m3.2-3.8c-1.3 0-2.4 1.1-2.4 2.4s1.1 2.4 2.4 2.4 2.4-1.1 2.4-2.4-1.1-2.4-2.4-2.4m0 3.8c-.8 0-1.4-.6-1.4-1.4s.6-1.4 1.4-1.4 1.4.6 1.4 1.4-.6 1.4-1.4 1.4"/></svg>`,
+
+    /* 🐍 Python - 官方图标 */
+    python: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#3776ab" d="M9.9 2.1c-1.5 0-2.8.3-3.9.9-1.1.6-1.7 1.4-1.7 2.4v2.8h6.1v.9H2.3c-1.2 0-2.2.4-2.9 1.1-.7.7-1.1 1.7-1.1 2.9v3.3c0 1.2.4 2.2 1.1 2.9.7.7 1.7 1.1 2.9 1.1h1.7v-3.1c0-1.2.4-2.2 1.1-2.9.7-.7 1.7-1.1 2.9-1.1h5.8c1.2 0 2.2-.4 2.9-1.1.7-.7 1.1-1.7 1.1-2.9V5.4c0-1-.6-1.8-1.7-2.4-1.1-.6-2.4-.9-3.9-.9H9.9zm-2.5 1.6c.6 0 1.1.2 1.5.6.4.4.6.9.6 1.5s-.2 1.1-.6 1.5c-.4.4-.9.6-1.5.6s-1.1-.2-1.5-.6c-.4-.4-.6-.9-.6-1.5s.2-1.1.6-1.5c.4-.4.9-.6 1.5-.6z"/><path fill="#ffd43b" d="M18.1 7.6v2.9c0 1.2-.4 2.2-1.1 2.9-.7.7-1.7 1.1-2.9 1.1H8.3c-1.2 0-2.2.4-2.9 1.1-.7.7-1.1 1.7-1.1 2.9v3.3c0 1 .6 1.8 1.7 2.4 1.1.6 2.4.9 3.9.9h4.2c1.5 0 2.8-.3 3.9-.9 1.1-.6 1.7-1.4 1.7-2.4v-2.8h-6.1v-.9h9.8c1.2 0 2.2-.4 2.9-1.1.7-.7 1.1-1.7 1.1-2.9v-3.3c0-1.2-.4-2.2-1.1-2.9-.7-.7-1.7-1.1-2.9-1.1h-1.7v3.1c0 1.2-.4 2.2-1.1 2.9-.7.7-1.7 1.1-2.9 1.1H9.3c-1.2 0-2.2.4-2.9 1.1-.7.7-1.1 1.7-1.1 2.9v5.4h9.8c1.2 0 2.2-.4 2.9-1.1.7-.7 1.1-1.7 1.1-2.9V7.6h-1zm-3.4 10.7c.6 0 1.1.2 1.5.6.4.4.6.9.6 1.5s-.2 1.1-.6 1.5c-.4.4-.9.6-1.5.6s-1.1-.2-1.5-.6c-.4-.4-.6-.9-.6-1.5s.2-1.1.6-1.5c.4-.4.9-.6 1.5-.6z"/></svg>`,
+
+    /* 🔷 C - 官方图标 */
+    c: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#00599c" d="M9.5 6c-3.5 0-6.5 2.5-6.5 6s3 6 6.5 6c2.1 0 3.9-1 5-2.5l-2.1-1.5c-.6.9-1.6 1.5-2.9 1.5-2.1 0-3.5-1.5-3.5-3.5S7.4 8.5 9.5 8.5c1.3 0 2.3.6 2.9 1.5l2.1-1.5C13.4 7 11.6 6 9.5 6z"/></svg>`,
+
+    /* 💜 C# - 官方图标 */
+    'c#': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#9b4f96" d="M9.5 6c-3.5 0-6.5 2.5-6.5 6s3 6 6.5 6c2.1 0 3.9-1 5-2.5l-2.1-1.5c-.6.9-1.6 1.5-2.9 1.5-2.1 0-3.5-1.5-3.5-3.5S7.4 8.5 9.5 8.5c1.3 0 2.3.6 2.9 1.5l2.1-1.5C13.4 7 11.6 6 9.5 6z"/><path fill="#9b4f96" d="M17 6h1v2h2V6h1v2h2v1h-2v2h2v1h-2v2h-1v-2h-2v2h-1v-2h-2v-1h2V9h-2V8h2V6z"/><path fill="#9b4f96" d="M18 9h2v2h-2z"/></svg>`,
+    csharp: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#9b4f96" d="M9.5 6c-3.5 0-6.5 2.5-6.5 6s3 6 6.5 6c2.1 0 3.9-1 5-2.5l-2.1-1.5c-.6.9-1.6 1.5-2.9 1.5-2.1 0-3.5-1.5-3.5-3.5S7.4 8.5 9.5 8.5c1.3 0 2.3.6 2.9 1.5l2.1-1.5C13.4 7 11.6 6 9.5 6z"/><path fill="#9b4f96" d="M17 6h1v2h2V6h1v2h2v1h-2v2h2v1h-2v2h-1v-2h-2v2h-1v-2h-2v-1h2V9h-2V8h2V6z"/><path fill="#9b4f96" d="M18 9h2v2h-2z"/></svg>`,
+
+    /* ☕ Java - 官方图标 */
+    java: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#007396" d="M8.85 18.17s-.94.55.66.74c1.96.23 2.96.2 5.13-.22 0 0 .57.35 1.36.66-4.86 2.08-11.01-.12-7.15-1.18zm-.56-2.6s-1.05.78.55.94c2.07.21 3.7.23 6.52-.31 0 0 .4.4 1.03.62-5.79 1.7-12.24.13-8.1-1.25z"/><path fill="#007396" d="M13.86 10.68c1.17 1.35-.31 2.56-.31 2.56s2.97-1.53 1.61-3.45c-1.24-1.76-2.19-2.63 2.96-5.65 0 0-8.09 2.02-4.26 6.54z"/><path fill="#f8981d" d="M18.1 20.35c5.15-3.01 2.77-5.9 1.11-5.52-.39.1-.57.18-.57.18s.15-.23.43-.33c3.23-1.13 5.73 3.33-1.05 5.87 0 0 .08-.07.08-.2z"/><path fill="#007396" d="M14.88 0s2.92 2.93-2.77 7.45c-4.56 3.6-1.04 5.65 0 8.01-2.66-2.4-4.61-4.52-3.3-6.49 1.92-2.83 7.28-4.19 6.07-8.97z"/></svg>`,
+
+    /* 🦀 Rust - 官方图标 */
+    rust: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#dea584" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>`,
+
+    /* 🟣 Kotlin - 官方图标 */
+    kotlin: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#7f52ff" d="M2 2h20v20H2V2zm2 2v16h16V4H4zm2 2h5v5H6V6zm7 0h5v5h-5V6zM6 13h5v5H6v-5zm7 0h5v5h-5v-5z"/></svg>`,
+
+    /* 📋 默认代码图标 - 当语言未匹配时显示 */
+    default: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
+  };
+
+  /* 🔄 语言别名映射 - 处理大小写差异和常见别名 */
+  const languageAliases = {
+    /* JavaScript 别名 */
+    'javascript': 'js',
+    'js': 'js',
+    'jsx': 'js',
+    'mjs': 'js',
+    'cjs': 'js',
+
+    /* TypeScript 别名 */
+    'typescript': 'ts',
+    'ts': 'ts',
+    'tsx': 'ts',
+    'mts': 'ts',
+    'cts': 'ts',
+
+    /* Vue 别名 */
+    'vue': 'vue',
+    'vuejs': 'vue',
+
+    /* CSS 别名 */
+    'css': 'css',
+    'scss': 'scss',
+    'sass': 'sass',
+    'less': 'css',
+    'stylus': 'css',
+
+    /* HTML 别名 */
+    'html': 'html',
+    'htm': 'html',
+    'xhtml': 'html',
+
+    /* Markdown 别名 */
+    'markdown': 'md',
+    'md': 'md',
+    'mdx': 'md',
+
+    /* Python 别名 */
+    'python': 'python',
+    'py': 'python',
+    'py3': 'python',
+    'python3': 'python',
+
+    /* Go 别名 */
+    'go': 'go',
+    'golang': 'go',
+
+    /* C 别名 */
+    'c': 'c',
+    'h': 'c',
+
+    /* C# 别名 */
+    'csharp': 'c#',
+    'c#': 'c#',
+    'cs': 'c#',
+
+    /* Java 别名 */
+    'java': 'java',
+
+    /* Rust 别名 */
+    'rust': 'rust',
+    'rs': 'rust',
+
+    /* Kotlin 别名 */
+    'kotlin': 'kotlin',
+    'kt': 'kotlin',
+    'kts': 'kotlin',
+
+    /* PHP 别名 */
+    'php': 'php'
+  };
+
+  /**
+   * 🎨 获取语言图标 SVG
+   * @param {string} lang - 语言标识
+   * @returns {string} - SVG 字符串
+   */
+  function getLanguageIcon(lang) {
+    const normalizedLang = normalizeLanguage(lang);
+    return languageIcons[normalizedLang] || languageIcons['default'];
+  }
+
+  /**
+   * 🌈 获取语言主题色
+   * @param {string} lang - 语言标识
+   * @returns {string} - 颜色代码
+   */
+  function getLanguageColor(lang) {
+    const colors = {
+      'js': '#f7df1e',
+      'ts': '#3178c6',
+      'vue': '#42b883',
+      'css': '#264de4',
+      'scss': '#cf649a',
+      'html': '#e34c26',
+      'php': '#777bb4',
+      'python': '#3776ab',
+      'go': '#00add8',
+      'java': '#007396',
+      'c': '#00599c',
+      'c#': '#9b4f96',
+      'rust': '#dea584',
+      'kotlin': '#7f52ff',
+      'md': '#087ea4'
+    };
+
+    const normalizedLang = normalizeLanguage(lang);
+    return colors[normalizedLang] || '#8b949e';
+  }
+
+  /**
+   * 🔄 标准化语言标识
+   * @param {string} lang - 原始语言标识
+   * @returns {string} - 标准化后的语言标识
+   */
+  function normalizeLanguage(lang) {
+    if (!lang || typeof lang !== 'string') {
+      return 'default';
+    }
+
+    /* 转换为小写并去除空白 */
+    const normalized = lang.toLowerCase().trim();
+
+    /* 检查是否有别名映射 */
+    if (languageAliases[normalized]) {
+      return languageAliases[normalized];
+    }
+
+    /* 处理带参数的情况，如 "jsx?line=1-10" */
+    const baseLang = normalized.split(/[?{\s]/)[0];
+    if (languageAliases[baseLang]) {
+      return languageAliases[baseLang];
+    }
+
+    return baseLang || 'default';
+  }
+
+  /**
+   * 🔍 从代码块前面的 HTML 注释中提取标题
+   * @param {HTMLElement} codeBlock - 代码块元素
+   * @returns {string} - 标题内容
+   */
+  function extractTitleFromComment(codeBlock) {
+    /* 🔍 查找代码块前面的注释节点 */
+    let prevNode = codeBlock.previousSibling;
+    
+    while (prevNode) {
+      /* 跳过空白文本节点 */
+      if (prevNode.nodeType === Node.TEXT_NODE) {
+        if (prevNode.textContent.trim() === '') {
+          prevNode = prevNode.previousSibling;
+          continue;
+        }
+      }
+      
+      /* 检查是否是注释节点 */
+      if (prevNode.nodeType === Node.COMMENT_NODE) {
+        const commentText = prevNode.textContent.trim();
+        /* 匹配 code-title: 格式的注释 */
+        const titleMatch = commentText.match(/code-title:\s*(.+)/i);
+        if (titleMatch) {
+          return titleMatch[1].trim();
+        }
+      }
+      
+      /* 如果遇到其他元素，停止查找 */
+      if (prevNode.nodeType === Node.ELEMENT_NODE) {
+        break;
+      }
+      
+      prevNode = prevNode.previousSibling;
+    }
+    
+    return '';
+  }
+
+  /**
+   * 🔍 识别代码块的语言和标题
+   * @param {HTMLElement} codeBlock - 代码块元素
+   * @returns {Object} - 包含语言和标题的对象 {lang, title}
+   */
+  function detectCodeLanguage(codeBlock) {
+    if (!codeBlock || !codeBlock.classList) {
+      return { lang: '', title: '' };
+    }
+
+    let rawLang = '';
+    let title = '';
+
+    /* 方法1: 从 class 中提取语言（如 language-go, language-javascript） */
+    const classList = Array.from(codeBlock.classList);
+    const langClass = classList.find(
+      (cls) => cls.startsWith('language-') || cls.startsWith('highlight-')
+    );
+
+    if (langClass) {
+      rawLang = langClass.replace(/^language-/, '').replace(/^highlight-/, '');
+    }
+
+    /* 方法2: 从 data-lang 属性获取 */
+    if (!rawLang) {
+      rawLang = codeBlock.getAttribute('data-lang') || '';
+    }
+
+    /* 方法3: 从 code 元素的 data-lang 属性获取 */
+    if (!rawLang) {
+      const codeElement = codeBlock.querySelector('code[data-lang]');
+      if (codeElement) {
+        rawLang = codeElement.getAttribute('data-lang');
+      }
+    }
+
+    /* 方法4: 从 code 元素的 class 获取 */
+    if (!rawLang) {
+      const codeElement = codeBlock.querySelector('code');
+      if (codeElement) {
+        const codeClasses = Array.from(codeElement.classList);
+        const codeLangClass = codeClasses.find(cls => cls.startsWith('language-'));
+        if (codeLangClass) {
+          rawLang = codeLangClass.replace(/^language-/, '');
+        }
+      }
+    }
+
+    /* 方法5: 从 pre 元素的 class 获取 */
+    if (!rawLang) {
+      const preElement = codeBlock.querySelector('pre');
+      if (preElement) {
+        const preClasses = Array.from(preElement.classList);
+        const preLangClass = preClasses.find(cls => cls.startsWith('language-'));
+        if (preLangClass) {
+          rawLang = preLangClass.replace(/^language-/, '');
+        }
+      }
+    }
+
+    /* 🔍 提取标题 - 从 [] 中提取，如 "js [示例代码]" -> 标题为 "示例代码" */
+    let lang = rawLang;
+    
+    const titleMatch = rawLang.match(/^([^[]+)\s*\[([^\]]+)\]$/);
+    if (titleMatch) {
+      lang = titleMatch[1].trim();
+      title = titleMatch[2].trim();
+    }
+
+    /* 🆕 方法6: 从 data-title 属性获取标题 */
+    if (!title) {
+      title = codeBlock.getAttribute('data-title') || '';
+    }
+
+    /* 🆕 方法7: 从代码块前面的 HTML 注释中提取标题 */
+    if (!title) {
+      title = extractTitleFromComment(codeBlock);
+    }
+
+    return { lang: normalizeLanguage(lang), title };
+  }
+
+  /**
+   * 🏷️ 为代码块添加语言图标和标题
+   * @param {HTMLElement} codeBlock - 代码块元素
+   */
+  function addLanguageIcon(codeBlock) {
+    /* 检查是否已添加图标 */
+    if (codeBlock.querySelector('.code-lang-icon')) {
+      return;
+    }
+
+    const { lang, title } = detectCodeLanguage(codeBlock);
+    const iconSvg = getLanguageIcon(lang);
+
+    /* 创建图标容器 */
+    const iconWrapper = document.createElement('span');
+    iconWrapper.className = 'code-lang-icon';
+    iconWrapper.setAttribute('data-lang', lang || 'code');
+    iconWrapper.setAttribute('aria-label', lang ? `${lang} code` : 'code');
+    iconWrapper.innerHTML = iconSvg;
+
+    /* 将图标插入到代码块的头部 */
+    codeBlock.appendChild(iconWrapper);
+
+    /* 📝 如果有标题，添加标题元素 */
+    if (title && title.trim()) {
+      const titleElement = document.createElement('span');
+      titleElement.className = 'code-block-title';
+      titleElement.textContent = title.trim();
+      titleElement.setAttribute('data-code-title', title.trim());
+      codeBlock.appendChild(titleElement);
+    }
+  }
+
+  /**
+   * 🚀 初始化所有代码块的语言图标
+   */
+  function initCodeLanguageIcons() {
+    /* 🔍 查找所有可能的代码块容器 */
+    const selectors = [
+      '.vp-doc div[class*="language-"]',
+      '.vp-doc .highlight',
+      '.vp-doc pre',
+      'div[class*="language-"]',
+      '.highlight',
+      'pre code'
+    ];
+    
+    /* 合并选择器 */
+    const codeBlocks = document.querySelectorAll(selectors.join(', '));
+
+    codeBlocks.forEach((block) => {
+      /* 跳过已处理的代码块 */
+      if (block.hasAttribute('data-icon-initialized')) {
+        return;
+      }
+
+      /* 跳过特殊的代码块 */
+      const parentClass = block.parentElement?.className || '';
+      if (parentClass.includes('details') || parentClass.includes('tk-vp-code')) {
+        return;
+      }
+
+      /* 标记为已处理 */
+      block.setAttribute('data-icon-initialized', 'true');
+
+      /* 添加语言图标 */
+      addLanguageIcon(block);
+    });
+  }
+
+  /**
+   * 👀 使用 Intersection Observer 延迟初始化
+   */
+  function lazyInitCodeLanguageIcons() {
+    /* 🔍 查找所有可能的代码块容器 */
+    const selectors = [
+      '.vp-doc div[class*="language-"]',
+      '.vp-doc .highlight',
+      '.vp-doc pre',
+      'div[class*="language-"]',
+      '.highlight',
+      'pre code'
+    ];
+    
+    const codeBlocks = document.querySelectorAll(selectors.join(', '));
+
+    if (!('IntersectionObserver' in window)) {
+      /* 不支持 IntersectionObserver，直接初始化 */
+      initCodeLanguageIcons();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const block = entry.target;
+            if (!block.hasAttribute('data-icon-initialized')) {
+              addLanguageIcon(block);
+              block.setAttribute('data-icon-initialized', 'true');
+            }
+            observer.unobserve(block);
+          }
+        });
+      },
+      { rootMargin: '100px' }
+    );
+
+    codeBlocks.forEach((block) => observer.observe(block));
+  }
+
+  /* 📡 导出公共 API */
+  window.CodeLanguageIcons = {
+    getIcon: getLanguageIcon,
+    getColor: getLanguageColor,
+    normalizeLanguage: normalizeLanguage,
+    detectLanguage: detectCodeLanguage,
+    init: initCodeLanguageIcons,
+    lazyInit: lazyInitCodeLanguageIcons
+  };
+
+  /* 🎯 自动初始化 */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', lazyInitCodeLanguageIcons);
+  } else {
+    lazyInitCodeLanguageIcons();
+  }
+
+  /* 🔄 监听动态添加的代码块 */
+  if ('MutationObserver' in window) {
+    const observer = new MutationObserver((mutations) => {
+      let shouldInit = false;
+
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            const element = node;
+            if (
+              element.classList?.contains('highlight') ||
+              element.classList?.toString().includes('language-') ||
+              element.querySelector?.('.highlight, div[class*="language-"]')
+            ) {
+              shouldInit = true;
+            }
+          }
+        });
+      });
+
+      if (shouldInit) {
+        setTimeout(initCodeLanguageIcons, 100);
+      }
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+  }
+})();

@@ -88,36 +88,39 @@ div[class*="language-"] {
   }
 
   // ========================================
-  // macOS 风格三个圆点（红黄绿）
+  // macOS 风格三个圆点（红黄绿）- 已禁用
   // ========================================
-  &::before {
-    content: "";
-    display: block;
-    position: absolute;
-    top: calc(var(--tk-code-block-fold-height) / 2);
-    left: 14px;
-    transform: translateY(-50%);
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #fc625d;
-    box-shadow:
-      20px 0 #fdbc40,
-      40px 0 #35cd4b;
-    z-index: 3;
-  }
+  // 用户选择只显示语言图标，不显示三个圆点
+  // &::before {
+  //   content: "";
+  //   display: block;
+  //   position: absolute;
+  //   top: calc(var(--tk-code-block-fold-height) / 2);
+  //   left: 14px;
+  //   transform: translateY(-50%);
+  //   width: 12px;
+  //   height: 12px;
+  //   border-radius: 50%;
+  //   background: #fc625d;
+  //   box-shadow:
+  //     20px 0 #fdbc40,
+  //     40px 0 #35cd4b;
+  //   z-index: 3;
+  // }
 
   // ========================================
-  // 语言标签
+  // 语言标签 - 已禁用（改为显示图标）
   // ========================================
   &::after {
-    content: attr(data-lang);
-    position: absolute;
-    z-index: 3;
-    top: calc(var(--tk-code-block-fold-height) / 2);
-    left: 75px;
-    transform: translateY(-50%);
-    font-size: 18px;
+    // content: attr(data-lang);
+    content: none;
+    display: none;
+    // position: absolute;
+    // z-index: 3;
+    // top: calc(var(--tk-code-block-fold-height) / 2);
+    // left: 75px;
+    // transform: translateY(-50%);
+    // font-size: 18px;
     color: var(--vp-c-text-1);
     text-transform: var(--tk-code-block-lang-transform);
     font-weight: 700;

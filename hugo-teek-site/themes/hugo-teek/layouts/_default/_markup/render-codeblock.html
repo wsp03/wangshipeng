@@ -1,0 +1,26 @@
+{{ $lang := .Type }}
+{{ $code := .Inner }}
+{{ $options := .Options }}
+
+{{ $title := "" }}
+{{ $language := $lang }}
+
+{{ if strings.Contains $lang "[" }}
+  {{ $parts := split $lang "[" }}
+  {{ if gt (len $parts) 1 }}
+    {{ $language = trim (index $parts 0) " " }}
+    {{ $titlePart := index $parts 1 }}
+    {{ $title = replaceRE `\].*$` "" $titlePart }}
+  {{ end }}
+{{ end }}
+
+{{ $highlighted := highlight $code $language }}
+
+{{/* 🔍 总是添加 data-debug-type 属性来查看 Type 的值 */}}
+{{ $highlighted = replaceRE `class=highlight` (printf `class=highlight data-debug-type="%s"` $lang) $highlighted }}
+
+{{ if $title }}
+  {{ $highlighted = replaceRE `data-debug-type=` (printf `data-title="%s" data-debug-type=` $title) $highlighted }}
+{{ end }}
+
+{{ $highlighted | safeHTML }}
