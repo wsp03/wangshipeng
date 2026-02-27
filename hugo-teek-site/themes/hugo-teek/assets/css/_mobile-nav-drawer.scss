@@ -24,12 +24,12 @@
   margin-right: auto;
   font-size: 13px; // 优化字体大小
   font-weight: 600;
-  color: #ffffff; /* ◀️ 与电脑端保持一致，使用白色 */
+  color: #ffffff; /* ◀️ 文本颜色 */
   min-width: 0;
   flex-shrink: 1;
-  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 与电脑端保持一致，使用紫色阴影 */
+  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 阴影色 */
   /* 📦 添加背景色增强可读性 */
-  background-color: rgba(138, 43, 226, 0.25);
+  // background-color: rgba(62, 62, 63, 0.25);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: 6px;
@@ -95,7 +95,7 @@
   height: 32px;
   border: none;
   /* 📦 添加背景色增强可读性 */
-  background-color: rgba(138, 43, 226, 0.25);
+  background-color: rgba(62, 62, 63, 0.25);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: 6px; // 相应调整圆角
@@ -103,8 +103,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #ffffff; /* ◀️ 与电脑端保持一致，使用白色 */
-  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 与电脑端保持一致，使用紫色阴影 */
+  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 阴影色 */
   transition: all 0.2s ease;
   -webkit-tap-highlight-color: transparent;
   flex-shrink: 0; // 不允许收缩
@@ -129,10 +128,10 @@
   margin-left: 8px; // VP原版15px，移动端缩小
   font-size: 14px; // VP原版16px，移动端略小
   font-weight: bold; // VP使用bold
-  color: #ffffff; /* ◀️ 与电脑端保持一致，使用白色 */
-  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 与电脑端保持一致，使用紫色阴影 */
+  color: #ffffff; /* ◀️ 文本颜色 */
+  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 阴影色 */
   /* 📦 添加背景色增强可读性 */
-  background-color: rgba(138, 43, 226, 0.25);
+  background-color: rgba(62, 62, 63, 0.25);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: 6px;
@@ -172,7 +171,7 @@
   height: 32px;
   border: none;
   /* 📦 添加背景色增强可读性 */
-  background-color: rgba(138, 43, 226, 0.25);
+  background-color: rgba(62, 62, 63, 0.25);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: 6px; // 相应调整圆角
@@ -180,8 +179,8 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #ffffff; /* ◀️ 与电脑端保持一致，使用白色 */
-  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 与电脑端保持一致，使用紫色阴影 */
+  color: #ffc4c4; /* ◀️ 汉堡线条颜色 */
+  text-shadow: 0 2px 8px rgba(138, 43, 226, 0.8); /* ◀️ 阴影色 */
   transition: all 0.2s ease;
   position: relative;
   -webkit-tap-highlight-color: transparent;
