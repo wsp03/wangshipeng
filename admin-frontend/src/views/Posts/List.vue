@@ -133,171 +133,89 @@
             </el-select>
           </div>
 
-          <!-- 批量操作工具栏 -->
-          <div class="batch-toolbar" v-if="batchMode || selectedPosts.length > 0">
-            <el-button
-              v-if="!batchMode"
-              type="primary"
-              plain
-              @click="toggleBatchMode"
-            >
-              <el-icon><Operation /></el-icon>
-              批量操作
-            </el-button>
-            <template v-if="batchMode">
-              <el-button plain @click="toggleBatchMode">
-                <el-icon><Close /></el-icon>
-                取消批量
-              </el-button>
-              <span class="batch-count" v-if="selectedPosts.length > 0">
-                已选择 {{ selectedPosts.length }} 篇
-              </span>
-              <el-button
-                v-if="selectedPosts.length > 0"
-                type="primary"
-                @click="showBatchMoveDialog"
+          <!-- 文章卡片网格 -->
+          <div class="posts-card-grid" v-loading="loading">
+            <el-row :gutter="20">
+              <el-col
+                v-for="post in posts"
+                :key="post.path"
+                :xs="24"
+                :sm="12"
+                :md="8"
+                :lg="6"
               >
-                <el-icon><FolderOpened /></el-icon>
-                移动 ({{ selectedPosts.length }})
-              </el-button>
-              <el-button
-                v-if="selectedPosts.length > 0"
-                type="warning"
-                @click="showBatchUpdateDialog"
-              >
-                <el-icon><Edit /></el-icon>
-                批量编辑
-              </el-button>
-              <el-button
-                v-if="selectedPosts.length > 0"
-                type="danger"
-                @click="confirmBatchDelete"
-              >
-                <el-icon><Delete /></el-icon>
-                删除 ({{ selectedPosts.length }})
-              </el-button>
-            </template>
-          </div>
+                <div class="post-card">
+                  <!-- 头部：# + 标题 + 权重 -->
+                  <div class="post-card-header">
+                    <div class="post-card-title">
+                      <span class="title-prefix">#</span>
+                      {{ post.title }}
+                    </div>
+                    <div class="post-card-weight">
+                      <span class="weight-label">权重</span>
+                      <span class="weight-value">{{ post.params?.weight ?? '-' }}</span>
+                    </div>
+                  </div>
 
-      <!-- 桌面端：表格视图 -->
-      <el-table
-        ref="tableRef"
-        :data="posts"
-        style="width: 100%"
-        v-loading="loading"
-        class="desktop-table"
-        @selection-change="handleSelectionChange"
-      >
-        <el-table-column
-          v-if="batchMode"
-          type="selection"
-          width="55"
-        />
-        <el-table-column prop="title" label="标题" min-width="250">
-          <template #default="{ row }">
-            <a class="post-title-link" @click="editPost(row)">
-              {{ row.title }}
-            </a>
-          </template>
-        </el-table-column>
-        <el-table-column prop="directory" label="所属目录" width="300">
-          <template #default="{ row }">
-            <el-tag v-if="row.directory" type="info" size="small">
-              {{ row.directory }}
-            </el-tag>
-            <span v-else class="no-directory">-</span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="categories" label="分类" width="180">
-          <template #default="{ row }">
-            <el-tag
-              v-for="cat in (row.params?.categories || [])"
-              :key="cat"
-              size="small"
-              style="margin-right: 4px; margin-bottom: 4px"
-            >
-              {{ cat }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="weight" label="权重" width="120" align="center">
-          <template #default="{ row }">
-            <WeightEditor
-              v-model="row.params.weight"
-              type="weight"
-              mode="inline"
-              @save="(value) => updateWeight(row, value)"
-              v-if="typeof row.params?.weight === 'number'"
-            />
-            <span v-else class="no-weight" @click="row.params = row.params || {}; row.params.weight = 0">-</span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="tags" label="标签" width="250">
-          <template #default="{ row }">
-            <el-tag
-              v-for="tag in (row.params?.tags || [])"
-              :key="tag"
-              size="small"
-              type="info"
-              style="margin-right: 4px; margin-bottom: 4px"
-            >
-              {{ tag }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="date" label="日期" width="180" />
-        <el-table-column label="操作" width="180" fixed="right">
-          <template #default="{ row }">
-            <el-button text type="primary" @click="editPost(row)">
-              编辑
-            </el-button>
-            <el-button text type="danger" @click="deletePost(row)">
-              删除
-            </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
+                  <!-- 字段行 -->
+                  <div class="post-card-row">
+                    <span class="row-label">所属目录</span>
+                    <el-tag v-if="post.directory" type="info" size="small">
+                      {{ post.directory }}
+                    </el-tag>
+                    <span v-else class="no-value">-</span>
+                  </div>
 
-      <!-- 移动端：卡片视图 -->
-      <div class="mobile-card-list" v-loading="loading">
-        <div
-          v-for="post in posts"
-          :key="post.path"
-          class="post-card"
-          @click="editPost(post)"
-        >
-          <div class="post-card-header">
-            <h3 class="post-card-title">{{ post.title }}</h3>
-            <el-icon class="post-card-arrow"><ArrowRight /></el-icon>
+                  <div class="post-card-row">
+                    <span class="row-label">分类</span>
+                    <el-tag
+                      v-for="cat in (post.params?.categories || [])"
+                      :key="cat"
+                      size="small"
+                    >
+                      {{ cat }}
+                    </el-tag>
+                    <span v-if="!post.params?.categories?.length" class="no-value">-</span>
+                  </div>
+
+                  <div class="post-card-row">
+                    <span class="row-label">标签</span>
+                    <div class="tags-container">
+                      <el-tag
+                        v-for="tag in (post.params?.tags || []).slice(0, 3)"
+                        :key="tag"
+                        size="small"
+                        :type="getTagType(tag)"
+                      >
+                        {{ tag }}
+                      </el-tag>
+                      <el-button
+                        v-if="post.params?.tags?.length > 3"
+                        text
+                        size="small"
+                        class="more-tags-btn"
+                      >
+                        更多
+                      </el-button>
+                    </div>
+                  </div>
+
+                  <!-- 底部操作按钮 -->
+                  <div class="post-card-actions">
+                    <el-button type="primary" size="small" @click="editPost(post)">
+                      编辑
+                    </el-button>
+                    <el-button type="success" size="small" @click="viewPost(post)">
+                      查看
+                    </el-button>
+                    <el-button type="danger" size="small" @click="deletePost(post)">
+                      删除
+                    </el-button>
+                  </div>
+                </div>
+              </el-col>
+            </el-row>
           </div>
-          <div class="post-card-meta">
-            <el-tag
-              v-if="post.params?.categories && post.params.categories[0]"
-              size="small"
-              class="meta-tag"
-            >
-              {{ post.params.categories[0] }}
-            </el-tag>
-            <span class="post-card-date">{{ formatDate(post.date) }}</span>
-          </div>
-          <div v-if="post.params?.tags && post.params.tags.length" class="post-card-tags">
-            <el-tag
-              v-for="tag in post.params.tags.slice(0, 3)"
-              :key="tag"
-              size="small"
-              type="info"
-              class="tag-item"
-            >
-              {{ tag }}
-            </el-tag>
-          </div>
-          <div class="post-card-actions" @click.stop>
-            <el-button text type="danger" size="small" @click="deletePost(post)">
-              删除
-            </el-button>
-          </div>
-        </div>
-      </div>
 
       <el-pagination
         v-model:current-page="pagination.page"
@@ -313,113 +231,6 @@
       </div>
     </div>
 
-    <!-- 批量移动对话框 -->
-    <el-dialog
-      v-model="batchMoveDialogVisible"
-      title="批量移动文章"
-      width="500px"
-      :close-on-click-modal="false"
-    >
-      <el-form label-width="100px">
-        <el-form-item label="目标目录">
-          <DirectorySelector v-model="targetDirectory" placeholder="选择目标目录" />
-        </el-form-item>
-        <el-form-item>
-          <el-alert type="info" :closable="false">
-            已选择 {{ selectedPosts.length }} 篇文章
-          </el-alert>
-        </el-form-item>
-      </el-form>
-
-      <template #footer>
-        <el-button @click="batchMoveDialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="confirmBatchMove" :loading="batchMoving">
-          确定移动
-        </el-button>
-      </template>
-    </el-dialog>
-
-    <!-- 批量编辑对话框 -->
-    <el-dialog
-      v-model="batchUpdateDialogVisible"
-      title="批量编辑元数据"
-      width="600px"
-      :close-on-click-modal="false"
-    >
-      <el-form :model="batchUpdateForm" label-width="120px">
-        <el-form-item>
-          <el-alert type="info" :closable="false">
-            已选择 {{ selectedPosts.length }} 篇文章
-          </el-alert>
-        </el-form-item>
-
-        <el-form-item label="更新模式">
-          <el-radio-group v-model="batchUpdateForm.mode">
-            <el-radio value="replace">替换</el-radio>
-            <el-radio value="append">追加（仅分类/标签）</el-radio>
-          </el-radio-group>
-          <div class="form-hint">
-            替换：覆盖原有值 | 追加：保留原有值并添加新值
-          </div>
-        </el-form-item>
-
-        <el-form-item label="分类">
-          <el-select
-            v-model="batchUpdateForm.categories"
-            multiple
-            allow-create
-            filterable
-            placeholder="选择或输入分类"
-            style="width: 100%"
-          >
-            <el-option
-              v-for="cat in categories"
-              :key="cat"
-              :label="cat"
-              :value="cat"
-            />
-          </el-select>
-        </el-form-item>
-
-        <el-form-item label="标签">
-          <el-select
-            v-model="batchUpdateForm.tags"
-            multiple
-            allow-create
-            filterable
-            placeholder="选择或输入标签"
-            style="width: 100%"
-          >
-            <el-option
-              v-for="tag in tags"
-              :key="tag"
-              :label="tag"
-              :value="tag"
-            />
-          </el-select>
-        </el-form-item>
-
-        <el-form-item label="权重">
-          <el-input-number
-            v-model="batchUpdateForm.weight"
-            :min="0"
-            :max="999"
-            placeholder="不填则不修改"
-            style="width: 100%"
-          />
-          <div class="form-hint">
-            留空表示不修改权重
-          </div>
-        </el-form-item>
-      </el-form>
-
-      <template #footer>
-        <el-button @click="batchUpdateDialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="confirmBatchUpdate" :loading="batchUpdating">
-          确定更新
-        </el-button>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
@@ -427,15 +238,13 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { FolderOpened, Close, Operation, Edit, Delete, Setting } from '@element-plus/icons-vue'
-import { getPostsList, deletePostApi, updatePostWeight, batchMovePosts, batchDeletePosts, batchUpdatePosts } from '@/api/posts'
+import { FolderOpened, Close, Setting, Plus, Search } from '@element-plus/icons-vue'
+import { getPostsList, deletePostApi } from '@/api/posts'
 import { getDirectories } from '@/api/directory'
 import { getSectionMappings } from '@/api/sections'
 import { useTaxonomy } from '@/composables/useTaxonomy'
 import DirectoryTree from '@/components/DirectoryTree.vue'
 import DirectoryBreadcrumb from '@/components/DirectoryBreadcrumb.vue'
-import DirectorySelector from '@/components/DirectorySelector.vue'
-import WeightEditor from '@/components/WeightEditor.vue'
 
 const router = useRouter()
 const loading = ref(false)
@@ -459,25 +268,12 @@ const pagination = ref({
   total: 0
 })
 
-// 批量操作状态
-const batchMode = ref(false)
-const selectedPosts = ref([])
-const tableRef = ref()
-
-// 批量移动
-const batchMoveDialogVisible = ref(false)
-const targetDirectory = ref('')
-const batchMoving = ref(false)
-
-// 批量编辑
-const batchUpdateDialogVisible = ref(false)
-const batchUpdating = ref(false)
-const batchUpdateForm = ref({
-  mode: 'replace',
-  categories: [],
-  tags: [],
-  weight: null
-})
+// 标签颜色映射
+const tagColors = ['', 'success', 'warning', 'danger', 'info']
+const getTagType = (tag) => {
+  const hash = tag.split('').reduce((a, b) => a + b.charCodeAt(0), 0)
+  return tagColors[hash % tagColors.length]
+}
 
 const loadPosts = async () => {
   loading.value = true
@@ -520,6 +316,19 @@ const editPost = (post) => {
   })
 }
 
+// 在新标签页查看文章
+const viewPost = (post) => {
+  // 从路径中提取 permalink，假设格式为 content/xxx/yyy/filename.md
+  // 如果 post 有 permalink 字段则直接使用
+  if (post.permalink) {
+    window.open(post.permalink, '_blank')
+    return
+  }
+  // 否则尝试从路径构造
+  const path = post.path.replace(/^content\//, '/').replace(/\.md$/, '/')
+  window.open(path, '_blank')
+}
+
 const deletePost = async (post) => {
   try {
     await ElMessageBox.confirm(
@@ -541,24 +350,6 @@ const deletePost = async (post) => {
       console.error(error)
     }
   }
-}
-
-// 格式化日期（移动端）
-const formatDate = (dateStr) => {
-  if (!dateStr) return ''
-  const date = new Date(dateStr)
-  const month = (date.getMonth() + 1).toString().padStart(2, '0')
-  const day = date.getDate().toString().padStart(2, '0')
-  return `${month}-${day}`
-}
-
-// 格式化目录路径（去除数字前缀，如 "11.运维" -> "运维"）
-const formatDirectory = (directory) => {
-  if (!directory) return ''
-  return directory
-    .split('/')
-    .map(part => part.replace(/^\d+\./, '').trim())
-    .join(' / ')
 }
 
 // 加载目录树
@@ -615,176 +406,6 @@ const navigateToDirectory = (path) => {
 const clearDirectoryFilter = () => {
   currentDirectory.value = ''
   loadPosts()
-}
-
-// 更新文章权重
-const updateWeight = async (post, weight) => {
-  try {
-    await updatePostWeight(post.path, weight)
-    ElMessage.success('权重更新成功')
-    post.weight = weight // 更新本地数据
-  } catch (error) {
-    ElMessage.error('权重更新失败')
-    console.error(error)
-  }
-}
-
-// 批量操作方法
-const toggleBatchMode = () => {
-  batchMode.value = !batchMode.value
-  if (!batchMode.value) {
-    // 退出批量模式时清空选择
-    selectedPosts.value = []
-    tableRef.value?.clearSelection()
-  }
-}
-
-const handleSelectionChange = (selection) => {
-  selectedPosts.value = selection
-}
-
-const showBatchMoveDialog = () => {
-  if (selectedPosts.value.length === 0) {
-    ElMessage.warning('请先选择要移动的文章')
-    return
-  }
-  targetDirectory.value = ''
-  batchMoveDialogVisible.value = true
-}
-
-const confirmBatchMove = async () => {
-  if (!targetDirectory.value) {
-    ElMessage.warning('请选择目标目录')
-    return
-  }
-
-  batchMoving.value = true
-  try {
-    const paths = selectedPosts.value.map(p => p.path)
-    const res = await batchMovePosts(paths, targetDirectory.value)
-
-    if (res.data && res.data.successCount > 0) {
-      ElMessage.success(`成功移动 ${res.data.successCount} 篇文章`)
-    }
-    if (res.data && res.data.failedCount > 0) {
-      ElMessage.warning(`${res.data.failedCount} 篇文章移动失败`)
-      console.error('失败的文章:', res.data.failedItems, res.data.messages)
-    }
-
-    batchMoveDialogVisible.value = false
-    selectedPosts.value = []
-    batchMode.value = false
-    await loadPosts()
-  } catch (error) {
-    ElMessage.error('批量移动失败：' + (error.message || '未知错误'))
-    console.error(error)
-  } finally {
-    batchMoving.value = false
-  }
-}
-
-const confirmBatchDelete = async () => {
-  if (selectedPosts.value.length === 0) {
-    ElMessage.warning('请先选择要删除的文章')
-    return
-  }
-
-  try {
-    await ElMessageBox.confirm(
-      `确定要删除选中的 ${selectedPosts.value.length} 篇文章吗？此操作不可恢复！`,
-      '批量删除确认',
-      {
-        confirmButtonText: '确定删除',
-        cancelButtonText: '取消',
-        type: 'warning'
-      }
-    )
-
-    const paths = selectedPosts.value.map(p => p.path)
-    const res = await batchDeletePosts(paths)
-
-    if (res.data && res.data.successCount > 0) {
-      ElMessage.success(`成功删除 ${res.data.successCount} 篇文章`)
-    }
-    if (res.data && res.data.failedCount > 0) {
-      ElMessage.warning(`${res.data.failedCount} 篇文章删除失败`)
-      console.error('失败的文章:', res.data.failedItems, res.data.messages)
-    }
-
-    selectedPosts.value = []
-    batchMode.value = false
-    await loadPosts()
-  } catch (error) {
-    if (error !== 'cancel') {
-      ElMessage.error('批量删除失败：' + (error.message || '未知错误'))
-      console.error(error)
-    }
-  }
-}
-
-const showBatchUpdateDialog = () => {
-  if (selectedPosts.value.length === 0) {
-    ElMessage.warning('请先选择要编辑的文章')
-    return
-  }
-
-  // 重置表单
-  batchUpdateForm.value = {
-    mode: 'replace',
-    categories: [],
-    tags: [],
-    weight: null
-  }
-
-  batchUpdateDialogVisible.value = true
-}
-
-const confirmBatchUpdate = async () => {
-  const metadata = {}
-  let hasChanges = false
-
-  // 构建要更新的元数据
-  if (batchUpdateForm.value.categories && batchUpdateForm.value.categories.length > 0) {
-    metadata.categories = batchUpdateForm.value.categories
-    hasChanges = true
-  }
-  if (batchUpdateForm.value.tags && batchUpdateForm.value.tags.length > 0) {
-    metadata.tags = batchUpdateForm.value.tags
-    hasChanges = true
-  }
-  if (batchUpdateForm.value.weight !== null && batchUpdateForm.value.weight !== undefined) {
-    metadata.weight = batchUpdateForm.value.weight
-    hasChanges = true
-  }
-
-  if (!hasChanges) {
-    ElMessage.warning('请至少选择一项要更新的内容')
-    return
-  }
-
-  batchUpdating.value = true
-  try {
-    const paths = selectedPosts.value.map(p => p.path)
-    const res = await batchUpdatePosts(paths, metadata, batchUpdateForm.value.mode)
-
-    if (res.data && res.data.successCount > 0) {
-      ElMessage.success(`成功更新 ${res.data.successCount} 篇文章`)
-    }
-    if (res.data && res.data.failedCount > 0) {
-      ElMessage.warning(`${res.data.failedCount} 篇文章更新失败`)
-      console.error('失败的文章:', res.data.failedItems, res.data.messages)
-    }
-
-    batchUpdateDialogVisible.value = false
-    selectedPosts.value = []
-    batchMode.value = false
-    await loadPosts()
-  } catch (error) {
-    ElMessage.error('批量更新失败：' + (error.message || '未知错误'))
-    console.error(error)
-  } finally {
-    batchUpdating.value = false
-  }
 }
 
 onMounted(() => {
@@ -928,146 +549,112 @@ onMounted(() => {
 }
 
 // ============================================
-// 表格优化
+// 文章卡片网格
 // ============================================
 
-.no-weight {
-  color: $text-muted;
-  cursor: pointer;
-  font-size: $text-sm;
-  transition: $transition-colors;
-
-  &:hover {
-    color: $primary;
-  }
-}
-
-.no-directory {
-  color: $text-muted;
-  font-size: $text-sm;
-}
-
-.post-title-link {
-  color: $primary;
-  cursor: pointer;
-  font-weight: $font-medium;
-  transition: $transition-colors;
-
-  &:hover {
-    color: $primary-dark;
-    text-decoration: underline;
-  }
-}
-
-// ============================================
-// 移动端卡片列表 (Soft UI 风格)
-// ============================================
-
-.mobile-card-list {
-  display: none;
-}
-
-.post-card {
-  @include card-soft;
-  padding: $spacing-5;
-  margin-bottom: $spacing-4;
-  cursor: pointer;
-  transition: all 150ms ease-out;  // 统一过渡
-
-  &:hover {
-    box-shadow: $shadow-lg;        // 仅阴影变化
-    // ❌ 移除 transform: translateY(-2px)
+.posts-card-grid {
+  .el-col {
+    margin-bottom: 20px;
   }
 
-  // ❌ 移除 :active 动画
-}
+  .post-card {
+    border: 2px dashed var(--el-border-color);
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--el-bg-color);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 
-.post-card-header {
-  @include flex-between;
-  align-items: flex-start;
-  margin-bottom: $spacing-3;
-}
-
-.post-card-title {
-  flex: 1;
-  margin: 0;
-  font-size: $text-lg;
-  font-weight: $font-medium;
-  color: $text-primary;
-  line-height: $leading-snug;
-  word-break: break-word;
-}
-
-.post-card-arrow {
-  flex-shrink: 0;
-  margin-left: $spacing-2;
-  color: $text-muted;
-  font-size: $text-lg;
-  transition: color 150ms ease-out;  // 仅颜色过渡
-
-  .post-card:hover & {
-    color: $primary;  // 变为主题色
-    // ❌ 移除 transform: translateX(4px)
+    &:hover {
+      border-style: solid;
+      border-color: var(--el-color-primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
   }
-}
 
-.post-card-meta {
-  @include flex-start;
-  gap: $spacing-3;
-  margin-bottom: $spacing-2;
-}
+  .post-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
 
-.meta-tag {
-  flex-shrink: 0;
-}
+  .post-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    flex: 1;
+    margin-right: 12px;
+    word-break: break-word;
 
-.post-card-date {
-  font-size: $text-sm;
-  color: $text-muted;
-}
+    .title-prefix {
+      color: var(--el-color-primary);
+      margin-right: 4px;
+    }
+  }
 
-.post-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-2;
-  margin-bottom: $spacing-2;
-}
+  .post-card-weight {
+    text-align: right;
+    font-size: 12px;
+    flex-shrink: 0;
 
-.tag-item {
-  font-size: $text-xs;
-}
+    .weight-label {
+      color: var(--el-text-color-secondary);
+      display: block;
+    }
+    .weight-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--el-color-warning);
+    }
+  }
 
-.post-card-actions {
-  @include flex-end;
-  padding-top: $spacing-2;
-  border-top: 1px solid $border-light;
-}
+  .post-card-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
 
-// ============================================
-// 批量操作工具栏
-// ============================================
+    .row-label {
+      color: var(--el-text-color-secondary);
+      min-width: 56px;
+      flex-shrink: 0;
+    }
+    .no-value {
+      color: var(--el-text-color-placeholder);
+    }
+    .el-tag {
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
 
-.batch-toolbar {
-  @include flex-start;
-  gap: $spacing-3;
-  margin-bottom: $spacing-4;
-  padding: $spacing-4;
-  background: rgba($info, 0.06);
-  border-radius: $radius-lg;
-  border: 1px solid rgba($info, 0.12);
-}
+  .tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+  }
 
-.batch-count {
-  font-size: $text-base;
-  color: $text-primary;
-  font-weight: $font-medium;
-}
+  .more-tags-btn {
+    font-size: 12px;
+    padding: 0 4px;
+  }
 
-.form-hint {
-  margin-top: $spacing-1;
-  font-size: $text-sm;
-  color: $text-muted;
-  line-height: $leading-relaxed;
+  .post-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--el-border-color-lighter);
+  }
 }
 
 // ============================================
@@ -1103,16 +690,6 @@ onMounted(() => {
     display: inline-flex;
   }
 
-  // 隐藏桌面表格
-  .desktop-table {
-    display: none;
-  }
-
-  // 显示移动端卡片
-  .mobile-card-list {
-    display: block;
-  }
-
   .filter-bar {
     flex-direction: column;
 
@@ -1129,29 +706,22 @@ onMounted(() => {
   .list-header span {
     font-size: $text-base;
   }
-
-  .batch-toolbar {
-    flex-wrap: wrap;
-  }
 }
 
 // 手机竖屏
 @media screen and (max-width: 480px) {
-  .post-card {
-    padding: $spacing-4;
-    border-radius: $radius-lg;
-  }
+  .posts-card-grid {
+    .post-card {
+      padding: $spacing-4;
+    }
 
-  .post-card-title {
-    font-size: $text-base;
-  }
+    .post-card-title {
+      font-size: 14px;
+    }
 
-  .post-card-date {
-    font-size: $text-xs;
-  }
-
-  .batch-toolbar {
-    padding: $spacing-3;
+    .post-card-row .el-tag {
+      max-width: 120px;
+    }
   }
 }
 </style>
