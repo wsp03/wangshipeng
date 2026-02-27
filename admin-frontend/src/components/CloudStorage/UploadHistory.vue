@@ -239,7 +239,7 @@ const deleteItem = async (item) => {
     )
 
     const res = await deleteCloudStorageHistory(item.id)
-    if (res.data.success) {
+    if (res.success) {
       ElMessage.success('记录已删除')
       fetchHistory()
     }
@@ -258,7 +258,7 @@ const handleClearHistory = async () => {
     )
 
     const res = await clearCloudStorageHistory()
-    if (res.data.success) {
+    if (res.success) {
       ElMessage.success('历史已清空')
       history.value = []
       total.value = 0
