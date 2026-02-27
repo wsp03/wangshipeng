@@ -20,6 +20,9 @@ export const deleteCloudStorageConfig = (id) => request.delete(`/cloud-storage/c
 // 测试连接
 export const testCloudStorageConnection = (id) => request.post(`/cloud-storage/configs/${id}/test`)
 
+// 直接测试连接（不需要保存配置）
+export const testCloudStorageConnectionDirect = (data) => request.post('/cloud-storage/test', data)
+
 // ========== 文件上传 ==========
 
 // 上传文件

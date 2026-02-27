@@ -251,6 +251,10 @@
 
       <template #footer>
         <el-button @click="dialogVisible = false">取消</el-button>
+        <el-button type="info" :loading="testing" @click="testConnectionBeforeSave">
+          <el-icon v-if="!testing"><Connection /></el-icon>
+          测试连接
+        </el-button>
         <el-button type="primary" :loading="saving" @click="saveConfig">
           {{ isEdit ? '保存' : '添加' }}
         </el-button>
@@ -269,6 +273,7 @@ import {
   updateCloudStorageConfig,
   deleteCloudStorageConfig,
   testCloudStorageConnection,
+  testCloudStorageConnectionDirect,
   STORAGE_PROVIDERS
 } from '@/api/cloudStorage'
 
@@ -280,6 +285,7 @@ const loading = ref(false)
 const dialogVisible = ref(false)
 const isEdit = ref(false)
 const saving = ref(false)
+const testing = ref(false)
 const formRef = ref(null)
 
 const providers = STORAGE_PROVIDERS
@@ -357,8 +363,8 @@ const fetchConfigs = async () => {
   loading.value = true
   try {
     const res = await getCloudStorageConfigs()
-    if (res.data.success) {
-      configs.value = res.data.data || []
+    if (res.success) {
+      configs.value = res.data || []
       emit('update', configs.value)
     }
   } finally {
@@ -443,12 +449,12 @@ const saveConfig = async () => {
       res = await createCloudStorageConfig(data)
     }
 
-    if (res.data.success) {
+    if (res.success) {
       ElMessage.success(isEdit.value ? '配置更新成功' : '配置创建成功')
       dialogVisible.value = false
       fetchConfigs()
     } else {
-      ElMessage.error(res.data.error || '操作失败')
+      ElMessage.error(res.error || '操作失败')
     }
   } finally {
     saving.value = false
@@ -465,18 +471,18 @@ const deleteConfig = async (config) => {
     )
 
     const res = await deleteCloudStorageConfig(config.id)
-    if (res.data.success) {
+    if (res.success) {
       ElMessage.success('配置删除成功')
       fetchConfigs()
     } else {
-      ElMessage.error(res.data.error || '删除失败')
+      ElMessage.error(res.error || '删除失败')
     }
   } catch {
     // 用户取消
   }
 }
 
-// 测试连接
+// 测试连接（已保存的配置）
 const testConnection = async (config) => {
   const loading = ElMessage({
     message: '正在测试连接...',
@@ -488,8 +494,8 @@ const testConnection = async (config) => {
     const res = await testCloudStorageConnection(config.id)
     loading.close()
 
-    if (res.data.success && res.data.data) {
-      const result = res.data.data
+    if (res.success && res.data) {
+      const result = res.data
       if (result.success) {
         ElMessage.success(`连接成功 (${result.latency}ms)`)
       } else {
@@ -499,6 +505,66 @@ const testConnection = async (config) => {
   } catch (err) {
     loading.close()
     ElMessage.error('测试请求失败')
+  }
+}
+
+// 测试连接（保存前，使用表单数据）
+const testConnectionBeforeSave = async () => {
+  // 先验证必填字段
+  try {
+    await formRef.value.validate()
+  } catch {
+    ElMessage.warning('请先填写完整配置信息')
+    return
+  }
+
+  testing.value = true
+  const loadingMsg = ElMessage({
+    message: '正在测试连接...',
+    type: 'info',
+    duration: 0
+  })
+
+  try {
+    const data = {
+      name: form.name,
+      provider: form.provider
+    }
+
+    // 根据提供商添加配置
+    switch (form.provider) {
+      case 'aliyun_oss':
+        data.aliyunOss = { ...form.aliyunOss }
+        break
+      case 'tencent_cos':
+        data.tencentCos = { ...form.tencentCos }
+        break
+      case 'qiniu':
+        data.qiniu = { ...form.qiniu }
+        break
+      case 's3':
+        data.s3 = { ...form.s3 }
+        break
+    }
+
+    const res = await testCloudStorageConnectionDirect(data)
+    loadingMsg.close()
+
+    if (res.success && res.data) {
+      const result = res.data
+      if (result.success) {
+        ElMessage.success(`连接成功 (${result.latency}ms)`)
+      } else {
+        ElMessage.error(`连接失败: ${result.message}`)
+      }
+    } else {
+      ElMessage.error(res.error || '测试失败')
+    }
+  } catch (err) {
+    loadingMsg.close()
+    ElMessage.error('测试请求失败')
+  } finally {
+    testing.value = false
   }
 }
 
