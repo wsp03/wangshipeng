@@ -21,6 +21,10 @@
   /* 平滑滚动 */
   scroll-behavior: smooth;
 
+  /* Scroll-Snap 滚动捕捉 - 让滚动停止时自动吸附到卡片边界 */
+  /* proximity 模式：只在接近捕捉点时才吸附，用户可以自由浏览 */
+  scroll-snap-type: y proximity;
+
   /* 内边距调整 - 增加左侧内边距给悬停阴影留出空间 */
   padding-right: 0.5rem;
   padding-left: 12px;
@@ -80,7 +84,7 @@
   -ms-overflow-style: none;
 
   /* ========================================
-     卡片间距优化
+     卡片间距优化 + Scroll-Snap 对齐
      ======================================== */
   .sidebar-card-base,
   .sidebar-widget,
@@ -90,6 +94,11 @@
   .wechat-official-card-wrapper,
   .tk-sponsors-card,
   .tk-widget-card {
+    /* Scroll-Snap 对齐 - 卡片顶部对齐到滚动容器顶部 */
+    scroll-snap-align: start;
+    /* 顶部留出小间距，避免卡片紧贴容器顶部 */
+    scroll-margin-top: 0.5rem;
+
     /* 最后一个卡片不需要底部间距 */
     &:last-child {
       margin-bottom: 0;
@@ -186,6 +195,9 @@
     /* 移动端不需要内部滚动 */
     overflow-y: visible;
     overflow-x: visible;
+
+    /* 禁用 scroll-snap */
+    scroll-snap-type: none;
 
     /* 移除内边距调整 */
     padding-right: 0;
