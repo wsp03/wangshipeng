@@ -56,6 +56,10 @@
             <el-icon><Coin /></el-icon>
             <template #title>赞助者</template>
           </el-menu-item>
+          <el-menu-item index="/content/cloud-storage">
+            <el-icon><Upload /></el-icon>
+            <template #title>云存储</template>
+          </el-menu-item>
         </el-sub-menu>
 
         <!-- 外观管理 -->

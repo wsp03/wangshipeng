@@ -67,6 +67,13 @@ const routes = [
             name: 'ContentSponsors',
             component: () => import('@/views/Content/Sponsors.vue'),
             meta: { title: '赞助者' }
+          },
+          // 云存储
+          {
+            path: 'cloud-storage',
+            name: 'ContentCloudStorage',
+            component: () => import('@/views/Media/CloudStorage.vue'),
+            meta: { title: '云存储' }
           }
         ]
       },
