@@ -183,9 +183,9 @@ const fetchHistory = async () => {
       configId: filterConfigId.value
     })
 
-    if (res.data.success) {
-      history.value = res.data.data.items || []
-      total.value = res.data.data.total || 0
+    if (res.success) {
+      history.value = res.data.items || []
+      total.value = res.data.total || 0
     }
   } finally {
     loading.value = false

@@ -279,15 +279,15 @@ const uploadFiles = async () => {
         uploadProgress.value = progress
       })
 
-      if (res.data.success) {
+      if (res.success) {
         item.status = 'done'
-        item.url = res.data.data.url
-        lastUploadResult.value = res.data.data
-        emit('uploaded', res.data.data)
+        item.url = res.data.url
+        lastUploadResult.value = res.data
+        emit('uploaded', res.data)
         ElMessage.success(`${item.filename} 上传成功`)
       } else {
         item.status = 'error'
-        item.error = res.data.error || '上传失败'
+        item.error = res.error || '上传失败'
       }
     } catch (err) {
       item.status = 'error'
