@@ -85,6 +85,19 @@
 
   /* 📏 计算并设置侧边栏高度 */
   function syncSidebarHeight() {
+    /* 📱 移动端不需要高度同步，让卡片全部展开 */
+    if (window.innerWidth <= 768) {
+      const { sidebar } = getElements();
+      if (sidebar) {
+        /* 清除可能存在的内联样式，让 CSS 媒体查询生效 */
+        sidebar.style.maxHeight = '';
+        sidebar.style.height = '';
+        sidebar.style.overflowY = '';
+        sidebar.style.overflowX = '';
+      }
+      return;
+    }
+
     const { sidebar, section } = getElements();
 
     if (!sidebar || !section) {
