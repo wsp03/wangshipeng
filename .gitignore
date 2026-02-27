@@ -82,6 +82,10 @@ tools/admin-server/web/dist/
 hugo-teek-site/static/data/sidebarOrder.json
 hugo-teek-site/static/data/sidebar/
 hugo-teek-site/data/sidebar/
+
+# 云存储配置（包含加密的密钥，不应提交）
+hugo-teek-site/data/cloud-storage/*
+!hugo-teek-site/data/cloud-storage/.gitkeep
 .cover-image-index.json
 hugo-teek-site/static/unlocked/*
 index.json.gz

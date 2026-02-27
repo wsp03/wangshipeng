@@ -60,8 +60,7 @@ const handleUploaded = () => {
 
 <style scoped lang="scss">
 .cloud-storage-page {
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .page-header {

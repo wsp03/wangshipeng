@@ -338,9 +338,9 @@ defineExpose({
 }
 
 .history-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
 }
 
 .history-item {
@@ -353,6 +353,8 @@ defineExpose({
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s;
+  height: 100%;
+  box-sizing: border-box;
 
   &:hover {
     border-color: #409eff;
