@@ -134,7 +134,7 @@
               v-model="form.aliyunOss.accessKeySecret"
               type="password"
               show-password
-              :placeholder="isEdit && form.aliyunOss.hasSecret ? '已配置（留空保持不变）' : '输入 AccessKey Secret'"
+              placeholder="输入 AccessKey Secret"
             />
           </el-form-item>
           <el-form-item label="Bucket" prop="aliyunOss.bucket">
@@ -161,7 +161,7 @@
               v-model="form.tencentCos.secretKey"
               type="password"
               show-password
-              :placeholder="isEdit && form.tencentCos.hasSecret ? '已配置（留空保持不变）' : '输入 SecretKey'"
+              placeholder="输入 SecretKey"
             />
           </el-form-item>
           <el-form-item label="Bucket" prop="tencentCos.bucket">
@@ -188,7 +188,7 @@
               v-model="form.qiniu.secretKey"
               type="password"
               show-password
-              :placeholder="isEdit && form.qiniu.hasSecret ? '已配置（留空保持不变）' : '输入 SecretKey'"
+              placeholder="输入 SecretKey"
             />
           </el-form-item>
           <el-form-item label="Bucket" prop="qiniu.bucket">
@@ -224,7 +224,7 @@
               v-model="form.s3.secretAccessKey"
               type="password"
               show-password
-              :placeholder="isEdit && form.s3.hasSecret ? '已配置（留空保持不变）' : '输入 Secret Access Key'"
+              placeholder="输入 Secret Access Key"
             />
           </el-form-item>
           <el-form-item label="Bucket" prop="s3.bucket">
@@ -269,6 +269,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, Edit, Delete, Connection, Cloudy } from '@element-plus/icons-vue'
 import {
   getCloudStorageConfigs,
+  getCloudStorageConfig,
   createCloudStorageConfig,
   updateCloudStorageConfig,
   deleteCloudStorageConfig,
@@ -278,9 +279,6 @@ import {
 } from '@/api/cloudStorage'
 
 const emit = defineEmits(['update'])
-
-// 密钥占位符
-const SECRET_PLACEHOLDER = '••••••••'
 
 // 数据
 const configs = ref([])
@@ -383,45 +381,46 @@ const showAddDialog = () => {
 }
 
 // 编辑配置
-const editConfig = (config) => {
+const editConfig = async (config) => {
   isEdit.value = true
   const defaultForm = getDefaultForm()
-  Object.assign(form, {
-    ...defaultForm,
-    id: config.id,
-    name: config.name,
-    provider: config.provider,
-    isDefault: config.isDefault,
-    enabled: config.enabled
-  })
 
-  // 根据提供商复制配置，并填充密钥占位符
-  if (config.aliyunOss) {
-    Object.assign(form.aliyunOss, config.aliyunOss)
-    if (config.aliyunOss.hasSecret) {
-      form.aliyunOss.accessKeySecret = SECRET_PLACEHOLDER
+  // 调用 API 获取包含完整密钥的配置
+  try {
+    const res = await getCloudStorageConfig(config.id)
+    if (!res.success) {
+      ElMessage.error('获取配置详情失败')
+      return
     }
-  }
-  if (config.tencentCos) {
-    Object.assign(form.tencentCos, config.tencentCos)
-    if (config.tencentCos.hasSecret) {
-      form.tencentCos.secretKey = SECRET_PLACEHOLDER
-    }
-  }
-  if (config.qiniu) {
-    Object.assign(form.qiniu, config.qiniu)
-    if (config.qiniu.hasSecret) {
-      form.qiniu.secretKey = SECRET_PLACEHOLDER
-    }
-  }
-  if (config.s3) {
-    Object.assign(form.s3, config.s3)
-    if (config.s3.hasSecret) {
-      form.s3.secretAccessKey = SECRET_PLACEHOLDER
-    }
-  }
+    const fullConfig = res.data
 
-  dialogVisible.value = true
+    Object.assign(form, {
+      ...defaultForm,
+      id: fullConfig.id,
+      name: fullConfig.name,
+      provider: fullConfig.provider,
+      isDefault: fullConfig.isDefault,
+      enabled: fullConfig.enabled
+    })
+
+    // 根据提供商复制配置（包含真实密钥）
+    if (fullConfig.aliyunOss) {
+      Object.assign(form.aliyunOss, fullConfig.aliyunOss)
+    }
+    if (fullConfig.tencentCos) {
+      Object.assign(form.tencentCos, fullConfig.tencentCos)
+    }
+    if (fullConfig.qiniu) {
+      Object.assign(form.qiniu, fullConfig.qiniu)
+    }
+    if (fullConfig.s3) {
+      Object.assign(form.s3, fullConfig.s3)
+    }
+
+    dialogVisible.value = true
+  } catch (err) {
+    ElMessage.error('获取配置详情失败')
+  }
 }
 
 // 保存配置
@@ -441,31 +440,19 @@ const saveConfig = async () => {
       enabled: form.enabled
     }
 
-    // 根据提供商添加配置，如果密钥是占位符则清空（让后端使用原有密钥）
+    // 根据提供商添加配置
     switch (form.provider) {
       case 'aliyun_oss':
         data.aliyunOss = { ...form.aliyunOss }
-        if (data.aliyunOss.accessKeySecret === SECRET_PLACEHOLDER) {
-          data.aliyunOss.accessKeySecret = ''
-        }
         break
       case 'tencent_cos':
         data.tencentCos = { ...form.tencentCos }
-        if (data.tencentCos.secretKey === SECRET_PLACEHOLDER) {
-          data.tencentCos.secretKey = ''
-        }
         break
       case 'qiniu':
         data.qiniu = { ...form.qiniu }
-        if (data.qiniu.secretKey === SECRET_PLACEHOLDER) {
-          data.qiniu.secretKey = ''
-        }
         break
       case 's3':
         data.s3 = { ...form.s3 }
-        if (data.s3.secretAccessKey === SECRET_PLACEHOLDER) {
-          data.s3.secretAccessKey = ''
-        }
         break
     }
 
@@ -558,36 +545,19 @@ const testConnectionBeforeSave = async () => {
       provider: form.provider
     }
 
-    // 编辑模式传入 configId，让后端在密钥为空时从已保存配置获取
-    if (isEdit.value && form.id) {
-      data.configId = form.id
-    }
-
-    // 根据提供商添加配置，如果密钥是占位符则清空（让后端从已保存配置获取）
+    // 根据提供商添加配置
     switch (form.provider) {
       case 'aliyun_oss':
         data.aliyunOss = { ...form.aliyunOss }
-        if (data.aliyunOss.accessKeySecret === SECRET_PLACEHOLDER) {
-          data.aliyunOss.accessKeySecret = ''
-        }
         break
       case 'tencent_cos':
         data.tencentCos = { ...form.tencentCos }
-        if (data.tencentCos.secretKey === SECRET_PLACEHOLDER) {
-          data.tencentCos.secretKey = ''
-        }
         break
       case 'qiniu':
         data.qiniu = { ...form.qiniu }
-        if (data.qiniu.secretKey === SECRET_PLACEHOLDER) {
-          data.qiniu.secretKey = ''
-        }
         break
       case 's3':
         data.s3 = { ...form.s3 }
-        if (data.s3.secretAccessKey === SECRET_PLACEHOLDER) {
-          data.s3.secretAccessKey = ''
-        }
         break
     }
 
