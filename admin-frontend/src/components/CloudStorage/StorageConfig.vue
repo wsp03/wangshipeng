@@ -279,6 +279,9 @@ import {
 
 const emit = defineEmits(['update'])
 
+// 密钥占位符
+const SECRET_PLACEHOLDER = '••••••••'
+
 // 数据
 const configs = ref([])
 const loading = ref(false)
@@ -392,18 +395,30 @@ const editConfig = (config) => {
     enabled: config.enabled
   })
 
-  // 根据提供商复制配置
+  // 根据提供商复制配置，并填充密钥占位符
   if (config.aliyunOss) {
     Object.assign(form.aliyunOss, config.aliyunOss)
+    if (config.aliyunOss.hasSecret) {
+      form.aliyunOss.accessKeySecret = SECRET_PLACEHOLDER
+    }
   }
   if (config.tencentCos) {
     Object.assign(form.tencentCos, config.tencentCos)
+    if (config.tencentCos.hasSecret) {
+      form.tencentCos.secretKey = SECRET_PLACEHOLDER
+    }
   }
   if (config.qiniu) {
     Object.assign(form.qiniu, config.qiniu)
+    if (config.qiniu.hasSecret) {
+      form.qiniu.secretKey = SECRET_PLACEHOLDER
+    }
   }
   if (config.s3) {
     Object.assign(form.s3, config.s3)
+    if (config.s3.hasSecret) {
+      form.s3.secretAccessKey = SECRET_PLACEHOLDER
+    }
   }
 
   dialogVisible.value = true
@@ -426,19 +441,31 @@ const saveConfig = async () => {
       enabled: form.enabled
     }
 
-    // 根据提供商添加配置
+    // 根据提供商添加配置，如果密钥是占位符则清空（让后端使用原有密钥）
     switch (form.provider) {
       case 'aliyun_oss':
         data.aliyunOss = { ...form.aliyunOss }
+        if (data.aliyunOss.accessKeySecret === SECRET_PLACEHOLDER) {
+          data.aliyunOss.accessKeySecret = ''
+        }
         break
       case 'tencent_cos':
         data.tencentCos = { ...form.tencentCos }
+        if (data.tencentCos.secretKey === SECRET_PLACEHOLDER) {
+          data.tencentCos.secretKey = ''
+        }
         break
       case 'qiniu':
         data.qiniu = { ...form.qiniu }
+        if (data.qiniu.secretKey === SECRET_PLACEHOLDER) {
+          data.qiniu.secretKey = ''
+        }
         break
       case 's3':
         data.s3 = { ...form.s3 }
+        if (data.s3.secretAccessKey === SECRET_PLACEHOLDER) {
+          data.s3.secretAccessKey = ''
+        }
         break
     }
 
@@ -531,19 +558,36 @@ const testConnectionBeforeSave = async () => {
       provider: form.provider
     }
 
-    // 根据提供商添加配置
+    // 编辑模式传入 configId，让后端在密钥为空时从已保存配置获取
+    if (isEdit.value && form.id) {
+      data.configId = form.id
+    }
+
+    // 根据提供商添加配置，如果密钥是占位符则清空（让后端从已保存配置获取）
     switch (form.provider) {
       case 'aliyun_oss':
         data.aliyunOss = { ...form.aliyunOss }
+        if (data.aliyunOss.accessKeySecret === SECRET_PLACEHOLDER) {
+          data.aliyunOss.accessKeySecret = ''
+        }
         break
       case 'tencent_cos':
         data.tencentCos = { ...form.tencentCos }
+        if (data.tencentCos.secretKey === SECRET_PLACEHOLDER) {
+          data.tencentCos.secretKey = ''
+        }
         break
       case 'qiniu':
         data.qiniu = { ...form.qiniu }
+        if (data.qiniu.secretKey === SECRET_PLACEHOLDER) {
+          data.qiniu.secretKey = ''
+        }
         break
       case 's3':
         data.s3 = { ...form.s3 }
+        if (data.s3.secretAccessKey === SECRET_PLACEHOLDER) {
+          data.s3.secretAccessKey = ''
+        }
         break
     }
 
