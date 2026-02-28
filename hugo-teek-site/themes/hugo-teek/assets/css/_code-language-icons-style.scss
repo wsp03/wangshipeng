@@ -64,7 +64,7 @@ div[class*="language-"] {
   /* 当有标题时，调整复制按钮位置 */
   &:has(.code-block-title) {
     .copy-code-button {
-      right: 60px; /* ◀️ 为标题留出更多空间 */
+      right: 12px; /* ◀️ 调整靠右距离「保持按钮靠右边显示」 */
     }
   }
 }

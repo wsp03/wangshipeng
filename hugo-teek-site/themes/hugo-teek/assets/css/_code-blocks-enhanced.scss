@@ -254,11 +254,12 @@ div[class*='language-']:hover::before {
 // ========================================
 // 复制按钮
 // ========================================
+/* 📋 复制按钮样式 */
 .highlight .copy-code-button,
 div[class*='language-'] .copy-code-button {
   position: absolute;
   top: 12px;
-  right: 12px;
+  right: 8px;  /* ◀️ 调整靠右距离「从12px改为8px，让按钮更靠右边」 */
   padding: 6px 12px;
   background: var(--code-copy-btn-bg);
   border: 1px solid rgba(255, 255, 255, 0.1);

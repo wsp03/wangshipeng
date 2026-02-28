@@ -128,14 +128,14 @@ div[class*="language-"] {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
-  // ========================================
-  // 复制按钮（VitePress 风格）
-  // ========================================
+  /* ========================================
+     📋 复制按钮（VitePress 风格）
+     ======================================== */
   .copy-code-button {
     position: absolute;
     z-index: 3;
     top: calc(var(--tk-code-block-fold-height) / 2);
-    right: 36px;
+    right: 12px;  /* ◀️ 调整靠右距离「从36px改为12px，让按钮更靠右边」 */
     transform: translateY(-50%);
     width: 18px;
     height: 18px;
@@ -312,20 +312,20 @@ div[class*="language-"] pre code {
 // 使用VitePress风格的内联行号，行号和代码天然对齐
 // ========================================
 
-// 内联行号基础样式
+/* 📝 内联行号基础样式 */
 .highlight .ln,
 .highlight .lnt,
 .chroma .ln,
 .chroma .lnt {
   display: inline-block;
-  width: 32px;           // 固定宽度
-  margin-right: 12px;    // 与代码的间距
-  padding-right: 8px;    // 右边距
-  text-align: right;     // 右对齐
+  width: 32px;           /* ◀️ 固定宽度 */
+  margin-right: 20px;    /* ◀️ 与代码的间距「增加间距，避免行号与文本挨得太近」 */
+  padding-right: 12px;   /* ◀️ 右边距「增加内边距，使行号区域更宽松」 */
+  text-align: right;     /* ◀️ 右对齐 */
   color: var(--vp-code-line-number-color, rgba(255, 255, 255, 0.3));
-  user-select: none;     // 禁止选中行号
+  user-select: none;     /* ◀️ 禁止选中行号 */
   border-right: 1px solid var(--vp-code-block-divider-color, rgba(255, 255, 255, 0.15));
-  // 行号和代码使用相同的字体设置，确保对齐
+  /* ◀️ 行号和代码使用相同的字体设置，确保对齐 */
   font-family: var(--vp-font-family-mono, 'Fira Code', 'Monaco', 'Menlo', monospace);
   font-size: 14px;
   line-height: 1.7;
@@ -489,7 +489,7 @@ div[class*="language-"] {
     }
 
     .copy-code-button {
-      right: 28px;
+      right: 10px;  /* ◀️ 移动端也调整靠右距离「保持与桌面端一致更靠右」 */
     }
 
     pre code {
@@ -604,14 +604,14 @@ pre.chroma,
     }
   }
 
-  // 移动端内联行号样式（与代码同步）
+  /* 📱 移动端内联行号样式（与代码同步） */
   .highlight .ln,
   .highlight .lnt,
   .chroma .ln,
   .chroma .lnt {
     width: 28px;
-    margin-right: 8px;
-    padding-right: 6px;
+    margin-right: 16px;  /* ◀️ 增加间距「移动端也增加行号与代码间距」 */
+    padding-right: 8px;  /* ◀️ 增加内边距 */
     font-size: 13px;
     line-height: 1.6;
   }
@@ -628,14 +628,14 @@ pre.chroma,
     }
   }
 
-  // 小屏幕内联行号样式（与代码同步）
+  /* 📱 小屏幕内联行号样式（与代码同步） */
   .highlight .ln,
   .highlight .lnt,
   .chroma .ln,
   .chroma .lnt {
     width: 24px;
-    margin-right: 6px;
-    padding-right: 4px;
+    margin-right: 12px;  /* ◀️ 增加间距「小屏幕也保持适当间距」 */
+    padding-right: 6px;  /* ◀️ 增加内边距 */
     font-size: 12px;
     line-height: 1.5;
   }
