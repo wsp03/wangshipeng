@@ -19,6 +19,15 @@
   # 作者姓名
   name = "余温Gueen"
 
+  # 作者角色/职业
+  role = "设计师、产品经理、独立开发者、博主"
+
+  # 座右铭
+  motto = "荆棘之路，劈风斩浪。"
+
+  # 作者头像
+  avatar = "https://img.xxdevops.cn/blog/avatar/yuwen_avatar.avif?w=300&h=300&fit=crop&fm=webp&q=80"
+
   # 作者邮箱（可选，留空不显示）
   email = ""
 
