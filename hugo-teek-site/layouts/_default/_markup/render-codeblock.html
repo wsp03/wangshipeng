@@ -1,8 +1,0 @@
-{{ $lang := .Type }}
-{{ $code := .Inner }}
-{{ $options := .Options }}
-
-{{/* 🎨 高亮代码 */}}
-{{ $highlighted := highlight $code $lang $options }}
-
-{{ $highlighted | safeHTML }}

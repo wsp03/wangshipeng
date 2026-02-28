@@ -1,8 +1,14 @@
 {{ $lang := .Type }}
 {{ $code := .Inner }}
 {{ $options := .Options }}
+{{ $title := .Attributes.title }}
 
 {{/* 🎨 高亮代码 */}}
 {{ $highlighted := highlight $code $lang $options }}
+
+{{/* 📝 如果有标题，在 .highlight div 上添加 data-title 属性 */}}
+{{ if $title }}
+  {{ $highlighted = $highlighted | replaceRE `^<div class="highlight">` (printf `<div class="highlight" data-title="%s">` $title) }}
+{{ end }}
 
 {{ $highlighted | safeHTML }}
