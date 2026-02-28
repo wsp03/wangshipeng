@@ -195,7 +195,7 @@
 [[main]]
   name = "👋 关于我"
   parent = "about"
-  url = "/about/me/"
+  url = "/about/"
   weight = 26.0
   [main.params]
     icon = "user"
