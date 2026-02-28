@@ -433,8 +433,12 @@
       return;
     }
 
-    const { lang, title } = detectCodeLanguage(codeBlock);
+    const { lang, title: attrTitle } = detectCodeLanguage(codeBlock);
     const iconSvg = getLanguageIcon(lang);
+
+    /* 🆕 优先从 HTML 注释提取标题 */
+    const commentTitle = extractTitleFromComment(codeBlock);
+    const title = commentTitle || attrTitle;
 
     /* 创建图标容器 */
     const iconWrapper = document.createElement('span');

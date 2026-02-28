@@ -2,24 +2,7 @@
 {{ $code := .Inner }}
 {{ $options := .Options }}
 
-{{/* 🔍 提取标题 - 在 Hugo 模板中解析 */}}
-{{ $title := "" }}
-{{ $language := $lang }}
-{{ if findRE `\[` $lang }}
-  {{ $parts := split $lang "[" }}
-  {{ if gt (len $parts) 1 }}
-    {{ $language = trim (index $parts 0) " " }}
-    {{ $titlePart := index $parts 1 }}
-    {{ $title = replaceRE `\].*$` "" $titlePart }}
-  {{ end }}
-{{ end }}
-
-{{/* 🎨 高亮代码 - 使用解析后的语言（不含标题） */}}
-{{ $highlighted := highlight $code $language $options }}
-
-{{/* 📝 在 highlight div 上添加 data-title 属性 */}}
-{{ if $title }}
-  {{ $highlighted = replaceRE `(<div class="highlight[^"]*")` (printf `$1 data-title="%s"` $title) $highlighted }}
-{{ end }}
+{{/* 🎨 高亮代码 */}}
+{{ $highlighted := highlight $code $lang $options }}
 
 {{ $highlighted | safeHTML }}
