@@ -154,12 +154,13 @@
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   }
 
-  // 社交图标样式（新版）
+  /* 💕 社交图标样式（新版） */
   .blogger-social-icons {
     display: flex;
     justify-content: center;
-    gap: 2.5rem;
+    gap: 2rem; /* ◀️ 适当增加间距，使图标之间保持舒适距离 */
     margin: 1rem 0 0.75rem 0;
+    // flex-wrap: wrap; /* ◀️ 允许换行，防止容器过窄时图标被压缩 */
 
     .blogger-social-icon {
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -169,14 +170,20 @@
       justify-content: center;
       width: 40px;
       height: 40px;
+      min-width: 40px; /* ◀️ 确保最小宽度，防止被压扁 */
+      min-height: 40px; /* ◀️ 确保最小高度，防止被压扁 */
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.15);
       backdrop-filter: blur(10px);
+      flex-shrink: 0; /* ◀️ 禁止图标容器收缩 */
 
       .social-icon-img {
         width: 22px;
         height: 22px;
-        display: block; // 防止图片底部空隙
+        min-width: 22px; /* ◀️ 确保图标最小宽度 */
+        min-height: 22px; /* ◀️ 确保图标最小高度 */
+        display: block; /* ◀️ 防止图片底部空隙 */
+        flex-shrink: 0; /* ◀️ 禁止图标收缩 */
         filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
       }
 
