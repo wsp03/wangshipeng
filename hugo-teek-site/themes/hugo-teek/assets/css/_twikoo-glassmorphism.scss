@@ -1,0 +1,955 @@
+/* 🕊️白木 开发 🔗gl.baimu.live */
+/* 💬 Twikoo 评论区拟物拟态玻璃圆角 UI 样式 */
+
+/* 🎨 评论区玻璃拟态变量定义 */
+:root {
+  /* ☀️ 亮色模式玻璃效果变量 */
+  --tk-comment-glass-bg: rgba(255, 255, 255, 0.45);
+  --tk-comment-glass-border: rgba(255, 255, 255, 0.5);
+  --tk-comment-glass-shadow: 
+    0 8px 32px rgba(31, 38, 135, 0.1),
+    0 2px 8px rgba(31, 38, 135, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --tk-comment-glass-backdrop: blur(20px) saturate(180%);
+  --tk-comment-border-radius: 20px;
+  --tk-comment-input-bg: rgba(255, 255, 255, 0.6);
+  --tk-comment-input-border: rgba(14, 116, 144, 0.2);
+  --tk-comment-input-focus-border: rgba(14, 116, 144, 0.5);
+  --tk-comment-avatar-shadow: 0 4px 12px rgba(14, 116, 144, 0.2);
+  --tk-comment-btn-gradient: linear-gradient(135deg, #0e7490 0%, #06b6d4 100%);
+  --tk-comment-btn-shadow: 0 4px 15px rgba(14, 116, 144, 0.3);
+  --tk-comment-item-bg: rgba(255, 255, 255, 0.35);
+  --tk-comment-item-hover-bg: rgba(255, 255, 255, 0.55);
+  --tk-comment-nested-bg: rgba(14, 116, 144, 0.05);
+}
+
+/* 🌆 暗色模式玻璃效果变量 */
+.dark-mode {
+  --tk-comment-glass-bg: rgba(30, 41, 59, 0.5);
+  --tk-comment-glass-border: rgba(255, 255, 255, 0.1);
+  --tk-comment-glass-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --tk-comment-glass-backdrop: blur(20px) saturate(180%);
+  --tk-comment-input-bg: rgba(30, 41, 59, 0.6);
+  --tk-comment-input-border: rgba(34, 211, 238, 0.2);
+  --tk-comment-input-focus-border: rgba(34, 211, 238, 0.5);
+  --tk-comment-avatar-shadow: 0 4px 12px rgba(34, 211, 238, 0.2);
+  --tk-comment-btn-gradient: linear-gradient(135deg, #0891b2 0%, #22d3ee 100%);
+  --tk-comment-btn-shadow: 0 4px 15px rgba(34, 211, 238, 0.3);
+  --tk-comment-item-bg: rgba(30, 41, 59, 0.4);
+  --tk-comment-item-hover-bg: rgba(30, 41, 59, 0.6);
+  --tk-comment-nested-bg: rgba(34, 211, 238, 0.08);
+}
+
+/* 🎯 Twikoo 评论区主容器玻璃拟态效果 */
+.tk-doc-comment {
+  margin: 2rem 0;
+  padding: 0;
+
+  /* Twikoo 根容器 */
+  .twikoo {
+    background: var(--tk-comment-glass-bg);
+    backdrop-filter: var(--tk-comment-glass-backdrop);
+    -webkit-backdrop-filter: var(--tk-comment-glass-backdrop);
+    border: 1px solid var(--tk-comment-glass-border);
+    border-radius: var(--tk-comment-border-radius);
+    box-shadow: var(--tk-comment-glass-shadow);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+
+    /* 📱 移动端适配 */
+    @media (max-width: 768px) {
+      padding: 1rem;
+      border-radius: 16px;
+    }
+  }
+
+  /* 💬 评论提交区域 */
+  .tk-submit {
+    background: var(--tk-comment-item-bg);
+    border-radius: 16px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--tk-comment-glass-border);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: var(--tk-comment-item-hover-bg);
+    }
+
+    /* 🎯 提交区域行布局 */
+    .tk-row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+
+      /* 📱 移动端适配 */
+      @media (max-width: 768px) {
+        gap: 0.75rem;
+      }
+    }
+
+    /* 🎯 输入列 */
+    .tk-col {
+      flex: 1;
+      min-width: 0; /* ◀️ 防止 flex 子项溢出 */
+    }
+
+    /* 📱 移动端适配 */
+    @media (max-width: 768px) {
+      padding: 1rem;
+      border-radius: 12px;
+    }
+  }
+
+  /* 👤 头像样式 */
+  .tk-avatar {
+    flex-shrink: 0 !important; /* ◀️ 强制防止头像被压缩 */
+    width: 48px;
+    height: 48px;
+    min-width: 48px; /* ◀️ 强制最小宽度 */
+    min-height: 48px; /* ◀️ 强制最小高度 */
+
+    .tk-avatar-img {
+      width: 48px;
+      height: 48px;
+      min-width: 48px; /* ◀️ 强制最小宽度 */
+      min-height: 48px; /* ◀️ 强制最小高度 */
+      border-radius: 50%;
+      box-shadow: var(--tk-comment-avatar-shadow);
+      border: 2px solid var(--tk-comment-glass-border);
+      transition: all 0.3s ease;
+      overflow: hidden;
+      display: flex; /* ◀️ 使用 flex 布局让 svg 居中 */
+      align-items: center;
+      justify-content: center;
+      background: var(--tk-comment-input-bg); /* ◀️ 添加背景色 */
+      flex-shrink: 0 !important; /* ◀️ 强制防止压缩 */
+
+      img {
+        width: 100%;
+        height: 100%;
+        min-width: 100%; /* ◀️ 强制填充 */
+        min-height: 100%; /* ◀️ 强制填充 */
+        object-fit: cover;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      svg {
+        width: 24px; /* ◀️ 默认头像 SVG 尺寸 */
+        height: 24px;
+        flex-shrink: 0;
+        fill: var(--text-secondary); /* ◀️ SVG 颜色 */
+        display: block;
+      }
+
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(14, 116, 144, 0.3);
+      }
+    }
+  }
+
+  /* 👤 评论列表中的头像 */
+  .tk-comment {
+    .tk-avatar {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      min-height: 40px;
+
+      .tk-avatar-img {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+
+        svg {
+          width: 20px;
+          height: 20px;
+        }
+      }
+    }
+  }
+
+  /* 📝 输入框样式 */
+  .tk-meta-input {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+
+    .el-input {
+      flex: 1;
+      min-width: 150px;
+
+      .el-input__inner {
+        background: var(--tk-comment-input-bg);
+        border: 1px solid var(--tk-comment-input-border);
+        border-radius: 12px;
+        padding: 0.625rem 1rem;
+        color: var(--text-color);
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+
+        &::placeholder {
+          color: var(--text-secondary);
+        }
+
+        &:focus {
+          outline: none;
+          border-color: var(--tk-comment-input-focus-border);
+          box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.1);
+          background: rgba(255, 255, 255, 0.8);
+
+          .dark-mode & {
+            background: rgba(30, 41, 59, 0.8);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+          }
+        }
+      }
+
+      .el-input-group__prepend {
+        background: var(--tk-comment-input-bg);
+        border: 1px solid var(--tk-comment-input-border);
+        border-right: none;
+        border-radius: 12px 0 0 12px;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        padding: 0 0.75rem;
+      }
+    }
+
+    /* 📱 移动端适配 */
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 0.5rem;
+
+      .el-input {
+        min-width: 100%;
+      }
+    }
+  }
+
+  /* 📝 文本域样式 */
+  .tk-input.el-textarea {
+    .el-textarea__inner {
+      background: var(--tk-comment-input-bg);
+      border: 1px solid var(--tk-comment-input-border);
+      border-radius: 12px;
+      padding: 1rem;
+      color: var(--text-color);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      resize: vertical;
+
+      &::placeholder {
+        color: var(--text-secondary);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: var(--tk-comment-input-focus-border);
+        box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.1);
+        background: rgba(255, 255, 255, 0.8);
+
+        .dark-mode & {
+          background: rgba(30, 41, 59, 0.8);
+          box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+        }
+      }
+    }
+
+    .el-input__count {
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      background: transparent;
+    }
+  }
+
+  /* 🔘 按钮样式 */
+  .el-button {
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.625rem 1.5rem;
+    transition: all 0.3s ease;
+    border: none;
+
+    &.tk-send.el-button--primary {
+      background: var(--tk-comment-btn-gradient);
+      box-shadow: var(--tk-comment-btn-shadow);
+      color: white;
+
+      &:hover:not(.is-disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(14, 116, 144, 0.4);
+      }
+
+      &:active:not(.is-disabled) {
+        transform: translateY(0);
+      }
+
+      &.is-disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+
+    &.tk-preview.el-button--default {
+      background: var(--tk-comment-input-bg);
+      border: 1px solid var(--tk-comment-input-border);
+      color: var(--text-color);
+
+      &:hover {
+        background: var(--tk-comment-item-hover-bg);
+        border-color: var(--tk-comment-input-focus-border);
+      }
+    }
+  }
+
+  /* 📝 预览框样式 */
+  .tk-preview-container,
+  .tk-preview-text,
+  .tk-main,
+  .el-textarea__inner {
+    border-radius: 12px !important;
+  }
+
+  /* 🎭 操作图标区域 */
+  .tk-row.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+
+    .tk-submit-action-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: var(--tk-comment-input-bg);
+      border: 1px solid var(--tk-comment-input-border);
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--text-secondary);
+        transition: all 0.3s ease;
+      }
+
+      &:hover {
+        background: var(--tk-comment-item-hover-bg);
+        border-color: var(--tk-comment-input-focus-border);
+        transform: translateY(-2px);
+
+        svg {
+          fill: var(--primary-color);
+        }
+      }
+
+      &.__markdown {
+        width: auto;
+        padding: 0 0.75rem;
+        gap: 0.5rem;
+        text-decoration: none;
+
+        svg {
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+
+    .tk-input-image {
+      display: none;
+    }
+  }
+
+  /* 😊 OwO 表情面板 - 弹窗形式 */
+  .OwO {
+    position: static; /* ◀️ 改为 static，让弹窗相对于评论区定位 */
+
+    /* 🎯 OwO Logo 按钮 */
+    .OwO-logo {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: var(--tk-comment-input-bg);
+      border: 1px solid var(--tk-comment-input-border);
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      svg {
+        width: 20px;
+        height: 20px;
+        fill: var(--text-secondary);
+        transition: all 0.3s ease;
+      }
+
+      &:hover {
+        background: var(--tk-comment-item-hover-bg);
+        border-color: var(--tk-comment-input-focus-border);
+
+        svg {
+          fill: var(--primary-color);
+        }
+      }
+    }
+
+    /* 🎯 表情面板主体 - 弹窗形式 */
+    .OwO-body {
+      position: fixed; /* ◀️ 固定定位，相对于视口 */
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%); /* ◀️ 居中显示 */
+      z-index: 9999; /* ◀️ 最高层级 */
+      width: 90vw; /* ◀️ 响应式宽度 */
+      max-width: 500px; /* ◀️ 最大宽度 */
+      max-height: 70vh; /* ◀️ 最大高度 */
+      background: var(--tk-comment-glass-bg);
+      backdrop-filter: var(--tk-comment-glass-backdrop);
+      -webkit-backdrop-filter: var(--tk-comment-glass-backdrop);
+      border: 1px solid var(--tk-comment-glass-border);
+      border-radius: 20px;
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      display: none; /* ◀️ 默认隐藏 */
+
+      /* 🎯 显示状态 */
+      &.OwO-open {
+        display: flex;
+        flex-direction: column;
+        animation: tk-owo-modal-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .OwO-items {
+        display: none; /* ◀️ 默认隐藏所有分类 */
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem;
+        list-style: none;
+        margin: 0;
+        gap: 0.5rem;
+
+        /* 🎯 显示当前选中的分类 */
+        &.OwO-items-show {
+          display: flex;
+          flex-wrap: wrap;
+          align-content: flex-start;
+        }
+
+        .OwO-item {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 10px;
+          padding: 0.5rem 0.75rem;
+          background: var(--tk-comment-input-bg);
+          border: 1px solid transparent;
+          transition: all 0.2s ease;
+          cursor: pointer;
+          font-size: 1rem;
+          min-height: 40px;
+
+          &:hover {
+            background: var(--tk-comment-item-hover-bg);
+            border-color: var(--tk-comment-input-focus-border);
+            transform: scale(1.05);
+          }
+
+          img {
+            border-radius: 4px;
+            max-height: 28px;
+            max-width: 28px;
+            display: block;
+          }
+        }
+      }
+
+      .OwO-bar {
+        flex-shrink: 0;
+        background: var(--tk-comment-item-bg);
+        border-top: 1px solid var(--tk-comment-glass-border);
+        padding: 0.75rem 1rem;
+
+        .OwO-packages {
+          display: flex;
+          gap: 0.5rem;
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          overflow-x: auto;
+
+          li {
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+
+            &:hover,
+            &.OwO-package-active {
+              background: var(--tk-comment-input-bg);
+              color: var(--primary-color);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* 🎯 弹窗遮罩层 */
+  .OwO-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 9998;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none; /* ◀️ 默认不拦截点击事件 */
+
+    &.OwO-overlay-open {
+      display: block;
+      opacity: 1;
+      pointer-events: auto; /* ◀️ 显示时拦截点击事件 */
+    }
+  }
+
+  /* 🎭 OwO 弹窗入场动画 */
+  @keyframes tk-owo-modal-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  /* 🎭 OwO 面板淡入动画 */
+  @keyframes tk-owo-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 📋 评论列表区域 */
+  .tk-comments-container {
+    margin-top: 2rem;
+
+    .tk-comments-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--tk-comment-glass-border);
+
+      .tk-comments-count {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text-color);
+
+        span {
+          color: var(--primary-color);
+        }
+      }
+
+      /* 🎯 刷新和设置按钮容器 */
+      > span {
+        display: inline-flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      /* 🎯 刷新按钮和设置按钮基础样式 */
+      .tk-icon,
+      .tk-admin {
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        visibility: visible !important;
+        opacity: 1 !important;
+
+        svg {
+          width: 18px;
+          height: 18px;
+          fill: var(--text-secondary);
+          transition: all 0.3s ease;
+          display: block;
+        }
+
+        &:hover {
+          background: var(--tk-comment-item-bg);
+
+          svg {
+            fill: var(--primary-color);
+          }
+        }
+      }
+
+      /* 🎯 刷新按钮特定样式 */
+      .tk-icon.__comments {
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+
+      /* 🎯 管理员设置按钮 */
+      .tk-admin {
+        margin-left: 0;
+
+        svg {
+          width: 18px;
+          height: 18px;
+        }
+      }
+    }
+
+    /* 📝 单个评论项 */
+    .tk-comment {
+      background: var(--tk-comment-item-bg);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--tk-comment-glass-border);
+      transition: all 0.3s ease;
+
+      &:hover {
+        background: var(--tk-comment-item-hover-bg);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      /* 📱 移动端适配 */
+      @media (max-width: 768px) {
+        padding: 1rem;
+        border-radius: 12px;
+      }
+    }
+
+    /* 🔄 嵌套评论 */
+    .tk-replies {
+      margin-left: 2rem;
+      margin-top: 1rem;
+      padding-left: 1rem;
+      border-left: 2px solid var(--tk-comment-input-border);
+
+      .tk-comment {
+        background: var(--tk-comment-nested-bg);
+
+        &:hover {
+          background: var(--tk-comment-item-hover-bg);
+        }
+      }
+
+      /* 📱 移动端适配 */
+      @media (max-width: 768px) {
+        margin-left: 1rem;
+        padding-left: 0.75rem;
+      }
+    }
+
+    /* 👤 评论者信息 */
+    .tk-nick {
+      font-weight: 600;
+      color: var(--primary-color);
+      font-size: 0.95rem;
+    }
+
+    .tk-time {
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      margin-left: 0.5rem;
+    }
+
+    /* 📝 评论内容 */
+    .tk-content {
+      color: var(--text-color);
+      line-height: 1.7;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+
+      p {
+        margin-bottom: 0.5rem;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      a {
+        color: var(--primary-color);
+        text-decoration: none;
+        border-bottom: 1px dashed var(--primary-color);
+        transition: all 0.3s ease;
+
+        &:hover {
+          border-bottom-style: solid;
+        }
+      }
+
+      img {
+        max-width: 100%;
+        border-radius: 8px;
+        margin: 0.5rem 0;
+      }
+    }
+
+    /* ⚡ 评论操作按钮 */
+    .tk-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.75rem;
+
+      .tk-action {
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+
+        &:hover {
+          color: var(--primary-color);
+        }
+
+        svg {
+          width: 14px;
+          height: 14px;
+          fill: currentColor;
+        }
+      }
+    }
+  }
+
+  /* 📭 无评论提示 */
+  .tk-comments-no {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    background: var(--tk-comment-item-bg);
+    border-radius: 16px;
+    border: 1px dashed var(--tk-comment-glass-border);
+  }
+
+  /* ⏳ 加载状态 */
+  .el-loading-mask {
+    background: var(--tk-comment-glass-bg);
+    backdrop-filter: blur(5px);
+    border-radius: var(--tk-comment-border-radius);
+
+    .el-loading-spinner {
+      .circular {
+        .path {
+          stroke: var(--primary-color);
+        }
+      }
+    }
+  }
+
+  /* 🦶 页脚 */
+  .tk-footer {
+    text-align: center;
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--tk-comment-glass-border);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+
+    a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  /* 🔐 管理面板 */
+  .tk-admin-container {
+    .tk-admin {
+      background: var(--tk-comment-glass-bg);
+      backdrop-filter: var(--tk-comment-glass-backdrop);
+      -webkit-backdrop-filter: var(--tk-comment-glass-backdrop);
+      border: 1px solid var(--tk-comment-glass-border);
+      border-radius: var(--tk-comment-border-radius);
+      box-shadow: var(--tk-comment-glass-shadow);
+
+      .tk-admin-close {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: var(--tk-comment-input-bg);
+        border: 1px solid var(--tk-comment-input-border);
+        transition: all 0.3s ease;
+
+        svg {
+          width: 16px;
+          height: 16px;
+          fill: var(--text-secondary);
+        }
+
+        &:hover {
+          background: var(--tk-comment-item-hover-bg);
+          border-color: var(--tk-comment-input-focus-border);
+
+          svg {
+            fill: var(--primary-color);
+          }
+        }
+      }
+
+      .tk-login {
+        padding: 2rem;
+
+        .tk-login-title {
+          font-size: 1.25rem;
+          font-weight: 600;
+          color: var(--text-color);
+          margin-bottom: 1.5rem;
+          text-align: center;
+        }
+
+        .tk-password {
+          .el-input__inner {
+            background: var(--tk-comment-input-bg);
+            border: 1px solid var(--tk-comment-input-border);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            color: var(--text-color);
+
+            &:focus {
+              border-color: var(--tk-comment-input-focus-border);
+              box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.1);
+            }
+          }
+
+          .el-input-group__prepend,
+          .el-input-group__append {
+            background: var(--tk-comment-input-bg);
+            border: 1px solid var(--tk-comment-input-border);
+            color: var(--text-secondary);
+          }
+
+          .el-input-group__prepend {
+            border-radius: 12px 0 0 12px;
+          }
+
+          .el-button {
+            border-radius: 0 12px 12px 0;
+            background: var(--tk-comment-btn-gradient);
+            color: white;
+            border: none;
+
+            &:hover {
+              opacity: 0.9;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* ❌ 错误提示 */
+  .tk-error-message {
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 8px;
+    border-left: 3px solid #ef4444;
+    pointer-events: auto; /* ◀️ 确保可以接收点击事件 */
+    position: relative; /* ◀️ 确保层级正确 */
+    z-index: 1; /* ◀️ 设置基础层级 */
+  }
+
+  /* 🔄 Turnstile 验证容器 */
+  .tk-turnstile-container {
+    margin-top: 1rem;
+
+    .tk-turnstile {
+      display: flex;
+      justify-content: flex-start;
+    }
+  }
+}
+
+/* 🎯 评论区淡入动画 - 仅使用 opacity，避免 transform 导致滚动问题 */
+@keyframes tk-comment-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 🎯 评论区容器动画 - 使用 will-change 优化性能 */
+.tk-doc-comment .twikoo {
+  animation: tk-comment-fade-in 0.5s ease-out;
+  will-change: opacity;
+}
+
+/* 🎭 评论项依次淡入动画 - 移除 transform 避免滚动回滚 bug */
+.tk-doc-comment .tk-comment {
+  animation: tk-comment-fade-in 0.4s ease-out;
+  animation-fill-mode: both;
+  will-change: opacity;
+}
+
+.tk-doc-comment .tk-comment:nth-child(1) { animation-delay: 0.05s; }
+.tk-doc-comment .tk-comment:nth-child(2) { animation-delay: 0.1s; }
+.tk-doc-comment .tk-comment:nth-child(3) { animation-delay: 0.15s; }
+.tk-doc-comment .tk-comment:nth-child(4) { animation-delay: 0.2s; }
+.tk-doc-comment .tk-comment:nth-child(5) { animation-delay: 0.25s; }
+.tk-doc-comment .tk-comment:nth-child(6) { animation-delay: 0.3s; }
+.tk-doc-comment .tk-comment:nth-child(7) { animation-delay: 0.35s; }
+.tk-doc-comment .tk-comment:nth-child(8) { animation-delay: 0.4s; }
+.tk-doc-comment .tk-comment:nth-child(9) { animation-delay: 0.45s; }
+.tk-doc-comment .tk-comment:nth-child(10) { animation-delay: 0.5s; }
