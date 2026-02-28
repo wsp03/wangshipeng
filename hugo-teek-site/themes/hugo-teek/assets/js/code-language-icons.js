@@ -135,6 +135,34 @@
     'php': 'php'
   };
 
+  /* 🏷️ 语言官方名称映射 - 用于显示在代码块标题 */
+  const languageDisplayNames = {
+    'js': 'JavaScript',
+    'javascript': 'JavaScript',
+    'ts': 'TypeScript',
+    'typescript': 'TypeScript',
+    'vue': 'Vue',
+    'css': 'CSS',
+    'scss': 'SCSS',
+    'sass': 'Sass',
+    'html': 'HTML',
+    'md': 'Markdown',
+    'markdown': 'Markdown',
+    'python': 'Python',
+    'py': 'Python',
+    'go': 'Go',
+    'golang': 'Go',
+    'c': 'C',
+    'c#': 'C#',
+    'csharp': 'C#',
+    'java': 'Java',
+    'rust': 'Rust',
+    'rs': 'Rust',
+    'kotlin': 'Kotlin',
+    'kt': 'Kotlin',
+    'php': 'PHP'
+  };
+
   /**
    * 🎨 获取语言图标 SVG
    * @param {string} lang - 语言标识
@@ -221,10 +249,15 @@
       /* 检查是否是注释节点 */
       if (prevNode.nodeType === Node.COMMENT_NODE) {
         const commentText = prevNode.textContent.trim();
-        /* 匹配 code-title: 格式的注释 */
-        const titleMatch = commentText.match(/code-title:\s*(.+)/i);
+        /* 匹配 CODE_BLOCK_TITLE: 格式的注释 */
+        const titleMatch = commentText.match(/CODE_BLOCK_TITLE:(.+)/);
         if (titleMatch) {
           return titleMatch[1].trim();
+        }
+        /* 也匹配旧的 code-title: 格式 */
+        const oldTitleMatch = commentText.match(/code-title:\s*(.+)/i);
+        if (oldTitleMatch) {
+          return oldTitleMatch[1].trim();
         }
       }
       
@@ -299,24 +332,11 @@
       }
     }
 
-    /* 🔍 提取标题 - 从 [] 中提取，如 "js [示例代码]" -> 标题为 "示例代码" */
+    /* 🔍 确定最终语言 */
     let lang = rawLang;
-    
-    const titleMatch = rawLang.match(/^([^[]+)\s*\[([^\]]+)\]$/);
-    if (titleMatch) {
-      lang = titleMatch[1].trim();
-      title = titleMatch[2].trim();
-    }
 
     /* 🆕 方法6: 从 data-title 属性获取标题 */
-    if (!title) {
-      title = codeBlock.getAttribute('data-title') || '';
-    }
-
-    /* 🆕 方法7: 从代码块前面的 HTML 注释中提取标题 */
-    if (!title) {
-      title = extractTitleFromComment(codeBlock);
-    }
+    title = codeBlock.getAttribute('data-title') || '';
 
     return { lang: normalizeLanguage(lang), title };
   }
@@ -332,6 +352,12 @@
     }
 
     const { lang, title } = detectCodeLanguage(codeBlock);
+    
+    /* 🔍 调试日志 */
+    console.log('Code block:', codeBlock);
+    console.log('data-type:', codeBlock.getAttribute('data-type'));
+    console.log('Detected lang:', lang, 'title:', title);
+    
     const iconSvg = getLanguageIcon(lang);
 
     /* 创建图标容器 */
@@ -344,12 +370,22 @@
     /* 将图标插入到代码块的头部 */
     codeBlock.appendChild(iconWrapper);
 
-    /* 📝 如果有标题，添加标题元素 */
+    /* 📝 确定要显示的标题 */
+    let displayTitle = '';
     if (title && title.trim()) {
+      /* 使用用户自定义标题 */
+      displayTitle = title.trim();
+    } else if (lang) {
+      /* 使用语言官方名称 */
+      displayTitle = languageDisplayNames[lang] || lang.toUpperCase();
+    }
+
+    /* 📝 添加标题元素 */
+    if (displayTitle) {
       const titleElement = document.createElement('span');
       titleElement.className = 'code-block-title';
-      titleElement.textContent = title.trim();
-      titleElement.setAttribute('data-code-title', title.trim());
+      titleElement.textContent = displayTitle;
+      titleElement.setAttribute('data-code-title', displayTitle);
       codeBlock.appendChild(titleElement);
     }
   }
@@ -358,16 +394,14 @@
    * 🚀 初始化所有代码块的语言图标
    */
   function initCodeLanguageIcons() {
-    /* 🔍 查找所有可能的代码块容器 */
+    /* 🔍 查找所有 highlight 元素 */
     const selectors = [
-      '.vp-doc div[class*="language-"]',
       '.vp-doc .highlight',
-      '.vp-doc pre',
-      'div[class*="language-"]',
+      '.vp-doc div[class*="language-"]',
       '.highlight',
-      'pre code'
+      'div[class*="language-"]'
     ];
-    
+
     /* 合并选择器 */
     const codeBlocks = document.querySelectorAll(selectors.join(', '));
 
@@ -395,21 +429,24 @@
    * 👀 使用 Intersection Observer 延迟初始化
    */
   function lazyInitCodeLanguageIcons() {
-    /* 🔍 查找所有可能的代码块容器 */
+    /* 🔍 查找所有 highlight 元素 */
     const selectors = [
-      '.vp-doc div[class*="language-"]',
       '.vp-doc .highlight',
-      '.vp-doc pre',
-      'div[class*="language-"]',
+      '.vp-doc div[class*="language-"]',
       '.highlight',
-      'pre code'
+      'div[class*="language-"]'
     ];
-    
+
     const codeBlocks = document.querySelectorAll(selectors.join(', '));
 
     if (!('IntersectionObserver' in window)) {
       /* 不支持 IntersectionObserver，直接初始化 */
-      initCodeLanguageIcons();
+      codeBlocks.forEach((block) => {
+        if (!block.hasAttribute('data-icon-initialized')) {
+          addLanguageIcon(block);
+          block.setAttribute('data-icon-initialized', 'true');
+        }
+      });
       return;
     }
 
@@ -429,7 +466,11 @@
       { rootMargin: '100px' }
     );
 
-    codeBlocks.forEach((block) => observer.observe(block));
+    codeBlocks.forEach((block) => {
+      if (!block.hasAttribute('data-icon-initialized')) {
+        observer.observe(block);
+      }
+    });
   }
 
   /* 📡 导出公共 API */
