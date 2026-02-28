@@ -19,7 +19,7 @@
       >
         <div class="card-header">
           <div class="provider-info">
-            <el-icon :size="24" class="provider-icon">
+            <el-icon :size="24" class="provider-icon" :style="{ color: getProviderColor(config.provider) }">
               <component :is="getProviderIcon(config.provider)" />
             </el-icon>
             <div class="provider-text">
@@ -574,6 +574,17 @@ const getProviderIcon = (provider) => {
   return Cloudy
 }
 
+// 获取提供商颜色
+const getProviderColor = (provider) => {
+  const colors = {
+    'aliyun_oss': '#FF6A00',   // 阿里橙
+    'tencent_cos': '#00A4FF',  // 腾讯蓝
+    'qiniu': '#07BEB8',        // 七牛绿
+    's3': '#FF9900'            // AWS 橙
+  }
+  return colors[provider] || '#409eff'
+}
+
 // 获取提供商标签
 const getProviderLabel = (provider) => {
   const p = STORAGE_PROVIDERS.find(item => item.value === provider)
@@ -649,7 +660,7 @@ defineExpose({
 }
 
 .provider-icon {
-  color: #409eff;
+  // 颜色由 JS 动态设置
 }
 
 .provider-text {
