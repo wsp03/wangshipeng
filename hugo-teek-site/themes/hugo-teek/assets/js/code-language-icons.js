@@ -137,30 +137,112 @@
 
   /* 🏷️ 语言官方名称映射 - 用于显示在代码块标题 */
   const languageDisplayNames = {
+    /* JavaScript/TypeScript */
     'js': 'JavaScript',
     'javascript': 'JavaScript',
+    'jsx': 'JavaScript',
+    'mjs': 'JavaScript',
+    'cjs': 'JavaScript',
     'ts': 'TypeScript',
     'typescript': 'TypeScript',
+    'tsx': 'TypeScript',
+    'mts': 'TypeScript',
+    'cts': 'TypeScript',
+
+    /* Web 前端 */
     'vue': 'Vue',
     'css': 'CSS',
     'scss': 'SCSS',
     'sass': 'Sass',
+    'less': 'Less',
+    'stylus': 'Stylus',
     'html': 'HTML',
+    'htm': 'HTML',
+    'xhtml': 'XHTML',
+
+    /* 文档/配置 */
     'md': 'Markdown',
     'markdown': 'Markdown',
+    'mdx': 'MDX',
+    'json': 'JSON',
+    'yaml': 'YAML',
+    'yml': 'YAML',
+    'toml': 'TOML',
+    'xml': 'XML',
+    'ini': 'INI',
+    'properties': 'Properties',
+
+    /* Shell/脚本 */
+    'bash': 'Bash',
+    'shell': 'Shell',
+    'sh': 'Shell',
+    'zsh': 'Zsh',
+    'powershell': 'PowerShell',
+    'ps1': 'PowerShell',
+    'bat': 'Batch',
+    'cmd': 'Batch',
+
+    /* 后端语言 */
     'python': 'Python',
     'py': 'Python',
+    'py3': 'Python',
+    'python3': 'Python',
     'go': 'Go',
     'golang': 'Go',
     'c': 'C',
+    'h': 'C',
+    'cpp': 'C++',
+    'c++': 'C++',
+    'cxx': 'C++',
+    'cc': 'C++',
+    'hpp': 'C++',
     'c#': 'C#',
     'csharp': 'C#',
+    'cs': 'C#',
     'java': 'Java',
     'rust': 'Rust',
     'rs': 'Rust',
     'kotlin': 'Kotlin',
     'kt': 'Kotlin',
-    'php': 'PHP'
+    'kts': 'Kotlin',
+    'php': 'PHP',
+    'ruby': 'Ruby',
+    'rb': 'Ruby',
+    'swift': 'Swift',
+    'objectivec': 'Objective-C',
+    'objc': 'Objective-C',
+    'scala': 'Scala',
+    'lua': 'Lua',
+    'perl': 'Perl',
+    'r': 'R',
+
+    /* 数据库/查询 */
+    'sql': 'SQL',
+    'mysql': 'MySQL',
+    'postgresql': 'PostgreSQL',
+    'pgsql': 'PostgreSQL',
+    'graphql': 'GraphQL',
+    'gql': 'GraphQL',
+
+    /* DevOps/配置 */
+    'dockerfile': 'Dockerfile',
+    'docker': 'Docker',
+    'makefile': 'Makefile',
+    'make': 'Makefile',
+    'nginx': 'Nginx',
+    'apache': 'Apache',
+    'terraform': 'Terraform',
+    'hcl': 'HCL',
+
+    /* 其他 */
+    'text': 'Text',
+    'txt': 'Text',
+    'plaintext': 'Plain Text',
+    'diff': 'Diff',
+    'patch': 'Patch',
+    'log': 'Log',
+    'regex': 'Regex',
+    'regexp': 'Regex'
   };
 
   /**
@@ -352,12 +434,6 @@
     }
 
     const { lang, title } = detectCodeLanguage(codeBlock);
-    
-    /* 🔍 调试日志 */
-    console.log('Code block:', codeBlock);
-    console.log('data-type:', codeBlock.getAttribute('data-type'));
-    console.log('Detected lang:', lang, 'title:', title);
-    
     const iconSvg = getLanguageIcon(lang);
 
     /* 创建图标容器 */
