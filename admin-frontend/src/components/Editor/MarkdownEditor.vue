@@ -3,6 +3,12 @@
     <div id="vditor" ref="vditorRef"></div>
     <!-- 微信解锁模态框 -->
     <WechatUnlockModal ref="wechatModalRef" />
+    <!-- 云存储上传面板 -->
+    <CloudUploadPanel
+      :visible="cloudUploadVisible"
+      @insert="handleCloudInsert"
+      @close="cloudUploadVisible = false"
+    />
   </div>
 </template>
 
@@ -11,6 +17,8 @@ import { ref, onMounted, onUnmounted, watch } from 'vue'
 import Vditor from 'vditor'
 import 'vditor/dist/index.css'
 import WechatUnlockModal from './WechatUnlockModal.vue'
+import CloudUploadPanel from './CloudUploadPanel.vue'
+import { cloudUploadButton } from '@/utils/vitepress-syntax'
 import './styles/index.scss'
 
 const props = defineProps({
@@ -32,6 +40,7 @@ let vditorInstance = null
 let isReady = ref(false)
 const isMobile = ref(false)
 let fullscreenObserver = null // 保存全屏 observer 引用
+const cloudUploadVisible = ref(false) // 云上传面板可见性
 
 // 检测移动端
 const checkMobile = () => {
@@ -165,6 +174,7 @@ const getToolbarConfig = () => {
     ...vitePressToolbar,
     '|',
     'upload',
+    cloudUploadButton,
     'undo',
     'redo',
     '|',
@@ -189,6 +199,7 @@ const getToolbarConfig = () => {
     ...vitePressToolbar.slice(0, 2), // 只保留前两个 VitePress 按钮
     '|',
     'upload',
+    cloudUploadButton,
     'preview'
   ]
 
@@ -430,13 +441,28 @@ const handleResize = () => {
   }
 }
 
+// 云上传面板切换
+const handleCloudUploadToggle = () => {
+  if (isInPreviewMode()) return // 预览模式下禁用
+  cloudUploadVisible.value = !cloudUploadVisible.value
+}
+
+// 云上传插入回调
+const handleCloudInsert = (markdown) => {
+  if (vditorInstance) {
+    vditorInstance.insertValue(markdown)
+  }
+}
+
 onMounted(() => {
   initEditor()
   window.addEventListener('resize', handleResize)
+  window.addEventListener('vditor-cloud-upload-toggle', handleCloudUploadToggle)
 })
 
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
+  window.removeEventListener('vditor-cloud-upload-toggle', handleCloudUploadToggle)
 
   // 清理预览模式检查的 interval
   const vditorElement = document.getElementById('vditor')
@@ -502,5 +528,16 @@ defineExpose({
   transform: none;
   color: #586069;
   border-color: transparent;
+}
+
+/* 云存储上传按钮特殊样式 */
+:deep(.cloud-upload-btn) {
+  color: #409eff;
+}
+
+:deep(.cloud-upload-btn:hover) {
+  color: #66b1ff;
+  background: #ecf5ff;
+  border-color: #d9ecff;
 }
 </style>
