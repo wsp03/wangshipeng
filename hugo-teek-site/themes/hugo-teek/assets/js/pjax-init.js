@@ -119,7 +119,8 @@
         () => window.initTocResize && window.initTocResize(),
         () => window.initAppreciation && window.initAppreciation(),
         () => window.initInlineToc && window.initInlineToc(),
-        () => window.initWechatUnlock && window.initWechatUnlock()
+        () => window.initWechatUnlock && window.initWechatUnlock(),
+        () => window.CodeGroup && window.CodeGroup.init()
       ];
 
       // 使用任务队列分批执行，避免长任务
