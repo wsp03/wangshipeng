@@ -4,7 +4,7 @@
 // ========================================
 
 // 全局移动端防溢出
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   // 防止任何元素超出屏幕宽度
   html,
   body {
@@ -57,7 +57,7 @@
 }
 
 // 中等屏幕 (平板/手机横屏)
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   .vp-doc,
   .tk-doc-content {
     // 整体间距调整 - 减小左右边距
@@ -527,7 +527,7 @@
 }
 
 // 通用移动端防溢出规则（所有尺寸）
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   // Hugo自定义容器
   .custom-block,
   .vp-custom-block,
@@ -609,7 +609,7 @@
 }
 
 // 内联TOC移动端优化
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   .inline-toc {
     padding: 12px;
     margin: 16px -12px;

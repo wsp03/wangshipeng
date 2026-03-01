@@ -4,7 +4,7 @@
    ======================================== */
 
 /* 🔧 修复移动端 back-to-top 按钮与 FAB 按钮的位置冲突 */
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   /* 🚀 火箭轮盘容器 - 白木开发 🔗https://gl.baimu.live/  */
   .rocket-wheel {
     bottom: 5.5rem;
@@ -172,12 +172,12 @@
 }
 
 /* ========================================
-   📱 960px-1279px 断点专用样式
+   📱 1146px-1279px 断点专用样式
    移动端文档工具 + 三按钮垂直排列
    ======================================== */
 
-/* 📱 中等屏幕（960px-1279px）- 文档工具专用断点 */
-@media (min-width: 960px) and (max-width: 1279px) {
+/* 📱 中等屏幕（1146px-1279px）- 文档工具专用断点 */
+@media (min-width: 1146px) and (max-width: 1279px) {
   /* 🎯 火箭轮盘容器 - 960px-1279px 断点下只保留基本样式 */
   .rocket-wheel {
     /* ◀️ 按钮已独立定位，容器不需要额外样式 */
@@ -394,7 +394,7 @@
 
 /* 🌆 暗色模式适配 - 中等屏幕 */
 .dark-mode {
-  @media (min-width: 960px) and (max-width: 1279px) {
+  @media (min-width: 1146px) and (max-width: 1279px) {
     .mobile-tool-btn {
       background: var(--card-bg, #1e293b);
       border-color: var(--border-color, #334155);
@@ -425,7 +425,7 @@
 }
 
 /* 🚫 其他尺寸隐藏文档工具 - 中等屏幕 */
-@media (max-width: 959px), (min-width: 1280px) {
+@media (max-width: 1145px), (min-width: 1280px) {
   .mobile-doc-tools {
     display: none !important;
   }

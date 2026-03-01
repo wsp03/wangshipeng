@@ -4,19 +4,56 @@
 <meta name="color-scheme" content="light dark">
 
 <script>
-  // 主题初始化：在页面渲染前设置，避免闪烁
+  // 🎨 主题初始化：在页面渲染前设置，避免闪烁
   (function() {
     try {
       var storedTheme = localStorage.getItem('theme');
       var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var isDark = storedTheme === 'dark' || (!storedTheme && prefersDark);
 
+      /* 🎨 主题初始化逻辑：
+       * 1. 如果有保存的主题，使用保存的主题
+       * 2. 如果没有保存的主题，使用系统偏好
+       * 3. 如果保存的是 'false' 字符串，表示亮色模式
+       */
+      var isDark = false;
+      if (storedTheme === 'dark') {
+        isDark = true;
+      } else if (storedTheme === 'light' || storedTheme === 'false') {
+        isDark = false;
+      } else if (!storedTheme && prefersDark) {
+        isDark = true;
+      }
+
+      // 🎯 立即给 html 添加 dark-mode 类（避免闪烁）
       if (isDark) {
         document.documentElement.classList.add('dark-mode');
-        // 将暗色模式状态保存到全局变量，供 body 标签使用
         window.__INITIAL_THEME__ = 'dark';
       } else {
+        document.documentElement.classList.remove('dark-mode');
         window.__INITIAL_THEME__ = 'light';
+      }
+
+      // 🎯 使用 MutationObserver 监听 body 的创建，立即添加 dark-mode 类
+      if (document.body) {
+        // body 已经存在
+        if (isDark) {
+          document.body.classList.add('dark-mode');
+        } else {
+          document.body.classList.remove('dark-mode');
+        }
+      } else {
+        // body 还不存在，使用 MutationObserver 监听
+        var observer = new MutationObserver(function(mutations) {
+          if (document.body) {
+            if (isDark) {
+              document.body.classList.add('dark-mode');
+            } else {
+              document.body.classList.remove('dark-mode');
+            }
+            observer.disconnect();
+          }
+        });
+        observer.observe(document.documentElement, { childList: true });
       }
     } catch (err) {
       // Ignore access issues (e.g. Safari private mode)

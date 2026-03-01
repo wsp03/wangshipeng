@@ -6,8 +6,8 @@
 (function () {
   'use strict';
 
-  // 仅在移动端执行
-  if (window.innerWidth > 960) return;
+  // 仅在移动端执行（1146px 以下）
+  if (window.innerWidth > 1146) return;
 
   document.addEventListener('DOMContentLoaded', function () {
     initMobileEnhancements();

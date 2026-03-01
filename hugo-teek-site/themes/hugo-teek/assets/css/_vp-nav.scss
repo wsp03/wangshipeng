@@ -41,13 +41,13 @@
   padding: 0 8px 0 24px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1146px) {
   .VPNavBar .wrapper {
     padding: 0 clamp(0.75rem, 3vw, 1rem);
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1147px) {
   .VPNavBar .wrapper {
     padding: 0 32px;
   }
@@ -61,7 +61,7 @@
   height: var(--vp-nav-height, 64px);
   pointer-events: none;
 
-  @media (max-width: 767px) {
+  @media (max-width: 1146px) {
     gap: clamp(0.75rem, 4vw, 1.5rem);
   }
 }
@@ -87,7 +87,7 @@
   transition: opacity 0.25s ease;
 
   // 在移动端隐藏桌面端标题，避免与移动端导航栏重复显示
-  @media (max-width: 767px) {
+  @media (max-width: 1146px) {
     display: none;
   }
 }
@@ -153,7 +153,7 @@
   flex-grow: 1;
   
   // 在移动端隐藏桌面端的内容区域，避免与移动端导航栏重叠
-  @media (max-width: 767px) {
+  @media (max-width: 1146px) {
     display: none;
   }
 }
@@ -165,7 +165,7 @@
   gap: 0.75rem;
   height: var(--vp-nav-height, 64px);
 
-  @media (max-width: 767px) {
+  @media (max-width: 1146px) {
     gap: clamp(0.5rem, 2.5vw, 1rem);
   }
 }
@@ -174,7 +174,7 @@
   display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1147px) {
   .VPNavBarSearch {
     display: flex;
     align-items: center;
@@ -183,7 +183,7 @@
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1146px) {
   .VPNavBarSearch {
     padding-left: 32px;
   }
@@ -207,7 +207,7 @@
   gap: 0.25rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1147px) {
   .VPNavBarMenu {
     display: flex;
   }
@@ -413,7 +413,7 @@
   opacity: 1;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1146px) {
   .VPNavBar .VPSwitch.VPSwitchAppearance {
     width: 40px;
     height: 22px;
@@ -488,7 +488,7 @@
   margin-left: 12px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1147px) {
   .VPNavBarExtra {
     display: flex;
   }
@@ -561,7 +561,7 @@
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1147px) {
   .VPNavBarHamburger {
     display: none;
   }
@@ -598,7 +598,7 @@
   transition: background-color 0.3s ease;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1146px) {
   .VPNavBar .appearance,
   .VPNavBar .VPSocialLinks,
   .VPNavBar .VPNavBarExtra {

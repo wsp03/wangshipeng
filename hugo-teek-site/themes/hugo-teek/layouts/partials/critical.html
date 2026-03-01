@@ -79,7 +79,8 @@ body {
   line-height: 1.6;
   color: var(--text-color);
   background-color: var(--bg-color);
-  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+  /* 🎨 移除初始过渡效果，避免页面加载时的主题闪烁 */
+  /* transition 由 JS 在主题切换时动态添加 */
 }
 
 #app {
@@ -242,12 +243,15 @@ body {
 }
 
 /* 8. 平滑过渡 - 防止暗色模式切换闪烁 */
+/* 🎨 注释掉初始过渡效果，由 JS 在主题切换时动态添加，避免页面加载时的闪烁 */
+/*
 body,
 #app,
 .hero-section-fullscreen,
 .home-content-section {
   transition: background-color 0.15s ease-out, color 0.15s ease-out;
 }
+*/
 
 /* ========================================
    9. Simple Sidebar 关键样式 - 防止FOUC

@@ -7,7 +7,7 @@
   // 仅在移动端显示
   display: none;
 
-  @media (max-width: 960px) {
+  @media (max-width: 1146px) {
     display: block;
   }
 }
@@ -127,7 +127,7 @@
 }
 
 // 当工具栏显示时,为内容区域添加顶部间距
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   .VPDoc.has-sidebar .container {
     padding-top: calc(var(--vp-nav-height, 64px) + 48px); // 导航栏高度 + 工具栏高度
   }

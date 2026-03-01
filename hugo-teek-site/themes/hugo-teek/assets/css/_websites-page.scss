@@ -415,7 +415,7 @@
 }
 
 /* 平板设备：减小卡片最小宽度 */
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   .nav-card-grid {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 20px;

@@ -163,7 +163,7 @@
   margin-bottom: 14px;
 
   // 移动端隐藏分享按钮
-  @media (max-width: 960px) {
+  @media (max-width: 1146px) {
     display: none;
   }
 }
@@ -347,7 +347,7 @@
 }
 
 // 响应式优化
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   .tk-doc-header {
     gap: 16px;
   }
@@ -1803,7 +1803,7 @@ body.sidebar-collapsed {
 }
 
 // 响应式
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   .tk-article-meta {
     margin-left: 0;
     width: 100%;
@@ -1876,8 +1876,8 @@ body.sidebar-collapsed {
   background: linear-gradient(120deg, #fbbf24, #f97316);
 }
 
-/* 📱 中等屏幕优化 (960px - 1279px) - 平滑过渡 */
-@media (min-width: 960px) and (max-width: 1279px) {
+/* 📱 中等屏幕优化 (1146px - 1279px) - 平滑过渡 */
+@media (min-width: 1146px) and (max-width: 1279px) {
   .VPDoc.has-sidebar .container {
     padding: 24px 16px 48px 16px;
     display: flex;
@@ -1967,7 +1967,7 @@ body.sidebar-collapsed {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   .VPDoc.has-sidebar .container {
     padding: 20px 16px 48px 16px;
     max-width: 100%;
@@ -2036,7 +2036,7 @@ html {
 // ========================================
 // 移动端全局防溢出（最高优先级）
 // ========================================
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   html,
   body {
     max-width: 100%;

@@ -14,7 +14,7 @@
   min-width: 0;
   justify-content: flex-end;
 
-  @media (max-width: 768px) {
+  @media (max-width: 1146px) {
     display: flex;
   }
 }
@@ -246,7 +246,7 @@
     transform: translateX(0);
   }
 
-  @media (min-width: 769px) {
+  @media (min-width: 1147px) {
     display: none;
   }
 }
@@ -298,11 +298,45 @@
   &:hover,
   &:active {
     background: var(--vp-c-bg-soft, rgba(142, 150, 170, 0.14));
+    /* 🌆 暗色模式下确保文字清晰可见 */
+    color: var(--vp-c-text-1, var(--text-color));
   }
 
   &.active {
     background: var(--primary-color-alpha, rgba(8, 145, 178, 0.1));
     color: var(--primary-color, #0891b2);
+  }
+}
+
+/* 🌆 暗色模式下导航项悬停样式增强 */
+.dark-mode {
+  .mobile-nav-item {
+    &:hover,
+    &:active {
+      background: var(--vp-c-bg-soft, rgba(255, 255, 255, 0.1));
+      color: var(--vp-c-text-1, #f3f4f6);
+    }
+
+    &.active {
+      background: var(--primary-color-alpha, rgba(34, 211, 238, 0.15));
+      color: var(--primary-color, #22d3ee);
+    }
+  }
+
+  .mobile-nav-item-toggle {
+    &:hover,
+    &:active {
+      background: var(--vp-c-bg-soft, rgba(255, 255, 255, 0.1));
+      color: var(--vp-c-text-1, #f3f4f6);
+    }
+  }
+
+  .mobile-nav-subitem {
+    &:hover,
+    &:active {
+      background: var(--vp-c-bg-soft, rgba(255, 255, 255, 0.1));
+      color: var(--vp-c-text-1, #f3f4f6);
+    }
   }
 }
 
@@ -359,6 +393,8 @@
   &:hover,
   &:active {
     background: var(--vp-c-bg-soft, rgba(142, 150, 170, 0.14));
+    /* 🌆 暗色模式下确保文字清晰可见 */
+    color: var(--vp-c-text-1, var(--text-color));
   }
 
   &[aria-expanded="true"] {
@@ -432,7 +468,7 @@
 .mobile-theme-toggle {
   width: 44px;
   height: 44px;
-  border: none;
+  border: 1px solid var(--vp-c-divider, rgba(60, 60, 67, 0.12));
   background: var(--vp-c-bg-soft, rgba(142, 150, 170, 0.14));
   border-radius: 50%;
   display: flex;
@@ -449,16 +485,19 @@
     align-items: center;
     justify-content: center;
     transition: opacity 0.3s ease, transform 0.3s ease;
+    /* 🌆 暗色模式下图标颜色 */
+    color: var(--vp-c-text-1, var(--text-color));
   }
 
+  /* ☀️ 亮色模式：显示月亮图标（可切换到暗色模式） */
   .sun-icon {
-    opacity: 1;
-    transform: rotate(0deg) scale(1);
+    opacity: 0;
+    transform: rotate(-180deg) scale(0.5);
   }
 
   .moon-icon {
-    opacity: 0;
-    transform: rotate(180deg) scale(0.5);
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
   }
 
   &:hover,
@@ -469,14 +508,32 @@
 
 .dark-mode {
   .mobile-theme-toggle {
+    /* 🌆 暗色模式下增强按钮可见性 */
+    background: var(--vp-c-bg-elv, #1e293b);
+    border-color: var(--vp-c-divider, rgba(84, 84, 88, 0.48));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+    /* 🌙 暗色模式：显示太阳图标（可切换到亮色模式） */
     .sun-icon {
-      opacity: 0;
-      transform: rotate(-180deg) scale(0.5);
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
     }
 
     .moon-icon {
-      opacity: 1;
-      transform: rotate(0deg) scale(1);
+      opacity: 0;
+      transform: rotate(180deg) scale(0.5);
+    }
+
+    &:hover,
+    &:active {
+      background: var(--vp-c-bg-soft, #334155);
+      border-color: var(--primary-color, #22d3ee);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+      /* ☀️ 悬停时太阳图标变为黄色 */
+      .sun-icon {
+        color: #fbbf24;
+      }
     }
   }
 }
@@ -529,7 +586,7 @@
     visibility: visible;
   }
 
-  @media (min-width: 769px) {
+  @media (min-width: 1147px) {
     display: none;
   }
 }
@@ -546,7 +603,7 @@ body.mobile-nav-open {
 // ========================================
 // 隐藏桌面端导航在移动端
 // ========================================
-@media (max-width: 768px) {
+@media (max-width: 1146px) {
   .VPNavBar {
     .content-body {
       // 隐藏桌面端的导航元素

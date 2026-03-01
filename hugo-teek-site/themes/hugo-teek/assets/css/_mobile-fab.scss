@@ -7,7 +7,7 @@
   // 仅在移动端显示
   display: none;
 
-  @media (max-width: 960px) {
+  @media (max-width: 1146px) {
     display: block;
   }
 }
@@ -204,7 +204,7 @@
 }
 
 // 优化 VPSidebar 移动端体验
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   .VPSidebar {
     // 加快动画速度
     transition:

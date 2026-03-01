@@ -1263,7 +1263,7 @@ textarea {
 // Mobile Right-side Clipping Ultimate Fix (Highest Priority)
 // 必须放在文件最末尾，确保覆盖所有可能的100vw设置
 // ========================================
-@media (max-width: 960px) {
+@media (max-width: 1146px) {
   // 全局强制覆盖：所有元素使用相对宽度而非视口宽度
   html, body, #app,
   .VPDoc, .VPContent, .VPSidebar,

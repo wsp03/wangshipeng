@@ -107,15 +107,16 @@
   // ========================================
   // 主题切换
   // ========================================
-  if (mobileThemeToggle) {
-    mobileThemeToggle.addEventListener('click', function () {
-      // 触发桌面端的主题切换按钮
-      const desktopThemeToggle = document.getElementById('theme-toggle');
-      if (desktopThemeToggle) {
-        desktopThemeToggle.click();
-      }
-    });
-  }
+  // 🎨 注意：mobileThemeToggle 的点击事件已经在 theme-toggle.js 中绑定
+  // 这里不需要重复绑定，否则会导致主题切换两次
+  // if (mobileThemeToggle) {
+  //   mobileThemeToggle.addEventListener('click', function () {
+  //     const desktopThemeToggle = document.getElementById('theme-toggle');
+  //     if (desktopThemeToggle) {
+  //       desktopThemeToggle.click();
+  //     }
+  //   });
+  // }
 
   // ========================================
   // 移动端时钟更新
@@ -152,7 +153,7 @@
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (window.innerWidth > 768) {
+      if (window.innerWidth > 1146) {
         closeNavDrawer();
       }
     }, 250);

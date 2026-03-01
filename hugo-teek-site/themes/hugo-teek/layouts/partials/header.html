@@ -143,7 +143,87 @@
               {{- end -}}
             </nav>
 
-            {{/* 主题切换 */}}
+            {{/* 🔗 平板断点下拉菜单容器（960px-1279px） */}}
+            <div class="VPNavBarMore more-menu">
+              <button type="button" class="more-button" aria-label="更多选项" aria-expanded="false">
+                <svg class="more-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="6" r="2"/>
+                  <circle cx="12" cy="12" r="2"/>
+                  <circle cx="12" cy="18" r="2"/>
+                </svg>
+              </button>
+              <div class="more-dropdown">
+                <div class="more-dropdown-content">
+                  {{/* 🌗 主题切换 */}}
+                  <div class="more-item theme-item">
+                    <span class="item-label">切换主题色</span>
+                    <button class="VPSwitch VPSwitchAppearance" id="theme-toggle-more" title="切换深色模式" type="button" role="switch" aria-label="切换深色模式" aria-checked="false">
+                      <span class="check">
+                        <span class="icon">
+                          <span class="vpi-sun sun"></span>
+                          <span class="vpi-moon moon"></span>
+                        </span>
+                      </span>
+                    </button>
+                  </div>
+                  {{/* 🔗 社交链接 */}}
+                  <div class="more-item social-item">
+                    <span class="item-label">项目仓库</span>
+                    <div class="social-links-compact">
+                      {{- with .Site.Params.socialLinks -}}
+                        {{- range . -}}
+                          <a href="{{ .link }}"
+                             class="VPSocialLink social-link"
+                             target="_blank"
+                             rel="noopener noreferrer"
+                             aria-label="{{ .title | default .icon }}">
+                            {{- if .icon -}}
+                              {{- if eq .icon "github" -}}
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                  <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                                </svg>
+                              {{- else if eq .icon "cnb" -}}
+                                <!-- ☁️ CNB「云原生构建」官方 SVG 图标 -->
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6zm4 4h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                  <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                                  <path d="M12 6v2M12 16v2M6 12h2M16 12h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                              {{- else if eq .icon "gitee" -}}
+                                <!-- ☁️ CNB「云原生构建」官方 SVG 图标 -->
+                                <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
+                                  <g fill="none">
+                                    <path d="M11.5286 1.87149C11.5769 1.73005 11.5356 1.5733 11.4233 1.47452C11.0472 1.14247 10.0965 0.443125 8.66911 0.339708C7.07054 0.223769 6.08089 0.652279 5.58096 0.969951C5.36531 1.10676 5.35326 1.41748 5.55499 1.57422L9.62723 4.73936C9.98617 5.01807 10.5125 4.8604 10.6591 4.43003L11.5286 1.87149Z" fill="currentColor"/>
+                                    <path d="M1.49017 11.2664C1.32368 11.3781 1.24855 11.584 1.30235 11.7774C1.45724 12.3339 1.91868 13.4919 3.22833 14.5456C4.53797 15.5992 6.08738 15.7128 6.74962 15.6966C6.94764 15.692 7.12016 15.5617 7.17998 15.3724L9.79046 7.11064C9.97875 6.51425 9.31048 6.01386 8.79154 6.3626L1.49017 11.2664Z" fill="currentColor"/>
+                                    <path d="M3.39813 2.54827C3.27013 2.49773 3.12683 2.50607 3.00579 2.57193C2.52256 2.83488 1.28526 3.64506 0.647135 5.30947C0.154627 6.59222 0.328071 8.01085 0.463488 8.70463C0.508009 8.9314 0.747306 9.06218 0.962489 8.97824L8.79485 5.92024C9.35414 5.70181 9.35646 4.91111 8.7981 4.6899L3.39813 2.54827Z" fill="currentColor"/>
+                                    <path d="M15.0167 8.46843C15.243 8.62194 15.5528 8.48652 15.5922 8.21569C15.6961 7.49872 15.7861 6.25076 15.371 5.30933C14.8177 4.05487 13.8786 3.28133 13.433 2.9669C13.292 2.86766 13.1019 2.87786 12.9725 2.99241L10.9959 4.74541C10.6732 5.03154 10.7066 5.54492 11.0636 5.78746L15.0167 8.46936V8.46843Z" fill="currentColor"/>
+                                    <path d="M9.49413 15.1604C9.47372 15.3937 9.67128 15.5866 9.90409 15.5616C10.6531 15.4813 12.1918 15.1841 13.3447 14.0827C14.467 13.0109 14.832 11.7384 14.9382 11.2319C14.9669 11.0951 14.9326 10.9528 14.8445 10.8442L11.3886 6.57909C11.0143 6.11719 10.2681 6.34535 10.2162 6.93757L9.49366 15.1604H9.49413Z" fill="currentColor"/>
+                                  </g>
+                                </svg>
+                              {{- end -}}
+                            {{- end -}}
+                          </a>
+                        {{- end -}}
+                      {{- end -}}
+                    </div>
+                  </div>
+                  {{/* ⚙️ 配置中心（仅开发环境） */}}
+                  {{ if hugo.IsServer }}
+                  <div class="more-item settings-item">
+                    <span class="item-label">后台配置中心</span>
+                    <a href="#" onclick="openAdminCenter(); return false;" class="settings-link" title="配置中心">
+                      <svg class="settings-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                      </svg>
+                    </a>
+                  </div>
+                  {{ end }}
+                </div>
+              </div>
+            </div>
+
+            {{/* 🌗 主题切换 - 桌面端显示 */}}
             <div class="VPNavBarAppearance appearance">
               <button class="VPSwitch VPSwitchAppearance" id="theme-toggle" title="切换深色模式" type="button" role="switch" aria-label="切换深色模式" aria-checked="false">
                 <span class="check">
@@ -155,7 +235,7 @@
               </button>
             </div>
 
-            {{/* 社交链接 */}}
+            {{/* 🔗 社交链接 - 桌面端显示 */}}
             <div class="VPSocialLinks VPNavBarSocialLinks social-links">
               {{- with .Site.Params.socialLinks -}}
                 {{- range . -}}

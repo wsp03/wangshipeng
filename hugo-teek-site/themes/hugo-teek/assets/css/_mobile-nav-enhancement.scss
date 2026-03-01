@@ -3,8 +3,8 @@
 // Mobile Navigation Enhancement
 // ========================================
 
-@media (max-width: 768px) {
-  
+@media (max-width: 1146px) {
+
   // ========================================
   // 导航抽屉优化
   // ========================================
@@ -90,7 +90,9 @@
       background: var(--vp-c-bg-soft);
       border-color: var(--vp-c-divider);
       transform: translateX(4px);
-      
+      /* 🌆 暗色模式下确保文字清晰可见 */
+      color: var(--vp-c-text-1);
+
       .item-icon {
         opacity: 1;
         transform: scale(1.1);
@@ -163,7 +165,9 @@
       &:hover {
         background: var(--vp-c-bg-soft);
         border-color: var(--vp-c-divider);
-        
+        /* 🌆 暗色模式下确保文字清晰可见 */
+        color: var(--vp-c-text-1);
+
         .toggle-arrow {
           opacity: 1;
         }
@@ -250,7 +254,7 @@
 // ========================================
 // 遮罩层优化
 // ========================================
-@media (max-width: 768px) {
+@media (max-width: 1146px) {
   .mobile-nav-overlay {
     position: fixed;
     top: 0;
@@ -263,10 +267,10 @@
     z-index: 998;
     opacity: 0;
     visibility: hidden;
-    transition: 
+    transition:
       opacity 0.25s ease,
       visibility 0.25s ease;
-    
+
     &.open {
       opacity: 1;
       visibility: visible;
@@ -277,14 +281,14 @@
 // ========================================
 // 暗色模式适配
 // ========================================
-@media (max-width: 768px) {
+@media (max-width: 1146px) {
   .dark {
     .mobile-nav-drawer {
-      box-shadow: 
+      box-shadow:
         -8px 0 32px rgba(0, 0, 0, 0.3),
         -2px 0 8px rgba(0, 0, 0, 0.2);
     }
-    
+
     .mobile-nav-overlay {
       background: rgba(0, 0, 0, 0.6);
     }
@@ -294,13 +298,13 @@
 // ========================================
 // 动画性能优化
 // ========================================
-@media (max-width: 768px) {
+@media (max-width: 1146px) {
   .mobile-nav-drawer,
   .mobile-nav-item,
   .mobile-nav-item-toggle {
     will-change: transform;
   }
-  
+
   // 减少动画的用户偏好
   @media (prefers-reduced-motion: reduce) {
     .mobile-nav-drawer,

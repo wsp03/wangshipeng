@@ -60,7 +60,8 @@
 {{ $themeJs := resources.Get "js/theme-toggle.js" }}
 {{ if $themeJs }}
   {{ $themeJs = $themeJs | resources.Minify | resources.Fingerprint }}
-  <script defer src="{{ $themeJs.RelPermalink }}"></script>
+  <!-- 🎨 不使用 defer，确保在 body 创建后立即执行，避免主题闪烁 -->
+  <script src="{{ $themeJs.RelPermalink }}"></script>
 {{ end }}
 
 <!-- Mobile Navigation -->

@@ -6,17 +6,17 @@
 (function () {
   'use strict';
 
-  // 仅在移动端执行
+  // 仅在移动端执行（1146px 以下）
   document.addEventListener('DOMContentLoaded', function () {
-    if (window.innerWidth <= 960) {
+    if (window.innerWidth <= 1146) {
       initMobileToolbar();
       initMobileTocHighlight();
     }
 
     // 监听窗口大小变化
-    let isMobileInitialized = window.innerWidth <= 960;
+    let isMobileInitialized = window.innerWidth <= 1146;
     window.addEventListener('resize', function () {
-      const isMobile = window.innerWidth <= 960;
+      const isMobile = window.innerWidth <= 1146;
 
       if (isMobile && !isMobileInitialized) {
         initMobileToolbar();
@@ -427,7 +427,7 @@
 
   // 导出到全局，供 Swup/Pjax 调用
   window.initMobileToolbar = function() {
-    if (window.innerWidth <= 960) {
+    if (window.innerWidth <= 1146) {
       // 清除初始化标记，允许重新绑定事件到新的 DOM 元素
       // 这是因为 mobile-toc-drawer 在 pjax 替换区域内，会被替换为新元素
       const overlay = document.getElementById('mobile-toolbar-overlay');
