@@ -94,12 +94,77 @@
   }
 }
 
-@media (min-width: 960px) {
+/* 📱 中等屏幕优化 (960px - 1279px) - 平滑过渡区域 */
+@media (min-width: 960px) and (max-width: 1279px) {
   .VPContent {
     &.has-sidebar {
       margin: var(--vp-layout-top-height, 0px) 0 0;
-      // 移除 padding-left，让容器贴近左侧边框
-      // padding-left: var(--vp-sidebar-width);
+    }
+
+    .VPDoc {
+      padding: 32px 24px 0;
+
+      &.has-sidebar {
+        padding: 0;
+
+        .container {
+          display: flex;
+          flex-direction: row;
+          padding: 24px 0 48px 0;
+        }
+
+        /* 💡 左侧边栏：固定宽度 */
+        .VPSidebar {
+          position: relative;
+          width: 240px;
+          flex: 0 0 240px;
+          padding: 20px 16px 32px 20px;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          box-shadow: none;
+          background-color: var(--vp-sidebar-bg-color);
+        }
+
+        /* 💡 中间内容区：自适应 */
+        .content {
+          flex: 1 1 auto;
+          min-width: 0;
+          margin-left: 16px;
+          padding: 0 24px 64px;
+
+          .content-container {
+            max-width: 100%;
+            padding: 24px;
+          }
+        }
+
+        /* 💡 右侧 TOC：隐藏（中等屏幕不显示） */
+        .aside {
+          display: none;
+        }
+      }
+
+      &:not(.has-sidebar) {
+        .container {
+          display: flex;
+          justify-content: center;
+          max-width: 992px;
+        }
+
+        .content {
+          max-width: 752px;
+        }
+      }
+    }
+  }
+}
+
+/* 🖥️ 大屏幕 (1280px+) */
+@media (min-width: 1280px) {
+  .VPContent {
+    &.has-sidebar {
+      margin: var(--vp-layout-top-height, 0px) 0 0;
     }
 
     .VPDoc {

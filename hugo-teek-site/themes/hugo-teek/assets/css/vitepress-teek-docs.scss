@@ -1876,11 +1876,81 @@ body.sidebar-collapsed {
   background: linear-gradient(120deg, #fbbf24, #f97316);
 }
 
-/* 响应式优化 */
-@media (max-width: 1440px) {
+/* 📱 中等屏幕优化 (960px - 1279px) - 平滑过渡 */
+@media (min-width: 960px) and (max-width: 1279px) {
   .VPDoc.has-sidebar .container {
-    // 移除左右 padding，只保留上下边距
-    padding: 32px 0 72px 0;  // 使用 确保覆盖
+    padding: 24px 16px 48px 16px;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .VPDoc.has-sidebar .container > .VPSidebar {
+    position: relative;
+    width: 240px;
+    flex: 0 0 240px;
+    min-width: 200px;
+    max-width: 280px;
+    padding: 20px 16px 32px 16px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    background-color: var(--vp-sidebar-bg-color);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .VPDoc.has-sidebar .container > .content {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: 16px;
+    padding: 0 20px 64px;
+    overflow: hidden;
+
+    .content-container {
+      max-width: 100%;
+      width: 100%;
+      padding: 24px;
+      margin: 0;
+    }
+  }
+
+  /* 💡 中等屏幕隐藏右侧 TOC */
+  .VPDoc.has-sidebar .container .aside {
+    display: none;
+  }
+}
+
+/* 🖥️ 大屏幕优化 (1280px - 1439px) */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .VPDoc.has-sidebar .container {
+    padding: 24px 0 60px 0;
+  }
+
+  .VPDoc.has-sidebar .container > .VPSidebar {
+    width: 260px;
+    flex: 0 0 260px;
+    left: 0;
+  }
+
+  .VPDoc.has-sidebar .container > .content {
+    margin-left: 20px;
+  }
+
+  .VPDoc.has-sidebar .container > .content .content-container {
+    max-width: 100%;
+  }
+
+  .VPSidebar {
+    padding: 20px 10px 32px 12px;
+  }
+}
+
+/* 🖥️ 超大屏幕 (1440px+) */
+@media (min-width: 1440px) {
+  .VPDoc.has-sidebar .container {
+    padding: 32px 0 72px 0;
   }
 
   .VPDoc.has-sidebar .container > .VPSidebar {
@@ -1889,35 +1959,11 @@ body.sidebar-collapsed {
   }
 
   .VPDoc.has-sidebar .container > .content {
-    margin-left: 20px;  // 与侧边栏的间距
+    margin-left: 20px;
   }
 
   .VPDoc.has-sidebar .container > .content .content-container {
-    max-width: 100%;  // 充分利用可用空间
-  }
-}
-
-@media (max-width: 1280px) {
-  .VPDoc.has-sidebar .container {
-    // 移除左右 padding，只保留上下边距
-    padding: 24px 0 60px 0;  // 使用 确保覆盖
-  }
-
-  .VPDoc.has-sidebar .container > .VPSidebar {
-    width: 260px;
-    left: 0;
-  }
-
-  .VPDoc.has-sidebar .container > .content {
-    margin-left: 20px;  // 与侧边栏的间距
-  }
-
-  .VPDoc.has-sidebar .container > .content .content-container {
-    max-width: 100%;  // 充分利用可用空间
-  }
-
-  .VPSidebar {
-    padding: 20px 10px 32px 12px;
+    max-width: 100%;
   }
 }
 
