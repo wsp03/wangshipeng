@@ -585,6 +585,11 @@
         return;
       }
 
+      /* 跳过 code-group 内部的代码块（由标签页统一显示图标） */
+      if (block.closest('.vp-code-group')) {
+        return;
+      }
+
       /* 标记为已处理 */
       block.setAttribute('data-icon-initialized', 'true');
 

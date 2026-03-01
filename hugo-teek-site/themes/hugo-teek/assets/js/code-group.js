@@ -25,6 +25,19 @@
         return;
       }
 
+      // 为标签添加语言图标
+      const tabLabels = group.querySelectorAll('.tab-label');
+      tabLabels.forEach(label => {
+        const lang = label.dataset.lang;
+        const iconSpan = label.querySelector('.tab-icon');
+        if (lang && iconSpan && window.CodeLanguageIcons) {
+          const iconSvg = window.CodeLanguageIcons.getIcon(lang);
+          if (iconSvg) {
+            iconSpan.innerHTML = iconSvg;
+          }
+        }
+      });
+
       // 初始化：确保第一个代码块显示，其他隐藏
       blocks.forEach((block, i) => {
         block.style.display = i === 0 ? 'block' : 'none';

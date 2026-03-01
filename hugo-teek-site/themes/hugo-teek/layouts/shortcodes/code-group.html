@@ -1,12 +1,16 @@
 {{- $labels := split (.Get "labels") "|" -}}
+{{- $langs := split (.Get "langs") "|" -}}
 {{- $id := printf "cg-%d" (now.UnixNano) -}}
 
 <div class="vp-code-group" id="{{ $id }}" data-labels="{{ .Get "labels" }}">
   <div class="tabs">
     {{- range $i, $label := $labels -}}
+    {{- $lang := index $langs $i | default "" -}}
     <input type="radio" name="{{ $id }}" id="{{ $id }}-tab-{{ $i }}" class="tab-input"
            {{ if eq $i 0 }}checked{{ end }}>
-    <label for="{{ $id }}-tab-{{ $i }}" class="tab-label">{{ $label }}</label>
+    <label for="{{ $id }}-tab-{{ $i }}" class="tab-label" data-lang="{{ $lang }}">
+      <span class="tab-icon"></span>{{ $label }}
+    </label>
     {{- end -}}
   </div>
   <div class="blocks">
