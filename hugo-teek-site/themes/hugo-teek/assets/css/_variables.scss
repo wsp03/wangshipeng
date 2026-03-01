@@ -63,6 +63,10 @@
 
   /* 📱 移动端 aside 卡片描边色 ☀️ */
   --mobile-aside-border-color: rgba(14, 116, 144, 0.25); /* ◀️ 半透明蓝色描边 */
+
+  /* 🎨 主题切换过渡动画时长变量 */
+  --theme-transition-duration: 0.15s;
+  --theme-transition-timing: ease-out;
 }
 
 // Dark mode colors - Balanced Cyberpunk
@@ -127,4 +131,8 @@
 
   /* 📱 移动端 aside 卡片描边色 🌆 */
   --mobile-aside-border-color: rgba(168, 85, 247, 0.35); /* ◀️ 半透明紫色描边 */
+
+  /* 🎨 主题切换过渡动画时长变量 - 继承自根变量 */
+  --theme-transition-duration: 0.15s;
+  --theme-transition-timing: ease-out;
 }

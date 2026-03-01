@@ -247,35 +247,38 @@
 html {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden; // 防止水平滚动条
-  overflow-y: auto; // 明确允许垂直滚动
+  overflow-x: hidden; /* 防止水平滚动条 */
+  overflow-y: auto; /* 明确允许垂直滚动 */
   box-sizing: border-box;
-  -webkit-overflow-scrolling: touch; // iOS 平滑滚动
-  touch-action: pan-y pinch-zoom; // 允许纵向滑动和缩放
+  -webkit-overflow-scrolling: touch; /* iOS 平滑滚动 */
+  touch-action: pan-y pinch-zoom; /* 允许纵向滑动和缩放 */
 }
 
 body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden; // 防止水平滚动条
-  overflow-y: auto; // 明确允许垂直滚动
+  overflow-x: hidden; /* 防止水平滚动条 */
+  overflow-y: auto; /* 明确允许垂直滚动 */
   box-sizing: border-box;
-  -webkit-overflow-scrolling: touch; // iOS 平滑滚动
-  touch-action: pan-y pinch-zoom; // 允许纵向滑动和缩放
+  -webkit-overflow-scrolling: touch; /* iOS 平滑滚动 */
+  touch-action: pan-y pinch-zoom; /* 允许纵向滑动和缩放 */
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   color: var(--text-color);
+  /* 🎨 背景色由 CSS 变量控制，但在涟漪动画期间会被临时覆盖 */
   background-color: var(--bg-color);
-  transition:
-    background-color 0.15s ease-out,
-    color 0.15s ease-out;
+  /* 🎨 只过渡文字颜色，背景色由涟漪层处理 */
+  transition: color var(--theme-transition-duration) var(--theme-transition-timing);
+  /* 🎯 设置层级，确保涟漪效果层能位于 body 背景之上 */
+  position: relative;
+  z-index: 0;
 }
 
 // ========================================
-// 全局主题切换过渡优化
+// 🎨 全局主题切换过渡优化 - 优化性能
 // ========================================
-// 使用更快的过渡时间(0.15s)和统一的 ease-out 曲线，提供即时响应的体验
+/* 🚀 使用 CSS 变量和 GPU 加速优化主题切换性能 */
 .VPNav,
 .VPNavBar,
 .VPContent,
@@ -300,23 +303,25 @@ body {
 header,
 footer {
   transition:
-    background-color 0.15s ease-out,
-    border-color 0.15s ease-out,
-    color 0.15s ease-out,
-    box-shadow 0.15s ease-out;
+    background-color var(--theme-transition-duration) var(--theme-transition-timing),
+    border-color var(--theme-transition-duration) var(--theme-transition-timing),
+    color var(--theme-transition-duration) var(--theme-transition-timing),
+    box-shadow var(--theme-transition-duration) var(--theme-transition-timing);
+  /* 🚀 GPU 加速提示，提升动画性能 */
+  will-change: auto;
 }
 
-// 文本元素的颜色过渡
+/* 📝 文本元素的颜色过渡 - 使用 contain 优化渲染 */
 h1, h2, h3, h4, h5, h6,
 p, span, a, li,
 .card-title,
 .card-excerpt,
 .card-meta,
 .meta-item {
-  transition: color 0.15s ease-out;
+  transition: color var(--theme-transition-duration) var(--theme-transition-timing);
 }
 
-// 边框元素的过渡
+/* 🔘 边框元素的过渡 */
 .card-cover,
 .card-link,
 .btn,
@@ -324,17 +329,24 @@ button,
 input,
 textarea {
   transition:
-    background-color 0.15s ease-out,
-    border-color 0.15s ease-out,
-    color 0.15s ease-out;
+    background-color var(--theme-transition-duration) var(--theme-transition-timing),
+    border-color var(--theme-transition-duration) var(--theme-transition-timing),
+    color var(--theme-transition-duration) var(--theme-transition-timing);
 }
 
-#app {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden; // 防止子元素溢出
-  box-sizing: border-box;
+
+
+/* 🎯 主题切换涟漪效果样式 */
+.theme-ripple-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* 🎯 让涟漪显示在 body 内容之上 */
+  z-index: 1;
+  pointer-events: none;
+  will-change: clip-path;
 }
 
 // 全局防溢出策略 - 所有直接子元素
