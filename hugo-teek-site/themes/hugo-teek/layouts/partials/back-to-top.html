@@ -7,8 +7,53 @@
 </button>
 {{ end }}
 
+{{/* 📱 移动端文档工具按钮 - 仅在 960px-1279px 显示，且页面有TOC内容时才显示 */}}
+{{/* 🕊️ 白木开发 移动端文档工具 🔗https://gl.baimu.live/ */}}
+{{- with .TableOfContents }}
+  {{- if in . "<li" }}
+<div id="mobile-doc-tools" class="mobile-doc-tools">
+  {{/* 🔘 工具轮盘按钮 */}}
+  <button id="mobile-doc-tools-btn" class="mobile-doc-tools-btn" aria-label="文档工具" title="文档工具">
+    {{/* 📖 打开的书本图标 */}}
+    <svg class="tools-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+    </svg>
+  </button>
+
+  {{/* 🎯 工具轮盘菜单 */}}
+  <div class="mobile-doc-tools-menu" id="mobile-doc-tools-menu">
+    {{/* 📑 本页导航按钮 */}}
+    <button id="mobile-toc-btn" class="mobile-tool-btn mobile-tool-toc" aria-label="本页导航">
+      <svg class="tool-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="8" y1="6" x2="21" y2="6"></line>
+        <line x1="8" y1="12" x2="21" y2="12"></line>
+        <line x1="8" y1="18" x2="21" y2="18"></line>
+        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+      </svg>
+      <span class="tool-label">本页导航</span>
+    </button>
+
+    {{/* 🔗 分享本文按钮 */}}
+    <button id="mobile-share-btn" class="mobile-tool-btn mobile-tool-share" aria-label="分享本文" data-share-url="{{ $.Permalink }}">
+      <svg class="tool-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+      <span class="tool-label">分享本文</span>
+    </button>
+  </div>
+</div>
+  {{- end }}
+{{- end }}
+
 {{/* 🚀 火箭导航轮盘组件 - 包含回到顶部和前往底部功能*/}}
-{{/* 🕊️ 白木开发 火箭导航轮盘功能 🔗https://gl.baimu.live/  */}}
+{{/* 🕊️ 白木开发 火箭导航轮盘功能 🔗https://gl.baimu.live/ */}}
 <div id="rocket-wheel" class="rocket-wheel">
   {{/* 轮盘菜单 */}}
   <div class="rocket-wheel-menu">

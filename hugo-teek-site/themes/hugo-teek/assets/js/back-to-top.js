@@ -261,3 +261,210 @@
     updateCommentBtnVisibility();
   }
 })();
+
+/* 📱 移动端文档工具功能 - 960px-1279px 断点专用 */
+/* 🕊️ 白木开发 移动端文档工具 🔗https://gl.baimu.live/ */
+(function() {
+  const mobileDocTools = document.getElementById('mobile-doc-tools');
+  const mobileDocToolsBtn = document.getElementById('mobile-doc-tools-btn');
+  const mobileDocToolsMenu = document.getElementById('mobile-doc-tools-menu');
+  const mobileTocBtn = document.getElementById('mobile-toc-btn');
+  const mobileShareBtn = document.getElementById('mobile-share-btn');
+
+  /* ◀️ 检查必要元素是否存在（页面无TOC时不会渲染） */
+  if (!mobileDocTools || !mobileDocToolsBtn || !mobileDocToolsMenu) {
+    return;
+  }
+
+  let isToolsMenuOpen = false;
+
+  /* 🎯 切换工具菜单显示状态 */
+  function toggleToolsMenu() {
+    if (isToolsMenuOpen) {
+      closeToolsMenu();
+    } else {
+      openToolsMenu();
+    }
+  }
+
+  /* 📂 打开工具菜单 */
+  function openToolsMenu() {
+    isToolsMenuOpen = true;
+    mobileDocTools.classList.add('tools-menu-open');
+    mobileDocToolsBtn.setAttribute('aria-label', '关闭工具菜单');
+    mobileDocToolsBtn.setAttribute('title', '关闭工具菜单');
+  }
+
+  /* 📁 关闭工具菜单 */
+  function closeToolsMenu() {
+    isToolsMenuOpen = false;
+    mobileDocTools.classList.remove('tools-menu-open');
+    mobileDocToolsBtn.setAttribute('aria-label', '文档工具');
+    mobileDocToolsBtn.setAttribute('title', '文档工具');
+  }
+
+  /* 📑 打开本页导航抽屉 */
+  function openTocDrawer() {
+    closeToolsMenu();
+
+    /* ◀️ 查找移动端 TOC 抽屉 */
+    const tocDrawer = document.getElementById('mobile-toc-drawer');
+    if (tocDrawer) {
+      tocDrawer.classList.add('is-open');
+      document.body.style.overflow = 'hidden'; /* ◀️ 禁止背景滚动 */
+
+      /* ◀️ 绑定关闭按钮事件 */
+      const tocCloseBtn = document.getElementById('mobile-toc-close');
+      if (tocCloseBtn && !tocCloseBtn.dataset.eventBound) {
+        tocCloseBtn.dataset.eventBound = 'true';
+        tocCloseBtn.addEventListener('click', closeTocDrawer);
+      }
+
+      /* ◀️ 绑定 TOC 链接点击事件 */
+      const tocLinks = tocDrawer.querySelectorAll('.mobile-toc-link');
+      tocLinks.forEach(function (link) {
+        if (!link.dataset.eventBound) {
+          link.dataset.eventBound = 'true';
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const hash = decodeURIComponent(link.getAttribute('href') || '').replace(/^#/, '');
+            if (!hash) return;
+
+            const heading = document.getElementById(hash);
+            if (heading) {
+              closeTocDrawer();
+
+              /* ◀️ 延迟滚动到目标位置 */
+              setTimeout(function () {
+                const navHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--vp-nav-height')) || 64;
+                const offset = navHeight + 20;
+                const targetPosition = heading.getBoundingClientRect().top + window.pageYOffset - offset;
+
+                window.scrollTo({
+                  top: targetPosition,
+                  behavior: 'smooth'
+                });
+
+                history.replaceState(null, '', '#' + hash);
+              }, 300);
+            }
+          });
+        }
+      });
+    } else {
+      /* ◀️ 如果没有找到抽屉，显示提示 */
+      showNotification('本页暂无导航内容', 'info');
+    }
+  }
+
+  /* 📁 关闭本页导航抽屉 */
+  function closeTocDrawer() {
+    const tocDrawer = document.getElementById('mobile-toc-drawer');
+    if (tocDrawer) {
+      tocDrawer.classList.remove('is-open');
+      document.body.style.overflow = ''; /* ◀️ 恢复背景滚动 */
+    }
+  }
+
+  /* 🔗 分享本文功能 */
+  function shareArticle() {
+    closeToolsMenu();
+
+    /* ◀️ 获取分享链接 */
+    const shareUrl = mobileShareBtn ? mobileShareBtn.getAttribute('data-share-url') : window.location.href;
+
+    if (!shareUrl) {
+      /* ◀️ 使用桌面端横幅提示 */
+      if (typeof showCopyBanner === 'function') {
+        showCopyBanner('分享链接获取失败，请手动复制');
+      }
+      return;
+    }
+
+    /* ◀️ 复制到剪贴板 */
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        /* ◀️ 使用桌面端横幅提示 */
+        if (typeof showCopyBanner === 'function') {
+          showCopyBanner('链接已复制到剪贴板，去分享吧！');
+        }
+      }).catch(() => {
+        /* ◀️ 降级方案 */
+        fallbackCopyText(shareUrl);
+      });
+    } else {
+      /* ◀️ 降级方案 */
+      fallbackCopyText(shareUrl);
+    }
+  }
+
+  /* 📋 降级复制方案 */
+  function fallbackCopyText(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    try {
+      document.execCommand('copy');
+      /* ◀️ 使用桌面端横幅提示 */
+      if (typeof showCopyBanner === 'function') {
+        showCopyBanner('链接已复制到剪贴板，去分享吧！');
+      }
+    } catch (err) {
+      /* ◀️ 使用桌面端横幅提示 */
+      if (typeof showCopyBanner === 'function') {
+        showCopyBanner('复制失败，请手动复制链接');
+      }
+    }
+
+    document.body.removeChild(textarea);
+  }
+
+  /* 🖱️ 事件监听器 */
+  mobileDocToolsBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    toggleToolsMenu();
+  });
+
+  /* 📑 本页导航按钮 */
+  if (mobileTocBtn) {
+    mobileTocBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openTocDrawer();
+    });
+  }
+
+  /* 🔗 分享按钮 */
+  if (mobileShareBtn) {
+    mobileShareBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      shareArticle();
+    });
+  }
+
+  /* 🌐 点击页面其他地方关闭菜单 */
+  document.addEventListener('click', function(e) {
+    if (isToolsMenuOpen && !mobileDocTools.contains(e.target)) {
+      closeToolsMenu();
+    }
+  });
+
+  /* ⌨️ 按ESC键关闭菜单或抽屉 */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      if (isToolsMenuOpen) {
+        closeToolsMenu();
+      }
+      /* ◀️ 同时检查并关闭 TOC 抽屉 */
+      const tocDrawer = document.getElementById('mobile-toc-drawer');
+      if (tocDrawer && tocDrawer.classList.contains('is-open')) {
+        closeTocDrawer();
+      }
+    }
+  });
+
+  console.log('[移动端文档工具] 初始化成功');
+})();

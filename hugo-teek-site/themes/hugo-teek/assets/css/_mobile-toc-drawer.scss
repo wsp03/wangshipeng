@@ -4,7 +4,7 @@
 // ========================================
 
 .mobile-toc-drawer {
-  // 仅在移动端显示
+  // 仅在移动端和 960px-1279px 断点显示
   display: none;
 
   @media (max-width: 960px) {
@@ -17,6 +17,31 @@
     max-width: 320px; // 最大宽度
     z-index: 951;
     pointer-events: none;
+  }
+
+  /* 📱 960px-1279px 断点也显示抽屉 */
+  @media (min-width: 960px) and (max-width: 1279px) {
+    display: block;
+    position: fixed;
+    top: var(--vp-nav-height, 64px);
+    right: 0;
+    bottom: 0;
+    width: 320px;
+    max-width: 85%;
+    z-index: 951;
+    pointer-events: none;
+
+    /* ◀️ 使用 is-open 类控制显示 */
+    &.is-open {
+      pointer-events: auto;
+
+      .mobile-toc-drawer__container {
+        transform: translate3d(0, 0, 0);
+        -webkit-transform: translate3d(0, 0, 0);
+        box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12),
+                    -2px 0 8px rgba(0, 0, 0, 0.08);
+      }
+    }
   }
 }
 
