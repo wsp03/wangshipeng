@@ -3,16 +3,19 @@
 // 支持代码块标签页切换
 // ========================================
 
+/* code-group */
 .vp-code-group {
   margin: 16px 0;
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--vp-code-block-bg, #1e1e1e);
-  border: 1px solid var(--vp-code-block-border, rgba(128, 128, 128, 0.2));
+  border-radius: 12px !important; /* code-group 圆角样式 - 使用 !important 确保不被覆盖 */
+  overflow: hidden !important;
+  background: transparent; /* 去掉容器背景色，让内部代码块控制背景 */
+  /* border: 1px solid var(--vp-code-block-border, rgba(128, 128, 128, 0.2)); */ /* 去掉描边边框 */
 
   // 标签栏
   .tabs {
     display: flex;
+    align-items: center; /* 垂直居中对齐 */
+    height: 50px; /* 固定标签栏高度 */
     background: var(--vp-code-tab-bg, #1a1a1a);
     border-bottom: 1px solid var(--vp-code-tab-divider, rgba(128, 128, 128, 0.3));
     overflow-x: auto;
@@ -36,8 +39,8 @@
     .tab-label {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
+      gap: 4px; /* 图标和文字间距 */
+      padding: 4px 8px; /* 标签之间的边距 */
       cursor: pointer;
       color: var(--vp-code-tab-text-color, rgba(255, 255, 255, 0.5));
       font-size: 13px;
@@ -49,8 +52,8 @@
       flex-shrink: 0;
 
       .tab-icon {
-        width: 16px;
-        height: 16px;
+        width: 18px; /* 图标大小 */
+        height: 18px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -104,6 +107,7 @@
       // 代码块内部样式调整
       pre {
         margin: 0;
+        padding: 8px 0 16px 0 !important; /* 减小顶部间距 */
         border-radius: 0;
         border: none;
       }
@@ -137,7 +141,18 @@
 }
 
 // ========================================
-// 亮色主题支持
+// 🌆 暗色模式标签栏样式 - 与代码块保持一致
+// ========================================
+.dark-mode .vp-code-group,
+.vp-code-group {
+  --vp-code-tab-bg: #1a2332; /* 暗色模式标签栏背景与代码块一致 */
+  --vp-code-tab-text-color: rgba(100, 181, 246, 0.8); /* 未选中时标题文本色为半透明蓝色 */
+  --vp-code-tab-hover-text-color: rgba(100, 181, 246, 0.95); /* 悬停时文本颜色 */
+  --vp-code-tab-active-text-color: #ffffff; /* 暗色模式选中文本颜色 - 纯白色 */
+}
+
+// ========================================
+// ☀️ 亮色主题支持
 // ========================================
 :root:not(.dark-mode) {
   .vp-code-group {
@@ -158,12 +173,20 @@
 @media (max-width: 768px) {
   .vp-code-group {
     margin: 12px 0;
-    border-radius: 6px;
+    border-radius: 10px !important; /* 移动端 code-group 圆角样式 - 使用 !important 确保不被覆盖 */
 
     .tabs {
+      height: 28px; /* 移动端固定标签栏高度 */
+
       .tab-label {
-        padding: 8px 12px;
-        font-size: 12px;
+        padding: 2px 6px; /* 移动端标签之间边距 */
+        font-size: 11px; /* 移动端字体大小 */
+        gap: 3px; /* 移动端的间距 */
+
+        .tab-icon {
+          width: 16px; /* 移动端图标大小 */
+          height: 16px;
+        }
       }
     }
   }
