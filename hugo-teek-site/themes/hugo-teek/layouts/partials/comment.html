@@ -80,4 +80,71 @@
   }
 </style>
 {{ end }}
+
+<!-- 🎖️ 评论区输入框勋章浮动标签交互脚本 -->
+<script>
+  (function() {
+    /* 🔗 初始化输入框勋章交互 */
+    function initInputBadgeInteraction() {
+      const metaInputs = document.querySelectorAll('.tk-meta-input .el-input__inner');
+
+      metaInputs.forEach(function(input) {
+        const parent = input.closest('.el-input');
+
+        /* 🎯 检查输入框是否有内容 */
+        function checkInputValue() {
+          if (input.value && input.value.trim() !== '') {
+            parent.classList.add('has-value');
+            input.classList.add('tk-has-value');
+          } else {
+            parent.classList.remove('has-value');
+            input.classList.remove('tk-has-value');
+          }
+        }
+
+        /* 🎯 聚焦时添加 is-focus 类 */
+        function onFocus() {
+          parent.classList.add('is-focus');
+          checkInputValue();
+        }
+
+        /* 🎯 失焦时移除 is-focus 类 */
+        function onBlur() {
+          parent.classList.remove('is-focus');
+          checkInputValue();
+        }
+
+        /* 🎯 监听输入事件 */
+        input.addEventListener('input', checkInputValue);
+        input.addEventListener('focus', onFocus);
+        input.addEventListener('blur', onBlur);
+
+        /* 🎯 初始化时检查一次 */
+        checkInputValue();
+      });
+    }
+
+    /* 🔗 使用 MutationObserver 监听 Twikoo 动态加载 */
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.addedNodes.length > 0) {
+          setTimeout(initInputBadgeInteraction, 100);
+        }
+      });
+    });
+
+    /* 🎯 开始监听文档变化 */
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+
+    /* 🎯 DOM 加载完成后初始化 */
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initInputBadgeInteraction);
+    } else {
+      setTimeout(initInputBadgeInteraction, 500);
+    }
+  })();
+</script>
 {{ end }}
