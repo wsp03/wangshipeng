@@ -1,0 +1,15 @@
+{{- $labels := split (.Get "labels") "|" -}}
+{{- $id := printf "cg-%d" (now.UnixNano) -}}
+
+<div class="vp-code-group" id="{{ $id }}" data-labels="{{ .Get "labels" }}">
+  <div class="tabs">
+    {{- range $i, $label := $labels -}}
+    <input type="radio" name="{{ $id }}" id="{{ $id }}-tab-{{ $i }}" class="tab-input"
+           {{ if eq $i 0 }}checked{{ end }}>
+    <label for="{{ $id }}-tab-{{ $i }}" class="tab-label">{{ $label }}</label>
+    {{- end -}}
+  </div>
+  <div class="blocks">
+    {{ .Inner | markdownify }}
+  </div>
+</div>

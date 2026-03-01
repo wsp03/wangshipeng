@@ -1,0 +1,168 @@
+// ========================================
+// Code Group 样式（VitePress code-group 风格）
+// 支持代码块标签页切换
+// ========================================
+
+.vp-code-group {
+  margin: 16px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--vp-code-block-bg, #1e1e1e);
+  border: 1px solid var(--vp-code-block-border, rgba(128, 128, 128, 0.2));
+
+  // 标签栏
+  .tabs {
+    display: flex;
+    background: var(--vp-code-tab-bg, #1a1a1a);
+    border-bottom: 1px solid var(--vp-code-tab-divider, rgba(128, 128, 128, 0.3));
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // 隐藏 radio input
+    .tab-input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    // 标签样式
+    .tab-label {
+      padding: 10px 16px;
+      cursor: pointer;
+      color: var(--vp-code-tab-text-color, rgba(255, 255, 255, 0.5));
+      font-size: 13px;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      user-select: none;
+      flex-shrink: 0;
+
+      &:hover {
+        color: var(--vp-code-tab-hover-text-color, rgba(255, 255, 255, 0.75));
+        background: var(--vp-code-tab-hover-bg, rgba(255, 255, 255, 0.05));
+      }
+    }
+
+    // 选中状态
+    .tab-input:checked + .tab-label {
+      color: var(--vp-code-tab-active-text-color, #fff);
+      border-bottom-color: var(--vp-code-tab-active-bar-color, var(--vp-c-brand-1, #42b883));
+    }
+  }
+
+  // 代码块容器
+  .blocks {
+    position: relative;
+
+    // 所有代码块（Hugo 生成的 .highlight 容器）
+    > .highlight,
+    > div[class*="highlight"] {
+      display: none;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+
+      // 第一个代码块默认显示
+      &:nth-of-type(1) {
+        display: block;
+      }
+
+      // 代码块内部样式调整
+      pre {
+        margin: 0;
+        border-radius: 0;
+        border: none;
+      }
+    }
+
+    // 空行处理（markdownify 可能生成的 p 标签）
+    > p:empty {
+      display: none;
+    }
+  }
+}
+
+// ========================================
+// 动态显示控制（通过 JavaScript 添加 data-active 属性）
+// ========================================
+.vp-code-group[data-active] {
+  .blocks {
+    > .highlight,
+    > div[class*="highlight"] {
+      display: none;
+    }
+  }
+}
+
+// 通过 CSS 计数器实现（备用方案，如果 JS 失效）
+@for $i from 1 through 10 {
+  .vp-code-group .tabs .tab-input:nth-of-type(#{$i}):checked ~ .tab-input,
+  .vp-code-group .tabs .tab-input:nth-of-type(#{$i}):checked {
+    // 用于 JS 检测
+  }
+}
+
+// ========================================
+// 亮色主题支持
+// ========================================
+:root:not(.dark-mode) {
+  .vp-code-group {
+    --vp-code-tab-bg: #f6f8fa;
+    --vp-code-tab-divider: rgba(0, 0, 0, 0.1);
+    --vp-code-tab-text-color: rgba(0, 0, 0, 0.5);
+    --vp-code-tab-hover-text-color: rgba(0, 0, 0, 0.75);
+    --vp-code-tab-hover-bg: rgba(0, 0, 0, 0.05);
+    --vp-code-tab-active-text-color: #1a1a1a;
+    --vp-code-block-bg: #f6f8fa;
+    --vp-code-block-border: rgba(0, 0, 0, 0.1);
+  }
+}
+
+// ========================================
+// 响应式适配
+// ========================================
+@media (max-width: 768px) {
+  .vp-code-group {
+    margin: 12px 0;
+    border-radius: 6px;
+
+    .tabs {
+      .tab-label {
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+// ========================================
+// 与现有代码块样式集成
+// ========================================
+.vp-code-group {
+  // 确保代码块功能（复制按钮、折叠等）正常工作
+  .blocks {
+    .highlight,
+    div[class*="highlight"] {
+      // 继承主题代码块的工具栏样式
+      .copy-code-button,
+      .code-block-header,
+      .code-block-tools {
+        // 保持原有样式
+      }
+
+      // 代码块展开/折叠不受影响
+      &.collapsed,
+      &.expanded {
+        display: block; // 展开/折叠状态下仍显示当前选中的代码块
+      }
+    }
+  }
+}

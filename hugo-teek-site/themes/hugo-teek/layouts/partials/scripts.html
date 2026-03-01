@@ -85,6 +85,13 @@
   <script defer src="{{ $customBlockDetailsJs.RelPermalink }}"></script>
 {{ end }}
 
+<!-- Code Group (for ::: code-group syntax) -->
+{{ $codeGroupJs := resources.Get "js/code-group.js" }}
+{{ if $codeGroupJs }}
+  {{ $codeGroupJs = $codeGroupJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $codeGroupJs.RelPermalink }}"></script>
+{{ end }}
+
 {{ $titleConfig := .Site.Params.titleChange | default dict }}
 {{ if ne (default true $titleConfig.enabled) false }}
   {{ $titleChangeJs := resources.Get "js/title-change.js" }}
