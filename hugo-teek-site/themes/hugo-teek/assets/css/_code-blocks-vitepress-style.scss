@@ -508,15 +508,15 @@ div[class*="language-"] {
   }
 }
 
-// ========================================
-// 暗色模式特殊处理
-// ========================================
+/* ========================================
+   🌆 暗色模式特殊处理
+   ======================================== */
 .dark-mode {
   .vp-doc div[class*="language-"],
   .highlight,
   div[class*="language-"] {
-    background: #262727;  // 暗色模式保持深色背景 - 强制覆盖
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);  // 暗色模式使用更深的阴影
+    background: #1a2332;  /* ◀️ 使用深蓝灰色背景，与参考图一致 */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);  /* ◀️ 更深的阴影增加层次感 */
   }
 }
 
@@ -536,11 +536,12 @@ pre.chroma,
   background: #F4F1FF;
 }
 
+/* 🌆 暗色模式 Chroma 背景色 */
 .dark-mode .chroma,
 .dark-mode pre.chroma,
 .dark-mode .highlight > pre,
 .dark-mode .highlight > .chroma {
-  background: #262727;
+  background: #1a2332;  /* ◀️ 与代码块容器保持一致的深蓝灰色背景 */
 }
 
 // ========================================

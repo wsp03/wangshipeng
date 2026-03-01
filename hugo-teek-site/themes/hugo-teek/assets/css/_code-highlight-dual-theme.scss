@@ -90,91 +90,91 @@
   --code-line-number-border: rgba(0, 0, 0, 0.1);
 }
 
-// ========================================
-// 暗色主题 (VitePress Teek Dark)
-// ========================================
+/* ========================================
+   🌆 暗色主题 (VitePress Teek Dark)
+   ======================================== */
 .dark-mode {
-  // 背景和前景色（与 VitePress Teek 一致）
-  --code-bg: #262727;  // VitePress Teek 暗色背景
-  --code-fg: #d4d4d4;  // 暗色模式文本颜色
+  /* 背景和前景色 - 使用深蓝灰色调 */
+  --code-bg: #1a2332;  /* ◀️ 改为深蓝灰色背景，与参考图一致 */
+  --code-fg: #e2e8f0;  /* ◀️ 柔和的浅灰蓝色文本 */
 
-  // 关键字 - 更亮的蓝色
-  --code-keyword: #89ddff;
-  --code-keyword-constant: #89ddff;
-  --code-keyword-declaration: #89ddff;
-  --code-keyword-namespace: #ff5370;
-  --code-keyword-pseudo: #89ddff;
-  --code-keyword-reserved: #89ddff;
-  --code-keyword-type: #89ddff;
+  /* 关键字 - 使用亮粉色，更加醒目 */
+  --code-keyword: #f38ba8;       /* ◀️ 亮粉色关键字 */
+  --code-keyword-constant: #f38ba8;
+  --code-keyword-declaration: #f38ba8;
+  --code-keyword-namespace: #f38ba8;
+  --code-keyword-pseudo: #f38ba8;
+  --code-keyword-reserved: #f38ba8;
+  --code-keyword-type: #f9e2af;  /* ◀️ 类型使用温暖的黄色 */
 
-  // 名称 - 更亮的绿色
-  --code-name-attribute: #c3e88d;
-  --code-name-builtin: #d4d4d4;
-  --code-name-class: #ffcb6b;
-  --code-name-constant: #89ddff;
-  --code-name-decorator: #c3e88d;
-  --code-name-entity: #d4d4d4;
-  --code-name-exception: #c3e88d;
-  --code-name-function: #82aaff;
-  --code-name-label: #d4d4d4;
-  --code-name-namespace: #d4d4d4;
-  --code-name-other: #c3e88d;
-  --code-name-property: #d4d4d4;
-  --code-name-tag: #ff5370;
-  --code-name-variable: #d4d4d4;
+  /* 名称 - 使用柔和的青绿色和蓝色 */
+  --code-name-attribute: #89dceb;   /* ◀️ 青绿色属性 */
+  --code-name-builtin: #cdd6f4;     /* ◀️ 内置函数使用柔和白 */
+  --code-name-class: #f9e2af;       /* ◀️ 类名使用温暖黄色 */
+  --code-name-constant: #fab387;    /* ◀️ 常量使用橙色 */
+  --code-name-decorator: #89dceb;
+  --code-name-entity: #cdd6f4;
+  --code-name-exception: #f38ba8;   /* ◀️ 异常使用粉色 */
+  --code-name-function: #89b4fa;    /* ◀️ 函数使用天蓝色 */
+  --code-name-label: #cdd6f4;
+  --code-name-namespace: #cdd6f4;
+  --code-name-other: #89dceb;
+  --code-name-property: #cdd6f4;
+  --code-name-tag: #f38ba8;         /* ◀️ 标签使用粉色 */
+  --code-name-variable: #cba6f7;    /* ◀️ 变量使用薰衣草紫 */
 
-  // 字符串 - 更柔和的绿色
-  --code-string: #c3e88d;
-  --code-string-affix: #c3e88d;
-  --code-string-backtick: #c3e88d;
-  --code-string-char: #c3e88d;
-  --code-string-delimiter: #c3e88d;
-  --code-string-doc: #c3e88d;
-  --code-string-double: #c3e88d;
-  --code-string-escape: #c792ea;
-  --code-string-heredoc: #c3e88d;
-  --code-string-interpol: #c3e88d;
-  --code-string-other: #c3e88d;
-  --code-string-regex: #c3e88d;
-  --code-string-single: #c3e88d;
-  --code-string-symbol: #c3e88d;
+  /* 字符串 - 使用清新的绿色 */
+  --code-string: #a6e3a1;        /* ◀️ 清新的薄荷绿 */
+  --code-string-affix: #a6e3a1;
+  --code-string-backtick: #a6e3a1;
+  --code-string-char: #a6e3a1;
+  --code-string-delimiter: #a6e3a1;
+  --code-string-doc: #a6e3a1;
+  --code-string-double: #a6e3a1;
+  --code-string-escape: #f5c2e7; /* ◀️ 转义字符使用浅粉 */
+  --code-string-heredoc: #a6e3a1;
+  --code-string-interpol: #a6e3a1;
+  --code-string-other: #a6e3a1;
+  --code-string-regex: #f9e2af;  /* ◀️ 正则使用黄色 */
+  --code-string-single: #a6e3a1;
+  --code-string-symbol: #f9e2af;
 
-  // 数字 - 紫色
-  --code-number: #c792ea;
-  --code-number-bin: #c792ea;
-  --code-number-float: #c792ea;
-  --code-number-hex: #c792ea;
-  --code-number-integer: #c792ea;
-  --code-number-oct: #c792ea;
+  /* 数字 - 使用温暖的桃色 */
+  --code-number: #fab387;        /* ◀️ 温暖的桃色数字 */
+  --code-number-bin: #fab387;
+  --code-number-float: #fab387;
+  --code-number-hex: #fab387;
+  --code-number-integer: #fab387;
+  --code-number-oct: #fab387;
 
-  // 运算符 - 亮红色
-  --code-operator: #ff5370;
-  --code-operator-word: #ff5370;
+  /* 运算符 - 使用亮粉色 */
+  --code-operator: #f38ba8;
+  --code-operator-word: #f38ba8;
 
-  // 标点符号
-  --code-punctuation: #d4d4d4;
+  /* 标点符号 - 使用柔和灰 */
+  --code-punctuation: #9399b2;   /* ◀️ 柔和的灰色标点 */
 
-  // 注释 - 灰色
-  --code-comment: #676e95;
-  --code-comment-hashbang: #676e95;
-  --code-comment-multiline: #676e95;
-  --code-comment-single: #676e95;
-  --code-comment-special: #676e95;
-  --code-comment-preproc: #676e95;
-  --code-comment-preprocfile: #676e95;
+  /* 注释 - 使用柔和的灰紫色 */
+  --code-comment: #6c7086;       /* ◀️ 柔和的灰紫色注释 */
+  --code-comment-hashbang: #6c7086;
+  --code-comment-multiline: #6c7086;
+  --code-comment-single: #6c7086;
+  --code-comment-special: #6c7086;
+  --code-comment-preproc: #6c7086;
+  --code-comment-preprocfile: #6c7086;
 
-  // 通用
-  --code-generic-deleted: #ff5370;
-  --code-generic-inserted: #c3e88d;
-  --code-generic-subheading: #676e95;
+  /* 通用 */
+  --code-generic-deleted: #f38ba8;
+  --code-generic-inserted: #a6e3a1;
+  --code-generic-subheading: #6c7086;
 
-  // 错误
-  --code-error: #ff5370;
+  /* 错误 */
+  --code-error: #f38ba8;
 
-  // 行号和高亮
-  --code-line-number: rgba(255, 255, 255, 0.4);
-  --code-line-highlight: rgba(255, 255, 255, 0.12);
-  --code-line-number-border: rgba(255, 255, 255, 0.15);
+  /* 行号和高亮 */
+  --code-line-number: rgba(205, 214, 244, 0.4);      /* ◀️ 柔和的行号颜色 */
+  --code-line-highlight: rgba(137, 180, 250, 0.15);  /* ◀️ 淡蓝色高亮背景 */
+  --code-line-number-border: rgba(205, 214, 244, 0.15);
 }
 
 // ========================================
