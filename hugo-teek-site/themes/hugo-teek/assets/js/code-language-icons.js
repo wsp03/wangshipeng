@@ -616,6 +616,10 @@
       /* 不支持 IntersectionObserver，直接初始化 */
       codeBlocks.forEach((block) => {
         if (!block.hasAttribute('data-icon-initialized')) {
+          /* 跳过 code-group 内部的代码块（由标签页统一显示图标） */
+          if (block.closest('.vp-code-group')) {
+            return;
+          }
           addLanguageIcon(block);
           block.setAttribute('data-icon-initialized', 'true');
         }
@@ -629,6 +633,11 @@
           if (entry.isIntersecting) {
             const block = entry.target;
             if (!block.hasAttribute('data-icon-initialized')) {
+              /* 跳过 code-group 内部的代码块（由标签页统一显示图标） */
+              if (block.closest('.vp-code-group')) {
+                observer.unobserve(block);
+                return;
+              }
               addLanguageIcon(block);
               block.setAttribute('data-icon-initialized', 'true');
             }

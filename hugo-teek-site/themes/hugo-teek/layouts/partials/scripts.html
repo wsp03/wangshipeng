@@ -85,6 +85,13 @@
   <script defer src="{{ $customBlockDetailsJs.RelPermalink }}"></script>
 {{ end }}
 
+<!-- 🔤 代码语言图标（需要在 code-group 之前加载） -->
+{{ $codeLanguageIconsJs := resources.Get "js/code-language-icons.js" }}
+{{ if $codeLanguageIconsJs }}
+  {{ $codeLanguageIconsJs = $codeLanguageIconsJs | resources.Minify | resources.Fingerprint }}
+  <script defer src="{{ $codeLanguageIconsJs.RelPermalink }}"></script>
+{{ end }}
+
 <!-- Code Group (for ::: code-group syntax) -->
 {{ $codeGroupJs := resources.Get "js/code-group.js" }}
 {{ if $codeGroupJs }}
@@ -331,13 +338,6 @@
   {{ if $codeBlockVPJs }}
     {{ $codeBlockVPJs = $codeBlockVPJs | resources.Minify | resources.Fingerprint }}
     <script defer src="{{ $codeBlockVPJs.RelPermalink }}"></script>
-  {{ end }}
-
-  <!-- 🔤 代码语言图标（自动识别并显示代码块语言图标） -->
-  {{ $codeLanguageIconsJs := resources.Get "js/code-language-icons.js" }}
-  {{ if $codeLanguageIconsJs }}
-    {{ $codeLanguageIconsJs = $codeLanguageIconsJs | resources.Minify | resources.Fingerprint }}
-    <script defer src="{{ $codeLanguageIconsJs.RelPermalink }}"></script>
   {{ end }}
 
   <!-- 🎨 代码块底部滚动条指示器（当代码内容超宽时显示） -->

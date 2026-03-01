@@ -8,8 +8,8 @@
     {{- $lang := index $langs $i | default "" -}}
     <input type="radio" name="{{ $id }}" id="{{ $id }}-tab-{{ $i }}" class="tab-input"
            {{ if eq $i 0 }}checked{{ end }}>
-    <label for="{{ $id }}-tab-{{ $i }}" class="tab-label" data-lang="{{ $lang }}">
-      <span class="tab-icon"></span>{{ $label }}
+    <label for="{{ $id }}-tab-{{ $i }}" class="tab-label"{{ if $lang }} data-lang="{{ $lang }}"{{ end }}>
+      {{- if $lang }}<span class="tab-icon"></span>{{ end }}{{ $label }}
     </label>
     {{- end -}}
   </div>
