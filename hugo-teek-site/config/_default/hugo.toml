@@ -89,7 +89,7 @@ ignoreFiles = [
     [markup.goldmark.parser]
       autoHeadingID = true
       [markup.goldmark.parser.attribute]
-        block = false
+        block = true
         title = true
     [markup.goldmark.renderer]
       unsafe = true
