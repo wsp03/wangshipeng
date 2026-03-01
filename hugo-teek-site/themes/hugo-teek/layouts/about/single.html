@@ -10,10 +10,9 @@
   <section class="about-header">
     {{/* 左侧标签 */}}
     <div class="header-tags left">
-      <span class="tag">😏 说实话你挺好看的，但我没说实话</span>
-      <span class="tag">🔍 Ta只是喜欢你，又不是只喜欢你</span>
-      <span class="tag">🤖️ 学了八年机械舞，结果发现写的代码都带卡顿</span>
-      <span class="tag">🔨 野外boss遇真爱</span>
+      {{ range .Params.about.headerTags.left }}
+      <span class="tag">{{ . }}</span>
+      {{ end }}
     </div>
     
     {{/* 中间头像 - 使用与侧边栏相同的头像源 */}}
@@ -43,10 +42,9 @@
     
     {{/* 右侧标签 */}}
     <div class="header-tags right">
-      <span class="tag">🤝 上知天文地理，下知鸡毛蒜皮</span>
-      <span class="tag">🏃 拼尽全力终于没有力气</span>
-      <span class="tag">🪸 互联网海螺</span>
-      <span class="tag">💢 逃出了地球，没逃出SQL库</span>
+      {{ range .Params.about.headerTags.right }}
+      <span class="tag">{{ . }}</span>
+      {{ end }}
     </div>
   </section>
 
@@ -58,22 +56,21 @@
     {{/* 左侧渐变卡片 */}}
     <div class="intro-card gradient-card">
       <div class="card-content">
-        <p class="greeting">泥嚎，很高兴认识你👋</p>
-        <h2 class="name">我叫 {{ .Site.Params.author.name }}</h2>
-        <p class="role">是一名做空不了股票做空自己的人才</p>
+        <p class="greeting">{{ .Params.about.introCards.gradient.greeting }}</p>
+        <h2 class="name">我叫 {{ if .Params.about.introCards.gradient.name }}{{ .Params.about.introCards.gradient.name }}{{ else }}{{ .Site.Params.blogger.name }}{{ end }}</h2>
+        <p class="role">{{ .Params.about.introCards.gradient.role }}</p>
       </div>
     </div>
     
     {{/* 右侧文字卡片 */}}
     <div class="intro-card text-card">
       <div class="card-content">
-        <p class="label">追求</p>
-        <h3 class="title">源于<br>热爱而去创造</h3>
+        <p class="label">{{ .Params.about.introCards.text.label }}</p>
+        <h3 class="title">{{ .Params.about.introCards.text.title | safeHTML }}</h3>
         <div class="tags">
-          <span>bug制造机</span>
-          <span>往来穿梭，带走一部分bug</span>
-          <span>目标是造二维bug，打败每一个三维bug</span>
-          <span>提交要努力，Pr要开心</span>
+          {{ range .Params.about.introCards.text.tags }}
+          <span>{{ . }}</span>
+          {{ end }}
         </div>
       </div>
     </div>
@@ -238,45 +235,29 @@
     <div class="career-content">
       {{/* 时间线 */}}
       <div class="timeline">
+        {{ range .Params.about.career.timeline }}
         <div class="timeline-item">
-          <span class="dot blue"></span>
-          <span class="label">DLPU,产品设计专业</span>
+          <span class="dot {{ .dot }}"></span>
+          <span class="label">{{ .label }}</span>
         </div>
-        <div class="timeline-item">
-          <span class="dot red"></span>
-          <span class="label">ITSO,UI/产品经理</span>
-        </div>
+        {{ end }}
       </div>
       
       {{/* 公司 Logo 展示 */}}
       <div class="company-logos">
+        {{ range .Params.about.career.companies }}
         <div class="logo-item">
-          <span class="logo-icon">🏢</span>
-          <span class="logo-text">DLPU</span>
+          <span class="logo-icon">{{ .icon }}</span>
+          <span class="logo-text">{{ .name }}</span>
         </div>
-        <div class="logo-item">
-          <span class="logo-icon">💼</span>
-          <span class="logo-text">ITSO</span>
-        </div>
-        <div class="logo-item">
-          <span class="logo-icon">🌐</span>
-          <span class="logo-text">China Telecom</span>
-        </div>
-        <div class="logo-item">
-          <span class="logo-icon">🔷</span>
-          <span class="logo-text">HongHui</span>
-        </div>
-        <div class="logo-item">
-          <span class="logo-icon">📡</span>
-          <span class="logo-text">NEUSOFT</span>
-        </div>
+        {{ end }}
       </div>
       
       {{/* 时间轴 */}}
       <div class="time-bar">
-        <div class="time-mark">2015</div>
-        <div class="time-mark">2019</div>
-        <div class="time-mark">现在</div>
+        {{ range .Params.about.career.timeMarks }}
+        <div class="time-mark">{{ . }}</div>
+        {{ end }}
       </div>
     </div>
   </section>
@@ -288,14 +269,12 @@
       <span>心路历程</span>
     </h2>
     <div class="story-cards">
+      {{ range .Params.about.stories }}
       <div class="story-card">
-        <h3>恨？</h3>
-        <p>如果你讨厌一个人，你就把手机砸了，他就嘎了</p>
+        <h3>{{ .title }}</h3>
+        <p>{{ .content }}</p>
       </div>
-      <div class="story-card">
-        <h3>快乐这件事</h3>
-        <p>就像南方人看北方人看见大蟑螂的反应。北方人看南方人第一次看雪的反应</p>
-      </div>
+      {{ end }}
     </div>
   </section>
 
@@ -306,15 +285,15 @@
       <span>致谢</span>
     </h2>
     <div class="thanks-content">
-      <p class="thanks-desc">感谢打赏的人，因为你们，让我感受到创造博客这件事情能够给你们带来便利</p>
+      <p class="thanks-desc">{{ .Params.about.thanks.desc }}</p>
       <button class="reward-btn" onclick="showRewardModal()">
-        <span>☕ 打赏作者</span>
+        <span>{{ .Params.about.thanks.buttonText }}</span>
       </button>
     </div>
   </section>
 
   {{/* 💬 评论区 */}}
-  {{ if .Site.Params.comment.enabled }}
+  {{ if .Params.about.comments.enabled }}
   <section class="comments-section">
     <h2 class="section-title">
       <span class="icon">💬</span>
