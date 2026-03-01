@@ -457,7 +457,7 @@
       displayTitle = title.trim();
     } else if (lang) {
       /* 使用语言官方名称 */
-      displayTitle = languageDisplayNames[lang] || lang.toUpperCase();
+      displayTitle = languageDisplayNames[lang] || '代码';
     }
 
     /* 📝 添加标题元素 */
