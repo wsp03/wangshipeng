@@ -135,7 +135,7 @@ div[class*="language-"] {
     position: absolute;
     z-index: 3;
     top: calc(var(--tk-code-block-fold-height) / 2);
-    right: 12px;  /* ◀️ 调整靠右距离「从36px改为12px，让按钮更靠右边」 */
+    right: 40px;  /* 💕 调整位置「与折叠按钮并排，避免重叠」 */
     transform: translateY(-50%);
     width: 18px;
     height: 18px;
@@ -489,7 +489,7 @@ div[class*="language-"] {
     }
 
     .copy-code-button {
-      right: 10px;  /* ◀️ 移动端也调整靠右距离「保持与桌面端一致更靠右」 */
+      right: 38px;  /* 💕 移动端调整位置「与折叠按钮并排，避免重叠」 */
     }
 
     pre code {
