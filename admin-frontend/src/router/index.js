@@ -1,6 +1,33 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 
 const routes = [
+  // 移动端简化模式路由
+  {
+    path: '/m',
+    name: 'Mobile',
+    redirect: '/m/posts',
+    children: [
+      {
+        path: 'posts',
+        name: 'MobilePostList',
+        component: () => import('@/views/Mobile/PostList.vue'),
+        meta: { title: '文章', mobile: true }
+      },
+      {
+        path: 'posts/create',
+        name: 'MobilePostCreate',
+        component: () => import('@/views/Mobile/PostEdit.vue'),
+        meta: { title: '新建文章', mobile: true }
+      },
+      {
+        path: 'posts/edit',
+        name: 'MobilePostEdit',
+        component: () => import('@/views/Mobile/PostEdit.vue'),
+        meta: { title: '编辑文章', mobile: true }
+      }
+    ]
+  },
+  // 完整模式路由
   {
     path: '/',
     component: () => import('@/layouts/MainLayout.vue'),

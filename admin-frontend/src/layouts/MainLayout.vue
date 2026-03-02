@@ -136,6 +136,12 @@
           </el-breadcrumb>
         </div>
         <div class="header-right">
+          <el-tooltip content="切换到简化模式" placement="bottom">
+            <el-button text @click="switchToSimpleMode" class="mode-switch-btn">
+              <el-icon><Iphone /></el-icon>
+              <span class="btn-text">简化模式</span>
+            </el-button>
+          </el-tooltip>
           <el-button text @click="openSite">
             <el-icon><View /></el-icon>
             <span class="btn-text">访问站点</span>
@@ -156,9 +162,13 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { useAppModeStore } from '@/stores/appMode'
 
 const route = useRoute()
+const router = useRouter()
+const appModeStore = useAppModeStore()
+
 const isCollapse = ref(false)
 const isMobile = ref(false)
 
@@ -184,6 +194,12 @@ const toggleSidebar = () => {
 
 const openSite = () => {
   window.open('/', '_blank')
+}
+
+// 切换到简化模式
+const switchToSimpleMode = () => {
+  appModeStore.setSimpleMode()
+  router.push({ name: 'MobilePostList' })
 }
 
 // 监听窗口大小变化
@@ -439,6 +455,10 @@ onUnmounted(() => {
 .header-right {
   @include flex-center;
   gap: $spacing-4;
+}
+
+.mode-switch-btn {
+  color: $primary;
 }
 
 // ============================================
