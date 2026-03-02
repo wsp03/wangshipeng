@@ -691,7 +691,8 @@
 /* 📱 响应式适配 */
 @media (max-width: 768px) {
   .about-page-v2 {
-    padding: 24px 16px 40px;
+    /* ◀️ 添加顶部间距，避免被导航栏盖住 */
+    padding: calc(var(--vp-nav-height, 4px) + 8px + 6px) 16px 40px;
 
     .about-header {
       flex-direction: column;
@@ -807,6 +808,14 @@
         grid-template-columns: 1fr;
       }
     }
+  }
+}
+
+/* 📱 小屏幕适配 (640px以下)  */
+@media (max-width: 640px) {
+  .about-page-v2 {
+    /* ◀️ 小屏幕下工具栏调整顶部间距 */
+    padding: calc(var(--vp-nav-height, 4px) + 4px + 12px) 12px 32px;
   }
 
   .reward-modal {
