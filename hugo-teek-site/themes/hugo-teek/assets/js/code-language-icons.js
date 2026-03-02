@@ -97,8 +97,8 @@
     /* 🟡 Elasticsearch - 官方图标 */
     elasticsearch: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#fec514" d="M12 2l-8 4v12l8 4 8-4V6l-8-4zm0 2.5l6 3-6 3-6-3 6-3zM5 9l6 3v8.5l-6-3V9zm14 0v8.5l-6 3v-8.5l6-3z"/></svg>`,
 
-    /* 📋 默认代码图标 - 当语言未匹配时显示 */
-    default: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
+    /* 📋 默认代码图标 - 当语言未匹配时显示 </> */
+    default: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="13" y1="5" x2="11" y2="19"/></svg>`
   };
 
   /* 🔄 语言别名映射 - 处理大小写差异和常见别名 */

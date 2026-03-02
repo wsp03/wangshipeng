@@ -129,53 +129,62 @@ div[class*="language-"] {
   }
 
   /* ========================================
-     📋 复制按钮（VitePress 风格）
+     📋 复制按钮（带边框文字样式）
      ======================================== */
   .copy-code-button {
     position: absolute;
     z-index: 3;
     top: calc(var(--tk-code-block-fold-height) / 2);
-    right: 40px;  /* 💕 调整位置「与折叠按钮并排，避免重叠」 */
+    right: 12px;  /* 💕 复制按钮靠右显示 */
     transform: translateY(-50%);
-    width: 18px;
-    height: 18px;
-    padding: 0;
-    border: none;
-    background-color: transparent;
-    background-image: var(--vp-icon-copy);
-    background-size: 14px;
-    background-repeat: no-repeat;
-    background-position: center;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--vp-c-divider, rgba(128, 128, 128, 0.3));
+    border-radius: 6px;
+    background-color: var(--vp-c-bg-soft, rgba(255, 255, 255, 0.8));
     cursor: pointer;
     opacity: 1;
-    transition: opacity 0.25s, transform 0.2s;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--vp-c-text-2, rgba(0, 0, 0, 0.6));
+
+    /* 💕 复制图标 */
+    &::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background-image: var(--vp-icon-copy);
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      flex-shrink: 0;
+    }
 
     span {
-      display: none; // 隐藏文字，只显示图标
+      display: inline; /* ◀️ 显示文字 */
     }
 
     &.copied {
-      background-image: var(--vp-icon-copied);
-      animation: copySuccess 0.3s ease-in-out;
+      background-color: var(--vp-c-brand-soft, rgba(66, 184, 131, 0.1));
+
+      &::before {
+        background-image: var(--vp-icon-copied);
+      }
+
+      span::after {
+        margin-left: 2px;
+      }
     }
 
     &:hover {
-      opacity: 0.8;
-      transform: translateY(-50%) scale(1.1);
+      background-color: var(--vp-c-brand-soft, rgba(66, 184, 131, 0.1));
     }
 
     &:active {
       transform: translateY(-50%) scale(0.95);
-    }
-  }
-
-  // 复制成功动画
-  @keyframes copySuccess {
-    0%, 100% {
-      transform: translateY(-50%) scale(1);
-    }
-    50% {
-      transform: translateY(-50%) scale(1.2);
     }
   }
 
@@ -194,33 +203,67 @@ div[class*="language-"] {
   }
 
   // ========================================
-  // 折叠/展开箭头
+  // 折叠/展开按钮（带边框文字样式）
   // ========================================
   .code-arrow {
     position: absolute;
     z-index: 3;
     top: calc(var(--tk-code-block-fold-height) / 2);
-    right: 14px;
+    right: 85px;  /* 💕 展开按钮在复制按钮左侧，增加间距 */
     transform: translateY(-50%);
     cursor: pointer;
     user-select: none;
-    color: var(--vp-c-text-2);
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--vp-c-divider, rgba(128, 128, 128, 0.3));
+    border-radius: 6px;
+    background-color: var(--vp-c-bg-soft, rgba(255, 255, 255, 0.8));
     transition: all var(--tk-transition-duration, 0.3s);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--vp-c-text-2, rgba(0, 0, 0, 0.6));
+
+    /* 💕 展开/收起图标 */
+    &::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    /* 💕 默认显示【收起】 */
+    &::after {
+      content: "收起";
+    }
 
     &:hover {
-      color: var(--vp-c-text-1);
+      background-color: var(--vp-c-brand-soft, rgba(66, 184, 131, 0.1));
+    }
+
+    &:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    // 折叠状态下旋转图标并显示【展开】
+    &.fold {
+      &::before {
+        transform: rotate(-90deg);
+      }
+
+      &::after {
+        content: "展开";
+      }
     }
 
     svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-      display: block;
-    }
-
-    // 折叠状态下旋转 90 度
-    &.fold {
-      transform: rotate(90deg) translateX(-50%);
+      display: none; /* ◀️ 隐藏原有 SVG，使用伪元素代替 */
     }
   }
 
@@ -243,13 +286,16 @@ div[class*="language-"] {
       height: 90px;
     }
 
-    background: linear-gradient(rgba(10, 10, 10, 0), rgba(10, 10, 10, 0.95));
+    /* 🔮 高斯模糊遮罩效果 - 更透明 */
+    background: rgba(244, 241, 255, 0.15); /* 💕 使用代码块背景色带更高透明度 */
+    backdrop-filter: blur(2px); /* 🔮 高斯模糊效果，降低模糊度使文字更清晰 */
+    -webkit-backdrop-filter: blur(2px); /* 🔮 Safari 兼容 */
     z-index: 10;
-    display: flex; // 始终保持flex布局
+    display: flex; /* ◀️ 始终保持flex布局 */
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--text-color, #1f2937); /* 💕 文字颜色使用主题变量 */
     font-size: 20px; // VitePress 原版字体大小
     font-weight: 500;
     padding: 0 24px;
@@ -272,7 +318,7 @@ div[class*="language-"] {
     }
 
     &:hover {
-      color: #ffffff;
+      color: var(--primary-color, #0e7490); /* 💕 悬停时使用主题主色 */
     }
 
     .overlay-icon {
@@ -280,11 +326,32 @@ div[class*="language-"] {
       font-size: 18px;
     }
 
+    /* 💕 【查看更多】圆角按钮样式 */
+    span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 1px solid var(--vp-c-divider, rgba(128, 128, 128, 0.3));
+      border-radius: 6px;
+      background-color: var(--vp-c-bg-soft, rgba(255, 255, 255, 0.8));
+      font-size: 14px;
+      font-weight: 500;
+      color: inherit;
+      transition: all 0.25s ease;
+
+      &:hover {
+        border-color: var(--vp-c-brand-1, #42b883);
+        color: var(--vp-c-brand-1, #42b883);
+        background-color: var(--vp-c-brand-soft, rgba(66, 184, 131, 0.1));
+      }
+    }
+
     svg {
       width: 16px;
       height: 16px;
       fill: currentColor;
-      margin-left: 8px;
+      margin-left: 0; /* ◀️ 移除左边距，因为现在在 span 内部使用 gap */
     }
   }
 }
@@ -489,7 +556,17 @@ div[class*="language-"] {
     }
 
     .copy-code-button {
-      right: 38px;  /* 💕 移动端调整位置「与折叠按钮并排，避免重叠」 */
+      right: 10px;  /* 💕 移动端复制按钮靠右 */
+      padding: 0 8px;
+      font-size: 11px;
+      height: 26px;
+    }
+
+    .code-arrow {
+      right: 75px;  /* 💕 移动端展开按钮在复制按钮左侧，增加间距 */
+      padding: 0 8px;
+      font-size: 11px;
+      height: 26px;
     }
 
     pre code {
@@ -517,6 +594,67 @@ div[class*="language-"] {
   div[class*="language-"] {
     background: #1a2332;  /* ◀️ 使用深蓝灰色背景，与参考图一致 */
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);  /* ◀️ 更深的阴影增加层次感 */
+
+    /* 🌆 暗色模式遮罩使用高斯模糊效果 - 更透明 */
+    .code-block-overlay {
+      background: rgba(26, 35, 50, 0.15); /* 🌆 使用暗色代码块背景色带更高透明度 */
+      backdrop-filter: blur(4px); /* 🔮 高斯模糊效果，降低模糊度使文字更清晰 */
+      -webkit-backdrop-filter: blur(4px); /* 🔮 Safari 兼容 */
+      color: rgba(255, 255, 255, 0.9);
+
+      &:hover {
+        color: var(--primary-color, #22d3ee);
+      }
+
+      /* 🌆 暗色模式【查看更多】按钮 */
+      span {
+        background-color: rgba(45, 55, 72, 0.9); /* 🌆 深色背景 */
+        border-color: rgba(255, 255, 255, 0.3); /* 🌆 白色边框 */
+        color: rgba(255, 255, 255, 0.95); /* 🌆 白色文字 */
+
+        &:hover {
+          background-color: rgba(45, 55, 72, 1);
+          border-color: var(--primary-color, #22d3ee);
+          color: var(--primary-color, #22d3ee);
+        }
+      }
+    }
+
+    /* 🌆 暗色模式复制按钮 */
+    .copy-code-button {
+      background-color: rgba(45, 55, 72, 0.9); /* 🌆 深色背景 */
+      border-color: rgba(255, 255, 255, 0.3); /* 🌆 白色边框 */
+      color: rgba(255, 255, 255, 0.95); /* 🌆 白色文字 */
+
+      &::before {
+        filter: invert(1); /* 🌆 反转图标颜色为白色 */
+      }
+
+      &:hover {
+        background-color: rgba(45, 55, 72, 1);
+        border-color: var(--primary-color, #22d3ee);
+        color: var(--primary-color, #22d3ee);
+      }
+
+      &.copied {
+        background-color: rgba(34, 211, 238, 0.15); /* 🌆 青色半透明背景 */
+        border-color: #22d3ee;
+        color: #22d3ee;
+      }
+    }
+
+    /* 🌆 暗色模式折叠按钮 */
+    .code-arrow {
+      background-color: rgba(45, 55, 72, 0.9); /* 🌆 深色背景 */
+      border-color: rgba(255, 255, 255, 0.3); /* 🌆 白色边框 */
+      color: rgba(255, 255, 255, 0.95); /* 🌆 白色文字 */
+
+      &:hover {
+        background-color: rgba(45, 55, 72, 1);
+        border-color: var(--primary-color, #22d3ee);
+        color: var(--primary-color, #22d3ee);
+      }
+    }
   }
 }
 
