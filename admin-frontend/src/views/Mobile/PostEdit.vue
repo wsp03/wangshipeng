@@ -49,8 +49,12 @@
       v-model:categories="form.categories"
       v-model:tags="form.tags"
       v-model:description="form.description"
+      v-model:directory-path="form.directoryPath"
+      v-model:filename="form.filename"
       :category-options="categoryOptions"
       :tag-options="tagOptions"
+      :show-directory-selector="isCreate"
+      :show-filename-input="isCreate"
       @close="showSettings = false"
     />
 
@@ -104,7 +108,9 @@ const form = reactive({
   draft: false,
   categories: [],
   tags: [],
-  description: ''
+  description: '',
+  directoryPath: '',
+  filename: ''
 })
 
 // 使用全局分类标签管理
@@ -145,6 +151,13 @@ async function loadPost() {
     form.categories = post.frontMatter.categories || []
     form.tags = post.frontMatter.tags || []
     form.description = post.frontMatter.description || ''
+
+    // 从 path 解析目录路径
+    if (post.path) {
+      const pathParts = post.path.split('/')
+      pathParts.pop() // 移除文件名
+      form.directoryPath = pathParts.join('/')
+    }
   } catch (error) {
     ElMessage.error('加载文章失败')
     console.error(error)
@@ -176,6 +189,14 @@ async function savePost() {
 
     if (isCreate.value) {
       data.category = form.categories[0] || '未分类'
+      // 传递目录路径
+      if (form.directoryPath) {
+        data.directoryPath = form.directoryPath
+      }
+      // 传递文件名（留空则后端使用标题生成）
+      if (form.filename) {
+        data.filename = form.filename
+      }
       await createPost(data)
       ElMessage.success('创建成功')
     } else {
