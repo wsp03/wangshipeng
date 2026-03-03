@@ -32,6 +32,26 @@ if errorlevel 1 (
     exit /b 1
 )
 
+REM Load environment variables directly from .env file (init-env variables are lost due to endlocal)
+if exist ".env" (
+    for /f "usebackq delims=" %%L in (".env") do (
+        set "line=%%L"
+        set "firstchar=!line:~0,1!"
+        if not "!firstchar!"=="#" (
+            if not "!line!"=="" (
+                for /f "tokens=1* delims==" %%A in ("!line!") do (
+                    set "varname=%%A"
+                    set "varvalue=%%B"
+                    for /f "tokens=*" %%C in ("!varname!") do set "varname=%%C"
+                    if not "!varname!"=="" (
+                        set "!varname!=!varvalue!"
+                    )
+                )
+            )
+        )
+    )
+)
+
 REM Verify critical environment variables
 echo.
 echo Environment Configuration:

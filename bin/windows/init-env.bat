@@ -187,8 +187,6 @@ REM Add validation and defaults
     echo if not defined HUGO_TEEK_MODE set "HUGO_TEEK_MODE=debug"
 ) >> "%EXPORT_FILE%"
 
-REM Execute the export file in parent scope context
-REM We need to output the path so the caller can source it
-endlocal
-echo %EXPORT_FILE%
+REM Ensure .env file exists with correct Windows ports (init done)
+REM Environment variables are loaded directly by caller from .env file
 exit /b 0
