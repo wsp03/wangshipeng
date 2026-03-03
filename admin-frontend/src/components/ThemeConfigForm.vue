@@ -118,20 +118,20 @@
     <!-- JSON Preview Dialog -->
     <el-dialog
       v-model="previewDialogVisible"
-      title="配置预览 (JSON)"
+      title="配置预览 (TOML)"
       width="800px"
       :destroy-on-close="true"
     >
       <el-input
-        :model-value="JSON.stringify(workingFileData, null, 2)"
+        :model-value="formatAsToml(workingFileData)"
         type="textarea"
         :rows="20"
         readonly
-        class="json-preview"
+        class="toml-preview"
       />
       <template #footer>
         <el-button @click="previewDialogVisible = false">关闭</el-button>
-        <el-button type="primary" @click="copyJSON">复制</el-button>
+        <el-button type="primary" @click="copyToml">复制</el-button>
       </template>
     </el-dialog>
   </div>
@@ -387,9 +387,70 @@ const handlePreviewJSON = () => {
 }
 
 // Copy JSON to clipboard
-const copyJSON = () => {
-  const json = JSON.stringify(workingFileData.value, null, 2)
-  navigator.clipboard.writeText(json).then(() => {
+// Format data as TOML
+const formatAsToml = (data) => {
+  if (!data) return ''
+
+  const tomlLines = []
+
+  for (const [sectionKey, sectionData] of Object.entries(data)) {
+    if (sectionData && typeof sectionData === 'object' && !Array.isArray(sectionData)) {
+      tomlLines.push(`[${sectionKey}]`)
+      tomlLines.push(...formatObjectAsToml(sectionData, ''))
+      tomlLines.push('')
+    } else {
+      tomlLines.push(`${sectionKey} = ${formatValue(sectionData)}`)
+    }
+  }
+
+  return tomlLines.join('\n')
+}
+
+// Format object as TOML key-value pairs
+const formatObjectAsToml = (obj, prefix) => {
+  const lines = []
+
+  for (const [key, value] of Object.entries(obj)) {
+    const fullKey = prefix ? `${prefix}.${key}` : key
+
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      lines.push(`[${fullKey}]`)
+      lines.push(...formatObjectAsToml(value, ''))
+    } else {
+      lines.push(`${key} = ${formatValue(value)}`)
+    }
+  }
+
+  return lines
+}
+
+// Format a single value for TOML
+const formatValue = (value) => {
+  if (value === null || value === undefined) return '""'
+  if (typeof value === 'boolean') return value ? 'true' : 'false'
+  if (typeof value === 'number') return String(value)
+  if (typeof value === 'string') {
+    const escaped = value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+    return `"${escaped}"`
+  }
+  if (Array.isArray(value)) {
+    if (value.length === 0) return '[]'
+    const items = value.map(v => {
+      if (typeof v === 'string') {
+        const escaped = v.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+        return `"${escaped}"`
+      }
+      return String(v)
+    })
+    return `[${items.join(', ')}]`
+  }
+  return JSON.stringify(value)
+}
+
+// Copy TOML to clipboard
+const copyToml = () => {
+  const toml = formatAsToml(workingFileData.value)
+  navigator.clipboard.writeText(toml).then(() => {
     ElMessage.success('已复制到剪贴板')
   }).catch(() => {
     ElMessage.error('复制失败')
