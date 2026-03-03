@@ -8,62 +8,89 @@
     <!-- Form Content -->
     <template v-else>
       <!-- Config File Tabs -->
-      <el-tabs v-model="activeConfigFile" @tab-change="handleConfigFileChange">
+      <el-tabs v-model="activeFileName" @tab-change="handleFileChange">
         <el-tab-pane
           v-for="file in configFiles"
           :key="file.key"
-          :label="file.label"
-          :name="file.key"
+          :label="file.name"
+          :name="file.name"
         >
-          <!-- Config Sections (Collapse Panels) -->
-          <el-collapse
-            v-model="activeSections"
-            class="config-sections"
-          >
-            <el-collapse-item
-              v-for="section in currentSections"
-              :key="section.id"
-              :name="section.id"
-            >
-              <template #title>
-                <div class="section-title-wrapper">
-                  <el-icon v-if="section.icon" class="section-icon">
-                    <component :is="section.icon" />
-                  </el-icon>
-                  <span class="section-title">{{ section.title }}</span>
-                  <el-tooltip v-if="section.description" :content="section.description" placement="top">
-                    <el-icon class="section-info-icon"><QuestionFilled /></el-icon>
-                  </el-tooltip>
-                </div>
-              </template>
+          <!-- Dynamic Form based on TOML structure -->
+          <div class="config-content">
+            <div class="config-toolbar">
+              <span class="config-info">
+                {{ getFileDescription(file.name) }}
+              </span>
+              <div class="config-actions">
+                <el-button
+                  size="small"
+                  @click="expandAllSections"
+                >
+                  展开所有
+                </el-button>
+                <el-button
+                  size="small"
+                  @click="collapseAllSections"
+                >
+                  折叠所有
+                </el-button>
+              </div>
+            </div>
 
-              <!-- Section Fields -->
-              <div class="section-fields">
-                <template v-for="field in section.fields" :key="field.key">
-                  <!-- Nested Object Field -->
-                  <template v-if="isNestedKey(field.key)">
-                    <FormGroup :title="getFieldLabel(field.key)">
-                      <template v-for="subField in getNestedFields(field, section)" :key="subField.key">
-                        <FormField
-                          :field="subField"
-                          :model-value="getNestedValue(subField.key)"
-                          @update:model-value="updateFieldValue(subField.key, $event)"
-                        />
-                      </template>
-                    </FormGroup>
+            <!-- Render TOML data as nested collapsible sections -->
+            <div class="toml-data-container">
+              <el-collapse v-model="activeSections" class="config-sections">
+                <!-- Group top-level keys by common prefix -->
+                <template v-for="(section, sectionId) in groupedData" :key="sectionId">
+                  <el-collapse-item :name="sectionId">
+                    <template #title>
+                      <div class="section-title-wrapper">
+                        <el-icon class="section-icon"><FolderOpened /></el-icon>
+                        <span class="section-title">{{ sectionId }}</span>
+                        <el-tag size="small" class="section-count">{{ Object.keys(section).length }} 项</el-tag>
+                      </div>
+                    </template>
+
+                    <!-- Render fields in this section -->
+                    <div class="section-fields">
+                      <TomlFormField
+                        v-for="key in Object.keys(section)"
+                        :key="key"
+                        :label="key"
+                        :model-value="workingFileData[sectionId]?.[key]"
+                        :field-path="`${sectionId}.${key}`"
+                        :show-label="true"
+                        @update:model-value="updateValue(sectionId, key, $event)"
+                      />
+                    </div>
+                  </el-collapse-item>
+                </template>
+
+                <!-- Root level keys (no grouping) -->
+                <el-collapse-item v-if="rootLevelKeys.length > 0" name="root">
+                  <template #title>
+                    <div class="section-title-wrapper">
+                      <el-icon class="section-icon"><Document /></el-icon>
+                      <span class="section-title">其他配置</span>
+                      <el-tag size="small" class="section-count">{{ rootLevelKeys.length }} 项</el-tag>
+                    </div>
                   </template>
 
-                  <!-- Regular Field -->
-                  <FormField
-                    v-else
-                    :field="field"
-                    :model-value="getNestedValue(field.key)"
-                    @update:model-value="updateFieldValue(field.key, $event)"
-                  />
-                </template>
-              </div>
-            </el-collapse-item>
-          </el-collapse>
+                  <div class="section-fields">
+                    <TomlFormField
+                      v-for="key in rootLevelKeys"
+                      :key="key"
+                      :label="key"
+                      :model-value="workingFileData[key]"
+                      :field-path="key"
+                      :show-label="true"
+                      @update:model-value="updateValue('', key, $event)"
+                    />
+                  </div>
+                </el-collapse-item>
+              </el-collapse>
+            </div>
+          </div>
         </el-tab-pane>
       </el-tabs>
 
@@ -96,7 +123,7 @@
       :destroy-on-close="true"
     >
       <el-input
-        :model-value="JSON.stringify(currentConfig, null, 2)"
+        :model-value="JSON.stringify(workingFileData, null, 2)"
         type="textarea"
         :rows="20"
         readonly
@@ -111,26 +138,24 @@
 </template>
 
 <script setup>
-import { ref, reactive, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   Check,
   RefreshRight,
   Refresh,
   Document,
-  QuestionFilled
+  FolderOpened
 } from '@element-plus/icons-vue'
 import { mergeConfig } from '@/api/theme'
-import { getThemeSchema, getThemeConfigFiles } from '@/config/themeSchemas'
-import FormField from './ThemeConfigFormField.vue'
-import FormGroup from './FormGroup.vue'
+import TomlFormField from './TomlFormField.vue'
 
 const props = defineProps({
   themeName: {
     type: String,
     required: true
   },
-  config: {
+  configData: {
     type: Object,
     default: () => ({})
   }
@@ -144,115 +169,150 @@ const saving = ref(false)
 const merging = ref(false)
 const previewDialogVisible = ref(false)
 
-// Current configuration data (working copy)
-const currentConfig = ref({})
+// Working copy of current file data
+const workingFileData = ref({})
 
-// Active config file tab
-const activeConfigFile = ref('params')
+// Original configuration (for reset comparison)
+const originalFileData = ref({})
+
+// Active file tab
+const activeFileName = ref('')
 
 // Active collapse sections
-const activeSections = ref(['homepage', 'blogger'])
+const activeSections = ref([])
 
 // Available config files for current theme
 const configFiles = computed(() => {
-  return getThemeConfigFiles(props.themeName)
+  const data = props.configData
+  if (!data || !data.files) return []
+
+  return Object.entries(data.files).map(([name, info]) => ({
+    name,
+    key: name,
+    path: info.path || '',
+    description: getFileDescription(name)
+  }))
 })
 
-// Current sections based on active config file
-const currentSections = computed(() => {
-  const schema = getThemeSchema(props.themeName)
-  if (!schema || !schema[activeConfigFile.value]) return []
-  return schema[activeConfigFile.value].sections || []
+// Get current file data from props
+ const sourceFileData = computed(() => {
+  const files = props.configData?.files || {}
+  const activeFile = activeFileName.value
+
+  if (!activeFile || !files[activeFile]) {
+    return {}
+  }
+
+  return files[activeFile]?.data || {}
 })
+
+// Group data by top-level prefix (e.g., homepage, blogger, etc.)
+const groupedData = computed(() => {
+  const data = workingFileData.value
+  const groups = {}
+  const rootKeys = []
+
+  for (const [key, value] of Object.entries(data)) {
+    // Check if value is a nested object (potential section)
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      // This is a nested object, treat as a section
+      groups[key] = value
+    } else {
+      // Root level key
+      rootKeys.push(key)
+    }
+  }
+
+  return groups
+})
+
+// Root level keys (not grouped)
+const rootLevelKeys = computed(() => {
+  const data = workingFileData.value
+  return Object.keys(data).filter(key => {
+    const value = data[key]
+    return !(value && typeof value === 'object' && !Array.isArray(value))
+  })
+})
+
+// Get file description
+const getFileDescription = (fileName) => {
+  const descriptions = {
+    'params.toml': '主题参数配置（布局、首页、博主卡片、打赏等）',
+    'services.toml': '外部服务配置（统计分析、评论系统等）',
+    'homepage.toml': '首页侧边栏卡片配置（公告、日历、标签等）',
+    'sections.toml': 'Section URL 映射配置（中文目录名 → SEO URL）',
+    'teektools.toml': '构建工具配置（hugo-teek-tools 设置）',
+    'menus.toml': '导航菜单配置',
+    'module.toml': 'Hugo 模块配置'
+  }
+  return descriptions[fileName] || '配置文件'
+}
 
 // Initialize configuration
 const initConfig = () => {
-  // Deep clone the prop config to avoid mutations
-  currentConfig.value = JSON.parse(JSON.stringify(props.config || {}))
+  // Set first file as active
+  const files = configFiles.value
+  if (files.length > 0) {
+    activeFileName.value = files[0].name
+  }
+
   // Expand first section by default
-  if (currentSections.value.length > 0) {
-    activeSections.value = [currentSections.value[0].id]
+  const groups = groupedData.value
+  const groupKeys = Object.keys(groups)
+  if (groupKeys.length > 0) {
+    activeSections.value = [groupKeys[0]]
+  } else if (rootLevelKeys.value.length > 0) {
+    activeSections.value = ['root']
   }
 }
 
-// Check if key contains dot notation (nested object)
-const isNestedKey = (key) => {
-  return key.includes('.')
-}
+// Check if there are unsaved changes
+const hasUnsavedChanges = computed(() => {
+  return JSON.stringify(workingFileData.value) !== JSON.stringify(originalFileData.value)
+})
 
-// Get label for nested key (e.g., 'homepage.paginatePCSize' -> 'paginatePCSize')
-const getFieldLabel = (key) => {
-  const parts = key.split('.')
-  return parts[parts.length - 1]
-}
-
-// Get nested fields for a section
-const getNestedFields = (field, section) => {
-  const prefix = field.key
-  return section.fields
-    .filter(f => f.key.startsWith(prefix + '.'))
-    .map(f => ({
-      ...f,
-      key: f.key.substring(prefix.length + 1),
-      fullKey: f.key
-    }))
-}
-
-// Get value from nested object using dot notation
-const getNestedValue = (key) => {
-  const parts = key.split('.')
-  let value = currentConfig.value
-
-  for (const part of parts) {
-    if (value && typeof value === 'object' && part in value) {
-      value = value[part]
+// Update value at path (using direct mutation for reactivity)
+const updateValue = (section, key, value) => {
+  if (section) {
+    // Nested update - mutate directly for reactivity
+    if (workingFileData.value[section]) {
+      workingFileData.value[section][key] = value
     } else {
-      return undefined
+      workingFileData.value[section] = { [key]: value }
     }
+  } else {
+    // Root level update - mutate directly for reactivity
+    workingFileData.value[key] = value
   }
-
-  return value
 }
 
-// Set value in nested object using dot notation
-const setNestedValue = (obj, key, value) => {
-  const parts = key.split('.')
-  const lastPart = parts.pop()
-
-  let current = obj
-  for (const part of parts) {
-    if (!(part in current) || typeof current[part] !== 'object') {
-      current[part] = {}
-    }
-    current = current[part]
-  }
-
-  current[lastPart] = value
+// Expand all sections
+const expandAllSections = () => {
+  const groupKeys = Object.keys(groupedData.value)
+  activeSections.value = [...groupKeys, 'root']
 }
 
-// Update field value
-const updateFieldValue = (key, value) => {
-  setNestedValue(currentConfig.value, key, value)
+// Collapse all sections
+const collapseAllSections = () => {
+  activeSections.value = []
 }
 
-// Handle config file tab change
-const handleConfigFileChange = (tabName) => {
-  activeConfigFile.value = tabName
+// Handle file tab change
+const handleFileChange = (fileName) => {
+  activeFileName.value = fileName
   // Reset active sections
-  if (currentSections.value.length > 0) {
-    activeSections.value = [currentSections.value[0].id]
+  const groups = groupedData.value
+  const groupKeys = Object.keys(groups)
+  if (groupKeys.length > 0) {
+    activeSections.value = [groupKeys[0]]
+  } else if (rootLevelKeys.value.length > 0) {
+    activeSections.value = ['root']
   }
 }
 
 // Handle save
 const handleSave = async () => {
-  // Validate configuration before saving
-  const validationErrors = validateConfig()
-  if (validationErrors.length > 0) {
-    ElMessage.error('配置验证失败：\n' + validationErrors.join('\n'))
-    return
-  }
-
   try {
     await ElMessageBox.confirm(
       '确定要保存当前配置吗？保存后将自动触发配置合并。',
@@ -266,8 +326,8 @@ const handleSave = async () => {
 
     saving.value = true
     emit('save', {
-      fileName: configFiles.value.find(f => f.key === activeConfigFile.value)?.fileName,
-      config: currentConfig.value
+      fileName: activeFileName.value,
+      config: workingFileData.value
     })
   } catch (error) {
     // User cancelled
@@ -276,60 +336,9 @@ const handleSave = async () => {
   }
 }
 
-// Validate configuration
-const validateConfig = () => {
-  const errors = []
-  const schema = getThemeSchema(props.themeName)
-
-  if (!schema || !schema[activeConfigFile.value]) return errors
-
-  const sections = schema[activeConfigFile.value].sections || []
-
-  for (const section of sections) {
-    for (const field of section.fields) {
-      const value = getNestedValue(field.key)
-
-      // Required field validation
-      if (field.required && (value === undefined || value === null || value === '')) {
-        errors.push(`${field.label} 是必填项`)
-      }
-
-      // Type-specific validation
-      if (value !== undefined && value !== null) {
-        // Number range validation
-        if (field.type === 'number') {
-          const numValue = Number(value)
-          if (isNaN(numValue)) {
-            errors.push(`${field.label} 必须是有效的数字`)
-          } else {
-            if (field.min !== undefined && numValue < field.min) {
-              errors.push(`${field.label} 不能小于 ${field.min}`)
-            }
-            if (field.max !== undefined && numValue > field.max) {
-              errors.push(`${field.label} 不能大于 ${field.max}`)
-            }
-          }
-        }
-
-        // URL validation for image fields
-        if (field.type === 'image' && value && !isValidUrl(value)) {
-          errors.push(`${field.label} 必须是有效的URL`)
-        }
-      }
-    }
-  }
-
-  return errors
-}
-
-// Simple URL validation
-const isValidUrl = (string) => {
-  try {
-    new URL(string)
-    return true
-  } catch (_) {
-    return false
-  }
+// Mark as saved after successful save
+const markAsSaved = () => {
+  originalFileData.value = JSON.parse(JSON.stringify(workingFileData.value))
 }
 
 // Handle reset
@@ -343,7 +352,12 @@ const handleReset = () => {
       type: 'warning'
     }
   ).then(() => {
-    initConfig()
+    // Reset using Object.assign to preserve reactivity
+    const resetData = JSON.parse(JSON.stringify(originalFileData.value))
+    Object.keys(workingFileData.value).forEach(key => {
+      delete workingFileData.value[key]
+    })
+    Object.assign(workingFileData.value, resetData)
     ElMessage.success('已重置为原始配置')
   }).catch(() => {
     // User cancelled
@@ -374,7 +388,7 @@ const handlePreviewJSON = () => {
 
 // Copy JSON to clipboard
 const copyJSON = () => {
-  const json = JSON.stringify(currentConfig.value, null, 2)
+  const json = JSON.stringify(workingFileData.value, null, 2)
   navigator.clipboard.writeText(json).then(() => {
     ElMessage.success('已复制到剪贴板')
   }).catch(() => {
@@ -382,9 +396,33 @@ const copyJSON = () => {
   })
 }
 
-// Watch for prop config changes
-watch(() => props.config, () => {
-  initConfig()
+// Watch for config data changes
+watch(() => props.configData, (newData) => {
+  if (newData && newData.files) {
+    const files = Object.keys(newData.files)
+    if (files.length > 0 && !activeFileName.value) {
+      activeFileName.value = files[0]
+    }
+  }
+}, { deep: true, immediate: true })
+
+// Watch for source file data changes and sync to working data
+watch(sourceFileData, (newData) => {
+  // Only update if working data is empty or source has changed significantly
+  if (Object.keys(workingFileData.value).length === 0 || !hasUnsavedChanges.value) {
+    workingFileData.value = JSON.parse(JSON.stringify(newData))
+    if (Object.keys(originalFileData.value).length === 0) {
+      originalFileData.value = JSON.parse(JSON.stringify(newData))
+    }
+  }
+}, { deep: true, immediate: true })
+
+// Watch for current file changes
+watch(workingFileData, (newData) => {
+  // Keep originalFileData in sync when data is first loaded
+  if (Object.keys(originalFileData.value).length === 0 && Object.keys(newData).length > 0) {
+    originalFileData.value = JSON.parse(JSON.stringify(newData))
+  }
 }, { deep: true })
 
 // Initialize on mount
@@ -394,8 +432,10 @@ onMounted(() => {
 
 // Expose methods for parent component
 defineExpose({
-  getConfig: () => currentConfig.value,
-  resetConfig: initConfig
+  getConfig: () => workingFileData.value,
+  resetConfig: initConfig,
+  markAsSaved,
+  hasUnsavedChanges: () => hasUnsavedChanges.value
 })
 </script>
 
@@ -408,6 +448,74 @@ defineExpose({
     padding: $spacing-6;
   }
 
+  // Config tabs styling
+  :deep(.el-tabs) {
+    .el-tabs__header {
+      margin: 0 0 $spacing-6 0;
+      border-bottom: 1px solid $border-light;
+    }
+
+    .el-tabs__nav-wrap::after {
+      display: none;
+    }
+
+    .el-tabs__item {
+      font-size: $text-base;
+      font-weight: $font-medium;
+      color: $text-secondary;
+      padding: 0 $spacing-6;
+      height: 48px;
+      line-height: 48px;
+      transition: $transition-colors;
+
+      &:hover {
+        color: $primary;
+      }
+
+      &.is-active {
+        color: $primary;
+        font-weight: $font-semibold;
+      }
+    }
+
+    .el-tabs__active-bar {
+      height: 3px;
+      background: $primary;
+      border-radius: 2px;
+    }
+  }
+
+  .config-content {
+    margin-bottom: $spacing-6;
+  }
+
+  .config-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-4;
+    padding: $spacing-4 $spacing-5;
+    background: linear-gradient(135deg, $bg-card 0%, $bg-secondary 100%);
+    border-radius: $radius-lg;
+    border: 1px solid $border-light;
+    box-shadow: $shadow-sm;
+
+    .config-info {
+      font-size: $text-sm;
+      color: $text-secondary;
+      font-weight: $font-semibold;
+    }
+
+    .config-actions {
+      display: flex;
+      gap: $spacing-2;
+    }
+  }
+
+  .toml-data-container {
+    min-height: 200px;
+  }
+
   .config-sections {
     border: none;
 
@@ -416,19 +524,40 @@ defineExpose({
       border-radius: $form-section-radius;
       border: 1px solid $form-section-border;
       overflow: hidden;
+      background: $form-section-bg;
+      box-shadow: $shadow-sm;
+      transition: $transition-all;
 
-      &:last-child {
-        margin-bottom: 0;
+      &:hover {
+        box-shadow: $shadow-md;
+        border-color: $border-default;
+      }
+
+      &.is-active {
+        border-color: $primary-light;
+        box-shadow: 0 0 0 3px rgba($primary, 0.08);
       }
     }
 
     :deep(.el-collapse-item__header) {
-      background: $form-section-bg;
+      background: linear-gradient(to right, $form-section-bg 0%, $bg-secondary 100%);
       border-bottom: none;
       padding: $spacing-4 $spacing-5;
       height: auto;
       line-height: 1.5;
-      font-weight: 500;
+      font-weight: $font-semibold;
+      font-size: $text-base;
+      color: $text-primary;
+      transition: $transition-all;
+
+      &:hover {
+        background: linear-gradient(to right, $bg-secondary 0%, $border-light 100%);
+      }
+
+      .el-collapse-item__arrow {
+        color: $primary;
+        font-size: 16px;
+      }
     }
 
     :deep(.el-collapse-item__wrap) {
@@ -439,6 +568,7 @@ defineExpose({
     :deep(.el-collapse-item__content) {
       padding: $spacing-5;
       border-top: 1px solid $border-light;
+      background: $bg-card;
     }
   }
 
@@ -448,39 +578,68 @@ defineExpose({
     gap: $spacing-2;
 
     .section-icon {
-      font-size: 18px;
+      font-size: 20px;
       color: $primary;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background: rgba($primary, 0.1);
+      border-radius: $radius-md;
     }
 
     .section-title {
       font-size: 15px;
-      font-weight: 500;
+      font-weight: $font-semibold;
       color: $text-primary;
+      letter-spacing: 0.01em;
     }
 
-    .section-info-icon {
-      font-size: 14px;
-      color: $text-muted;
-      cursor: help;
-
-      &:hover {
-        color: $primary;
-      }
+    .section-count {
+      margin-left: auto;
+      font-size: $text-xs;
     }
   }
 
   .section-fields {
     display: flex;
     flex-direction: column;
-    gap: $spacing-5;
+    gap: $spacing-4;
   }
 
   .form-actions {
     display: flex;
     gap: $spacing-3;
-    padding-top: $spacing-6;
-    border-top: 1px solid $border-light;
+    padding: $spacing-6;
+    background: $bg-secondary;
+    border-radius: $radius-lg;
+    border: 1px solid $border-light;
     margin-top: $spacing-6;
+
+    .el-button {
+      height: 40px;
+      padding: 0 $spacing-5;
+      font-size: $text-sm;
+      font-weight: $font-medium;
+      border-radius: $radius-md;
+      transition: $transition-all;
+
+      &:hover {
+        transform: translateY(-1px);
+      }
+
+      &.el-button--primary {
+        background: $primary;
+        border-color: $primary;
+
+        &:hover {
+          background: $primary-dark;
+          border-color: $primary-dark;
+          box-shadow: 0 4px 12px rgba($primary, 0.3);
+        }
+      }
+    }
 
     @media (max-width: $breakpoint-md) {
       flex-wrap: wrap;
@@ -493,10 +652,17 @@ defineExpose({
   }
 
   .json-preview {
-    :deep(textarea) {
+    :deep(.el-textarea__inner) {
       font-family: 'Fira Code', monospace;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.6;
+      background: $bg-secondary;
+      border-color: $border-light;
+
+      &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba($primary, 0.08);
+      }
     }
   }
 }

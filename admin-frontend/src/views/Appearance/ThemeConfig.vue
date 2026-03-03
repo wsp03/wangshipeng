@@ -25,14 +25,19 @@
         type="info"
         text="修改配置前建议先备份，可以在预览JSON中复制当前配置"
       />
+      <FormHint
+        type="warning"
+        text="此编辑器会根据 TOML 文件动态生成表单，支持任何主题配置"
+      />
     </div>
 
     <!-- Config Form -->
     <el-card shadow="never" class="config-card">
       <ThemeConfigForm
         v-if="!loading && configData"
+        ref="themeConfigFormRef"
         :theme-name="themeName"
-        :config="currentFileConfig"
+        :config-data="configData"
         @save="handleSave"
         @reset="handleReset"
       />
@@ -53,53 +58,28 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useRoute, onBeforeRouteLeave } from 'vue-router'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { RefreshRight } from '@element-plus/icons-vue'
 import { getThemeConfig, updateThemeConfig, mergeConfig } from '@/api/theme'
 import ThemeConfigForm from '@/components/ThemeConfigForm.vue'
 import FormHint from '@/components/FormHint.vue'
-import { getThemeSchema, getThemeConfigFiles } from '@/config/themeSchemas'
 
 const route = useRoute()
 const loading = ref(false)
 const saving = ref(false)
+const themeConfigFormRef = ref(null)
 
 // Theme name from route
 const themeName = ref(route.params.theme || route.query.theme || 'hugo-teek')
 
-// All config data from backend
+// All config data from backend (includes files data)
 const configData = ref(null)
-
-// Active config file key (params, services, homepage, sections, teektools)
-const activeConfigFile = ref('params')
 
 // Get theme display name
 const themeDisplayName = computed(() => {
-  const schema = getThemeSchema(themeName.value)
-  if (!schema) return themeName.value
-
-  // Try to get a friendly name from the first config file label
-  const files = getThemeConfigFiles(themeName.value)
-  return files.length > 0 ? themeName.value.replace(/^hugo-/, '').toUpperCase() : themeName.value
-})
-
-// Get current config file data
-const currentFileConfig = computed(() => {
-  if (!configData.value) return {}
-
-  // Map backend file names to schema keys
-  const fileNameMap = {
-    'params': 'params.toml',
-    'services': 'services.toml',
-    'homepage': 'homepage.toml',
-    'sections': 'sections.toml',
-    'teektools': 'teektools.toml'
-  }
-
-  const fileName = fileNameMap[activeConfigFile.value]
-  return configData.value[fileName] || {}
+  return themeName.value.replace(/^hugo-/, '').toUpperCase()
 })
 
 // Load theme configuration from backend
@@ -107,22 +87,16 @@ const loadConfig = async () => {
   loading.value = true
   try {
     const res = await getThemeConfig(themeName.value)
-    if (res.code === 200 && res.data && res.data.config) {
-      configData.value = res.data.config
-
-      // Check if theme has schema defined
-      const schema = getThemeSchema(themeName.value)
-      if (!schema) {
-        ElMessage.warning(`主题 "${themeName.value}" 尚未配置表单化编辑器，将使用JSON编辑器`)
-      }
+    if (res.code === 200 && res.data) {
+      configData.value = res.data
     } else {
       ElMessage.warning('配置文件为空或不存在')
-      configData.value = {}
+      configData.value = { files: {} }
     }
   } catch (error) {
     ElMessage.error('加载配置失败：' + (error.message || '未知错误'))
     console.error(error)
-    configData.value = {}
+    configData.value = { files: {} }
   } finally {
     loading.value = false
   }
@@ -135,12 +109,17 @@ const handleSave = async ({ fileName, config }) => {
     // Call backend API to update config
     const res = await updateThemeConfig(themeName.value, fileName, config)
 
-    if (res.code === 200) {
+    if (res.code === 200 || res.success) {
       ElMessage.success('配置保存成功！正在触发配置合并...')
+
+      // Mark form as saved
+      if (themeConfigFormRef.value?.markAsSaved) {
+        themeConfigFormRef.value.markAsSaved()
+      }
 
       // Trigger config merge
       const mergeRes = await mergeConfig()
-      if (mergeRes.code === 200) {
+      if (mergeRes.code === 200 || mergeRes.success) {
         ElMessage.success('配置合并成功，站点正在重建...')
       } else {
         ElMessage.warning('配置已保存，但合并失败：' + (mergeRes.message || '未知错误'))
@@ -163,6 +142,36 @@ const handleSave = async ({ fileName, config }) => {
 const handleReset = () => {
   loadConfig()
 }
+
+// Check for unsaved changes
+const checkUnsavedChanges = () => {
+  if (themeConfigFormRef.value?.hasUnsavedChanges?.()) {
+    return '您有未保存的修改，确定要离开吗？'
+  }
+  return true
+}
+
+// Navigation guard for unsaved changes
+onBeforeRouteLeave((to, from, next) => {
+  const result = checkUnsavedChanges()
+  if (result === true) {
+    next()
+  } else {
+    ElMessageBox.confirm(
+      result,
+      '未保存的修改',
+      {
+        confirmButtonText: '离开',
+        cancelButtonText: '取消',
+        type: 'warning'
+      }
+    ).then(() => {
+      next()
+    }).catch(() => {
+      next(false)
+    })
+  }
+})
 
 // Load config on mount
 onMounted(() => {

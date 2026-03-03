@@ -1,5 +1,5 @@
 <template>
-  <div :class="['form-field', `field-${field.type}`, { 'is-required': field.required }]">
+  <div :class="['form-field', `field-${field.type}`, { 'is-required': field.required }, fieldClass]">
     <!-- Field Label -->
     <div v-if="fieldLabel" class="field-label">
       <span class="label-text">{{ fieldLabel }}</span>
@@ -16,7 +16,9 @@
         :model-value="modelValue"
         :placeholder="field.placeholder"
         clearable
+        :class="{ 'is-error': validationState === 'error' }"
         @update:model-value="$emit('update:modelValue', $event)"
+        @blur="handleFieldBlur"
       />
 
       <!-- Textarea -->
@@ -26,7 +28,9 @@
         type="textarea"
         :rows="field.rows || 3"
         :placeholder="field.placeholder"
+        :class="{ 'is-error': validationState === 'error' }"
         @update:model-value="$emit('update:modelValue', $event)"
+        @blur="handleFieldBlur"
       />
 
       <!-- Number Input -->
@@ -37,7 +41,9 @@
         :max="field.max"
         :step="field.step || 1"
         controls-position="right"
+        :class="{ 'is-error': validationState === 'error' }"
         @update:model-value="$emit('update:modelValue', $event)"
+        @blur="handleFieldBlur"
       />
 
       <!-- Switch -->
@@ -186,12 +192,24 @@
     <div v-if="field.hint" class="field-hint">
       <FormHint type="info" :text="field.hint" />
     </div>
+
+    <!-- Validation Error -->
+    <div v-if="validationState === 'error' && error" class="field-error">
+      <el-icon class="error-icon"><CircleCloseFilled /></el-icon>
+      <span class="error-text">{{ error }}</span>
+    </div>
+
+    <!-- Validation Success -->
+    <div v-else-if="validationState === 'success'" class="field-success">
+      <el-icon class="success-icon"><CircleCheckFilled /></el-icon>
+      <span class="success-text">格式正确</span>
+    </div>
   </div>
 </template>
 
 <script setup>
 import { computed, ref } from 'vue'
-import { QuestionFilled, Picture, Delete, Plus } from '@element-plus/icons-vue'
+import { QuestionFilled, Picture, Delete, Plus, CircleCloseFilled, CircleCheckFilled } from '@element-plus/icons-vue'
 import FormHint from './FormHint.vue'
 
 const props = defineProps({
@@ -202,12 +220,45 @@ const props = defineProps({
   modelValue: {
     type: [String, Number, Boolean, Array, Object],
     default: undefined
+  },
+  error: {
+    type: String,
+    default: ''
+  },
+  showValidation: {
+    type: Boolean,
+    default: false
   }
 })
 
-const emit = defineEmits(['update:modelValue'])
+const emit = defineEmits(['update:modelValue', 'validate', 'blur'])
 
 const showImagePreview = ref(false)
+const fieldTouched = ref(false)
+
+// Validation state
+const validationState = computed(() => {
+  if (!props.showValidation || !fieldTouched.value) return ''
+  if (props.error) return 'error'
+  if (props.modelValue !== undefined && props.modelValue !== null && props.modelValue !== '') return 'success'
+  return ''
+})
+
+// Field class based on validation state
+const fieldClass = computed(() => {
+  return {
+    'is-touched': fieldTouched.value,
+    'is-error': validationState.value === 'error',
+    'is-success': validationState.value === 'success'
+  }
+})
+
+// Handle field blur
+const handleFieldBlur = () => {
+  fieldTouched.value = true
+  emit('blur')
+  emit('validate', props.field.key, props.modelValue)
+}
 
 // Computed field label
 const fieldLabel = computed(() => {
@@ -302,6 +353,13 @@ const updateObjectValue = (key, value) => {
   display: flex;
   flex-direction: column;
   gap: $spacing-2;
+  padding: $spacing-3;
+  border-radius: $radius-md;
+  transition: $transition-all;
+
+  &:hover {
+    background: rgba($primary, 0.02);
+  }
 
   &.is-required {
     .label-text::after {
@@ -314,6 +372,15 @@ const updateObjectValue = (key, value) => {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    padding: $spacing-4 $spacing-3;
+    background: $bg-secondary;
+    border-radius: $radius-md;
+    border: 1px solid $border-light;
+
+    &:hover {
+      border-color: $primary-light;
+      background: rgba($primary, 0.03);
+    }
 
     .field-label {
       margin-bottom: 0;
@@ -322,15 +389,43 @@ const updateObjectValue = (key, value) => {
     .field-input {
       margin-bottom: 0;
     }
+
+    :deep(.el-switch) {
+      --el-switch-on-color: #{$primary};
+
+      .el-switch__core {
+        height: 22px;
+        min-width: 44px;
+        border-radius: 22px;
+      }
+
+      .el-switch__action {
+        height: 18px;
+        width: 18px;
+      }
+    }
   }
 
   &.field-color {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    padding: $spacing-4 $spacing-3;
 
     .field-label {
       margin-bottom: 0;
+    }
+  }
+
+  &.field-array,
+  &.field-object {
+    padding: $spacing-4;
+    background: $bg-secondary;
+    border-radius: $radius-lg;
+    border: 1px solid $border-light;
+
+    &:hover {
+      border-color: $border-default;
     }
   }
 }
@@ -351,27 +446,91 @@ const updateObjectValue = (key, value) => {
     font-size: 14px;
     color: $text-muted;
     cursor: help;
-    transition: color $transition-fast $ease-out;
+    transition: $transition-all;
 
     &:hover {
       color: $primary;
+      transform: scale(1.15);
     }
   }
 }
 
 .field-input {
-  :deep(.el-input__inner),
-  :deep(.el-textarea__inner),
-  :deep(.el-select .el-input__inner) {
+  :deep(.el-input__wrapper) {
     min-height: $form-field-min-height;
+    border-radius: $radius-md;
+    box-shadow: 0 0 0 1px $border-light inset;
+    transition: $transition-all;
+
+    &:hover {
+      box-shadow: 0 0 0 1px $border-default inset;
+    }
+
+    &.is-focus {
+      box-shadow: 0 0 0 2px $primary-light inset;
+    }
   }
 
-  :deep(.el-input-number) {
-    width: 100%;
+  :deep(.el-textarea__inner) {
+    min-height: $form-field-min-height;
+    border-radius: $radius-md;
+    border-color: $border-light;
+    transition: $transition-all;
+
+    &:hover {
+      border-color: $border-default;
+    }
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba($primary, 0.08);
+    }
   }
 
   :deep(.el-select) {
     width: 100%;
+
+    .el-input__wrapper {
+      min-height: $form-field-min-height;
+    }
+  }
+
+  :deep(.el-input-number) {
+    width: 100%;
+
+    .el-input__wrapper {
+      border-radius: $radius-md;
+    }
+
+    .el-input-number__decrease,
+    .el-input-number__increase {
+      background: $bg-secondary;
+      border-radius: $radius-sm;
+
+      &:hover {
+        color: $primary;
+      }
+    }
+  }
+
+  :deep(.el-color-picker) {
+    height: 40px;
+
+    .el-color-picker__trigger {
+      height: 40px;
+      border-radius: $radius-md;
+      border-color: $border-light;
+      transition: $transition-all;
+
+      &:hover {
+        border-color: $primary;
+      }
+    }
+  }
+
+  :deep(.el-select-dropdown) {
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
   }
 }
 
@@ -390,8 +549,29 @@ const updateObjectValue = (key, value) => {
     height: $image-preview-size;
     border-radius: $image-preview-radius;
     overflow: hidden;
-    border: 1px solid $border-light;
+    border: 2px solid $border-light;
     cursor: pointer;
+    transition: $transition-all;
+
+    &:hover {
+      border-color: $primary;
+      transform: scale(1.05);
+      box-shadow: $shadow-md;
+    }
+  }
+
+  :deep(.el-input-group__append) {
+    background: $bg-secondary;
+    border-radius: 0 $radius-md $radius-md 0;
+
+    .el-button {
+      font-size: $text-sm;
+      color: $primary;
+
+      &:hover {
+        background: rgba($primary, 0.1);
+      }
+    }
   }
 }
 
@@ -403,27 +583,43 @@ const updateObjectValue = (key, value) => {
 
   .array-item {
     padding: $spacing-4;
-    background: $bg-secondary;
+    background: $bg-card;
     border-radius: $radius-lg;
     border: 1px solid $border-light;
+    transition: $transition-all;
+
+    &:hover {
+      border-color: $border-default;
+      box-shadow: $shadow-sm;
+    }
 
     &-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: $spacing-3;
+      padding-bottom: $spacing-2;
+      border-bottom: 1px dashed $border-light;
     }
 
     &-index {
       font-size: $text-sm;
-      font-weight: $font-medium;
-      color: $text-secondary;
+      font-weight: $font-semibold;
+      color: $primary;
+      display: flex;
+      align-items: center;
+      gap: $spacing-1;
+
+      &::before {
+        content: '#';
+        opacity: 0.5;
+      }
     }
 
     &-fields {
       display: flex;
       flex-direction: column;
-      gap: $spacing-2;
+      gap: $spacing-3;
     }
 
     &-field {
@@ -433,13 +629,23 @@ const updateObjectValue = (key, value) => {
 
       .sub-field-label {
         font-size: $text-xs;
-        color: $text-muted;
+        font-weight: $font-medium;
+        color: $text-secondary;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
       }
     }
   }
 
   .add-array-item-btn {
     width: 100%;
+    border-radius: $radius-md;
+    font-weight: $font-medium;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: $shadow-sm;
+    }
   }
 }
 
@@ -453,10 +659,18 @@ const updateObjectValue = (key, value) => {
     display: flex;
     gap: $spacing-2;
     align-items: center;
+    padding: $spacing-2;
+    background: $bg-card;
+    border-radius: $radius-md;
+    border: 1px solid $border-light;
 
     .object-key {
       flex: 1;
       max-width: 200px;
+
+      :deep(.el-input__wrapper) {
+        background: $bg-secondary;
+      }
     }
 
     :deep(.el-input:not(.object-key)) {
@@ -466,6 +680,98 @@ const updateObjectValue = (key, value) => {
 
   .add-object-item-btn {
     width: 100%;
+    border-radius: $radius-md;
+    font-weight: $font-medium;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: $shadow-sm;
+    }
+  }
+}
+
+// Validation states
+:deep(.el-form-item.is-error) {
+  .el-input__wrapper,
+  .el-textarea__inner {
+    border-color: $error;
+    box-shadow: 0 0 0 2px rgba($error, 0.1);
+  }
+}
+
+:deep(.el-form-item.is-success) {
+  .el-input__wrapper,
+  .el-textarea__inner {
+    border-color: $success;
+  }
+}
+
+// Field validation states
+.form-field {
+  &.is-error {
+    :deep(.el-input__wrapper),
+    :deep(.el-textarea__inner) {
+      border-color: $error;
+      box-shadow: 0 0 0 2px rgba($error, 0.1);
+    }
+
+    :deep(.el-input-number) .el-input__wrapper {
+      border-color: $error;
+      box-shadow: 0 0 0 2px rgba($error, 0.1);
+    }
+  }
+
+  &.is-success {
+    :deep(.el-input__wrapper),
+    :deep(.el-textarea__inner) {
+      border-color: $success;
+    }
+
+    :deep(.el-input-number) .el-input__wrapper {
+      border-color: $success;
+    }
+  }
+}
+
+// Validation messages
+.field-error,
+.field-success {
+  display: flex;
+  align-items: center;
+  gap: $spacing-1;
+  margin-top: $spacing-1;
+  font-size: $text-xs;
+  padding: 4px 8px;
+  border-radius: $radius-sm;
+  animation: slideInDown 0.2s ease-out;
+}
+
+.field-error {
+  color: $error;
+  background: rgba($error, 0.08);
+
+  .error-icon {
+    font-size: 14px;
+  }
+}
+
+.field-success {
+  color: $success;
+  background: rgba($success, 0.08);
+
+  .success-icon {
+    font-size: 14px;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 </style>
