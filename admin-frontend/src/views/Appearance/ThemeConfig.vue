@@ -1,187 +1,152 @@
 <template>
   <div class="theme-config">
-    <el-alert
-      title="主题配置管理"
-      type="info"
-      :closable="false"
-      style="margin-bottom: 20px"
-    >
-      <template #default>
-        <div>当前主题：<strong>{{ themeName }}</strong></div>
-        <div style="margin-top: 8px; font-size: 13px">
-          这里可以编辑主题特定的配置文件。修改后会自动触发配置合并。
-        </div>
-      </template>
-    </el-alert>
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="header-content">
+        <h1 class="page-title">主题配置编辑器</h1>
+        <p class="page-subtitle">
+          当前主题：<el-tag type="primary" size="large">{{ themeDisplayName }}</el-tag>
+        </p>
+      </div>
+      <div class="header-actions">
+        <el-button :icon="RefreshRight" @click="loadConfig" :loading="loading">
+          刷新配置
+        </el-button>
+      </div>
+    </div>
 
-    <el-card shadow="never" v-loading="loading">
-      <el-tabs v-model="activeTab" @tab-change="handleTabChange">
-        <el-tab-pane
-          v-for="file in configFiles"
-          :key="file.name"
-          :label="file.label"
-          :name="file.name"
-        >
-          <div class="config-editor">
-            <el-alert
-              :title="file.description"
-              type="info"
-              :closable="false"
-              style="margin-bottom: 15px"
-            />
+    <!-- User Hints -->
+    <div class="page-hints">
+      <FormHint
+        type="tip"
+        text="配置保存后会自动触发配置合并，Hugo 将重建站点使更改生效"
+      />
+      <FormHint
+        type="info"
+        text="修改配置前建议先备份，可以在预览JSON中复制当前配置"
+      />
+    </div>
 
-            <el-input
-              v-model="currentContent"
-              type="textarea"
-              :rows="25"
-              placeholder="配置文件内容 (TOML 格式)"
-              class="config-textarea"
-            />
+    <!-- Config Form -->
+    <el-card shadow="never" class="config-card">
+      <ThemeConfigForm
+        v-if="!loading && configData"
+        :theme-name="themeName"
+        :config="currentFileConfig"
+        @save="handleSave"
+        @reset="handleReset"
+      />
 
-            <div class="action-buttons">
-              <el-button
-                type="primary"
-                @click="saveConfig"
-                :loading="saving"
-                :disabled="!currentContent"
-              >
-                <el-icon><Check /></el-icon>
-                保存配置
-              </el-button>
-              <el-button @click="loadConfig">
-                <el-icon><RefreshRight /></el-icon>
-                重置
-              </el-button>
-              <el-button @click="triggerMerge" :loading="merging">
-                <el-icon><Refresh /></el-icon>
-                手动合并配置
-              </el-button>
-            </div>
-          </div>
-        </el-tab-pane>
-      </el-tabs>
+      <!-- Loading Skeleton -->
+      <div v-else-if="loading" class="loading-skeleton">
+        <el-skeleton :rows="8" animated />
+      </div>
+
+      <!-- Empty State -->
+      <el-empty
+        v-else
+        description="暂无配置数据"
+        :image-size="200"
+      />
     </el-card>
   </div>
 </template>
 
 <script setup>
-import { ref, reactive, onMounted, watch } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { Check, RefreshRight, Refresh } from '@element-plus/icons-vue'
+import { RefreshRight } from '@element-plus/icons-vue'
 import { getThemeConfig, updateThemeConfig, mergeConfig } from '@/api/theme'
+import ThemeConfigForm from '@/components/ThemeConfigForm.vue'
+import FormHint from '@/components/FormHint.vue'
+import { getThemeSchema, getThemeConfigFiles } from '@/config/themeSchemas'
 
 const route = useRoute()
 const loading = ref(false)
 const saving = ref(false)
-const merging = ref(false)
 
-// 主题名称（从路由参数或查询参数获取）
+// Theme name from route
 const themeName = ref(route.params.theme || route.query.theme || 'hugo-teek')
 
-// 配置文件列表
-const configFiles = reactive([
-  {
-    name: 'params.toml',
-    label: '主题参数',
-    description: '主题的核心UI配置（布局、首页、博主卡片、打赏、微信等）'
-  },
-  {
-    name: 'services.toml',
-    label: '外部服务',
-    description: '外部服务配置（统计分析、评论系统等）'
-  },
-  {
-    name: 'homepage.toml',
-    label: '首页卡片',
-    description: '首页侧边栏卡片配置（公告、日历、热门标签、友链等）'
-  },
-  {
-    name: 'sections.toml',
-    label: 'URL 映射',
-    description: 'Section URL 映射配置（中文目录名 → SEO URL）'
-  },
-  {
-    name: 'teektools.toml',
-    label: '构建工具',
-    description: '主题特定的构建工具配置'
+// All config data from backend
+const configData = ref(null)
+
+// Active config file key (params, services, homepage, sections, teektools)
+const activeConfigFile = ref('params')
+
+// Get theme display name
+const themeDisplayName = computed(() => {
+  const schema = getThemeSchema(themeName.value)
+  if (!schema) return themeName.value
+
+  // Try to get a friendly name from the first config file label
+  const files = getThemeConfigFiles(themeName.value)
+  return files.length > 0 ? themeName.value.replace(/^hugo-/, '').toUpperCase() : themeName.value
+})
+
+// Get current config file data
+const currentFileConfig = computed(() => {
+  if (!configData.value) return {}
+
+  // Map backend file names to schema keys
+  const fileNameMap = {
+    'params': 'params.toml',
+    'services': 'services.toml',
+    'homepage': 'homepage.toml',
+    'sections': 'sections.toml',
+    'teektools': 'teektools.toml'
   }
-])
 
-// 当前选中的标签页
-const activeTab = ref('params.toml')
+  const fileName = fileNameMap[activeConfigFile.value]
+  return configData.value[fileName] || {}
+})
 
-// 当前编辑的内容
-const currentContent = ref('')
-
-// 所有配置文件的内容缓存
-const configCache = reactive({})
-
-// 加载主题配置
+// Load theme configuration from backend
 const loadConfig = async () => {
   loading.value = true
   try {
     const res = await getThemeConfig(themeName.value)
     if (res.code === 200 && res.data && res.data.config) {
-      // 缓存所有配置文件的内容
-      for (const [fileName, config] of Object.entries(res.data.config)) {
-        configCache[fileName] = serializeConfig(config)
+      configData.value = res.data.config
+
+      // Check if theme has schema defined
+      const schema = getThemeSchema(themeName.value)
+      if (!schema) {
+        ElMessage.warning(`主题 "${themeName.value}" 尚未配置表单化编辑器，将使用JSON编辑器`)
       }
-      // 加载当前选中标签页的内容
-      currentContent.value = configCache[activeTab.value] || ''
     } else {
       ElMessage.warning('配置文件为空或不存在')
+      configData.value = {}
     }
   } catch (error) {
     ElMessage.error('加载配置失败：' + (error.message || '未知错误'))
     console.error(error)
+    configData.value = {}
   } finally {
     loading.value = false
   }
 }
 
-// 将配置对象序列化为 TOML 字符串（简单实现）
-const serializeConfig = (config) => {
-  // 这里简单地将对象转为 JSON 格式显示
-  // 实际应该使用 TOML 序列化库，但为了简化 P0 实现先用 JSON
-  return JSON.stringify(config, null, 2)
-}
-
-// 将 TOML 字符串解析为配置对象（简单实现）
-const parseConfig = (content) => {
-  try {
-    // P0 阶段简单地使用 JSON 解析
-    // P1 阶段应该使用专门的 TOML 解析库
-    return JSON.parse(content)
-  } catch (error) {
-    throw new Error('配置格式错误：' + error.message)
-  }
-}
-
-// 保存配置
-const saveConfig = async () => {
-  if (!currentContent.value.trim()) {
-    ElMessage.warning('配置内容不能为空')
-    return
-  }
-
+// Handle save from form
+const handleSave = async ({ fileName, config }) => {
   saving.value = true
   try {
-    // 解析配置内容
-    const config = parseConfig(currentContent.value)
-
-    // 调用 API 更新配置
-    const res = await updateThemeConfig(
-      themeName.value,
-      activeTab.value,
-      config
-    )
+    // Call backend API to update config
+    const res = await updateThemeConfig(themeName.value, fileName, config)
 
     if (res.code === 200) {
-      ElMessage.success('保存成功！配置正在合并...')
-      // 更新缓存
-      configCache[activeTab.value] = currentContent.value
-      // 重新加载配置以确保同步
+      ElMessage.success('配置保存成功！正在触发配置合并...')
+
+      // Trigger config merge
+      const mergeRes = await mergeConfig()
+      if (mergeRes.code === 200) {
+        ElMessage.success('配置合并成功，站点正在重建...')
+      } else {
+        ElMessage.warning('配置已保存，但合并失败：' + (mergeRes.message || '未知错误'))
+      }
+
+      // Reload config to ensure sync
       await loadConfig()
     } else {
       ElMessage.error(res.message || '保存失败')
@@ -194,64 +159,96 @@ const saveConfig = async () => {
   }
 }
 
-// 手动触发配置合并
-const triggerMerge = async () => {
-  merging.value = true
-  try {
-    const res = await mergeConfig()
-    if (res.code === 200) {
-      ElMessage.success('配置合并成功')
-    } else {
-      ElMessage.error(res.message || '配置合并失败')
-    }
-  } catch (error) {
-    ElMessage.error('配置合并失败：' + (error.message || '未知错误'))
-    console.error(error)
-  } finally {
-    merging.value = false
-  }
+// Handle reset from form
+const handleReset = () => {
+  loadConfig()
 }
 
-// 切换标签页时加载对应的配置内容
-const handleTabChange = (tabName) => {
-  currentContent.value = configCache[tabName] || ''
-}
-
-// 监听当前内容变化，更新缓存
-watch(currentContent, (newValue) => {
-  if (activeTab.value) {
-    configCache[activeTab.value] = newValue
-  }
-})
-
+// Load config on mount
 onMounted(() => {
   loadConfig()
 })
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
+@use '@/assets/styles/variables.scss' as *;
+
 .theme-config {
+  padding: $spacing-6;
   max-width: 1400px;
+  margin: 0 auto;
+
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-4;
+  }
 }
 
-.config-editor {
-  padding: 10px 0;
-}
-
-.config-textarea {
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
-  font-size: 13px;
-}
-
-.config-textarea :deep(textarea) {
-  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.action-buttons {
-  margin-top: 20px;
+.page-header {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-6;
+  margin-bottom: $spacing-6;
+  padding-bottom: $spacing-4;
+  border-bottom: 1px solid $border-light;
+
+  @media (max-width: $breakpoint-md) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-4;
+  }
+
+  .header-content {
+    flex: 1;
+  }
+
+  .page-title {
+    font-size: $text-2xl;
+    font-weight: $font-bold;
+    color: $text-primary;
+    margin: 0 0 $spacing-2 0;
+  }
+
+  .page-subtitle {
+    font-size: $text-base;
+    color: $text-secondary;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: $spacing-3;
+
+    @media (max-width: $breakpoint-md) {
+      width: 100%;
+
+      .el-button {
+        flex: 1;
+      }
+    }
+  }
+}
+
+.page-hints {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-3;
+  margin-bottom: $spacing-6;
+}
+
+.config-card {
+  background: $bg-card;
+  border: 1px solid $border-light;
+
+  :deep(.el-card__body) {
+    padding: $spacing-6;
+  }
+}
+
+.loading-skeleton {
+  padding: $spacing-6;
 }
 </style>
