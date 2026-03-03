@@ -88,7 +88,7 @@ echo.
 
 REM Start backend (background)
 echo Starting backend service...
-start "" "%SCRIPT_DIR%hugo-teek-tools.exe" server --port=%BACKEND_PORT% --mode=debug
+start /B "" "%SCRIPT_DIR%hugo-teek-tools.exe" server --port=%BACKEND_PORT% --mode=debug
 echo   Backend PID: (see Task Manager)
 echo   Backend API: http://localhost:%BACKEND_PORT%
 echo.
