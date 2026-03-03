@@ -25,7 +25,7 @@
 
 <div class="about-site-bento">
   {{/* 🌐 顶部站点信息卡片 */}}
-  <section class="bento-header-card">
+  <section class="bento-header-card animate-fade-in-up animate-delay-1">
     <div class="header-content">
       <div class="site-avatar">
         {{ if $authorAvatar }}
@@ -45,7 +45,7 @@
   </section>
 
   {{/* 📊 Bento 网格 - 站点统计 */}}
-  <div class="bento-grid">
+  <div class="bento-grid animate-fade-in-up animate-delay-2">
     {{/* 🎨 主题卡片 */}}
     <div class="bento-card theme-card">
       <div class="card-badge pink">
@@ -106,6 +106,7 @@
   {{/* 📊 站点状态监控大卡片 */}}
   {{ if $status.enabled }}
   {{ $normalCount := 0 }}
+  <section class="bento-section animate-fade-in-up animate-delay-3">
   {{ range $status.services }}
     {{ if eq .status "normal" }}
       {{ $normalCount = add $normalCount 1 }}
@@ -157,7 +158,7 @@
   {{ $recentDocs := $recentDocs.ByDate.Reverse }}
   {{ $docCount := len $recentDocs }}
   {{ if gt $docCount 0 }}
-  <section class="bento-section">
+  <section class="bento-section animate-fade-in-up animate-delay-4">
     <div class="section-header">
       <div class="section-badge">
         <span>{{ $docCount }}</span>
@@ -208,7 +209,7 @@
   {{ end }}
 
   {{/* 💬 最新评论 */}}
-  <section class="bento-section">
+  <section class="bento-section animate-fade-in-up animate-delay-5">
     <div class="section-header">
       <div class="section-badge comment-badge">
         <span>💬</span>
@@ -224,7 +225,7 @@
 
   {{/* 🎯 站点信息卡片区域 - Bento布局 */}}
   {{ if or $mission.enabled $techStack.enabled $contact.enabled }}
-  <div class="info-cards-grid">
+  <div class="info-cards-grid animate-fade-in-up animate-delay-6">
     {{/* 🎯 站点使命卡片 */}}
     {{ if $mission.enabled }}
     <div class="info-card mission-card">
@@ -285,7 +286,7 @@
 
   {{/* 📈 Umami 站点统计卡片 */}}
   {{ if $umami.enabled }}
-  <section class="bento-section">
+  <section class="bento-section animate-fade-in-up animate-delay-7">
     <a href="{{ $umami.shareUrl }}" class="umami-stats-card" target="_blank" id="umamiStatsCard">
       <div class="umami-header">
         <div class="umami-icon-wrapper">
@@ -332,12 +333,11 @@
 
   {{/* 🙏 致谢区域 */}}
   {{ if $thanks }}
-  <section class="bento-thanks-section">
+  <section class="bento-thanks-section animate-fade-in-up animate-delay-8">
     <div class="thanks-card">
       <div class="thanks-icon">🙏</div>
       <p class="thanks-text">{{ $thanks.desc | default "感谢支持！" }}</p>
       <button class="coffee-btn" onclick="showRewardModal()">
-        <span class="coffee-icon">☕</span>
         <span>{{ $thanks.buttonText | default "投喂作者" }}</span>
       </button>
     </div>
@@ -345,7 +345,7 @@
   {{ end }}
 
   {{/* 💭 评论区 */}}
-  <section class="bento-comments-section" id="comments">
+  <section class="bento-comments-section animate-fade-in-up animate-delay-9" id="comments">
     <div class="section-header">
       <div class="section-badge comment-badge">
         <span>💭</span>
@@ -740,6 +740,37 @@ document.addEventListener('keydown', function(e) {
 </script>
 
 <style>
+/* ✨ 向上渐显动画 - 页面加载时模块依次显示 */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 🎭 动画基础类 */
+.animate-fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* ⏱️ 动画延迟变量 */
+.animate-delay-1 { animation-delay: 0.1s; }
+.animate-delay-2 { animation-delay: 0.2s; }
+.animate-delay-3 { animation-delay: 0.3s; }
+.animate-delay-4 { animation-delay: 0.4s; }
+.animate-delay-5 { animation-delay: 0.5s; }
+.animate-delay-6 { animation-delay: 0.6s; }
+.animate-delay-7 { animation-delay: 0.7s; }
+.animate-delay-8 { animation-delay: 0.8s; }
+.animate-delay-9 { animation-delay: 0.9s; }
+.animate-delay-10 { animation-delay: 1.0s; }
+
 /* 🥳 Bento 网格布局样式 */
 .about-site-bento {
   max-width: 900px;

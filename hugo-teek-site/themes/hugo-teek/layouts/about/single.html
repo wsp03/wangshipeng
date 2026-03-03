@@ -7,7 +7,7 @@
 
 <div class="about-page-v2">
   {{/* 🎯 顶部区域 - 头像 + 标签云 */}}
-  <section class="about-header">
+  <section class="about-header animate-fade-in-up animate-delay-1">
     {{/* 左侧标签 */}}
     <div class="header-tags left">
       {{ range .Params.about.headerTags.left }}
@@ -49,10 +49,10 @@
   </section>
 
   {{/* 📌 关于本站标题 */}}
-  <h1 class="about-site-title">关于本站</h1>
+  <h1 class="about-site-title animate-fade-in-up animate-delay-2">关于本站</h1>
 
   {{/* 💳 介绍卡片区域 */}}
-  <section class="intro-cards">
+  <section class="intro-cards animate-fade-in-up animate-delay-3">
     {{/* 左侧渐变卡片 */}}
     <div class="intro-card gradient-card">
       <div class="card-content">
@@ -77,7 +77,7 @@
   </section>
 
   {{/* ✨ 技能区域 - 滚动展示 */}}
-  <section class="skills-section">
+  <section class="skills-section animate-fade-in-up animate-delay-4">
     <h2 class="section-title">
       <span class="icon">✨</span>
       <span>技能</span>
@@ -226,7 +226,7 @@
   </section>
 
   {{/* 🚀 生涯区域 */}}
-  <section class="career-section">
+  <section class="career-section animate-fade-in-up animate-delay-5">
     <h2 class="section-title">
       <span class="icon">🚀</span>
       <span>生涯</span>
@@ -263,7 +263,7 @@
   </section>
 
   {{/* 💭 心路历程 */}}
-  <section class="story-section">
+  <section class="story-section animate-fade-in-up animate-delay-6">
     <h2 class="section-title">
       <span class="icon">💭</span>
       <span>心路历程</span>
@@ -279,7 +279,7 @@
   </section>
 
   {{/* 🙏 致谢 */}}
-  <section class="thanks-section">
+  <section class="thanks-section animate-fade-in-up animate-delay-7">
     <h2 class="section-title">
       <span class="icon">🙏</span>
       <span>致谢</span>
@@ -294,7 +294,7 @@
 
   {{/* 💬 评论区 */}}
   {{ if .Params.about.comments.enabled }}
-  <section class="comments-section">
+  <section class="comments-section animate-fade-in-up animate-delay-8">
     <h2 class="section-title">
       <span class="icon">💬</span>
       <span>留言板</span>
