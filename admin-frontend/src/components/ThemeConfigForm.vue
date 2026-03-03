@@ -110,7 +110,7 @@
         </el-button>
         <el-button type="info" @click="handlePreviewJSON">
           <el-icon><Document /></el-icon>
-          预览JSON
+          预览配置
         </el-button>
       </div>
     </template>

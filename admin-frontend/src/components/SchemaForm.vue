@@ -79,7 +79,7 @@
         </el-button>
         <el-button @click="handlePreviewJSON" type="info">
           <el-icon><Document /></el-icon>
-          预览JSON
+          预览配置
         </el-button>
       </div>
     </template>
@@ -387,7 +387,7 @@ defineExpose({
 
     :deep(.el-tabs__active-bar) {
       height: 3px;
-      background: linear-gradient(90deg, $primary, lighten($primary, 10%));
+      background: linear-gradient(90deg, $primary, $primary-light);
       border-radius: 2px;
     }
   }
@@ -549,12 +549,12 @@ defineExpose({
       }
 
       &.el-button--primary {
-        background: linear-gradient(135deg, $primary 0%, darken($primary, 5%) 100%);
+        background: linear-gradient(135deg, $primary 0%, $primary-dark 100%);
         border-color: $primary;
         box-shadow: 0 4px 12px rgba($primary, 0.25);
 
         &:hover {
-          background: linear-gradient(135deg, darken($primary, 3%) 0%, darken($primary, 8%) 100%);
+          background: linear-gradient(135deg, $primary-dark 0%, #2563EB 100%);
           box-shadow: 0 6px 16px rgba($primary, 0.35);
         }
       }
