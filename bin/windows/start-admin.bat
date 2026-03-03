@@ -86,6 +86,18 @@ cd ..
 echo [OK] Dependencies installed
 echo.
 
+REM Generate analysis data if not exists
+if not exist "hugo-teek-site\data\docAnalysis.json" (
+    echo [INFO] Generating analysis data...
+    "%SCRIPT_DIR%hugo-teek-tools.exe" analysis
+    if errorlevel 1 (
+        echo [WARNING] Failed to generate analysis data
+    ) else (
+        echo [OK] Analysis data generated
+    )
+    echo.
+)
+
 REM Start backend (background)
 echo Starting backend service...
 start /B "" "%SCRIPT_DIR%hugo-teek-tools.exe" server --port=%BACKEND_PORT% --mode=debug
