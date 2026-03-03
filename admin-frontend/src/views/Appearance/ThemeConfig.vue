@@ -26,15 +26,27 @@
         text="修改配置前建议先备份，可以在预览JSON中复制当前配置"
       />
       <FormHint
+        v-if="!hasSchema"
         type="warning"
-        text="此编辑器会根据 TOML 文件动态生成表单，支持任何主题配置"
+        text="此主题暂无中文表单定义，将显示原始 TOML 结构"
       />
     </div>
 
     <!-- Config Form -->
     <el-card shadow="never" class="config-card">
+      <!-- Schema-driven form -->
+      <SchemaForm
+        v-if="!loading && configData && hasSchema"
+        ref="schemaFormRef"
+        :theme-name="themeName"
+        :config-data="configData"
+        @save="handleSave"
+        @reset="handleReset"
+      />
+
+      <!-- Fallback: Dynamic form -->
       <ThemeConfigForm
-        v-if="!loading && configData"
+        v-else-if="!loading && configData"
         ref="themeConfigFormRef"
         :theme-name="themeName"
         :config-data="configData"
@@ -63,12 +75,15 @@ import { useRoute, onBeforeRouteLeave } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { RefreshRight } from '@element-plus/icons-vue'
 import { getThemeConfig, updateThemeConfig, mergeConfig } from '@/api/theme'
+import { getThemeSchema } from '@/config/themeSchemas'
+import SchemaForm from '@/components/SchemaForm.vue'
 import ThemeConfigForm from '@/components/ThemeConfigForm.vue'
 import FormHint from '@/components/FormHint.vue'
 
 const route = useRoute()
 const loading = ref(false)
 const saving = ref(false)
+const schemaFormRef = ref(null)
 const themeConfigFormRef = ref(null)
 
 // Theme name from route
@@ -76,6 +91,11 @@ const themeName = ref(route.params.theme || route.query.theme || 'hugo-teek')
 
 // All config data from backend (includes files data)
 const configData = ref(null)
+
+// Check if theme has schema definition
+const hasSchema = computed(() => {
+  return !!getThemeSchema(themeName.value)
+})
 
 // Get theme display name
 const themeDisplayName = computed(() => {
@@ -113,6 +133,9 @@ const handleSave = async ({ fileName, config }) => {
       ElMessage.success('配置保存成功！正在触发配置合并...')
 
       // Mark form as saved
+      if (schemaFormRef.value?.markAsSaved) {
+        schemaFormRef.value.markAsSaved()
+      }
       if (themeConfigFormRef.value?.markAsSaved) {
         themeConfigFormRef.value.markAsSaved()
       }
@@ -145,6 +168,11 @@ const handleReset = () => {
 
 // Check for unsaved changes
 const checkUnsavedChanges = () => {
+  // Check schema form first
+  if (schemaFormRef.value?.hasUnsavedChanges?.()) {
+    return '您有未保存的修改，确定要离开吗？'
+  }
+  // Fallback to dynamic form
   if (themeConfigFormRef.value?.hasUnsavedChanges?.()) {
     return '您有未保存的修改，确定要离开吗？'
   }
