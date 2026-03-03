@@ -76,7 +76,7 @@ SEARCH_ENABLED = $(shell grep -A 1 '^\[search\]' hugo-teek-site/config/_default/
 # 端口配置
 FRONTEND_PORT ?= 8090
 # 尝试从 teektools.toml 读取后端端口，默认 8888
-BACKEND_PORT ?= $(shell grep "port =" hugo-teek-site/config/teek-plugins/teektools.toml 2>/dev/null | head -1 | awk -F'=' '{print $$2}' | tr -d ' ' || echo 8888)
+BACKEND_PORT ?= $(shell grep "port =" user-configuration/teek-plugins/teektools.toml 2>/dev/null | head -1 | awk -F'=' '{print $$2}' | tr -d ' ' || echo 8888)
 
 # 清理端口占用（仅清理前端端口，保留配置中心服务）
 clean-ports:
