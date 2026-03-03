@@ -57,22 +57,19 @@ echo [OK] pnpm found:
 for /f "delims=" %%v in ('pnpm --version 2^>nul') do echo   %%v
 echo.
 
-REM Check hugo-teek-tools.exe
-if not exist "%SCRIPT_DIR%hugo-teek-tools.exe" (
-    echo [WARNING] hugo-teek-tools.exe not found
-    echo [INFO] Auto-downloading...
-    call "%SCRIPT_DIR%check-and-install.bat"
-    if errorlevel 1 (
-        echo [ERROR] Failed to download hugo-teek-tools.exe
-        echo.
-        echo Please manually download from:
-        echo https://download.xxdevops.cn/dist/hugo-teek-tools/win/
-        pause
-        exit /b 1
-    )
+REM Check and update hugo-teek-tools.exe (always check for updates)
+echo [INFO] Checking for hugo-teek-tools.exe updates...
+call "%SCRIPT_DIR%check-and-install.bat"
+if errorlevel 1 (
+    echo [ERROR] Failed to check/update hugo-teek-tools.exe
+    echo.
+    echo Please manually download from:
+    echo https://download.xxdevops.cn/dist/hugo-teek-tools/win/
+    pause
+    exit /b 1
 )
 
-echo [OK] hugo-teek-tools.exe found
+echo [OK] hugo-teek-tools.exe ready
 echo.
 
 REM Install frontend dependencies (always run to ensure complete)
