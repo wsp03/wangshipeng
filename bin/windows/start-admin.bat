@@ -32,24 +32,15 @@ if errorlevel 1 (
     exit /b 1
 )
 
-REM Load environment variables directly from .env file (init-env variables are lost due to endlocal)
+REM Load environment variables directly from .env file
 if exist ".env" (
-    for /f "usebackq delims=" %%L in (".env") do (
-        set "line=%%L"
-        set "firstchar=!line:~0,1!"
-        if not "!firstchar!"=="#" (
-            if not "!line!"=="" (
-                for /f "tokens=1* delims==" %%A in ("!line!") do (
-                    set "varname=%%A"
-                    set "varvalue=%%B"
-                    for /f "tokens=*" %%C in ("!varname!") do set "varname=%%C"
-                    if not "!varname!"=="" (
-                        set "!varname!=!varvalue!"
-                    )
-                )
-            )
-        )
+    echo Loading .env file...
+    for /f "usebackq eol=# delims== tokens=1,2" %%a in (".env") do (
+        set "%%a=%%b"
     )
+    echo [OK] Environment loaded
+) else (
+    echo [WARNING] .env file not found
 )
 
 REM Verify critical environment variables
@@ -212,11 +203,12 @@ timeout /t 3 /nobreak >nul
 REM Verify actual port from log
 echo.
 echo Verifying backend status...
-findstr /C:"管理后台服务启动" .config-server.log >nul 2>nul
-if not errorlevel 1 (
-    REM Extract actual port from log
-    for /f "tokens=*" %%l in ('findstr /C:"管理后台服务启动" .config-server.log') do (
-        echo Backend log: %%l
+if exist ".config-server.log" (
+    type ".config-server.log" 2>nul | findstr /C:"server started" >nul 2>nul
+    if not errorlevel 1 (
+        echo [OK] Backend process started
+    ) else (
+        echo [INFO] Backend may still be initializing...
     )
 )
 
