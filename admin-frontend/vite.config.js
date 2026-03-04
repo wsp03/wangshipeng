@@ -44,7 +44,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           'element-plus': ['element-plus'],
-          'vditor': ['vditor'],
           'echarts': ['echarts']
         }
       }

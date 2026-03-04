@@ -63,12 +63,12 @@
   height: calc(100vh - 56px);
   padding: 0;
 
-  :deep(.vditor) {
+  :deep(.md-editor) {
     height: 100%;
     border: none;
   }
 
-  :deep(.vditor-toolbar) {
+  :deep(.md-editor-toolbar) {
     position: sticky;
     top: 0;
     z-index: 10;
