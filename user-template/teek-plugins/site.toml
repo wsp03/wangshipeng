@@ -18,18 +18,6 @@
 
 [params]
   # ========================================
-  # 站点核心配置 (Site Core Settings)
-  # ========================================
-  # 站点 URL（部署时需要修改为实际域名）
-  baseURL = "https://example.com"
-
-  # 站点标题
-  title = "My Hugo Site"
-
-  # 主题选择：hugo-teek | hugo-simple | hugo-doc
-  theme = "hugo-teek"
-
-  # ========================================
   # 站点元信息 (Site Metadata)
   # ========================================
   # 站点描述（用于 SEO 和 meta 标签）
