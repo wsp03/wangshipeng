@@ -1,0 +1,9 @@
+[params]
+[params.docCopyright]
+authorName = '余温Gueen'
+authorUrl = 'https://wiki.xxdevops.cn/'
+enabled = true
+licenseName = 'CC BY-NC-SA 4.0'
+licenseUrl = 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh'
+siteName = '余温Gueen Blog'
+siteUrl = 'https://xxdevops.cn'

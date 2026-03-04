@@ -69,8 +69,6 @@ hugo-teek-site/config/_default/menus.toml
 hugo-teek-site/config/_default/module.toml
 hugo-teek-site/config/_default/sections.toml
 
-# 用户配置目录（不提交）
-user-configuration/
 
 .config-server.log
 vditor.tar.gz

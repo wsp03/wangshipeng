@@ -1,0 +1,10 @@
+[params]
+[params.footer]
+copyright_suffix = '余温Gueen的博客'
+copyright_year_start = 2024.11
+custom_message = '初闻不知曲中意，再听已是曲中人'
+
+[params.footer.icp]
+enabled = true
+number = '苏ICP备2024144209号'
+url = 'http://beian.miit.gov.cn/'
