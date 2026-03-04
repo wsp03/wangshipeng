@@ -391,8 +391,8 @@ div[class*="language-"] pre code {
   text-align: right;     /* ◀️ 右对齐 */
   color: var(--vp-code-line-number-color, rgba(255, 255, 255, 0.3));
   user-select: none;     /* ◀️ 禁止选中行号 */
-  border-right: 1px solid var(--vp-code-block-divider-color, rgba(255, 255, 255, 0.15));
-  /* ◀️ 行号和代码使用相同的字体设置，确保对齐 */
+  /* 💕 添加细长的分割线，使用更淡的颜色 */
+  border-right: 0.5px solid var(--vp-code-block-divider-color, rgba(128, 128, 128, 0.15));
   font-family: var(--vp-font-family-mono, 'Fira Code', 'Monaco', 'Menlo', monospace);
   font-size: 14px;
   line-height: 1.7;
