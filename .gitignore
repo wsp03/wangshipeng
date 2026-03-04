@@ -67,6 +67,7 @@ hugo-teek-site/config/_default/hugo.toml
 hugo-teek-site/config/_default/params.toml
 hugo-teek-site/config/_default/menus.toml
 hugo-teek-site/config/_default/module.toml
+hugo-teek-site/config/_default/sections.toml
 
 # 用户配置目录（不提交）
 user-configuration/
