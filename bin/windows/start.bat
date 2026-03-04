@@ -31,12 +31,18 @@ REM Detect Theme from hugo.toml
 REM ====================================================
 REM Auto-detect theme (similar to Makefile behavior)
 set THEME=
-for /f "tokens=2 delims== " %%a in ('findstr /r "^theme *= *" hugo-teek-site\config\_default\hugo.toml 2^>nul') do (
-    set THEME=%%a
+REM Try to find theme in config\_default\hugo.toml (merged config)
+if exist "hugo-teek-site\config\_default\hugo.toml" (
+    for /f "tokens=2 delims== " %%a in ('findstr /r "^theme *= *" hugo-teek-site\config\_default\hugo.toml 2^>nul') do (
+        set THEME=%%a
+    )
 )
 REM Remove quotes from theme name
-set THEME=%THEME:"=%
+if defined THEME (
+    set "THEME=!THEME:"=!"
+)
 REM Fallback to default if not found
+if not defined THEME set THEME=hugo-teek
 if "%THEME%"=="" set THEME=hugo-teek
 
 echo Detected theme: %THEME%
