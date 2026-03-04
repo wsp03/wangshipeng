@@ -63,7 +63,7 @@
            {{ end }}>
     {{/* 已移除 hero-overlay 遮罩层，使用背景模糊代替 */}}
     <div class="hero-content">
-      <h1 class="hero-title">{{ .Site.Params.title | default .Site.Title }}</h1>
+      <h1 class="hero-title">{{ .Site.Title }}</h1>
       {{ $scratch := newScratch }}
       {{ $scratch.Set "subtitleItems" (slice) }}
       {{ with .Site.Params.heroSubtitle.items }}
