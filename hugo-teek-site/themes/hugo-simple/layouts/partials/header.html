@@ -3,7 +3,7 @@
         <div class="header-content">
             <!-- 左侧导航 -->
             <div class="nav-left">
-                <a href="{{ .Site.BaseURL }}" class="site-brand">{{ .Site.Title }}</a>
+                <a href="{{ .Site.Params.baseURL | default .Site.BaseURL }}" class="site-brand">{{ .Site.Params.title | default .Site.Title }}</a>
 
                 <nav class="site-nav">
                     {{ range .Site.Menus.main }}

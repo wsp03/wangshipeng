@@ -13,7 +13,7 @@
 {{ $umami := $aboutSite.umami }}
 
 {{/* ◀️ 站点基本信息 */}}
-{{ $siteName := $siteInfo.name | default .Site.Title }}
+{{ $siteName := $siteInfo.name | default (.Site.Params.title | default .Site.Title) }}
 {{ $themeName := $siteInfo.theme | default "Hugo Teek" }}
 {{ $authorName := $siteInfo.owner | default "博主" }}
 {{ $authorRole := $siteInfo.role | default "独立开发者" }}

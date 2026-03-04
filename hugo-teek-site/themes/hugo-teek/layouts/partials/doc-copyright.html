@@ -4,8 +4,8 @@
 {{ if and $enabled $show }}
   {{ $authorName := default (.Site.Params.author.name | default .Site.Author.name) $cfg.authorName }}
   {{ $authorUrl := default (.Site.Params.author.link | default .Site.Author.link) $cfg.authorUrl }}
-  {{ $siteName := default .Site.Title $cfg.siteName }}
-  {{ $siteUrl := default .Site.BaseURL $cfg.siteUrl }}
+  {{ $siteName := default (.Site.Params.title | default .Site.Title) $cfg.siteName }}
+  {{ $siteUrl := default (.Site.Params.baseURL | default .Site.BaseURL) $cfg.siteUrl }}
   {{ $licenseName := default "CC BY-NC-SA 4.0" $cfg.licenseName }}
   {{ $licenseUrl := default "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" $cfg.licenseUrl }}
   <div class="doc-copyright">

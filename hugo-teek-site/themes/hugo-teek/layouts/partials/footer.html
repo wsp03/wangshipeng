@@ -51,7 +51,7 @@
         {{ $currentYear := now.Year }}
         <div class="footer-info-compact">
           <span class="theme-by">Based on <a href="https://vitepress.dev/" target="_blank" rel="noopener noreferrer">vitepress</a> theme of <a href="https://vp.teek.top/" target="_blank" rel="noopener noreferrer">Teek</a> theme transformation </span>
-          <span class="copyright">Copyright {{ $startYear }}{{ if ne $startYear $currentYear }}-{{ $currentYear }}{{ end }} {{ .Site.Params.footer.copyright_suffix | default .Site.Title }}</span>
+          <span class="copyright">Copyright {{ $startYear }}{{ if ne $startYear $currentYear }}-{{ $currentYear }}{{ end }} {{ .Site.Params.footer.copyright_suffix | default (.Site.Params.title | default .Site.Title) }}</span>
           {{ if .Site.Params.footer.icp.enabled }}
           <span class="icp-record">
             <a href="{{ .Site.Params.footer.icp.url }}" target="_blank" rel="noopener noreferrer">

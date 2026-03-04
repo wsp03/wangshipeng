@@ -12,7 +12,7 @@
               {{- end -}}
 
               {{/* 博客名 */}}
-              <span class="blogger-name">{{ .Site.Params.blogger.name | default .Site.Title }}</span>
+              <span class="blogger-name">{{ .Site.Params.blogger.name | default (.Site.Params.title | default .Site.Title) }}</span>
             </a>
           </div>
         </div>
@@ -24,13 +24,13 @@
             {{- with .Site.Params.blogger.avatar -}}
               <img src="{{ . }}" alt="头像">
             {{- else -}}
-              <div class="avatar-placeholder">{{ substr (.Site.Params.blogger.name | default .Site.Title) 0 1 }}</div>
+              <div class="avatar-placeholder">{{ substr (.Site.Params.blogger.name | default (.Site.Params.title | default .Site.Title)) 0 1 }}</div>
             {{- end -}}
           </a>
 
           {{/* 博客名称 */}}
           <div class="mobile-blog-name">
-            <span>{{ .Site.Params.blogger.name | default .Site.Title }}</span>
+            <span>{{ .Site.Params.blogger.name | default (.Site.Params.title | default .Site.Title) }}</span>
           </div>
 
           {{/* 搜索图标 */}}

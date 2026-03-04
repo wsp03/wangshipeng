@@ -119,7 +119,7 @@
   })();
 </script>
 
-<title>{{ if .IsHome }}{{ .Site.Title }} | {{ .Site.Params.blogger.slogan }}{{ else }}{{ .Title }} - {{ .Site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ .Site.Params.title | default .Site.Title }} | {{ .Site.Params.blogger.slogan }}{{ else }}{{ .Title }} - {{ .Site.Params.title | default .Site.Title }}{{ end }}</title>
 
 <meta name="description" content="{{ if and .Description (ne .Description "") }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 {{ $keywords := (.Keywords | default (.Site.Params.keywords | default (slice))) }}
@@ -129,7 +129,7 @@
 <meta name="author" content="{{ .Site.Params.author.name }}">
 
 <!-- Open Graph -->
-<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }} | {{ .Site.Params.blogger.slogan }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Params.title | default .Site.Title }} | {{ .Site.Params.blogger.slogan }}{{ else }}{{ .Title }}{{ end }}">
 <meta property="og:description" content="{{ if and .Description (ne .Description "") }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
@@ -140,7 +140,7 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Title }} | {{ .Site.Params.blogger.slogan }}{{ else }}{{ .Title }}{{ end }}">
+<meta name="twitter:title" content="{{ if .IsHome }}{{ .Site.Params.title | default .Site.Title }} | {{ .Site.Params.blogger.slogan }}{{ else }}{{ .Title }}{{ end }}">
 <meta name="twitter:description" content="{{ if and .Description (ne .Description "") }}{{ .Description }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 
 <!-- Favicon - 使用用户头像 -->
@@ -195,7 +195,7 @@
 
 <!-- RSS -->
 {{ with .OutputFormats.Get "RSS" }}
-<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Params.title | default $.Site.Title }}">
 {{ end }}
 
 <!-- Lunar Calendar Library (for calendar widget) -->
