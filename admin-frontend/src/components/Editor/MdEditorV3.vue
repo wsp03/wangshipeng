@@ -35,6 +35,7 @@
 import { ref, watch } from 'vue'
 import { MdEditor, NormalToolbar } from 'md-editor-v3'
 import 'md-editor-v3/lib/style.css'
+import './styles/index.scss'
 import CloudUploadPanel from './CloudUploadPanel.vue'
 
 const props = defineProps({
@@ -142,14 +143,4 @@ defineExpose({
 })
 </script>
 
-<style scoped>
-.md-editor-v3-wrapper {
-  width: 100%;
-}
-
-.cloud-upload-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-</style>
+<!-- 样式已迁移至 ./styles/ 目录 -->
