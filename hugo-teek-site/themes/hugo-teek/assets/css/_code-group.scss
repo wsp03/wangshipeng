@@ -16,15 +16,10 @@
     display: flex;
     align-items: center; /* 垂直居中对齐 */
     height: 50px; /* 固定标签栏高度 */
-    background: var(--vp-code-tab-bg, #1a1a1a);
+    /* ◀️ 标签栏背景由亮色/暗色模式分别设置，与代码块背景一致 */
     border-bottom: 1px solid var(--vp-code-tab-divider, rgba(128, 128, 128, 0.3));
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
+    overflow-x: auto; /* ◀️ 横向滚动，当标签超宽时显示滚动条 */
+    /* ◀️ 滚动条样式继承全局 ::-webkit-scrollbar 定义，保持与页面滚动条一致 */
 
     // 隐藏 radio input
     .tab-input {
@@ -143,9 +138,11 @@
 // ========================================
 // 🌆 暗色模式标签栏样式 - 与代码块保持一致
 // ========================================
-.dark-mode .vp-code-group,
-.vp-code-group {
-  --vp-code-tab-bg: #1a2332; /* 暗色模式标签栏背景与代码块一致 */
+.dark-mode .vp-code-group {
+  .tabs {
+    background: var(--tk-code-block-bg); /* ◀️ 🌆 暗色模式标签栏背景与代码块一致 */
+  }
+
   --vp-code-tab-text-color: rgba(100, 181, 246, 0.8); /* 未选中时标题文本色为半透明蓝色 */
   --vp-code-tab-hover-text-color: rgba(100, 181, 246, 0.95); /* 悬停时文本颜色 */
   --vp-code-tab-active-text-color: #ffffff; /* 暗色模式选中文本颜色 - 纯白色 */
@@ -156,7 +153,10 @@
 // ========================================
 :root:not(.dark-mode) {
   .vp-code-group {
-    --vp-code-tab-bg: #f6f8fa;
+    .tabs {
+      background: var(--tk-code-block-bg); /* ◀️ ☀️ 亮色模式标签栏背景与代码块一致 */
+    }
+
     --vp-code-tab-divider: rgba(0, 0, 0, 0.1);
     --vp-code-tab-text-color: rgba(0, 0, 0, 0.5);
     --vp-code-tab-hover-text-color: rgba(0, 0, 0, 0.75);
