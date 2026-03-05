@@ -2,6 +2,13 @@
 // Mermaid Flowchart Styles
 // ========================================
 
+// 隐藏未渲染的 Mermaid 代码块，避免 PJAX 切换时闪烁
+// Mermaid 渲染后会添加 data-processed="true" 属性
+.mermaid:not([data-processed="true"]) {
+  visibility: hidden;
+  min-height: 50px;
+}
+
 .mermaid {
   width: 100%;
   max-width: 100%;
