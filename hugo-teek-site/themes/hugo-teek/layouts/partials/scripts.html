@@ -186,6 +186,187 @@
                 
                 console.log('[TwikooAdminLink] ✅ 已初始化');
               })();
+              
+              // ⚙️ 初始化齿轮图标点击效果
+              (function() {
+                // 创建提示元素的样式
+                const tooltipStyle = document.createElement('style');
+                tooltipStyle.textContent = `
+                  .tk-gear-tooltip {
+                    position: fixed;
+                    background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+                    color: white;
+                    padding: 10px 16px;
+                    border-radius: 12px;
+                    font-size: 14px;
+                    font-weight: 600;
+                    box-shadow: 0 4px 20px rgba(255, 107, 107, 0.4);
+                    z-index: 99999;
+                    pointer-events: none;
+                    opacity: 0;
+                    transform: scale(0.8);
+                    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                    white-space: nowrap;
+                    animation: tk-tooltip-bounce 0.5s ease;
+                  }
+                  .tk-gear-tooltip.show {
+                    opacity: 1;
+                    transform: scale(1);
+                  }
+                  @keyframes tk-tooltip-bounce {
+                    0% { transform: scale(0.3) rotate(-10deg); }
+                    50% { transform: scale(1.1) rotate(5deg); }
+                    100% { transform: scale(1) rotate(0deg); }
+                  }
+                `;
+                document.head.appendChild(tooltipStyle);
+                
+                // 处理齿轮图标点击
+                function handleGearClick(e) {
+                  const target = e.target;
+                  
+                  // 只捕捉点击 svg 元素
+                  if (target.tagName !== 'svg' && target.tagName !== 'SVG') return;
+                  
+                  // 检查是否在 Twikoo 评论区域内
+                  const twikooContainer = target.closest('#twikoo, .twikoo, .tk-comments, [class*="twikoo"]');
+                  if (!twikooContainer) return;
+                  
+                  // 获取父元素 span
+                  const parentSpan = target.closest('span');
+                  if (!parentSpan) return;
+                  
+                  // 避免点击表情库图标按钮 - 检查父元素或祖先元素
+                  const parentClass = parentSpan.className || '';
+                  const grandparent = parentSpan.parentElement;
+                  const grandparentClass = grandparent ? (grandparent.className || '') : '';
+                  
+                  // 检查是否包含 emoji 相关类名
+                  if (parentClass.includes('emoji') || 
+                      grandparentClass.includes('emoji') ||
+                      parentClass.includes('tk-emoji') ||
+                      grandparentClass.includes('tk-emoji')) {
+                    return;
+                  }
+                  
+                  // 检查按钮的 title 或 aria-label
+                  const btn = parentSpan.closest('button');
+                  if (btn) {
+                    const btnTitle = btn.getAttribute('title') || '';
+                    const btnAria = btn.getAttribute('aria-label') || '';
+                    if (btnTitle.includes('表情') || btnAria.includes('表情') ||
+                        btnTitle.includes('emoji') || btnAria.includes('emoji')) {
+                      return;
+                    }
+                  }
+                  
+                  // 排除刷新按钮 - 检查父元素、祖父元素和按钮属性
+                  const refreshBtn = parentSpan.closest('button');
+                  if (refreshBtn) {
+                    const refreshBtnClass = refreshBtn.className || '';
+                    const refreshBtnTitle = refreshBtn.getAttribute('title') || '';
+                    const refreshBtnAria = refreshBtn.getAttribute('aria-label') || '';
+                    
+                    if (refreshBtnClass.includes('refresh') || 
+                        refreshBtnClass.includes('reload') ||
+                        refreshBtnTitle.includes('刷新') ||
+                        refreshBtnTitle.includes('reload') ||
+                        refreshBtnAria.includes('刷新') ||
+                        refreshBtnAria.includes('reload')) {
+                      return;
+                    }
+                  }
+                  
+                  // 也检查父元素和祖父元素的类名
+                  if (parentClass.includes('refresh') || 
+                      grandparentClass.includes('refresh') ||
+                      parentClass.includes('reload') ||
+                      grandparentClass.includes('reload')) {
+                    return;
+                  }
+                  
+                  // 获取实际的目标元素（使用父元素 span 作为定位参考）
+                  const gearIcon = parentSpan;
+                  
+                  e.preventDefault();
+                  e.stopPropagation();
+                  
+                  // 获取点击位置
+                  const rect = gearIcon.getBoundingClientRect();
+                  const clickX = rect.left + rect.width / 2;
+                  const clickY = rect.top + rect.height / 2;
+                  
+                  // 随机选择位置（上下左右）
+                  const positions = ['top', 'bottom', 'left', 'right'];
+                  const randomPosition = positions[Math.floor(Math.random() * positions.length)];
+                  
+                  // 创建提示元素
+                  const tooltip = document.createElement('div');
+                  tooltip.className = 'tk-gear-tooltip';
+                  tooltip.textContent = 'oi~点什么点吖？是管理员吗你就点！';
+                  document.body.appendChild(tooltip);
+                  
+                  // 计算位置
+                  const offset = 20;
+                  let left, top;
+                  
+                  switch(randomPosition) {
+                    case 'top':
+                      left = clickX;
+                      top = clickY - offset;
+                      tooltip.style.transform = 'translate(-50%, -100%) scale(0.8)';
+                      break;
+                    case 'bottom':
+                      left = clickX;
+                      top = clickY + offset;
+                      tooltip.style.transform = 'translate(-50%, 0) scale(0.8)';
+                      break;
+                    case 'left':
+                      left = clickX - offset;
+                      top = clickY;
+                      tooltip.style.transform = 'translate(-100%, -50%) scale(0.8)';
+                      break;
+                    case 'right':
+                      left = clickX + offset;
+                      top = clickY;
+                      tooltip.style.transform = 'translate(0, -50%) scale(0.8)';
+                      break;
+                  }
+                  
+                  // 确保不超出视口
+                  const tooltipRect = tooltip.getBoundingClientRect();
+                  const viewportWidth = window.innerWidth;
+                  const viewportHeight = window.innerHeight;
+                  
+                  if (left < 10) left = 10;
+                  if (left > viewportWidth - 10) left = viewportWidth - 10;
+                  if (top < 10) top = 10;
+                  if (top > viewportHeight - 10) top = viewportHeight - 10;
+                  
+                  tooltip.style.left = left + 'px';
+                  tooltip.style.top = top + 'px';
+                  
+                  // 显示动画
+                  requestAnimationFrame(() => {
+                    tooltip.classList.add('show');
+                  });
+                  
+                  // 2秒后自动消失
+                  setTimeout(() => {
+                    tooltip.classList.remove('show');
+                    setTimeout(() => {
+                      tooltip.remove();
+                    }, 300);
+                  }, 2000);
+                  
+                  return false;
+                }
+                
+                // 使用事件委托监听点击
+                document.addEventListener('click', handleGearClick, true);
+                
+                console.log('[TwikooGear] ⚙️ 齿轮图标交互已初始化');
+              })();
             };
             script.onerror = function() {
               console.error('[Twikoo] 库加载失败');
@@ -239,6 +420,187 @@
                       document.addEventListener('click', handleAdminClick, true);
                       
                       console.log('[TwikooAdminLink] ✅ 已初始化');
+                    })();
+                    
+                    // ⚙️ 初始化齿轮图标点击效果
+                    (function() {
+                      // 创建提示元素的样式
+                      const tooltipStyle = document.createElement('style');
+                      tooltipStyle.textContent = `
+                        .tk-gear-tooltip {
+                          position: fixed;
+                          background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+                          color: white;
+                          padding: 10px 16px;
+                          border-radius: 12px;
+                          font-size: 14px;
+                          font-weight: 600;
+                          box-shadow: 0 4px 20px rgba(255, 107, 107, 0.4);
+                          z-index: 99999;
+                          pointer-events: none;
+                          opacity: 0;
+                          transform: scale(0.8);
+                          transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                          white-space: nowrap;
+                          animation: tk-tooltip-bounce 0.5s ease;
+                        }
+                        .tk-gear-tooltip.show {
+                          opacity: 1;
+                          transform: scale(1);
+                        }
+                        @keyframes tk-tooltip-bounce {
+                          0% { transform: scale(0.3) rotate(-10deg); }
+                          50% { transform: scale(1.1) rotate(5deg); }
+                          100% { transform: scale(1) rotate(0deg); }
+                        }
+                      `;
+                      document.head.appendChild(tooltipStyle);
+                      
+                      // 处理齿轮图标点击
+                      function handleGearClick(e) {
+                        const target = e.target;
+                        
+                        // 只捕捉点击 svg 元素
+                        if (target.tagName !== 'svg' && target.tagName !== 'SVG') return;
+                        
+                        // 检查是否在 Twikoo 评论区域内
+                        const twikooContainer = target.closest('#twikoo, .twikoo, .tk-comments, [class*="twikoo"]');
+                        if (!twikooContainer) return;
+                        
+                        // 获取父元素 span
+                        const parentSpan = target.closest('span');
+                        if (!parentSpan) return;
+                        
+                        // 避免点击表情库图标按钮 - 检查父元素或祖先元素
+                        const parentClass = parentSpan.className || '';
+                        const grandparent = parentSpan.parentElement;
+                        const grandparentClass = grandparent ? (grandparent.className || '') : '';
+                        
+                        // 检查是否包含 emoji 相关类名
+                        if (parentClass.includes('emoji') || 
+                            grandparentClass.includes('emoji') ||
+                            parentClass.includes('tk-emoji') ||
+                            grandparentClass.includes('tk-emoji')) {
+                          return;
+                        }
+                        
+                        // 检查按钮的 title 或 aria-label
+                        const btn = parentSpan.closest('button');
+                        if (btn) {
+                          const btnTitle = btn.getAttribute('title') || '';
+                          const btnAria = btn.getAttribute('aria-label') || '';
+                          if (btnTitle.includes('表情') || btnAria.includes('表情') ||
+                              btnTitle.includes('emoji') || btnAria.includes('emoji')) {
+                            return;
+                          }
+                        }
+                        
+                        // 排除刷新按钮 - 检查父元素、祖父元素和按钮属性
+                        const refreshBtn = parentSpan.closest('button');
+                        if (refreshBtn) {
+                          const refreshBtnClass = refreshBtn.className || '';
+                          const refreshBtnTitle = refreshBtn.getAttribute('title') || '';
+                          const refreshBtnAria = refreshBtn.getAttribute('aria-label') || '';
+                          
+                          if (refreshBtnClass.includes('refresh') || 
+                              refreshBtnClass.includes('reload') ||
+                              refreshBtnTitle.includes('刷新') ||
+                              refreshBtnTitle.includes('reload') ||
+                              refreshBtnAria.includes('刷新') ||
+                              refreshBtnAria.includes('reload')) {
+                            return;
+                          }
+                        }
+                        
+                        // 也检查父元素和祖父元素的类名
+                        if (parentClass.includes('refresh') || 
+                            grandparentClass.includes('refresh') ||
+                            parentClass.includes('reload') ||
+                            grandparentClass.includes('reload')) {
+                          return;
+                        }
+                        
+                        // 获取实际的目标元素（使用父元素 span 作为定位参考）
+                        const gearIcon = parentSpan;
+                        
+                        e.preventDefault();
+                        e.stopPropagation();
+                        
+                        // 获取点击位置
+                        const rect = gearIcon.getBoundingClientRect();
+                        const clickX = rect.left + rect.width / 2;
+                        const clickY = rect.top + rect.height / 2;
+                        
+                        // 随机选择位置（上下左右）
+                        const positions = ['top', 'bottom', 'left', 'right'];
+                        const randomPosition = positions[Math.floor(Math.random() * positions.length)];
+                        
+                        // 创建提示元素
+                        const tooltip = document.createElement('div');
+                        tooltip.className = 'tk-gear-tooltip';
+                        tooltip.textContent = 'oi~点什么点吖？是管理员吗你就点！';
+                        document.body.appendChild(tooltip);
+                        
+                        // 计算位置
+                        const offset = 20;
+                        let left, top;
+                        
+                        switch(randomPosition) {
+                          case 'top':
+                            left = clickX;
+                            top = clickY - offset;
+                            tooltip.style.transform = 'translate(-50%, -100%) scale(0.8)';
+                            break;
+                          case 'bottom':
+                            left = clickX;
+                            top = clickY + offset;
+                            tooltip.style.transform = 'translate(-50%, 0) scale(0.8)';
+                            break;
+                          case 'left':
+                            left = clickX - offset;
+                            top = clickY;
+                            tooltip.style.transform = 'translate(-100%, -50%) scale(0.8)';
+                            break;
+                          case 'right':
+                            left = clickX + offset;
+                            top = clickY;
+                            tooltip.style.transform = 'translate(0, -50%) scale(0.8)';
+                            break;
+                        }
+                        
+                        // 确保不超出视口
+                        const tooltipRect = tooltip.getBoundingClientRect();
+                        const viewportWidth = window.innerWidth;
+                        const viewportHeight = window.innerHeight;
+                        
+                        if (left < 10) left = 10;
+                        if (left > viewportWidth - 10) left = viewportWidth - 10;
+                        if (top < 10) top = 10;
+                        if (top > viewportHeight - 10) top = viewportHeight - 10;
+                        
+                        tooltip.style.left = left + 'px';
+                        tooltip.style.top = top + 'px';
+                        
+                        // 显示动画
+                        requestAnimationFrame(() => {
+                          tooltip.classList.add('show');
+                        });
+                        
+                        // 2秒后自动消失
+                        setTimeout(() => {
+                          tooltip.classList.remove('show');
+                          setTimeout(() => {
+                            tooltip.remove();
+                          }, 300);
+                        }, 2000);
+                        
+                        return false;
+                      }
+                      
+                      // 使用事件委托监听点击
+                      document.addEventListener('click', handleGearClick, true);
+                      
+                      console.log('[TwikooGear] ⚙️ 齿轮图标交互已初始化');
                     })();
                   };
                   document.body.appendChild(script);
