@@ -161,6 +161,31 @@
             script.onload = function() {
               console.log('[Twikoo] 库加载完成');
               window.dispatchEvent(new CustomEvent('twikoo-loaded'));
+              
+              // 💬 初始化管理员后台新页面打开功能
+              (function() {
+                const ADMIN_PAGE_PATH = '/twikoo-admin/';
+                
+                function handleAdminClick(e) {
+                  const adminBtn = e.target.closest('.tk-admin');
+                  if (!adminBtn) return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  e.stopImmediatePropagation();
+                  window.open(ADMIN_PAGE_PATH, '_blank');
+                  return false;
+                }
+                
+                // 添加隐藏样式
+                const style = document.createElement('style');
+                style.textContent = '.tk-admin-container { display: none !important; }';
+                document.head.appendChild(style);
+                
+                // 捕获阶段监听点击
+                document.addEventListener('click', handleAdminClick, true);
+                
+                console.log('[TwikooAdminLink] ✅ 已初始化');
+              })();
             };
             script.onerror = function() {
               console.error('[Twikoo] 库加载失败');
@@ -190,6 +215,31 @@
                   script.defer = true;
                   script.onload = function() {
                     window.dispatchEvent(new CustomEvent('twikoo-loaded'));
+                    
+                    // 💬 初始化管理员后台新页面打开功能
+                    (function() {
+                      const ADMIN_PAGE_PATH = '/twikoo-admin/';
+                      
+                      function handleAdminClick(e) {
+                        const adminBtn = e.target.closest('.tk-admin');
+                        if (!adminBtn) return;
+                        e.preventDefault();
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        window.open(ADMIN_PAGE_PATH, '_blank');
+                        return false;
+                      }
+                      
+                      // 添加隐藏样式
+                      const style = document.createElement('style');
+                      style.textContent = '.tk-admin-container { display: none !important; }';
+                      document.head.appendChild(style);
+                      
+                      // 捕获阶段监听点击
+                      document.addEventListener('click', handleAdminClick, true);
+                      
+                      console.log('[TwikooAdminLink] ✅ 已初始化');
+                    })();
                   };
                   document.body.appendChild(script);
                   observer.disconnect();
