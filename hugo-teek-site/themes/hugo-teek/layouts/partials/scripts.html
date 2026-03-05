@@ -1,3 +1,9 @@
+{{ $mermaidEnabled := .Site.Params.mermaid.enabled | default true }}
+{{ if $mermaidEnabled }}
+<!-- Mermaid 流程图支持 -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+{{ end }}
+
 <!-- Lazy Loading (load early, before other scripts) -->
 {{ $lazyLoadJs := resources.Get "js/lazy-load.js" }}
 {{ if $lazyLoadJs }}
@@ -647,4 +653,60 @@
     {{ $pjaxInitJs = $pjaxInitJs | resources.Minify | resources.Fingerprint }}
     <script defer src="{{ $pjaxInitJs.RelPermalink }}"></script>
   {{ end }}
+{{ end }}
+
+<!-- Mermaid 初始化脚本 -->
+{{ if $mermaidEnabled }}
+<script>
+(function() {
+  function initMermaid() {
+    if (typeof mermaid === 'undefined') {
+      console.warn('[Mermaid] 库未加载');
+      return;
+    }
+
+    var isDark = document.documentElement.classList.contains('dark-mode');
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: isDark ? 'dark' : 'default',
+      securityLevel: 'loose',
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis'
+      }
+    });
+
+    var mermaidElements = document.querySelectorAll('.mermaid');
+    if (mermaidElements.length > 0) {
+      mermaid.run({ nodes: mermaidElements }).then(function() {
+        console.log('[Mermaid] 流程图渲染完成，共 ' + mermaidElements.length + ' 个');
+      }).catch(function(err) {
+        console.error('[Mermaid] 渲染失败:', err);
+      });
+    }
+  }
+
+  window.addEventListener('theme-changed', function() {
+    var isDark = document.documentElement.classList.contains('dark-mode');
+    if (typeof mermaid !== 'undefined') {
+      mermaid.initialize({
+        theme: isDark ? 'dark' : 'default'
+      });
+      var mermaidElements = document.querySelectorAll('.mermaid');
+      if (mermaidElements.length > 0) {
+        mermaid.run({ nodes: mermaidElements }).catch(function(err) {
+          console.error('[Mermaid] 主题切换后渲染失败:', err);
+        });
+      }
+    }
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMermaid);
+  } else {
+    initMermaid();
+  }
+})();
+</script>
 {{ end }}
