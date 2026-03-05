@@ -54,6 +54,9 @@
     pjax.on('after', ({ url }) => {
       console.log('[Pjax] ✅ 页面切换完成:', url);
 
+      // 触发 pjax:complete 事件，供其他脚本监听（如 mermaid、table-wrapper、code-group）
+      document.dispatchEvent(new CustomEvent('pjax:complete', { detail: { url } }));
+
       // === 优先级1：立即执行 - 关键路径脚本 ===
 
       // 🆕 Simple Sidebar重新初始化（同分类内切换）
