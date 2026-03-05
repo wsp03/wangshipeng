@@ -1,6 +1,7 @@
 // ========================================
 // VitePress Theme Teek Code Block Style
 // 完全复刻 vitepress-theme-teek-1.5.1 的代码块样式
+// 当颜色修改不成功，可以检查下tk-code-block-toggle.scss
 // ========================================
 
 :root {
@@ -23,6 +24,9 @@
   --tk-code-btn-copied-bg: rgba(66, 184, 131, 0.1); /* 已复制背景 */
   --tk-code-btn-copied-border: var(--vp-c-brand-1, #42b883); /* 已复制边框 */
   --tk-code-btn-copied-fg: var(--vp-c-brand-1, #42b883); /* 已复制文字 */
+
+  /* ◀️ ☀️ 亮色模式按钮图标颜色变量 */
+  --tk-code-btn-icon-color: rgba(0, 0, 0, 0.6); /* 图标颜色 */
 
   /* ◀️ ☀️ 亮色模式遮罩和查看更多按钮 */
   --tk-code-overlay-bg: rgba(244, 241, 255, 0.15); /* 遮罩背景 */
@@ -50,6 +54,9 @@
   --tk-code-btn-copied-border: #22d3ee; /* 已复制边框 */
   --tk-code-btn-copied-fg: #22d3ee; /* 已复制文字 */
 
+  /* ◀️ 🌆 暗色模式按钮图标颜色变量 */
+  --tk-code-btn-icon-color: rgba(255, 255, 255, 0.9); /* 图标颜色 */
+
   /* ◀️ 🌆 暗色模式遮罩和查看更多按钮 */
   --tk-code-overlay-bg: rgba(26, 35, 50, 0.15); /* 遮罩背景 */
   --tk-code-overlay-fg: rgba(255, 255, 255, 0.9); /* 遮罩文字 */
@@ -59,24 +66,23 @@
   --tk-code-view-more-hover-bg: rgba(45, 55, 72, 1); /* 查看更多悬停背景 */
   --tk-code-view-more-hover-border: #22d3ee; /* 查看更多悬停边框 */
   --tk-code-view-more-hover-fg: #22d3ee; /* 查看更多悬停文字 */
+
+  /* ◀️ 🌆 暗色模式图标 - 使用 currentColor */
+  --vp-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3C/svg%3E");
+  --vp-icon-copied: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Cpath d='m9 14 2 2 4-4'/%3E%3C/svg%3E");
 }
 
 // ========================================
 // VitePress 图标（SVG Data URI）
 // ========================================
 :root {
-  /* clipboard - 亮色模式 */
-  --vp-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='rgba(60,60,67,1)' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3C/svg%3E");
+  /* clipboard - 亮色模式 - 使用 currentColor */
+  --vp-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3C/svg%3E");
   /* clipboard-copy - 已复制 */
-  --vp-icon-copied: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='rgba(60,60,67,1)' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Cpath d='m9 14 2 2 4-4'/%3E%3C/svg%3E");
+  --vp-icon-copied: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Cpath d='m9 14 2 2 4-4'/%3E%3C/svg%3E");
 }
 
-.dark-mode {
-  /* clipboard - 暗色模式 */
-  --vp-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='rgba(223,223,214,1)' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3C/svg%3E");
-  /* clipboard-copy - 已复制 */
-  --vp-icon-copied: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='rgba(223,223,214,1)' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' viewBox='0 0 24 24'%3E%3Crect width='8' height='4' x='8' y='2' rx='1' ry='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3Cpath d='m9 14 2 2 4-4'/%3E%3C/svg%3E");
-}
+
 
 // ========================================
 // 代码块主容器
@@ -200,7 +206,7 @@ div[class*="language-"] {
     align-items: center;
     gap: 4px;
     font-size: 12px;
-    color: var(--tk-code-btn-fg);
+    color: var(--tk-code-btn-icon-color); /* ◀️ 设置 currentColor 供 SVG 图标继承 */
 
     /* 💕 复制图标 */
     &::before {
@@ -278,14 +284,14 @@ div[class*="language-"] {
     align-items: center;
     gap: 4px;
     font-size: 12px;
-    color: var(--tk-code-btn-fg);
+    color: var(--tk-code-btn-icon-color); /* ◀️ 设置 currentColor 供 SVG 图标继承 */
 
     /* 💕 展开/收起图标 */
     &::before {
       content: "";
       width: 12px;
       height: 12px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M7 10l5 5 5-5'/%3E%3C/svg%3E");
       background-size: contain;
       background-repeat: no-repeat;
       background-position: center;
