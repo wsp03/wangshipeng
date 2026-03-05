@@ -711,6 +711,9 @@
   } else {
     initMermaid();
   }
+
+  // pjax 页面切换后重新初始化
+  document.addEventListener('pjax:complete', initMermaid);
 })();
 </script>
 {{ end }}
