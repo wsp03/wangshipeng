@@ -1,7 +1,11 @@
 {{ $mermaidEnabled := .Site.Params.mermaid.enabled | default true }}
 {{ if $mermaidEnabled }}
 <!-- Mermaid 流程图支持 -->
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+{{ $mermaidJs := resources.Get "js/mermaid.min.js" }}
+{{ if $mermaidJs }}
+  {{ $mermaidJs = $mermaidJs | resources.Fingerprint }}
+  <script defer src="{{ $mermaidJs.RelPermalink }}"></script>
+{{ end }}
 {{ end }}
 
 <!-- Lazy Loading (load early, before other scripts) -->
