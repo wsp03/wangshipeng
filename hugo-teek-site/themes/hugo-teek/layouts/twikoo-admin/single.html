@@ -100,6 +100,23 @@
       gap: 1rem;
     }
 
+    .tk-login-title {
+    color: #ffffff !important;
+    font-size: 1.25rem !important;
+    text-align: center !important;
+    margin-top: 3rem !important;
+    }
+
+    .tk-admin-container {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 150% !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    }
+
     .tk-admin-logo {
       display: flex;
       align-items: center;
@@ -202,7 +219,7 @@
 
     /* 🎯 登录卡片 */
     .tk-login-card {
-      max-width: 400px;
+      /* max-width: 400px; */
       margin: 3rem auto;
       text-align: center;
       padding: 2rem;
@@ -361,8 +378,11 @@
       padding: 0.75rem 1rem;
       border-radius: 8px;
       margin-bottom: 1rem;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       display: none;
+      white-space: pre-line; /* ◀️ 支持多行文本显示 */
+      line-height: 1.5;
+      text-align: left;
     }
 
     .tk-error-message.show {
@@ -1051,23 +1071,32 @@
   </header>
 
   <main class="tk-admin-page-body">
-    <!-- 🎯 登录界面 -->
+    <!-- 🎯 登录界面 - 使用 Twikoo 原生登录 -->
     <div id="login-section" class="tk-admin-card tk-login-card">
       <div class="tk-login-logo">
         <img src="{{ "favicon.ico" | relURL }}" alt="{{ .Site.Title }}" onerror="this.style.display='none'">
       </div>
       <h1 class="tk-login-title">评论管理后台</h1>
-      <p class="tk-login-subtitle">请输入管理员密码登录</p>
+      <p class="tk-login-subtitle">请点击下方按钮使用 Twikoo 原生登录</p>
 
-      <div id="login-error" class="tk-error-message">密码错误，请重试</div>
+      <div id="login-error" class="tk-error-message"></div>
 
-      <div class="tk-floating-input">
-        <input type="password" id="admin-password" class="tk-floating-input__field" placeholder=" " autocomplete="off">
-        <label class="tk-floating-input__label">管理员密码</label>
+      <!-- 💬 Twikoo 评论组件容器 - 用于原生登录 -->
+      <div id="tcomment" style="margin-top: 1rem;"></div>
+
+      <!-- 🔗 登录提示 -->
+      <div style="margin-top: 1rem; padding: 1rem; background: rgba(14, 116, 144, 0.1); border-radius: 8px; text-align: left;">
+        <p style="margin: 0; font-size: 0.85rem; color: var(--tk-admin-text-secondary);">
+          💡 <strong>登录步骤：</strong><br>
+          1. 点击评论框下方的 🔒 图标<br>
+          2. 输入管理员密码<br>
+          3. 登录成功后点击下方的按钮进入管理面板
+        </p>
       </div>
 
-      <button id="login-btn" class="tk-admin-btn tk-admin-btn-primary" style="width: 100%; padding: 0.875rem;">
-        登录
+      <!-- 🚀 手动进入管理面板按钮 -->
+      <button id="enter-admin-btn" class="tk-admin-btn tk-admin-btn-primary" style="width: 100%; padding: 0.875rem; margin-top: 1rem; display: none;">
+        ✅ 已进入管理面板，点击进入
       </button>
     </div>
 
@@ -1337,13 +1366,13 @@
     (function() {
       /* ==================== 配置 ==================== */
       const TWIKOO_ENV_ID = '{{ .Site.Params.comment.envId | default "" }}';
-      const ADMIN_PASSWORD = '{{ .Site.Params.comment.adminPassword | default "" }}';
 
       /* ==================== 状态 ==================== */
       let currentFilter = 'all';
       let currentPage = 1;
       let commentsData = [];
       let twikooInstance = null;
+      let isLoggedIn = false;
 
       /* ==================== 主题切换 ==================== */
       const themeToggle = document.getElementById('theme-toggle');
@@ -1371,58 +1400,93 @@
       /* ==================== 登录功能 ==================== */
       const loginSection = document.getElementById('login-section');
       const adminContent = document.getElementById('admin-content');
-      const passwordInput = document.getElementById('admin-password');
-      const loginBtn = document.getElementById('login-btn');
       const loginError = document.getElementById('login-error');
+      const enterAdminBtn = document.getElementById('enter-admin-btn');
 
-      /* 🔍 检查登录状态 */
-      const savedToken = localStorage.getItem('tk-admin-token');
-      if (savedToken) {
-        showAdminPanel();
+      /* 🔗 手动进入管理面板按钮事件 */
+      if (enterAdminBtn) {
+        enterAdminBtn.addEventListener('click', function() {
+          showAdminPanel();
+        });
       }
 
-      loginBtn.addEventListener('click', handleLogin);
-      passwordInput.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') handleLogin();
-      });
+      /* 🔍 检查登录状态 - 通过检测 Twikoo 管理员状态 */
+      function checkLoginStatus() {
+        /* 检查 localStorage 中是否有 Twikoo 登录凭证 */
+        const tkToken = localStorage.getItem('twikoo-admin-token');
+        const tkUid = localStorage.getItem('twikoo-admin-uid');
+        
+        /* 检查 Twikoo 管理面板是否已打开（通过检测 DOM 元素） */
+        const tkAdminPanel = document.querySelector('.tk-admin-container');
+        const tkAdminModal = document.querySelector('.tk-admin-modal');
+        
+        /* 如果检测到登录凭证或管理面板已显示，则显示进入按钮 */
+        if ((tkToken && tkUid && !isLoggedIn) || (tkAdminPanel && !isLoggedIn)) {
+          isLoggedIn = true;
+          console.log('[Twikoo] 检测到登录状态');
+          /* 显示手动进入按钮 */
+          if (enterAdminBtn) {
+            enterAdminBtn.style.display = 'block';
+          }
+          /* 可选：自动跳转（取消注释下一行启用） */
+          /* showAdminPanel(); */
+        }
+      }
 
-      async function handleLogin() {
-        const password = passwordInput.value.trim();
-        if (!password) {
-          showError('请输入密码');
+      /* 🔄 定期检查登录状态 */
+      const loginCheckInterval = setInterval(checkLoginStatus, 1000);
+
+      /* 💬 初始化 Twikoo 评论组件 - 用于原生登录 */
+      function initTwikooForLogin() {
+        if (typeof twikoo === 'undefined') {
+          console.warn('[Twikoo] 库未加载，等待加载完成...');
+          setTimeout(initTwikooForLogin, 500);
           return;
         }
 
-        loginBtn.disabled = true;
-        loginBtn.textContent = '登录中...';
-
+        console.log('[Twikoo] 初始化评论组件用于登录');
+        
         try {
-          /* 🔗 调用 Twikoo API 验证密码 */
-          const response = await fetch(`${TWIKOO_ENV_ID}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              event: 'GET_ADMIN_TOKEN',
-              password: password
-            })
+          twikoo.init({
+            envId: TWIKOO_ENV_ID,
+            el: '#tcomment',
+            lang: 'zh-CN',
+            path: '/admin-login', /* 使用固定路径避免与文章评论冲突 */
+            onCommentLoaded: function() {
+              console.log('[Twikoo] 评论组件加载完成');
+              /* 自动触发登录按钮显示 */
+              setTimeout(function() {
+                const adminBtn = document.querySelector('.tk-admin');
+                if (adminBtn) {
+                  console.log('[Twikoo] 找到管理员按钮');
+                }
+              }, 1000);
+            }
+          }).then(function() {
+            console.log('[Twikoo] 初始化成功');
+          }).catch(function(err) {
+            console.error('[Twikoo] 初始化失败:', err);
+            showError('Twikoo 初始化失败: ' + (err.message || '未知错误'));
           });
-
-          const data = await response.json();
-
-          if (data.success && data.token) {
-            localStorage.setItem('tk-admin-token', data.token);
-            showAdminPanel();
-          } else {
-            showError(data.message || '密码错误，请重试');
-          }
-        } catch (error) {
-          console.error('登录失败:', error);
-          showError('登录失败，请检查网络连接');
-        } finally {
-          loginBtn.disabled = false;
-          loginBtn.textContent = '登录';
+        } catch (err) {
+          console.error('[Twikoo] 初始化异常:', err);
+          showError('Twikoo 初始化异常: ' + (err.message || '未知错误'));
         }
       }
+
+      /* 🚀 启动 Twikoo 登录组件 */
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTwikooForLogin);
+      } else {
+        initTwikooForLogin();
+      }
+
+      /* 🔗 原生登录检测 - 通过监听 localStorage 变化 */
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'twikoo-admin-token' || e.key === 'twikoo-admin-uid') {
+          checkLoginStatus();
+        }
+      });
 
       function showError(message) {
         loginError.textContent = message;
@@ -1431,10 +1495,25 @@
       }
 
       function showAdminPanel() {
+        /* 标记已进入管理面板，停止定时检查 */
+        isLoggedIn = true;
+        clearInterval(loginCheckInterval);
+        
+        /* 隐藏 Twikoo 原生管理面板 */
+        const tkAdminModal = document.querySelector('.tk-admin-modal');
+        const tkAdminContainer = document.querySelector('.tk-admin-container');
+        if (tkAdminModal) tkAdminModal.style.display = 'none';
+        if (tkAdminContainer) tkAdminContainer.style.display = 'none';
+        
+        /* 隐藏登录区域，显示管理面板 */
         loginSection.style.display = 'none';
         adminContent.classList.add('show');
-        loadCommentsData();
-        loadSettings();
+        
+        /* 延迟加载数据，确保界面切换完成 */
+        setTimeout(function() {
+          loadCommentsData();
+          loadSettings();
+        }, 100);
       }
 
       /* ==================== 评论数据加载 ==================== */
@@ -1447,9 +1526,12 @@
           </div>
         `;
 
-        const token = localStorage.getItem('tk-admin-token');
-        if (!token) {
-          logout();
+        /* 获取 Twikoo 登录凭证 */
+        const token = localStorage.getItem('twikoo-admin-token');
+        const uid = localStorage.getItem('twikoo-admin-uid');
+        if (!token || !uid) {
+          console.warn('[Twikoo] 未找到登录凭证，请重新登录');
+          showError('登录已过期，请重新登录');
           return;
         }
 
@@ -1457,8 +1539,8 @@
           /* 🔗 获取统计数据 */
           await loadStats();
 
-          /* 🔗 获取评论列表 */
-          await fetchComments();
+          /* 🔗 获取评论列表 - 使用 Twikoo JavaScript API */
+          await fetchCommentsFromTwikoo();
         } catch (error) {
           console.error('加载数据失败:', error);
           container.innerHTML = `
@@ -1471,28 +1553,40 @@
       }
 
       async function loadStats() {
-        const token = localStorage.getItem('tk-admin-token');
+        /* 获取 Twikoo 登录凭证 */
+        const token = localStorage.getItem('twikoo-admin-token');
+        const uid = localStorage.getItem('twikoo-admin-uid');
+        
+        if (!token || !uid) {
+          console.warn('[Twikoo] 未找到登录凭证');
+          return;
+        }
 
         try {
-          const response = await fetch(`${TWIKOO_ENV_ID}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              event: 'GET_STATS',
-              token: token
-            })
-          });
-
-          const data = await response.json();
-
-          if (data.success) {
-            document.getElementById('stat-total').textContent = data.total || 0;
-            document.getElementById('stat-pending').textContent = data.pending || 0;
-            document.getElementById('stat-pages').textContent = data.pages || 0;
-            document.getElementById('stat-today').textContent = data.today || 0;
+          /* 🔗 使用 Twikoo API 获取统计数据 */
+          if (typeof twikoo !== 'undefined' && twikoo.getCommentsCount) {
+            /* 获取评论总数 */
+            const countResult = await twikoo.getCommentsCount({
+              envId: TWIKOO_ENV_ID,
+              urls: [],
+              includeReply: true
+            });
+            
+            if (countResult && Array.isArray(countResult) && countResult.length > 0) {
+              const totalCount = countResult.reduce((sum, item) => sum + (item.count || 0), 0);
+              document.getElementById('stat-total').textContent = totalCount;
+            } else {
+              document.getElementById('stat-total').textContent = '0';
+            }
           }
+          
+          /* 其他统计数据暂时使用默认值或从评论数据计算 */
+          document.getElementById('stat-pending').textContent = '-';
+          document.getElementById('stat-pages').textContent = '-';
+          document.getElementById('stat-today').textContent = '-';
+          
         } catch (error) {
-          console.error('获取统计失败:', error);
+          console.error('[Twikoo] 获取统计失败:', error);
           document.getElementById('stat-total').textContent = '-';
           document.getElementById('stat-pending').textContent = '-';
           document.getElementById('stat-pages').textContent = '-';
@@ -1501,30 +1595,83 @@
       }
 
       async function fetchComments() {
-        const token = localStorage.getItem('tk-admin-token');
+        /* 旧版 API 调用，已弃用 */
+        await fetchCommentsFromTwikoo();
+      }
 
+      /* 🔗 使用 Twikoo JavaScript API 获取评论数据 */
+      async function fetchCommentsFromTwikoo() {
         try {
-          const response = await fetch(`${TWIKOO_ENV_ID}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              event: 'GET_COMMENTS_ADMIN',
-              token: token,
-              page: currentPage,
-              perPage: 10
-            })
+          /* 检查 Twikoo 是否已加载 */
+          if (typeof twikoo === 'undefined') {
+            throw new Error('Twikoo 库未加载');
+          }
+
+          console.log('[Twikoo] 正在获取评论数据...');
+
+          /* 使用 Twikoo 的 getComments 方法获取数据 */
+          const result = await twikoo.getComments({
+            envId: TWIKOO_ENV_ID,
+            page: currentPage,
+            perPage: 10
           });
 
-          const data = await response.json();
+          console.log('[Twikoo] 评论数据:', result);
 
-          if (data.success) {
-            commentsData = data.data || [];
+          if (result && Array.isArray(result)) {
+            /* 转换数据格式以适配模板 */
+            commentsData = result.map(item => ({
+              _id: item.id || item._id,
+              nick: item.nick,
+              mail: item.mail,
+              mailMd5: item.mailMd5,
+              link: item.link,
+              comment: item.comment,
+              commentText: item.commentText,
+              created: item.created,
+              avatar: item.avatar,
+              url: item.url,
+              status: item.status || 'approved',
+              isSpam: item.isSpam || false
+            }));
             renderCommentsList();
           } else {
-            throw new Error(data.message || '获取评论失败');
+            throw new Error('返回数据格式不正确');
           }
         } catch (error) {
-          console.error('获取评论失败:', error);
+          console.error('[Twikoo] 获取评论失败:', error);
+          /* 如果 API 调用失败，尝试从页面上的 Twikoo 实例获取数据 */
+          fetchCommentsFromDOM();
+        }
+      }
+
+      /* 🔗 从 DOM 中获取 Twikoo 数据（备用方案） */
+      function fetchCommentsFromDOM() {
+        try {
+          /* 尝试从 Twikoo 的 DOM 结构中提取评论数据 */
+          const tkComments = document.querySelectorAll('.tk-comment');
+          if (tkComments.length > 0) {
+            commentsData = Array.from(tkComments).map(el => {
+              const id = el.getAttribute('data-id') || '';
+              const nickEl = el.querySelector('.tk-nick');
+              const contentEl = el.querySelector('.tk-content');
+              const timeEl = el.querySelector('.tk-time');
+              
+              return {
+                _id: id,
+                nick: nickEl ? nickEl.textContent : '匿名',
+                comment: contentEl ? contentEl.innerHTML : '',
+                created: timeEl ? new Date(timeEl.getAttribute('datetime')).getTime() : Date.now(),
+                status: 'approved'
+              };
+            });
+            renderCommentsList();
+          } else {
+            commentsData = [];
+            renderCommentsList();
+          }
+        } catch (error) {
+          console.error('[Twikoo] 从 DOM 获取数据失败:', error);
           commentsData = [];
           renderCommentsList();
         }
