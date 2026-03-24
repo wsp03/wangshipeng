@@ -57,11 +57,6 @@
   will-change: transform;
   backface-visibility: hidden;
   transform: translateZ(0);
-
-  /* 鼠标悬浮时提升 z-index，确保 tooltip 不被遮挡 */
-  &:hover {
-    z-index: 10;
-  }
   
   /* 移除默认inset box-shadow，改为使用伪元素实现内边框 */
   box-shadow: none;
@@ -116,7 +111,7 @@
       display: block;  /* ◀️ 移除 inline 默认间隙 */
       object-fit: cover;  /* ◀️ 强制填满容器 */
       object-position: center;
-      transition: transform 1.2s ease-in-out;
+      transition: opacity 0.3s ease, filter 0.3s ease;
       /* 🎨 使用与卡片背景色一致的变量，填充透明区域 */
       background: var(--vp-c-bg-soft);
       /* 🎯 确保图片在容器内缩放，不会突破圆角边界 */
@@ -410,11 +405,13 @@
 // ========================================
 @media (hover: hover) and (pointer: fine) {
   .article-card-compact {
+    /* 🎯 使用 wrapper 模式防止悬停抽搐 */
+    position: relative;
+    
     // 移除默认边框，改为在hover时通过伪元素显示
     border: 0px solid transparent;
     
     // 添加伪元素用于边框效果
-    position: relative;
     
     &::after {
       content: '';
@@ -429,7 +426,8 @@
     }
     
     &:hover {
-      transform: translateY(-10px);
+      /* 🎯 使用 scale 代替 translateY，避免鼠标位置相对变化 */
+      transform: scale(1.02);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
                   0 0 15px rgba(59, 130, 246, 0.5),
                   0 0 30px rgba(59, 130, 246, 0.4),
@@ -437,7 +435,9 @@
       
       // 使用伪元素实现边框效果，改为贴边显示
       &::after {
-        // 直接使用边框属性实现贴边效果
+        /* 🎯 补偿 scale 放大导致的边框偏移，确保边框紧贴边缘 */
+        inset: -1px;
+        border-radius: calc(var(--card-border-radius) + 1px);
         border: 2px solid rgba(59, 130, 246, 0.6);
         // 移除inset box-shadow，避免内部显示
         box-shadow: none;
@@ -465,12 +465,15 @@
     }
 
     &:hover {
-      transform: translateY(-10px);
+      /* 🎯 使用 scale 代替 translateY */
+      transform: scale(1.02);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
                   0 0 16px rgba(59, 130, 246, 0.8);
 
       &::after {
-        // 直接使用边框属性实现贴边效果
+        /* 🎯 补偿 scale 放大导致的边框偏移，确保边框紧贴边缘 */
+        inset: -1px;
+        border-radius: calc(var(--card-border-radius) + 1px);
         border: 2px solid rgba(59, 130, 246, 0.8);
         // 移除inset box-shadow，避免内部显示
         box-shadow: none;
