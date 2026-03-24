@@ -266,7 +266,7 @@
     z-index: 1;  // Ensure content is above hero section
     width: 100%;
     max-width: 100%;
-    overflow: hidden; /* ◀️ 改为 hidden，防止内容溢出产生滚动条 */
+    overflow: visible; /* ◀️ hidden 改为 visible，避免被切割 */
     box-sizing: border-box;
 
     // 滚动锚点优化：为分页跳转留出导航栏空间
@@ -292,7 +292,7 @@
     // ========================================
     @media (max-width: 768px) {
       padding: 2rem 0; /* ◀️ 移除左右padding，由子元素控制 */
-      overflow: hidden; /* ◀️ 改为 hidden，防止卡片溢出产生滚动条 */
+      overflow: visible; /* ◀️ hidden 改为 visible，避免被切割 */
 
       > .container {
         padding: 0 12px; /* ◀️ 添加左右padding，使内容居中 */
@@ -335,7 +335,7 @@
       min-width: 0;
       max-width: 100%;
       box-sizing: border-box;
-      overflow: hidden; /* ◀️ 改为 hidden，防止文章卡片溢出产生滚动条 */
+      overflow: visible; /* ◀️ hidden 改为 visible，避免被切割 */
     }
 
     // 大屏幕优化 - 增加侧边栏宽度
@@ -362,7 +362,7 @@
       grid-template-columns: 1fr; // 单列布局
       gap: 2rem; // 文章列表和侧边栏之间的间距
       padding: 0;
-      overflow: hidden; /* ◀️ 防止内容溢出产生滚动条 */
+      overflow: visible; /* ◀️ hidden 改为 visible，避免被切割 */
 
       .home-sidebar {
         order: 2; // 侧边栏在下方
@@ -378,7 +378,7 @@
         width: 100%;
         margin: 0 auto; /* ◀️ 居中显示 */
         padding: 0 12px; /* ◀️ 左右内边距，使内容居中 */
-        overflow: hidden; /* ◀️ 防止文章卡片溢出产生滚动条 */
+        overflow: visible; /* ◀️ hidden 改为 visible，避免被切割 */
         box-sizing: border-box;
       }
     }
