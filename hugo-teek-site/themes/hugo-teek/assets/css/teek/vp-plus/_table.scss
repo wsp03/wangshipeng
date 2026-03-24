@@ -20,7 +20,7 @@
   overflow-x: auto; // ◀️ 超宽时显示横向滚动条
   overflow-y: hidden;
   border-radius: 12px; // ◀️ 表格整体圆角
-  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.15); // ◀️ 添加轻微阴影增强视觉效果
+  box-shadow: 0 2px 8px var(--tk-table-shadow); // ◀️ 添加轻微阴影增强视觉效果
   margin: 16px 0;
 
   // 💜 继承页面滚动条样式
@@ -35,7 +35,7 @@
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: var(--color-pink-light, #8b5cf6);
+    background-color: var(--tk-table-header-bg); // ◀️ 使用表头背景色作为滚动条颜色
     background-image: -webkit-linear-gradient(
       45deg,
       hsla(0, 0%, 100%, 0.4) 25%,
@@ -65,7 +65,7 @@
 
   // Firefox 滚动条
   scrollbar-width: thin;
-  scrollbar-color: var(--color-pink-light, #8b5cf6) transparent;
+  scrollbar-color: var(--tk-table-header-bg) transparent; // ◀️ 使用表头背景色作为滚动条颜色
 }
 
 // 💜 表格基础样式
@@ -99,7 +99,7 @@
 
 // 💜 表头样式 - 背景
 .vp-doc.vp-doc thead tr {
-  background-color: #8b5cf6; // ◀️ 💜 表头背景
+  background-color: var(--tk-table-header-bg); /* ◀️ 表头背景 */
 }
 
 // 💜 表头第一个 th 左上角圆角
@@ -113,21 +113,21 @@
 }
 
 .vp-doc.vp-doc thead th {
-  color: #ffffff; // ◀️ 表头文字
+  color: var(--tk-table-header-text); /* ◀️ 表头文字 */
   font-weight: 600;
   text-align: left;
-  border-bottom: 2px solid #7c3aed; // ◀️ 表头底部深边框
+  border-bottom: 2px solid var(--tk-table-header-border); /* ◀️ 表头底部边框 */
   padding: 12px 16px;
   background-color: transparent;
 }
 
-// 💜 表格行交替颜色 - 
+/* 📊 表格行交替颜色 */
 .vp-doc.vp-doc tbody tr:nth-child(odd) {
-  background-color: #f5f3ff; // ◀️ 背景（奇数行）
+  background-color: var(--tk-table-row-odd); /* ◀️ 奇数行背景 */
 }
 
 .vp-doc.vp-doc tbody tr:nth-child(even) {
-  background-color: #ffffff; // ◀️ 背景（偶数行）
+  background-color: var(--tk-table-row-even); /* ◀️ 偶数行背景 */
 }
 
 // 💜 表格最后一行圆角
@@ -139,41 +139,18 @@
   border-bottom-right-radius: 12px;
 }
 
-// 💜 表格行悬停效果 - 加深
+/* 📊 表格行悬停效果 - 加深 */
 .vp-doc.vp-doc tbody tr:hover {
-  background-color: #ede9fe; // ◀️ 悬停时加深
-  transition: background-color 0.2s ease; // ◀️ 平滑过渡效果
+  background-color: var(--tk-table-row-hover); /* ◀️ 悬停时加深 */
+  transition: background-color 0.2s ease; /* ◀️ 平滑过渡效果 */
 }
 
-// 💜 表格单元格文字颜色
+/* 📊 表格单元格文字颜色 */
 .vp-doc.vp-doc tbody td {
   color: var(--vp-c-text-1);
-  border-bottom: 1px solid #e0e7ff; // ◀️ 分割线
+  border-bottom: 1px solid var(--tk-table-cell-border); /* ◀️ 分割线 */
   padding: 12px 16px;
 }
 
-// 🌆 暗色模式适配
-.dark-mode .vp-doc.vp-doc thead tr {
-  background-color: #a8dbf9; // ◀️ 🌆 暗色模式下表头色
-}
-
-.dark-mode .vp-doc.vp-doc thead th {
-  color: #f162e5; // ◀️ 🌆 暗色模式下表头文字色，确保对比度
-  border-bottom-color: #72e5f4; // ◀️ 🌆 暗色模式下表头分割线色
-}
-
-.dark-mode .vp-doc.vp-doc tbody tr:nth-child(odd) {
-  background-color: rgba(6, 182, 212, 0.25); // ◀️ 🌆 暗色模式下奇数行显示色
-}
-
-.dark-mode .vp-doc.vp-doc tbody tr:nth-child(even) {
-  background-color: rgba(6, 182, 212, 0.12); // ◀️ 🌆 暗色模式下偶数行显示色
-}
-
-.dark-mode .vp-doc.vp-doc tbody tr:hover {
-  background-color: rgba(60, 213, 251, 0.35); // ◀️ 🌆 暗色模式悬停行显示色
-}
-
-.dark-mode .vp-doc.vp-doc tbody td {
-  border-bottom-color: rgba(6, 182, 212, 0.3);
-}
+/* 🌆 暗色模式适配 - 现在使用变量自动适配，无需额外定义 */
+/* 所有颜色通过 --tk-table-* 变量在 .dark-mode 中重新定义 */
