@@ -25,12 +25,16 @@
   /* proximity 模式：只在接近捕捉点时才吸附，用户可以自由浏览 */
   scroll-snap-type: y proximity;
 
-  /* 内边距调整 - 增加左侧内边距给悬停阴影留出空间 */
+  /* 🎨 内边距调整 - 给悬停光晕留出空间，防止被切割 */
   padding-right: 0.5rem;
   padding-left: 12px;
+  /* 🔥 顶部内边距 - 为第一个卡片的顶部悬停光晕留出空间 */
+  padding-top: 12px;
 
-  /* 负边距补偿左侧内边距，保持视觉对齐 */
+  /* 负边距补偿内边距，保持视觉对齐 */
   margin-left: -12px;
+  /* 🔥 负边距补偿顶部内边距 */
+  margin-top: -12px;
 
   /* 确保在 grid 布局中正确显示 */
   align-self: start;
@@ -199,12 +203,16 @@
     /* 禁用 scroll-snap */
     scroll-snap-type: none;
 
-    /* 移除内边距调整 */
+    /* 移除内边距调整，但保留顶部内边距防止光晕被切割 */
     padding-right: 0;
     padding-left: 0;
+    /* 🔥 保留顶部内边距，移动端第一个卡片顶部光晕也需要空间 */
+    padding-top: 8px;
 
-    /* 移除负边距 */
+    /* 移除负边距，但保留顶部负边距 */
     margin-left: 0;
+    /* 🔥 保留顶部负边距补偿 */
+    margin-top: -8px;
 
     /* 恢复默认宽度 */
     width: 100%;

@@ -428,17 +428,26 @@
     &:hover {
       /* 🎯 使用 scale 代替 translateY，避免鼠标位置相对变化 */
       transform: scale(1.02);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
-                  0 0 15px rgba(59, 130, 246, 0.5),
-                  0 0 30px rgba(59, 130, 246, 0.4),
-                  0 0 50px rgba(59, 130, 246, 0.3);
-      
+      /* ✨ 优化光晕效果 - 小范围柔和光晕 */
+      box-shadow:
+        /* 外层柔和光晕 */
+        0 0 28px 3px rgba(59, 130, 246, 0.12),
+        /* 中层光晕 */
+        0 0 18px 2px rgba(59, 130, 246, 0.18),
+        /* 内层核心光晕 */
+        0 0 10px 1px rgba(59, 130, 246, 0.3),
+        /* 核心高亮 */
+        0 0 5px 0px rgba(59, 130, 246, 0.45),
+        /* 基础阴影 */
+        0 6px 16px rgba(0, 0, 0, 0.1);
+
       // 使用伪元素实现边框效果，改为贴边显示
       &::after {
         /* 🎯 补偿 scale 放大导致的边框偏移，确保边框紧贴边缘 */
         inset: -1px;
         border-radius: calc(var(--card-border-radius) + 1px);
-        border: 2px solid rgba(59, 130, 246, 0.6);
+        /* ✨ 极细边框，不破坏光晕效果 */
+        border: 1px solid rgba(59, 130, 246, 0.35);
         // 移除inset box-shadow，避免内部显示
         box-shadow: none;
       }
@@ -467,14 +476,25 @@
     &:hover {
       /* 🎯 使用 scale 代替 translateY */
       transform: scale(1.02);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12),
-                  0 0 16px rgba(59, 130, 246, 0.8);
+      /* ✨ 优化暗色模式光晕 - 小范围柔和光晕 */
+      box-shadow:
+        /* 外层柔和光晕 */
+        0 0 32px 4px rgba(59, 130, 246, 0.16),
+        /* 中层光晕 */
+        0 0 22px 2px rgba(59, 130, 246, 0.24),
+        /* 内层核心光晕 */
+        0 0 12px 1px rgba(59, 130, 246, 0.35),
+        /* 核心高亮 */
+        0 0 6px 0px rgba(59, 130, 246, 0.5),
+        /* 暗色模式基础阴影更深 */
+        0 6px 20px rgba(0, 0, 0, 0.5);
 
       &::after {
         /* 🎯 补偿 scale 放大导致的边框偏移，确保边框紧贴边缘 */
         inset: -1px;
         border-radius: calc(var(--card-border-radius) + 1px);
-        border: 2px solid rgba(59, 130, 246, 0.8);
+        /* ✨ 极细边框，不破坏光晕效果 */
+        border: 1px solid rgba(59, 130, 246, 0.4);
         // 移除inset box-shadow，避免内部显示
         box-shadow: none;
       }

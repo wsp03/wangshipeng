@@ -368,7 +368,8 @@
         order: 2; // 侧边栏在下方
         width: 100%;
         margin: 0 auto; /* ◀️ 居中显示，不偏左 */
-        padding: 4px 12px; /* ◀️ 左右内边距增加，使内容居中 */
+        /* 🔥 顶部内边距为第一个卡片悬停光晕留出空间，左右内边距使内容居中 */
+        padding: 8px 12px 4px;
         overflow: visible; /* ◀️ 确保卡片光晕不被切割 */
         box-sizing: border-box;
       }
